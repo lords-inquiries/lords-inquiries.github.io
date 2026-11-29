@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>__TITLE__</title>
+<link rel="preload" href="__FONTS__archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="__FONTS__newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/*
+SUBJECT: what witnesses told a Lords committee, read by the committee's own staff while they decide what its report should say. Internal and unlisted.
+IDEA: read the evidence the way the recommendation explorers read a report. Every question in an oral evidence session, or every written submission, is a band whose
+  width follows its length. "Highlight" works as it does there: pick a theme, a witness, a group or a word and the matching bands, cells, names and paragraphs light up in every view.
+PALETTE: the explorers' slide-glass paper and stain ink, with the same magenta for anything highlighted. Disagreement is the one place with more colour:
+  blue for, rust against, grey for mixed views, always with words beside them. Theme intensity is the ink itself, light to dark.
+TYPE: Archivo for structure, labels and numbers; Newsreader for what witnesses said and what the committee might say.
+LAYOUT: the overview first (the map, the themes, the disagreements), then the drafting aids, then every theme in full.
+*/
+@font-face{font-family:"Archivo";src:url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2-variations"),url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+:root{
+  color-scheme:light dark;
+  --paper:#F3F5F4;--ink:#16232E;--muted:#586570;--rule:#D3DADE;--rule2:#E3E8EA;
+  --band:#9DAAB4;--rec:#22313E;--con:#9DAAB4;--probe:#C8156F;--wash:#F7DDEA;--focus:#C8156F;
+  --for:#1F6FA8;--against:#B4572A;--mixed:#A3AFB8;--heat:34,49,62;
+  --sans:"Archivo",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){:root{--paper:#0E161D;--ink:#E4EBEF;--muted:#9AA8B3;--rule:#2A3843;--rule2:#1C2831;--band:#5F6C77;--rec:#D6DEE4;--con:#5F6C77;--probe:#FF4FA3;--wash:#4A1A33;--focus:#FF4FA3;--for:#4C9AD8;--against:#E07A4B;--mixed:#5F6C77;--heat:214,222,228}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--sans);font-stretch:100%;overflow-x:clip}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--probe)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+button{font:inherit;color:inherit}
+button:disabled{opacity:.45;cursor:default}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tagline{font:700 11.5px/1 var(--sans);font-stretch:75%;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;padding:4px 6px 3px;white-space:nowrap;display:inline-block;vertical-align:2px}
+
+/* top links */
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px 24px;flex-wrap:wrap;padding-top:16px;font-size:14px;color:var(--muted)}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.kinds{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:2px}
+.kinds a{text-decoration:none;border-radius:999px;padding:5px 12px;font-size:13.5px;color:var(--ink)}
+.kinds a[aria-current=page]{background:var(--ink);color:var(--paper)}
+.kinds a:not([aria-current]):hover{background:var(--rule2)}
+.filebtn{border:1px solid var(--ink);background:none;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;min-height:36px;color:var(--ink)}
+.filebtn:hover{background:var(--ink);color:var(--paper)}
+
+/* notice: sample, your file, or a problem */
+.notice{margin:16px 0 0;border:1px solid var(--ink);padding:10px 14px;font-size:14.5px;line-height:1.45;display:flex;gap:6px 14px;flex-wrap:wrap;align-items:baseline}
+.notice:empty{display:none}
+.notice p{margin:0;flex:1 1 420px;max-width:100ch}
+.notice button{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:inherit}
+.notice.err{border-color:var(--probe);background:var(--wash)}
+
+/* hero */
+.hero{padding:clamp(20px,3.2vw,40px) 0 clamp(16px,2.2vw,26px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px clamp(24px,4vw,64px);align-items:end}
+.kicker{margin:0 0 12px;font-size:14.5px;color:var(--muted);font-weight:500;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h1{font:640 clamp(34px,4.4vw,62px)/.98 var(--sans);font-stretch:86%;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.lede{font:400 clamp(19px,1.7vw,23px)/1.36 var(--serif);font-style:italic;margin:0 0 14px;max-width:40ch}
+.facts{font-size:15px;color:var(--muted);margin:0;max-width:58ch}
+.facts b{color:var(--ink);font-weight:600}
+.jump{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0;font-size:14px}
+.jump a[hidden]{display:none}
+
+/* controls */
+.controls{border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:12px 0 10px}
+.crow{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:8px 12px;align-items:center}
+.crow[hidden]{display:none}
+.crow.first{display:flex;flex-wrap:wrap;gap:10px 22px}
+.crow+.crow{margin-top:8px}
+.ctl-label{font-size:13px;color:var(--muted);font-weight:500}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:999px;padding:2px}
+.seg button{border:0;background:none;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;min-height:34px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.seg .c{font-stretch:75%;opacity:.75;margin-left:2px}
+.search{display:flex;align-items:center;gap:8px;flex:1 1 260px;max-width:420px}
+.search input{flex:1;font:15px var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);padding:6px 2px;min-height:36px;border-radius:0}
+.search input::placeholder{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{border:1px solid var(--rule);background:transparent;border-radius:3px;padding:4px 9px;font-size:13.5px;cursor:pointer;min-height:32px;display:inline-flex;gap:6px;align-items:baseline}
+.chip .c{font-stretch:75%;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--probe);border-color:var(--probe);color:#fff}
+.chip[aria-pressed=true] .c{color:#fff}
+select.more{font:13.5px var(--sans);color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:3px;min-height:32px;padding:4px 6px;flex:0 0 auto;width:auto;max-width:20em}
+select.more.on{border-color:var(--probe);box-shadow:inset 0 -2px 0 var(--probe)}
+.clear{border:0;background:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:14px;padding:6px 2px}
+.status{margin:14px 0 0;font-size:15px;min-height:1.5em}
+.status b{font-weight:600}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--probe);margin-right:8px;vertical-align:1px}
+
+/* follow-along bar */
+.minibar{position:fixed;left:0;right:0;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--ink);transform:translateY(-105%);transition:transform .25s;font-size:14px}
+.minibar.show{transform:none}
+.minibar .wrap{display:flex;gap:8px 18px;align-items:center;min-height:46px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.minibar .t{flex:1 1 300px}
+.minibar button{border:0;background:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 2px;font-size:14px}
+.srow{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;justify-content:space-between;margin:14px 0 0}
+.srow .status{margin:0;flex:1 1 420px}
+.step{border:1px solid var(--ink);background:none;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;min-height:36px;white-space:nowrap}
+.step:hover{background:var(--ink);color:var(--paper)}
+.step.sm{font-size:13px;padding:4px 12px;min-height:32px}
+.step[aria-pressed=true]{background:var(--probe);border-color:var(--probe);color:#fff}
+
+/* the map */
+.mapwrap{padding:18px 0 8px}
+.map{position:relative;user-select:none;-webkit-user-select:none}
+.band{position:absolute;left:0;top:0;border:0;padding:0;background:var(--band);cursor:pointer;transition:transform .7s cubic-bezier(.65,0,.35,1),width .7s cubic-bezier(.65,0,.35,1),opacity .25s,background-color .25s;will-change:transform}
+.band.l{border-top-left-radius:999px;border-bottom-left-radius:999px}
+.band.r{border-top-right-radius:999px;border-bottom-right-radius:999px}
+.band.dim{opacity:.2}
+.band.lit{background:var(--probe);opacity:1}
+.band.lit::after{content:"";position:absolute;left:50%;top:-11px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--probe)}
+.band.cur{outline:2px solid var(--ink);outline-offset:2px;z-index:2}
+.band:hover,.band:focus-visible{outline:2px solid var(--ink);outline-offset:2px;z-index:2}
+.map.instant .band{transition:none}
+.rowlab{position:absolute;left:0;top:0;transition:opacity .3s}
+.rowlab .num{font:700 34px/1 var(--sans);font-stretch:62%;margin-right:10px;float:left;margin-top:-2px}
+.rowlab .t{font-size:14.5px;line-height:1.25;display:block;overflow:hidden}
+.rowlab .s{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.rowlab.nar .num{font-size:22px;margin-right:6px;margin-top:-1px}
+.rowlab.nar .t,.rowlab.nar .s{white-space:nowrap;text-overflow:ellipsis}
+.key{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:13.5px;color:var(--muted);margin:10px 0 0;padding-bottom:6px}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{display:inline-block;width:26px;height:12px;border-radius:999px;background:var(--band)}
+.key i.lit{background:var(--probe)}
+.key i.w{width:46px;background:linear-gradient(90deg,var(--band) 0 9px,transparent 9px 11px,var(--band) 11px 46px)}
+
+/* tooltip */
+#tip{position:fixed;z-index:30;pointer-events:none;width:min(360px,calc(100vw - 16px));background:var(--paper);color:var(--ink);border:1px solid var(--ink);padding:10px 12px 11px;font-size:13px;line-height:1.4;opacity:0;transition:opacity .1s;box-shadow:4px 4px 0 var(--rule)}
+#tip .h{font-weight:600;font-size:14px}
+#tip .h span{font-weight:400;color:var(--muted)}
+#tip .w{color:var(--muted);margin:1px 0 6px}
+#tip .x{font:15px/1.4 var(--serif)}
+#tip .w2{color:var(--muted);margin-top:6px;font-size:12.5px}
+
+/* sections */
+section.part{padding:clamp(40px,6vw,80px) 0 0}
+section.part[hidden]{display:none}
+h2{font:640 clamp(28px,3.2vw,40px)/1.05 var(--sans);font-stretch:88%;letter-spacing:-.01em;margin:0 0 10px}
+.intro{font-size:16px;color:var(--muted);max-width:72ch;margin:0 0 22px}
+.intro b{color:var(--ink);font-weight:600}
+.none{color:var(--muted);font-size:13.5px}
+.tag{border:1px solid var(--rule);border-radius:3px;padding:1px 7px;font-size:12.5px;color:var(--ink);background:none;cursor:pointer;min-height:26px;text-align:left}
+.tag:hover{border-color:var(--ink)}
+.tag.on{background:var(--probe);border-color:var(--probe);color:#fff}
+.ref{font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--con)}
+.ref:hover{border-bottom-color:var(--probe)}
+mark{background:var(--wash);color:inherit;box-shadow:0 2px 0 var(--probe);padding:0 1px}
+.linkish{border:0;background:none;padding:4px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:14px;color:var(--ink)}
+.meter{position:relative;display:block;flex:1;height:8px;border-radius:999px;background:var(--rule2)}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--rec);min-width:4px}
+.meter i.lit{background:var(--probe)}
+.meter i.zero{display:none}
+
+/* call for evidence */
+.cfelist{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);max-width:1040px}
+.cfelist li{border-bottom:1px solid var(--rule)}
+.cfelist button{display:grid;grid-template-columns:2.2em minmax(0,1fr) 200px;gap:6px 18px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:10px 2px;cursor:pointer;min-height:48px}
+.cfelist .n{font:700 28px/1 var(--sans);font-stretch:62%}
+.cfelist .t{font:400 17.5px/1.4 var(--serif)}
+.cfelist .b{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cfelist .b b{color:var(--ink);font-weight:600}
+.cfelist .b .c{min-width:4.5em}
+.cfelist button:hover{background:var(--rule2)}
+.cfelist button[aria-pressed=true] .t,.cfelist button[aria-pressed=true] .n{color:var(--probe)}
+.cfelist button[aria-pressed=true] .meter i{background:var(--probe)}
+
+/* themes: heatmap */
+.heatwrap{overflow-x:auto;border-top:1px solid var(--ink);max-width:1080px}
+table.heat{border-collapse:separate;border-spacing:2px;width:100%;font-size:14px;min-width:560px;table-layout:fixed}
+.heat thead th.tn{width:30%}
+.heat thead th.tc{width:136px}
+.heat th,.heat td{padding:0}
+.heat thead th{font-weight:500;color:var(--muted);font-size:13px;text-align:center;padding:10px 2px 6px;vertical-align:bottom;line-height:1.15}
+.heat thead th .cn{display:block;font:700 22px/1 var(--sans);font-stretch:62%;color:var(--ink)}
+.heat thead th small{display:block;font-size:12px;margin-top:2px}
+.heat thead th.tn,.heat tfoot th{text-align:left}
+.heat tbody th{text-align:left;font-weight:400}
+.heat tbody th button{border:0;background:none;padding:6px 12px 6px 0;text-align:left;cursor:pointer;font-size:14.5px;line-height:1.25;width:100%;min-height:42px}
+.heat tbody th button small{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+.heat tbody th button:hover{text-decoration:underline;text-underline-offset:3px}
+.heat .cell{display:flex;align-items:center;justify-content:center;width:100%;min-width:42px;height:42px;border:0;border-radius:3px;background:rgba(var(--heat),var(--a,0));cursor:pointer;font:600 14px var(--sans);font-stretch:80%;font-variant-numeric:tabular-nums;color:var(--ink)}
+.heat .cell.inv{color:var(--paper)}
+.heat .cell.zero{color:var(--muted);font-weight:400;background:transparent;box-shadow:inset 0 0 0 1px var(--rule2)}
+.heat .cell:hover,.heat .cell:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.heat tbody tr{transition:opacity .25s}
+.heat tbody tr.dim{opacity:.28}
+.heat tbody tr.on th button{color:var(--probe);font-weight:600}
+.heat tbody tr.on .cell{box-shadow:inset 0 -4px 0 var(--probe)}
+.heat td.tot{padding-left:12px;width:132px}
+.heat td.tot .b{display:flex;align-items:center;gap:8px;font:600 14px var(--sans);font-stretch:80%;font-variant-numeric:tabular-nums}
+.heat tfoot td,.heat tfoot th{font-size:12.5px;color:var(--muted);text-align:center;padding:6px 2px 0;font-weight:400}
+.heatkey{display:flex;align-items:center;gap:6px 10px;font-size:13px;color:var(--muted);margin:12px 0 0;flex-wrap:wrap}
+.heatkey .scale{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.heatkey .sw{display:inline-flex;gap:2px}
+.heatkey .sw i{display:block;width:24px;height:14px;border-radius:2px;background:rgba(var(--heat),var(--a))}
+
+/* agreement and disagreement */
+.dvkey{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13.5px;color:var(--muted);margin:0 0 10px}
+.dvkey span{display:inline-flex;align-items:center;gap:8px}
+.dvkey i,.cols h4 i,.stance i{display:inline-block;width:22px;height:10px;border-radius:999px;background:var(--mixed)}
+.dvkey i.for,.col.for h4 i,.stance.for i{background:var(--for)}
+.dvkey i.ag,.col.ag h4 i,.stance.against i{background:var(--against)}
+#claims{border-top:1px solid var(--ink)}
+.claim{border-bottom:1px solid var(--rule);padding:18px 0 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px 44px;align-items:start;transition:opacity .25s}
+.claim.dim{opacity:.4}
+.ctop{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;color:var(--muted)}
+.claim .prop{font:400 19px/1.42 var(--serif);margin:8px 0 0;max-width:46ch}
+.dv{display:grid;grid-template-columns:1fr 1fr;height:14px;margin:6px 0 14px;position:relative}
+.dv::after{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;border-left:1px solid var(--ink)}
+.dv .h{display:flex;gap:2px}
+.dv .h.l{flex-direction:row-reverse;padding-right:2px}
+.dv .h.r{padding-left:2px}
+.dv .s{height:100%;flex:none;background:var(--mixed)}
+.dv .s.for{background:var(--for)}
+.dv .s.ag{background:var(--against)}
+.dv .h.l .s:last-child{border-radius:999px 0 0 999px}
+.dv .h.r .s:last-child{border-radius:0 999px 999px 0}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px}
+.cols h4{margin:0 0 7px;font-size:13px;font-weight:500;color:var(--muted);display:flex;align-items:center;gap:7px}
+.cols h4 i{width:16px;height:8px}
+.cols h4 b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.col.mx{text-align:left}
+.pills{display:flex;flex-wrap:wrap;gap:5px}
+.pill{border:1px solid var(--rule);background:var(--paper);border-radius:14px;padding:3px 10px 4px;font-size:13.5px;cursor:pointer;text-align:left;line-height:1.2;min-height:34px;max-width:100%}
+.pill small{display:block;font-size:11.5px;color:var(--muted)}
+.pill:hover{border-color:var(--ink)}
+.pill.lit{background:var(--probe);border-color:var(--probe);color:#fff}
+.pill.lit small{color:#fff}
+.pill.dim{opacity:.35}
+
+/* towards the report */
+.dctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:10px 0;font-size:14px}
+.dctl .tog{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.dctl .tog input{width:18px;height:18px;accent-color:var(--ink);margin:0}
+.dctl .acts{display:inline-flex;gap:4px 16px;flex-wrap:wrap;margin-left:auto}
+.drafts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:0 44px}
+.draft{border-bottom:1px solid var(--rule);padding:18px 0 20px;scroll-margin-top:110px}
+.draft .dtop{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13.5px;color:var(--muted)}
+.draft .kind{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:600}
+.draft .kind .dn{font:700 22px/1 var(--sans);font-stretch:62%;color:var(--muted);margin-right:2px}
+.draft .kind i,#drawer .kind i{display:inline-block;width:22px;height:9px;border-radius:999px;background:var(--rec)}
+.draft.con .kind i,#drawer .kind i.con{background:var(--con)}
+.draft .star{margin-left:auto}
+.star{border:1px solid var(--rule);background:none;border-radius:999px;padding:4px 12px;font-size:13.5px;cursor:pointer;min-height:34px;white-space:nowrap}
+.star:hover{border-color:var(--ink)}
+.star[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.draft .dtx{font:400 18.5px/1.5 var(--serif);margin:10px 0 8px;max-width:62ch}
+.draft .dto{margin:0 0 8px;font-size:14px;color:var(--muted)}
+.dev{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13.5px;color:var(--muted)}
+.dev b{color:var(--ink);font-weight:600}
+.breadth{display:inline-flex;gap:4px;align-items:center}
+.breadth i{display:block;width:11px;height:11px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--con)}
+.breadth i.on{background:var(--rec);box-shadow:none}
+.dnote{font-size:14px;color:var(--muted);margin:10px 0 0;padding-left:12px;border-left:2px solid var(--rule);max-width:70ch}
+.empty{border:1px dashed var(--con);padding:24px;color:var(--muted);text-align:center;margin-top:12px}
+
+/* figures and follow-ups */
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px 56px;align-items:start}
+.two>div[hidden]{display:none}
+.figs,.fups{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.figs li{display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:4px 16px;border-bottom:1px solid var(--rule);padding:12px 0}
+.figs .fv{font:700 25px/1.05 var(--sans);font-stretch:70%}
+.figs p{margin:0}
+.figs .ft{font-size:15px}
+.figs .fs{margin-top:3px;font-size:13px;color:var(--muted)}
+.figs .fc{margin-top:5px;font-size:13px}
+.figs .fc b{font-weight:600;margin-right:4px}
+.fups{counter-reset:f}
+.fups li{border-bottom:1px solid var(--rule);padding:12px 0 12px 2.3em;position:relative;counter-increment:f}
+.fups li::before{content:counter(f);position:absolute;left:0;top:11px;font:700 24px/1 var(--sans);font-stretch:62%;color:var(--muted)}
+.fups p{margin:0}
+.fups .ut{font:400 17px/1.45 var(--serif)}
+.fups .why{font-size:13.5px;color:var(--muted);margin:4px 0 6px}
+
+/* theme by theme */
+.brief{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:8px clamp(20px,3vw,44px);border-top:1px solid var(--rule);padding:24px 0 30px;scroll-margin-top:110px}
+#briefs .brief:first-child{border-top-color:var(--ink)}
+.brief h3{margin:0;font:600 21px/1.2 var(--sans);font-stretch:92%}
+.brief .bs{margin:6px 0 12px;font-size:13.5px;color:var(--muted)}
+.brief .sum{font:400 19px/1.5 var(--serif);margin:0 0 18px;max-width:66ch}
+.adg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;margin:0 0 22px}
+.adg h4,.kh{margin:0 0 6px;font-size:13.5px;font-weight:600}
+.adg ul{margin:0;padding-left:1.05em;font-size:14.5px}
+.adg li{margin:0 0 5px}
+.kh span{font-weight:400;color:var(--muted);margin-left:6px}
+.pts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 30px}
+.pt{border-top:1px solid var(--rule);padding:12px 0 14px;scroll-margin-top:24px}
+.pt .pp{margin:0;font-size:15px;line-height:1.45}
+.pt .pq{margin:7px 0 0;font:italic 400 16.5px/1.45 var(--serif)}
+.pt .pb{margin:7px 0 0;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:3px 10px;align-items:baseline}
+.stance{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:2px 0;cursor:pointer;font-size:13px;color:var(--muted);text-align:left}
+.stance i{width:16px;height:8px;flex:none}
+.stance:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.pt.flash,.draft.flash{animation:flash 1.8s ease-out}
+@keyframes flash{0%,30%{background:var(--wash)}100%{background:transparent}}
+
+/* drawer */
+#drawer{position:fixed;z-index:40;top:0;right:0;bottom:0;width:min(540px,100vw);background:var(--paper);border-left:1px solid var(--ink);box-shadow:-10px 0 0 rgba(0,0,0,.04);transform:translateX(102%);transition:transform .35s cubic-bezier(.3,0,.2,1);display:flex;flex-direction:column;visibility:hidden}
+#drawer.open{transform:none;visibility:visible}
+#drawer:focus{outline:none}
+#drawer .dh{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--rule);gap:12px}
+#drawer .nav{display:flex;gap:6px}
+#drawer .nav button,#drawer .x-close{border:1px solid var(--rule);background:none;border-radius:3px;min-width:40px;min-height:36px;cursor:pointer;font-size:14px;padding:4px 10px}
+#drawer .nav button:hover:not(:disabled),#drawer .x-close:hover{border-color:var(--ink)}
+#drawer .db{overflow:auto;padding:22px 24px 40px;flex:1;overscroll-behavior:contain}
+#drawer .kind{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+#drawer .big{font:700 64px/1 var(--sans);font-stretch:62%;margin:10px 0 2px}
+#drawer .big .of{font-size:20px;font-stretch:100%;font-weight:400;color:var(--muted)}
+#drawer .mini{position:relative;height:12px;margin:12px 0 14px}
+#drawer .mini button{position:absolute;top:0;height:12px;border:0;padding:0;background:var(--band);cursor:pointer;opacity:.6}
+#drawer .mini button.lit{background:var(--probe);opacity:1}
+#drawer .mini button.cur{opacity:1;background:var(--ink);outline:2px solid var(--ink);outline-offset:1px;z-index:1}
+#drawer .mini:hover button{opacity:.85}
+#drawer .pos{font-size:13.5px;color:var(--probe);margin:-4px 0 12px}
+#drawer .path{font-size:14px;color:var(--muted);margin:0 0 14px}
+#drawer .dname{font:600 20px/1.25 var(--sans);font-stretch:94%;margin:0 0 10px}
+#drawer .dx{font:400 20px/1.5 var(--serif);margin:0 0 20px}
+#drawer dl{margin:0;display:grid;grid-template-columns:8em minmax(0,1fr);gap:10px 14px;font-size:14px;border-top:1px solid var(--rule);padding-top:14px}
+#drawer dt{color:var(--muted)}
+#drawer dd{margin:0;display:flex;flex-wrap:wrap;gap:5px}
+#drawer .dnote{margin:16px 0 0}
+#drawer .dpts{margin-top:22px}
+#drawer .dpts h4,#drawer .mates h4{margin:0 0 4px;font-size:14px;font-weight:600}
+#drawer .dpts h4 span{font-weight:400;color:var(--muted);margin-left:6px}
+#drawer .mates{margin-top:22px;border-top:1px solid var(--rule);padding-top:14px}
+#drawer .mates button{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;align-items:baseline;border:0;background:none;width:100%;text-align:left;padding:6px 0;cursor:pointer;font-size:14px}
+#drawer .mates button b{font-weight:600}
+#drawer .mates button span{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#drawer .mates button:hover span{color:var(--ink)}
+#drawer .mates button[aria-current=true]{color:var(--probe)}
+
+/* opening a file */
+#drop{position:fixed;inset:0;z-index:60;background:var(--paper);opacity:.96;display:none;align-items:center;justify-content:center;border:3px dashed var(--probe)}
+#drop.on{display:flex}
+#drop p{font:640 clamp(22px,3vw,34px)/1.1 var(--sans);font-stretch:86%;margin:0;padding:20px;text-align:center}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,8px);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:70;max-width:calc(100vw - 32px)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+footer{margin-top:clamp(48px,7vw,96px);border-top:1px solid var(--ink);padding:22px 0 48px;font-size:14px;color:var(--muted)}
+footer p{max-width:90ch;margin:0 0 10px}
+footer b{color:var(--ink);font-weight:600}
+
+@media (max-width:980px){.hero{grid-template-columns:1fr}.two{grid-template-columns:1fr}.claim{grid-template-columns:1fr}}
+@media (max-width:720px){
+  .crow{grid-template-columns:1fr;gap:4px}
+  .crow .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-right:calc(-1 * max(4vw,16px));scrollbar-width:thin}
+  .chip,select.more{flex:0 0 auto;white-space:nowrap}
+  .crow.first{gap:10px}
+  .brief{grid-template-columns:1fr}
+  .adg{grid-template-columns:1fr;gap:14px}
+  .cfelist button{grid-template-columns:2em minmax(0,1fr)}
+  .cfelist .b{grid-column:2}
+  .figs li{grid-template-columns:1fr}
+  .heat tbody th{width:auto;min-width:9.5em}
+  .heat td.tot{width:auto}
+  .heat td.tot .meter{display:none}
+  .dctl .acts{margin-left:0}
+  #drawer{top:auto;height:min(86vh,720px);width:100%;border-left:0;border-top:1px solid var(--ink);transform:translateY(102%)}
+  #drawer .db{padding:18px 18px 40px}
+}
+@media (max-width:560px){
+  .cols{grid-template-columns:1fr;gap:10px}.col.for{order:-1}.col.ag{order:1}
+  table.heat{min-width:0;border-spacing:2px}
+  .heat thead th.tn{width:37%}
+  .heat thead th.tc{width:32px}
+  .heat thead th small,.heat tbody th button small{display:none}
+  .heat tbody th button{font-size:13.5px;padding-right:6px}
+  .heat .cell{min-width:0;height:38px;font-size:13px}
+  .heat td.tot{padding-left:4px}
+  .heat.w thead th .hl{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;text-align:left;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important;animation:none!important}}
+@media print{.controls,#drawer,#tip,.minibar,.fileops,#drop,#toast,.step,.dctl,.star{display:none!important}.brief,.claim,.draft{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top" aria-label="Site">
+<span class="crumbs"><a href="__ROOT__">Open House of Lords inquiries</a><span class="kinds" id="kinds"><a href="__ROOT__oral-evidence-explorer/" data-kind="oral">Oral evidence</a><a href="__ROOT__written-evidence-explorer/" data-kind="written">Written evidence</a></span></span>
+<span class="fileops"><button type="button" class="filebtn" id="openfile">Open a data file</button><input type="file" id="file" accept=".json,application/json" hidden></span>
+</nav>
+<div class="notice" id="notice" role="status"></div>
+
+<header class="hero">
+<div><p class="kicker" id="kicker"></p><h1 id="title"></h1></div>
+<div>
+<p class="lede" id="lede"></p>
+<p class="facts" id="facts"></p>
+<nav class="jump" aria-label="On this page"><a href="#cfe" id="jumpcfe">The call for evidence</a><a href="#themes">Themes</a><a href="#split" id="jumpsplit">Agreement and disagreement</a><a href="#towards" id="jumptowards">Towards the report</a><a href="#more" id="jumpmore">Figures and follow-ups</a><a href="#heard">Theme by theme</a></nav>
+</div>
+</header>
+</div>
+
+<div class="minibar" id="minibar" aria-hidden="true"><div class="wrap"><span class="t" id="minitext"></span><button type="button" id="minichange">Change</button><button type="button" id="miniclear">Clear highlight</button></div></div>
+<div class="controls" id="controls"><div class="wrap">
+<div class="crow first">
+<label class="search"><span class="ctl-label">Highlight</span><input id="q" type="search" autocomplete="off"></label>
+<button type="button" class="clear" id="clear" hidden>Clear highlight</button>
+</div>
+<div class="crow"><span class="ctl-label">Themes</span><div class="chips" id="themechips"></div></div>
+<div class="crow"><span class="ctl-label" id="wholab">Who</span><div class="chips" id="whochips"></div></div>
+<div class="crow" id="cferow" hidden><span class="ctl-label">Call for evidence</span><div class="chips" id="cfechips"></div></div>
+</div></div>
+
+<main>
+<div class="wrap">
+<div class="srow"><p class="status" id="status" aria-live="polite"></p><button type="button" class="step" id="step"></button></div>
+<div class="mapwrap">
+<div class="map" id="map" role="group"></div>
+<div class="key" id="mapkey" aria-hidden="true"></div>
+</div>
+
+<section class="part" id="cfe" aria-labelledby="cfeh" hidden>
+<h2 id="cfeh">The call for evidence</h2>
+<p class="intro" id="cfeintro"></p>
+<ol class="cfelist" id="cfelist"></ol>
+</section>
+
+<section class="part" id="themes" aria-labelledby="themesh">
+<h2 id="themesh">Themes</h2>
+<p class="intro" id="themesintro"></p>
+<div class="heatwrap"><table class="heat" id="heat"></table></div>
+<div class="heatkey" id="heatkey" aria-hidden="true"></div>
+</section>
+
+<section class="part" id="split" aria-labelledby="splith">
+<h2 id="splith">Where they agree and disagree</h2>
+<p class="intro" id="splitintro"></p>
+<div class="dvkey" aria-hidden="true"><span><i class="ag"></i>Against</span><span><i></i>Mixed or conditional</span><span><i class="for"></i>For</span></div>
+<div id="claims"></div>
+</section>
+
+<section class="part" id="towards" aria-labelledby="towardsh">
+<h2 id="towardsh">Towards conclusions and recommendations</h2>
+<p class="intro" id="towardsintro"></p>
+<div class="dctl" id="dctl"></div>
+<div class="drafts" id="drafts"></div>
+</section>
+
+<section class="part" id="more" aria-label="Figures and follow-ups">
+<div class="two">
+<div id="figsbox"><h2>Figures cited</h2><p class="intro" id="figsintro"></p><ul class="figs" id="figs"></ul></div>
+<div id="fupsbox"><h2>To follow up</h2><p class="intro" id="fupsintro"></p><ol class="fups" id="fups"></ol></div>
+</div>
+</section>
+
+<section class="part" id="heard" aria-labelledby="heardh">
+<h2 id="heardh">Theme by theme</h2>
+<p class="intro" id="heardintro"></p>
+<div id="briefs"></div>
+</section>
+</div>
+</main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+
+<aside id="drawer" aria-labelledby="dtitle" tabindex="-1" aria-hidden="true">
+<div class="dh"><div class="nav"><button type="button" id="dprev" aria-label="Previous">‹</button><button type="button" id="dnext" aria-label="Next">›</button></div><button type="button" class="x-close" id="dclose">Close</button></div>
+<div class="db" id="dbody"></div>
+</aside>
+<div id="tip" role="tooltip" aria-hidden="true"></div>
+<div id="drop" aria-hidden="true"><p>Drop the data file to open it.<br>It is read here and not uploaded.</p></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const SAMPLE=/*__DATA__*/null;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const day=s=>new Date(s+'T12:00:00Z');
+const fmt=s=>day(s).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+const fmtShort=s=>day(s).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const fmtRange=(a,b)=>{const A=day(a),B=day(b);if(a===b)return fmt(a);return A.getUTCFullYear()===B.getUTCFullYear()?A.toLocaleDateString('en-GB',{day:'numeric',month:'long'})+' to '+fmt(b):fmt(a)+' to '+fmt(b)};
+const num=n=>Number(n).toLocaleString('en-GB');
+const plural=(n,one,many)=>n===1?one:many;
+const lc=s=>/^[A-Z][a-z]/.test(s)?s[0].toLowerCase()+s.slice(1):s;
+const list=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const clip=(s,n)=>(s=String(s||''),s.length>n?s.slice(0,n).replace(/\s+\S*$/,'')+'…':s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PAGE=SAMPLE.kind, OTHER=PAGE==='oral'?'written':'oral';
+const FILEKEY='evidence-explorer:file:'+PAGE;
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const STANCE={for:'For',mixed:'Mixed or conditional',against:'Against'};
+
+let D=null,X=null,source={type:'page'},memShort=null;
+const st={hl:null,open:null,dkind:'all',shortOnly:false};
+
+/* ---------- data: indexes over whichever kind of evidence this is ---------- */
+const shortName=n=>String(n).replace(/\s+(Ltd|plc|LLP|Limited)\.?$/,'').split(/,\s*/)[0];
+function prep(D){
+  const oral=D.kind==='oral',by=a=>Object.fromEntries((a||[]).map(x=>[x.id,x]));
+  ['claims','drafts','figures','followups'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});
+  const X={oral,TH:by(D.themes),SE:by(D.sectors),CL:by(D.claims),PT:by(D.points),DR:by(D.drafts)};
+  if(oral){
+    X.P=by(D.witnesses.map(w=>({...w,short:w.short||String(w.name).replace(/\s+MP$/,'').split(' ').pop(),line:w.name+(w.org?', '+w.org:'')})));
+    X.rows=D.sessions.map((s,i)=>({id:s.id,num:i+1,title:s.title,date:s.date,url:s.url}));
+    X.units=D.questions.map(q=>({id:'Q'+q.n,n:q.n,row:q.session,words:q.words,themes:q.themes||[],who:q.who||[],gist:q.gist||''}));
+  }else{
+    X.P=by(D.submissions.map(s=>({...s,short:s.short||shortName(s.name),line:s.name+' ('+s.id+')'})));
+    X.rows=D.sectors.map(s=>({id:s.id,num:'',title:s.name}));
+    X.units=D.sectors.flatMap(se=>D.submissions.filter(s=>s.sector===se.id)).map(s=>({id:s.id,row:s.sector,words:s.words,themes:s.themes||[],who:[s.id],gist:s.gist||'',cfe:s.cfe||[],sub:X.P[s.id]}));
+  }
+  {const ids=new Set(X.rows.map(r=>r.id));X.units=X.units.filter(u=>ids.has(u.row))}
+  X.U=by(X.units);X.units.forEach((u,i)=>u.i=i);
+  X.rows=X.rows.filter(r=>X.units.some(u=>u.row===r.id));X.R=by(X.rows);
+  X.ptsOf={};
+  D.points.forEach(p=>{const P=X.P[p.who]||{};p._u=oral?'Q'+(((p.ref||'').match(/^Q\s?(\d+)/)||[])[1]):p.who;p._sec=P.sector;
+    (X.ptsOf[p._u]||(X.ptsOf[p._u]=[])).push(p);p._t=[p.text,p.quote,P.name,P.org].join(' ').toLowerCase()});
+  D.points.sort((a,b)=>((X.U[a._u]||{}).i??1e9)-((X.U[b._u]||{}).i??1e9));
+  X.units.forEach(u=>u._t=[u.id,u.gist,...u.themes.map(t=>(X.TH[t]||{}).name),...u.who.map(w=>(X.P[w]||{}).line),...(X.ptsOf[u.id]||[]).map(p=>p._t)].join(' ').toLowerCase());
+  X.N=X.units.length;X.nP=Object.keys(X.P).length;
+  X.T=oral?{unit:'question',units:'questions',voice:'witness',voices:'witnesses',said:'What was said',doc:'transcript'}
+          :{unit:'submission',units:'submissions',voice:'submission',voices:'submissions',said:'Points recorded',doc:'submission'};
+  X.themeUnits=Object.fromEntries(D.themes.map(t=>[t.id,X.units.filter(u=>u.themes.includes(t.id))]));
+  X.key='evidence-explorer:shortlist:'+D.kind+':'+D.inquiry.title+':'+(D.analysed||'');
+  return X;
+}
+const secName=id=>(X.SE[id]||{}).name||'';
+const secShort=id=>(X.SE[id]||{}).short||secName(id);
+const cite=p=>X.oral?p.ref:p.who+(p.ref?', '+p.ref:'');
+const citeLong=p=>{const P=X.P[p.who]||{};return X.oral?`${P.name} (${p.ref})`:`${P.name} (${p.who}${p.ref?', '+p.ref:''})`};
+const figUnit=f=>X.oral?'Q'+(((f.ref||'').match(/^Q\s?(\d+)/)||[])[1]):f.who;
+function linkify(h){ // h is already escaped
+  const rx=X.oral?/\bQ\s?(\d{1,4})\b/g:/\b([A-Z]{3}\d{4})\b/g;
+  return h.replace(rx,(m,g)=>{const id=X.oral?'Q'+g:g;return X.U[id]?`<a class="ref" href="#open=${id}" data-open="${id}">${m}</a>`:m});
+}
+function marked(s){ // escape, and mark search hits
+  const h=st.hl;if(!h||h.type!=='q')return esc(s);
+  const rx=new RegExp(h.v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');let out='',i=0,m;s=String(s||'');
+  while((m=rx.exec(s))){if(!m[0]){rx.lastIndex++;continue}out+=esc(s.slice(i,m.index))+'<mark>'+esc(m[0])+'</mark>';i=m.index+m[0].length}
+  return out+esc(s.slice(i));
+}
+
+/* ---------- what is highlighted ---------- */
+function uMatch(h=st.hl){
+  if(!h)return null;const v=h.v;
+  switch(h.type){
+    case 'theme':return u=>u.themes.includes(v);
+    case 'who':return u=>u.who.includes(v);
+    case 'sector':return u=>u.who.some(w=>(X.P[w]||{}).sector===v);
+    case 'claim':{const s=new Set(D.points.filter(p=>p.claim===v).map(p=>p._u));return u=>s.has(u.id)}
+    case 'cfe':return u=>(u.cfe||[]).includes(+v);
+    default:{const q=v.toLowerCase();return u=>u._t.includes(q)}
+  }
+}
+function pMatch(h=st.hl){
+  if(!h)return null;const v=h.v;
+  switch(h.type){
+    case 'theme':return p=>p.theme===v;
+    case 'who':return p=>p.who===v;
+    case 'sector':return p=>p._sec===v;
+    case 'claim':return p=>p.claim===v;
+    case 'cfe':return p=>((X.U[p._u]||{}).cfe||[]).includes(+v);
+    default:{const q=v.toLowerCase();return p=>p._t.includes(q)}
+  }
+}
+function lit(){const m=uMatch();return m?new Set(X.units.filter(m).map(u=>u.id)):null}
+const hlOn=(type,v)=>!!st.hl&&st.hl.type===type&&String(st.hl.v)===String(v);
+function hlLabel(h=st.hl){
+  if(!h)return '';
+  return {theme:()=>X.TH[h.v].name,who:()=>X.P[h.v].name,sector:()=>secName(h.v),claim:()=>X.CL[h.v].short||clip(X.CL[h.v].text,60),cfe:()=>'question '+h.v+' of the call for evidence',q:()=>'“'+h.v+'”'}[h.type]();
+}
+function filteredNote(n,what){return `Showing ${n} ${what} for <b>${esc(hlLabel())}</b>. <button type="button" class="linkish" data-clear>Show everything</button>`}
+
+/* ---------- header, notice, controls ---------- */
+function header(){
+  const oral=X.oral;
+  $('#kicker').innerHTML=`<span>${oral?'Oral':'Written'} evidence explorer</span>${D.sample?'<span class="tagline">Sample</span>':''}`;
+  $('#title').textContent=D.inquiry.title;
+  $('#lede').textContent=D.headline||'';
+  let f;
+  if(oral){const ds=D.sessions.map(s=>s.date).filter(Boolean).sort();const a=X.units[0],b=X.units[X.N-1];
+    f=`${D.sessions.length} ${plural(D.sessions.length,'session','sessions')} of oral evidence${ds.length?', '+fmtRange(ds[0],ds[ds.length-1]):''}: <b>${X.N} questions</b> (${esc(a.id)}${b!==a?'–'+b.n:''}) put to <b>${X.nP} witnesses</b>.`}
+  else{const c=D.sectors.map(s=>[s,D.submissions.filter(x=>x.sector===s.id).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+    f=`<b>${X.N} written submissions</b>: ${list(c.map(([s,n])=>`${n} from ${esc(lc(s.name))}`))}.`}
+  f+=` ${D.points.length} points recorded${D.drafts.length?`, and ${D.drafts.length} possible conclusions and recommendations`:''}.`+(D.analysed?` Analysed ${fmt(D.analysed)}.`:'');
+  $('#facts').innerHTML=f;
+  $('#jumpcfe').hidden=oral;$('#jumpsplit').hidden=!D.claims.length;$('#jumptowards').hidden=!D.drafts.length;$('#jumpmore').hidden=!D.figures.length&&!D.followups.length;
+  $('#splith').textContent=oral?'Where witnesses agree and disagree':'Where submissions agree and disagree';
+  document.title=(D.sample?'Sample: ':'')+D.inquiry.title+': '+(oral?'oral':'written')+' evidence explorer';
+  $$('#kinds a').forEach(a=>a.dataset.kind===PAGE?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+}
+function notice(err){
+  const el=$('#notice');el.className='notice';
+  if(err){el.classList.add('err');el.innerHTML=`<span class="tagline">Not opened</span><p>${err}</p>`;return}
+  if(source.type==='file'){el.innerHTML=`<span class="tagline">Your file</span><p><b>${esc(source.name)}</b>, opened ${new Date(source.at).toLocaleString('en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. It was read in this browser and has not been uploaded anywhere${source.saved?'. It stays here, in this browser only, until you close it':''}. <button type="button" id="closefile">Close the file</button></p>`;return}
+  if(D.sample){el.innerHTML=`<span class="tagline">Sample</span><p>The inquiry, witnesses, quotes and figures on this page are invented, to show how the explorer works. <button type="button" data-openfile>Open a data file</button> to explore real evidence: it is read in your browser, not uploaded. <a href="data.json" download>Download the sample file</a> to see the format.</p>`;return}
+  el.innerHTML=`<span class="tagline">Working analysis</span><p>For the committee’s staff. Produced with generative AI: check quotes and figures against the evidence before using them.</p>`;
+}
+function controls(){
+  const T=X.T;
+  $('#q').placeholder=`Search the ${X.N} ${T.units}`;
+  $('#themechips').innerHTML=D.themes.map(t=>`<button type="button" class="chip" data-theme="${esc(t.id)}" aria-pressed="false">${esc(t.name)} <span class="c">${X.themeUnits[t.id].length}</span></button>`).join('');
+  const secCount=id=>X.units.filter(u=>u.who.some(w=>(X.P[w]||{}).sector===id)).length;
+  const opts=X.oral
+    ?D.sessions.map((s,i)=>`<optgroup label="Session ${i+1}: ${esc(s.title)}">${D.witnesses.filter(w=>w.session===s.id).map(w=>`<option value="${esc(w.id)}">${esc(w.name)}${w.org?', '+esc(w.org):''} (${X.units.filter(u=>u.who.includes(w.id)).length})</option>`).join('')}</optgroup>`).join('')
+    :D.sectors.map(se=>`<optgroup label="${esc(se.name)}">${D.submissions.filter(s=>s.sector===se.id).map(s=>`<option value="${esc(s.id)}">${esc(s.id)}: ${esc(clip(s.name,52))}</option>`).join('')}</optgroup>`).join('');
+  $('#wholab').textContent=X.oral?'Who':'Who sent it';
+  $('#whochips').innerHTML=D.sectors.filter(s=>secCount(s.id)).map(s=>`<button type="button" class="chip" data-sector="${esc(s.id)}" aria-pressed="false" title="${esc(s.name)}">${esc(s.short||s.name)} <span class="c">${secCount(s.id)}</span></button>`).join('')+
+    `<select class="more" id="whosel" aria-label="${X.oral?'Highlight one witness':'Read one submission'}"><option value="">${X.oral?`All ${X.nP} witnesses…`:`Find a submission…`}</option>${opts}</select>`;
+  $('#whosel').addEventListener('change',e=>{const v=e.target.value;if(!v)return;if(X.oral)setHl({type:'who',v});else{e.target.value='';openUnit(v)}});
+  $('#cferow').hidden=X.oral;
+  $('#cfechips').innerHTML=X.oral?'':D.cfe.map(c=>`<button type="button" class="chip" data-cfe="${c.n}" aria-pressed="false" title="${esc(c.text)}">Q${c.n} <span class="c">${X.units.filter(u=>u.cfe.includes(c.n)).length}</span></button>`).join('');
+}
+function setPressed(){
+  const h=st.hl;
+  $$('#controls .chip,#cfelist [data-cfe]').forEach(b=>{const t=b.dataset.theme!==undefined?'theme':b.dataset.sector!==undefined?'sector':'cfe';b.setAttribute('aria-pressed',String(hlOn(t,b.dataset[t])))});
+  const sel=$('#whosel');if(sel){sel.value=X.oral&&h&&h.type==='who'?h.v:'';sel.classList.toggle('on',!!sel.value)}
+  $('#clear').hidden=!h;
+}
+function setHl(h,o={}){
+  st.hl=h;
+  if(!o.keepQ)$('#q').value=h&&h.type==='q'?h.v:'';
+  setPressed();paint();
+}
+function toggleHl(type,v){v=String(v);setHl(hlOn(type,v)?null:{type,v})}
+let qT;$('#q').addEventListener('input',e=>{clearTimeout(qT);qT=setTimeout(()=>{const v=e.target.value.trim();setHl(v.length>=2?{type:'q',v}:null,{keepQ:true})},160)});
+$('#clear').addEventListener('click',()=>{setHl(null);$('#q').focus()});
+
+/* ---------- status line ---------- */
+function status(L){
+  const el=$('#status'),h=st.hl,N=X.N,T=X.T;
+  if(!h){el.innerHTML=X.oral?'Pick a theme, a group or a witness, or search, to light up the questions where it came up. Tap any band to read the question.':'Pick a theme, a group or a question from the call for evidence, or search, to light up the submissions that match. Tap any band to read one.';return}
+  const n=L.size;let s;
+  if(h.type==='theme'){const ws=new Set([...L].flatMap(id=>X.U[id].who));
+    s=X.oral?`<b>${esc(X.TH[h.v].name)}</b> came up in <b>${n} of the ${N} questions</b>, answered by ${ws.size} of the ${X.nP} witnesses.`:`<b>${esc(X.TH[h.v].name)}</b> is raised in <b>${n} of the ${N} submissions</b>.`}
+  else if(h.type==='who'){const P=X.P[h.v],np=D.points.filter(p=>p.who===h.v).length;
+    s=X.oral?`<b>${esc(P.name)}</b>${P.org?' ('+esc(P.org)+')':''} spoke in <b>${n} of the ${N} questions</b>. ${np} of the points recorded are theirs.`:`<b>${esc(P.name)}</b> (${esc(P.id)}): ${np} ${plural(np,'point','points')} recorded.`}
+  else if(h.type==='sector')s=X.oral?`<b>${esc(secName(h.v))}</b>: witnesses from this group spoke in <b>${n} of the ${N} questions</b>.`:`<b>${esc(secName(h.v))}</b>: <b>${n} of the ${N} submissions</b>.`;
+  else if(h.type==='claim'){const b=sides(h.v),t=b.for.length+b.mixed.length+b.against.length;
+    s=`<b>${t} ${plural(t,T.voice,T.voices)}</b> took a side on “${esc(X.CL[h.v].text.replace(/[.\s]+$/,''))}”: ${b.for.length} for, ${b.mixed.length} mixed or conditional, ${b.against.length} against.`}
+  else if(h.type==='cfe'){const c=D.cfe.find(c=>c.n===+h.v)||{};s=`<b>Question ${esc(h.v)}</b> (“${esc(clip(c.text,90))}”) is answered by <b>${n} of the ${N} submissions</b>.`}
+  else s=n?`“${esc(h.v)}” appears in <b>${n} of the ${N} ${T.units}</b>.`:`No ${T.unit} mentions “${esc(h.v)}”. Try a shorter word, or pick a theme.`;
+  el.innerHTML=(n?'<span class="dot"></span>':'')+s;
+}
+
+/* ---------- the map: one band per question or submission ---------- */
+const map=$('#map');let bands=[],labels=[],geo={};
+function buildMap(){
+  map.innerHTML='';labels=[];geo={};
+  bands=X.units.map((u,i)=>{const b=document.createElement('button');b.type='button';b.className='band';b.dataset.u=u.id;b.tabIndex=i===0?0:-1;
+    b.setAttribute('aria-label',(X.oral?u.id:u.id+', '+u.sub.name)+': '+clip(u.gist,90));map.appendChild(b);return b});
+  map.setAttribute('aria-label',X.oral?'Map of the oral evidence: one band per question, in order, sized by the length of the exchange. Use the arrow keys to move between bands and Enter to read one.':'Map of the written evidence: one band per submission, grouped by who sent it, sized by length. Use the arrow keys to move between bands and Enter to read one.');
+  $('#mapkey').innerHTML=`<span><i></i>${X.oral?'One question and its answers':'One submission'}</span><span><i class="w"></i>${X.oral?'Wider bands are longer exchanges':'Wider bands are longer submissions'}</span><span><i class="lit"></i>Highlighted</span>`;
+}
+function layout(animate){
+  const W=map.clientWidth,narrow=W<700,gap=2,bandH=narrow?24:28;
+  const labW=narrow?0:(X.oral?290:250),trackW=W-labW,rowH=narrow?94:(X.oral?88:70),top=narrow?54:16;
+  const G=X.rows.map(r=>({r,items:X.units.filter(u=>u.row===r.id)}));
+  const maxWords=Math.max(...G.map(g=>g.items.reduce((s,u)=>s+u.words,0))),maxN=Math.max(...G.map(g=>g.items.length));
+  const k=(trackW-(maxN-1)*gap)/maxWords;
+  geo={};labels.forEach(l=>l.remove());labels=[];let bottom=0;
+  G.forEach((g,gi)=>{
+    const y0=gi*rowH+top;let x=labW;
+    g.items.forEach((u,i)=>{const w=Math.max(3,u.words*k);geo[u.id]={x,y:y0,w,h:bandH,first:i===0,last:i===g.items.length-1,gi};x+=w+gap});
+    const r=g.r,lab=document.createElement('div');lab.className='rowlab'+(narrow?' nar':'');
+    let sub;
+    if(X.oral){const a=g.items[0],b=g.items[g.items.length-1],ws=[...new Set(g.items.flatMap(u=>u.who))].map(w=>(X.P[w]||{}).short);sub=`${r.date?fmt(r.date)+' · ':''}${a.id}${b!==a?'–'+b.n:''} · ${ws.join(', ')}`}
+    else{const ws=g.items.reduce((s,u)=>s+u.words,0);sub=`${g.items.length} ${plural(g.items.length,'submission','submissions')} · ${num(Math.round(ws/100)*100)} words`}
+    lab.innerHTML=(r.num!==''?`<span class="num" aria-hidden="true">${r.num}</span>`:'')+`<span class="t">${esc(r.title)}</span><span class="s">${esc(sub)}</span>`;
+    lab.style.width=(narrow?W:labW-24)+'px';lab.style.transform=`translate(0px,${narrow?y0-50:y0-6}px)`;
+    map.appendChild(lab);labels.push(lab);
+    bottom=Math.max(bottom,y0+bandH,(narrow?y0-50:y0-6)+lab.offsetHeight);
+  });
+  map.style.height=Math.ceil(bottom+6)+'px';
+  map.classList.toggle('instant',!animate);
+  X.units.forEach((u,i)=>{const g=geo[u.id],b=bands[i];
+    b.style.transitionDelay=animate&&!reduce?(i*5)+'ms':'0ms';
+    b.style.transform=`translate(${g.x}px,${g.y}px)`;b.style.width=g.w+'px';b.style.height=g.h+'px';
+    b.classList.toggle('l',g.first);b.classList.toggle('r',g.last)});
+  if(!animate)requestAnimationFrame(()=>map.classList.remove('instant'));
+}
+function paintMap(L){
+  const cur=st.open&&st.open.type==='unit'?st.open.id:null;
+  bands.forEach(b=>{const id=b.dataset.u;b.classList.toggle('lit',!!L&&L.has(id));b.classList.toggle('dim',!!L&&!L.has(id));b.classList.toggle('cur',id===cur)});
+}
+map.addEventListener('keydown',e=>{
+  const b=e.target.closest('.band');if(!b)return;const i=X.U[b.dataset.u].i;let t=null;
+  if(e.key==='ArrowRight')t=Math.min(X.N-1,i+1);else if(e.key==='ArrowLeft')t=Math.max(0,i-1);
+  else if(e.key==='Home')t=0;else if(e.key==='End')t=X.N-1;
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){const g=geo[b.dataset.u],row=X.units.filter(u=>geo[u.id].gi===g.gi+(e.key==='ArrowDown'?1:-1));if(row.length)t=row.reduce((a,u)=>Math.abs(geo[u.id].x-g.x)<Math.abs(geo[a.id].x-g.x)?u:a).i}
+  if(t!==null){e.preventDefault();bands.forEach(x=>x.tabIndex=-1);bands[t].tabIndex=0;bands[t].focus();showTip(bands[t],unitTip(X.units[t]))}
+});
+map.addEventListener('click',e=>{const b=e.target.closest('.band');if(b){hideTip();openUnit(b.dataset.u)}});
+map.addEventListener('pointerover',e=>{const b=e.target.closest('.band');if(b&&e.pointerType!=='touch')showTip(b,unitTip(X.U[b.dataset.u]))});
+map.addEventListener('pointerout',e=>{if(e.target.closest('.band'))hideTip()});
+map.addEventListener('focusout',hideTip);
+
+/* ---------- tooltip ---------- */
+const tip=$('#tip');
+function unitTip(u){
+  const who=u.who.map(w=>(X.P[w]||{}).short).join(', ');
+  return `<div class="h">${esc(u.id)} <span>· ${X.oral?'Session '+X.R[u.row].num:esc(secShort(u.row))}</span></div><div class="w">${X.oral?(who?'Answered by '+esc(who):''):esc(u.sub.name)}</div><div class="x">${esc(clip(u.gist,220))}</div><div class="w2">${esc(u.themes.map(t=>(X.TH[t]||{}).name).join(' · '))}</div>`;
+}
+function pointTip(p){
+  const P=X.P[p.who]||{};
+  return `<div class="h">${esc(P.name)}</div><div class="w">${esc(cite(p))}${p.claim?' · '+STANCE[p.stance]:''}</div><div class="x">${esc(p.quote?'“'+p.quote+'”':p.text)}</div>`;
+}
+function showTip(el,html){
+  tip.innerHTML=html;const bx=el.getBoundingClientRect(),tw=tip.offsetWidth;
+  tip.style.left=Math.max(8,Math.min(innerWidth-tw-8,bx.left+bx.width/2-tw/2))+'px';
+  const th=tip.offsetHeight;tip.style.top=(bx.top-th-14<8?bx.bottom+10:bx.top-th-14)+'px';tip.style.opacity=1;
+}
+function hideTip(){tip.style.opacity=0}
+addEventListener('scroll',hideTip,{passive:true});
+document.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const p=e.target.closest('.pill');if(p&&X.PT[p.dataset.pt]){showTip(p,pointTip(X.PT[p.dataset.pt]));return}
+  const c=e.target.closest('.cell');if(c&&c.dataset.tip)showTip(c,`<div class="x">${esc(c.dataset.tip)}</div>`)});
+document.addEventListener('pointerout',e=>{if(e.target.closest('.pill,.cell'))hideTip()});
+
+/* ---------- the call for evidence (written evidence only) ---------- */
+function paintCfe(L){
+  $('#cfe').hidden=X.oral;if(X.oral)return;
+  const h=st.hl,counts=D.cfe.map(c=>X.units.filter(u=>u.cfe.includes(c.n))),max=Math.max(1,...counts.map(a=>a.length));
+  const part=L&&h.type!=='cfe';
+  $('#cfelist').innerHTML=D.cfe.map((c,i)=>{const all=counts[i],m=part?all.filter(u=>L.has(u.id)).length:null;
+    return `<li><button type="button" data-cfe="${c.n}" aria-pressed="${hlOn('cfe',c.n)}"><span class="n">${c.n}</span><span class="t">${marked(c.text)}</span><span class="b"><span class="meter"><i${all.length?'':' class="zero"'} style="width:${all.length/max*100}%${part?';opacity:.3':''}"></i>${part?`<i class="lit${m?'':' zero'}" style="width:${m/max*100}%"></i>`:''}</span><span class="c">${part?`<b>${m}</b> of ${all.length}`:`<b>${all.length}</b> ${plural(all.length,'answer','answers')}`}</span></span></button></li>`}).join('');
+  const lo=D.cfe.map((c,i)=>[c,counts[i].length]).sort((a,b)=>a[1]-b[1])[0];
+  $('#cfeintro').innerHTML=part?`How many of the submissions for <b>${esc(hlLabel())}</b> answer each question. <button type="button" class="linkish" data-clear>Show everything</button>`:
+    `The ${D.cfe.length} questions the committee asked, with how many submissions answer each. Question ${lo[0].n} drew the fewest answers (${lo[1]}). Select a question to light up the submissions that answer it.`;
+}
+
+/* ---------- themes: a heatmap of themes against sessions or groups ---------- */
+const alpha=share=>share<=0?0:.1+.78*Math.min(1,share/.8);
+function paintHeat(L){
+  const h=st.hl,narrowed=!!L&&h.type!=='theme',base=narrowed?X.units.filter(u=>L.has(u.id)):X.units,T=X.T;
+  const cols=X.rows.map(r=>({r,items:base.filter(u=>u.row===r.id)}));
+  const tots=D.themes.map(t=>base.filter(u=>u.themes.includes(t.id))),maxT=Math.max(1,...tots.map(a=>a.length));
+  const whoOk=h&&h.type==='sector'?w=>(X.P[w]||{}).sector===h.v:h&&h.type==='who'?w=>w===h.v:()=>true;
+  const head=`<thead><tr><th class="tn" scope="col"><span class="sr">Theme</span></th>${cols.map(c=>X.oral?`<th scope="col" title="${esc('Session '+c.r.num+': '+c.r.title)}"><span class="cn">${c.r.num}</span><small>${c.r.date?esc(fmtShort(c.r.date)):''}</small></th>`:`<th scope="col" title="${esc(c.r.title)}"><span class="hl">${esc(secShort(c.r.id))}</span></th>`).join('')}<th class="tc" scope="col">All</th></tr></thead>`;
+  $('#heat').classList.toggle('w',!X.oral);
+  const body=D.themes.map((t,ti)=>{
+    const us=tots[ti],vs=new Set(us.flatMap(u=>u.who).filter(whoOk)).size,on=hlOn('theme',t.id),dim=h&&h.type==='theme'&&!on;
+    const cells=cols.map(c=>{const n=c.items.filter(u=>u.themes.includes(t.id)).length,share=c.items.length?n/c.items.length:0,a=alpha(share);
+      const where=X.oral?'session '+c.r.num:lc(c.r.title);
+      return `<td><button type="button" class="cell${n?'':' zero'}${a>.55?' inv':''}" style="--a:${a.toFixed(3)}" data-theme="${esc(t.id)}" data-tip="${esc(`${t.name}: ${n} of the ${c.items.length} ${T.units} from ${where} (${Math.round(share*100)}%)`)}" aria-label="${esc(`${t.name}, ${where}: ${n} of ${c.items.length} ${T.units}`)}">${n||'·'}</button></td>`}).join('');
+    return `<tr class="${on?'on':''}${dim?' dim':''}"><th scope="row"><button type="button" data-theme="${esc(t.id)}" aria-pressed="${on}">${esc(t.name)}<small>${us.length} ${plural(us.length,T.unit,T.units)}${X.oral?' · '+vs+' '+plural(vs,'witness','witnesses'):''}</small></button></th>${cells}<td class="tot"><span class="b"><span class="meter"><i${us.length?'':' class="zero"'} style="width:${us.length/maxT*100}%"></i></span>${us.length}</span></td></tr>`}).join('');
+  const foot=`<tfoot><tr><th scope="row">${X.oral?'Questions':'Submissions'}</th>${cols.map(c=>`<td>${c.items.length}</td>`).join('')}<td class="tot">${base.length}</td></tr></tfoot>`;
+  $('#heat').innerHTML=head+'<tbody>'+body+'</tbody>'+foot;
+  $('#themesintro').innerHTML=narrowed?filteredNote(base.length,base.length===1?T.unit:T.units):
+    X.oral?`How often each theme came up in each session. The numbers count questions; darker cells mean a larger share of that session’s questions. Select a theme to light it up everywhere.`:
+    `How often each theme is raised by each group. The numbers count submissions; darker cells mean a larger share of that group’s submissions. Select a theme to light it up everywhere.`;
+  $('#heatkey').innerHTML=`<span>Share of the ${X.oral?'session’s questions':'group’s submissions'}:</span><span class="scale">10% <span class="sw">${[.1,.3,.5,.7,.9].map(s=>`<i style="--a:${alpha(s).toFixed(3)}"></i>`).join('')}</span> 80% or more</span>`;
+}
+
+/* ---------- agreement and disagreement ---------- */
+function sides(cid){
+  const b={for:[],mixed:[],against:[]},seen=new Set();
+  D.points.forEach(p=>{if(p.claim!==cid||seen.has(p.who)||!b[p.stance])return;seen.add(p.who);b[p.stance].push(p)});
+  return b;
+}
+function paintClaims(){
+  const box=$('#split');box.hidden=!D.claims.length;if(!D.claims.length)return;
+  const h=st.hl,T=X.T,pm=h&&h.type!=='theme'&&h.type!=='claim'?pMatch():null;
+  let cs=D.claims;
+  if(h&&h.type==='theme')cs=cs.filter(c=>c.theme===h.v);
+  if(h&&h.type==='claim')cs=cs.filter(c=>c.id===h.v);
+  const all=D.claims.map(c=>sides(c.id)),maxSide=Math.max(1,...all.map(b=>Math.max(b.against.length,b.for.length)+b.mixed.length/2));
+  const pct=n=>(n/maxSide*100).toFixed(2)+'%';
+  const pill=p=>{const P=X.P[p.who]||{},on=pm?pm(p):null;return `<button type="button" class="pill${on===true?' lit':on===false?' dim':''}" data-pt="${esc(p.id)}">${esc(P.short)}<small>${esc(secShort(P.sector))}</small></button>`};
+  const col=(k,cls,label,ps)=>`<div class="col ${cls}"><h4><i></i>${label} <b>${ps.length}</b></h4><div class="pills">${ps.map(pill).join('')||'<span class="none">None</span>'}</div></div>`;
+  $('#claims').innerHTML=cs.map(c=>{const b=sides(c.id),na=b.against.length,nm=b.mixed.length,nf=b.for.length,t=na+nm+nf;
+    const any=!pm||[...b.for,...b.mixed,...b.against].some(pm);
+    return `<article class="claim${any?'':' dim'}" id="c-${esc(c.id)}"><div><div class="ctop"><button type="button" class="tag" data-theme="${esc(c.theme)}">${esc((X.TH[c.theme]||{}).name)}</button><span>${t} ${plural(t,T.voice,T.voices)} took a side</span><button type="button" class="linkish" style="font-size:13px" data-claim="${esc(c.id)}">${hlOn('claim',c.id)?'Clear highlight':'Highlight on the map'}</button></div><p class="prop">${marked(c.text)}</p></div>
+    <div><div class="dv" role="img" aria-label="${na} against, ${nm} mixed or conditional, ${nf} for"><div class="h l">${nm?`<span class="s" style="width:${pct(nm/2)}"></span>`:''}${na?`<span class="s ag" style="width:${pct(na)}"></span>`:''}</div><div class="h r">${nm?`<span class="s" style="width:${pct(nm/2)}"></span>`:''}${nf?`<span class="s for" style="width:${pct(nf)}"></span>`:''}</div></div>
+    <div class="cols">${col('against','ag','Against',b.against)}${col('mixed','mx','Mixed or conditional',b.mixed)}${col('for','for','For',b.for)}</div></div></article>`}).join('')||'<div class="empty">No proposition in this theme drew opposing views.</div>';
+  const contested=D.claims.map((c,i)=>[c,all[i]]).filter(([c,b])=>b.against.length&&b.for.length).length;
+  $('#splitintro').innerHTML=h&&(h.type==='theme'||h.type==='claim')?filteredNote(cs.length,plural(cs.length,'proposition','propositions')):
+    `Propositions that ${T.voices} took sides on, with who stood where: against on the left, for on the right, mixed or conditional views in the middle. ${contested===D.claims.length?`All ${contested}`:`${contested} of the ${D.claims.length}`} drew both support and opposition.${pm?` Names lit up match <b>${esc(hlLabel())}</b>.`:''} Select a name to read what they said.`;
+}
+
+/* ---------- towards conclusions and recommendations ---------- */
+function getShort(){if(memShort)return memShort;let a=[];try{a=JSON.parse(store.get(X.key)||'[]')}catch(e){}memShort=new Set(a.filter(id=>X.DR[id]));return memShort}
+function evidenceFor(r){
+  const pts=(r.basis||[]).map(id=>X.PT[id]).filter(Boolean),ag=(r.against||[]).map(id=>X.PT[id]).filter(Boolean);
+  const voices=[...new Set(pts.map(p=>p.who))],secs=new Set(voices.map(w=>(X.P[w]||{}).sector));
+  return {pts,ag,voices,secs,agVoices:[...new Set(ag.map(p=>p.who))]};
+}
+function draftMatch(r){
+  const h=st.hl;if(!h)return true;
+  if(h.type==='theme')return r.theme===h.v;
+  const pm=pMatch(),pts=[...(r.basis||[]),...(r.against||[])].map(id=>X.PT[id]).filter(Boolean);
+  if(h.type==='q'){const q=h.v.toLowerCase();return (r.text+' '+(r.to||'')+' '+(r.note||'')).toLowerCase().includes(q)||pts.some(pm)}
+  return pts.some(pm);
+}
+function visibleDrafts(){const s=getShort();return D.drafts.filter(r=>draftMatch(r)&&(st.dkind==='all'||r.kind===st.dkind)&&(!st.shortOnly||s.has(r.id)))}
+function breadth(e){
+  const on=D.sectors.filter(s=>e.secs.has(s.id)).map(s=>s.name);
+  return `<span class="breadth" role="img" aria-label="${esc(on.length?'Backed by '+list(on.map(lc)):'No backing recorded')}" title="${esc(on.length?'Backed by: '+on.join(', '):'')}">${D.sectors.map(s=>`<i class="${e.secs.has(s.id)?'on':''}"></i>`).join('')}</span>`;
+}
+function paintDrafts(){
+  const box=$('#towards');box.hidden=!D.drafts.length;if(!D.drafts.length)return;
+  const s=getShort(),T=X.T,h=st.hl;
+  const base=D.drafts.filter(draftMatch),rs=visibleDrafts();
+  const cnt=k=>base.filter(r=>k==='all'||r.kind===k).length;
+  $('#dctl').innerHTML=`<div class="seg" role="group" aria-label="Show">${[['all','All'],['con','Conclusions'],['rec','Recommendations']].map(([k,l])=>`<button type="button" data-dkind="${k}" aria-pressed="${st.dkind===k}">${l} <span class="c">${cnt(k)}</span></button>`).join('')}</div>
+    <label class="tog"><input type="checkbox" id="shortonly"${st.shortOnly?' checked':''}> Shortlisted only (${s.size})</label>
+    <span class="acts"><button type="button" class="linkish" id="copyshort"${s.size?'':' disabled'}>Copy the shortlist</button><button type="button" class="linkish" id="dlshort"${s.size?'':' disabled'}>Download it as text</button></span>`;
+  $('#shortonly').addEventListener('change',e=>{st.shortOnly=e.target.checked;paintDrafts()});
+  $('#drafts').innerHTML=rs.map(r=>{const e=evidenceFor(r),i=D.drafts.indexOf(r)+1,on=s.has(r.id);
+    return `<article class="draft ${r.kind}" id="d-${esc(r.id)}"><div class="dtop"><span class="kind"><span class="dn">${i}</span><i></i>${r.kind==='rec'?'Recommendation':'Conclusion'}</span><button type="button" class="tag" data-theme="${esc(r.theme)}">${esc((X.TH[r.theme]||{}).name)}</button><button type="button" class="star" data-star="${esc(r.id)}" aria-pressed="${on}">${on?'★ Shortlisted':'☆ Shortlist'}</button></div>
+    <p class="dtx">${marked(r.text)}</p>${r.to?`<p class="dto">Addressed to ${esc(lc(r.to))}</p>`:''}
+    <div class="dev">${breadth(e)}<span>Backed by <b>${e.voices.length} ${plural(e.voices.length,T.voice,T.voices)}</b> from ${e.secs.size} of ${D.sectors.length} groups${e.ag.length?`; <b>${e.ag.length}</b> ${plural(e.ag.length,'point','points')} against`:''}</span><button type="button" class="linkish" style="font-size:13.5px" data-draft="${esc(r.id)}">See the evidence</button></div>
+    ${r.note?`<p class="dnote">${linkify(marked(r.note))}</p>`:''}</article>`}).join('')||`<div class="empty">${st.shortOnly&&!s.size?'Nothing is shortlisted yet: use ☆ Shortlist on a draft.':'No draft matches. Clear the highlight or change what is shown.'}</div>`;
+  const order=D.sectors.map(x=>x.name).join(', ');
+  $('#towardsintro').innerHTML=(h?filteredNote(base.length,plural(base.length,'draft','drafts'))+' ':'')+
+    `Possible conclusions and recommendations, each with the evidence behind it and the evidence that cuts against it. The dots show which groups back each one, in this order: ${esc(order)}. Shortlist the ones worth taking forward: the shortlist is kept in this browser and can be copied or downloaded as text for a draft report.`;
+}
+function toggleStar(id){
+  const s=getShort();s.has(id)?s.delete(id):s.add(id);store.set(X.key,JSON.stringify([...s]));
+  paintDrafts();if(st.open&&st.open.type==='draft')openDraft(st.open.id,{keep:true});
+  toast(s.has(id)?'Added to the shortlist':'Taken off the shortlist');
+}
+function exportText(){
+  const s=getShort(),rs=D.drafts.filter(r=>s.has(r.id)),L=[];
+  L.push(D.inquiry.title,`Shortlisted conclusions and recommendations, from the ${X.oral?'oral':'written'} evidence`);
+  L.push(`Exported ${fmt(new Date().toISOString().slice(0,10))}${D.sample?'. SAMPLE DATA: invented, not real evidence':''}. A draft for discussion: check every reference against the evidence.`,'');
+  rs.forEach((r,i)=>{const e=evidenceFor(r);
+    L.push(`${i+1}. ${r.kind==='rec'?'Recommendation':'Conclusion'} (${(X.TH[r.theme]||{}).name})`,r.text);
+    if(r.to)L.push('To: '+r.to);
+    if(e.pts.length)L.push('Evidence for: '+e.pts.map(citeLong).join('; '));
+    if(e.ag.length)L.push('Evidence against: '+e.ag.map(citeLong).join('; '));
+    if(r.note)L.push('Note: '+r.note);
+    L.push('')});
+  return L.join('\n');
+}
+function copyShort(){
+  const t=exportText(),done=()=>toast('Shortlist copied');
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t)&&done());
+  else if(fallbackCopy(t))done();
+}
+function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();if(!ok)toast('Could not copy: use Download instead');return ok}
+function downloadShort(){
+  const blob=new Blob([exportText()],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=(D.inquiry.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)||'evidence')+'-shortlist.txt';
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+
+/* ---------- figures and follow-ups ---------- */
+function paintMore(){
+  const h=st.hl;let fs=D.figures,us=D.followups;
+  if(h){
+    const q=h.type==='q'?h.v.toLowerCase():null;
+    fs=fs.filter(f=>({theme:()=>f.theme===h.v,who:()=>f.who===h.v,sector:()=>(X.P[f.who]||{}).sector===h.v,claim:()=>f.theme===(X.CL[h.v]||{}).theme,
+      cfe:()=>((X.U[figUnit(f)]||{}).cfe||[]).includes(+h.v),q:()=>(f.value+' '+f.text+' '+(f.check||'')+' '+((X.P[f.who]||{}).name||'')).toLowerCase().includes(q)})[h.type]());
+    if(h.type==='theme')us=us.filter(u=>u.theme===h.v);
+    else if(h.type==='claim')us=us.filter(u=>u.theme===(X.CL[h.v]||{}).theme);
+    else if(q)us=us.filter(u=>(u.text+' '+(u.why||'')).toLowerCase().includes(q));
+  }
+  $('#more').hidden=!D.figures.length&&!D.followups.length;
+  $('#figsbox').hidden=!D.figures.length;$('#fupsbox').hidden=!D.followups.length;
+  $('#figs').innerHTML=fs.map(f=>{const u=figUnit(f);return `<li><span class="fv">${marked(f.value)}</span><div><p class="ft">${marked(f.text)}</p><p class="fs">${X.U[u]?`<a class="ref" href="#open=${esc(u)}" data-open="${esc(u)}">${esc(X.oral?f.ref:f.who)}</a>${!X.oral&&f.ref?' '+esc(f.ref):''} `:''}${esc((X.P[f.who]||{}).name)}</p>${f.check?`<p class="fc"><b>Check:</b>${linkify(marked(f.check))}</p>`:''}</div></li>`}).join('')||'<li class="none" style="display:block">No figures for this highlight.</li>';
+  $('#figsintro').innerHTML=h&&fs.length<D.figures.length?filteredNote(fs.length,plural(fs.length,'figure','figures')):`Numbers ${X.oral?'witnesses gave':'submissions give'}, with where they came from and what to check before quoting them.`;
+  $('#fups').innerHTML=us.map(u=>`<li><p class="ut">${linkify(marked(u.text))}</p>${u.why?`<p class="why">${linkify(marked(u.why))}</p>`:''}${u.theme&&X.TH[u.theme]?`<button type="button" class="tag" data-theme="${esc(u.theme)}">${esc(X.TH[u.theme].name)}</button>`:''}</li>`).join('')||'<li class="none" style="padding-left:0">Nothing to follow up for this highlight.</li>';
+  $('#fupsintro').innerHTML=h&&us.length<D.followups.length?filteredNote(us.length,plural(us.length,'item','items')):`Questions the evidence leaves open: to put to later witnesses, to check, or to decide.`;
+}
+
+/* ---------- theme by theme ---------- */
+function ptHTML(p,o={}){
+  const P=X.P[p.who]||{},c=p.claim&&X.CL[p.claim];
+  const ref=o.inUnit?(X.oral?'':esc(p.ref||'')):`<a class="ref" href="#open=${esc(p._u)}" data-open="${esc(p._u)}">${esc(X.oral?p.ref:p.who)}</a>${!X.oral&&p.ref?' '+esc(p.ref):''}`;
+  const who=o.inUnit&&!X.oral?'':esc(X.oral?P.line:P.name);
+  return `<div class="pt" data-p="${esc(p.id)}"><p class="pp">${marked(p.text)}</p>${p.quote?`<blockquote class="pq">“${marked(p.quote)}”</blockquote>`:''}<p class="pb">${ref?`<span>${ref}</span>`:''}${who?`<span>${who}</span>`:''}${c?`<button type="button" class="stance ${esc(p.stance)}" data-claim="${esc(c.id)}" title="${esc(c.text)}"><i></i>${STANCE[p.stance]||''}: ${esc(c.short||clip(c.text,44))}</button>`:''}</p></div>`;
+}
+function paintBriefs(){
+  const h=st.hl,T=X.T,pm=h&&h.type!=='theme'?pMatch():null;
+  let ths=D.themes;
+  if(h&&h.type==='theme')ths=ths.filter(t=>t.id===h.v);
+  if(h&&h.type==='claim')ths=ths.filter(t=>t.id===(X.CL[h.v]||{}).theme);
+  let shown=0;
+  const li=a=>a&&a.length?`<ul>${a.map(x=>`<li>${linkify(esc(x))}</li>`).join('')}</ul>`:'<p class="none">None noted.</p>';
+  $('#briefs').innerHTML=ths.map(t=>{
+    let pts=D.points.filter(p=>p.theme===t.id);if(pm)pts=pts.filter(pm);
+    if(pm&&!pts.length)return '';shown++;
+    const us=X.themeUnits[t.id],vs=new Set(us.flatMap(u=>u.who)).size,on=hlOn('theme',t.id);
+    return `<div class="brief" id="t-${esc(t.id)}"><div class="bh"><h3>${esc(t.name)}</h3><p class="bs">${us.length} of ${X.N} ${T.units}${X.oral?` · ${vs} of ${X.nP} witnesses`:''}</p><button type="button" class="step sm" data-theme="${esc(t.id)}" aria-pressed="${on}">${on?'Clear highlight':'Highlight this theme'}</button></div>
+    <div class="bb"><p class="sum">${linkify(esc(t.summary))}</p>
+    <div class="adg"><div><h4>Common ground</h4>${li(t.agree)}</div><div><h4>Where they differ</h4>${li(t.differ)}</div><div><h4>Gaps</h4>${li(t.gaps)}</div></div>
+    <h4 class="kh">${pm?'Matching evidence':'The evidence'}<span>${pts.length} ${plural(pts.length,'point','points')}</span></h4>
+    <ol class="pts">${pts.map(p=>`<li>${ptHTML(p)}</li>`).join('')}</ol></div></div>`}).join('')||`<div class="empty">No recorded point matches. <button type="button" class="linkish" data-clear>Show everything</button></div>`;
+  $('#heardintro').innerHTML=h?filteredNote(shown,plural(shown,'theme','themes'))+(pm?' Only the points that match are listed.':''):
+    `Each theme in full: a summary, where ${T.voices} agree and differ, what the evidence does not yet cover, and every point recorded, with ${X.oral?'its question number':'its submission and paragraph'}. References link to the ${X.oral?'question':'submission'}.`;
+}
+
+/* ---------- drawer ---------- */
+const drawer=$('#drawer');let lastFocus=null;
+function seqUnits(){const L=lit(),cur=st.open&&st.open.type==='unit'?st.open.id:null;return L&&L.size&&(!cur||L.has(cur))?X.units.filter(u=>L.has(u.id)).map(u=>u.id):X.units.map(u=>u.id)}
+function minimap(id,L){
+  const W=Math.min(488,innerWidth-44),gapR=6,gap=1,tw=X.units.reduce((s,u)=>s+u.words,0);
+  const k=(W-(X.rows.length-1)*gapR-(X.N-1)*gap)/tw;let x=0,prev=null;
+  return `<div class="mini" aria-hidden="true" style="width:${W}px">`+X.units.map(u=>{if(prev!==null&&u.row!==prev)x+=gapR-gap;prev=u.row;const w=Math.max(1.5,u.words*k);
+    const el=`<button type="button" tabindex="-1" data-go="${esc(u.id)}" class="${L&&L.has(u.id)?'lit':''}${u.id===id?' cur':''}" style="left:${x.toFixed(1)}px;width:${w.toFixed(1)}px" title="${esc(u.id)}"></button>`;x+=w+gap;return el}).join('')+'</div>';
+}
+const tagTheme=t=>X.TH[t]?`<button type="button" class="tag${hlOn('theme',t)?' on':''}" data-theme="${esc(t)}">${esc(X.TH[t].name)}</button>`:'';
+function showDrawer(o){
+  if(!drawer.classList.contains('open'))lastFocus=document.activeElement;
+  drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');
+  if(!o.keep){$('#dbody').scrollTop=0;if(!o.fromHash)drawer.focus({preventScroll:true})}
+}
+function openUnit(id,o={}){
+  const u=X.U[id];if(!u)return;
+  st.open={type:'unit',id};
+  const L=lit(),q=seqUnits(),i=q.indexOf(id),pts=X.ptsOf[id]||[],T=X.T;
+  const pos=q.length<X.N&&i>=0?`<p class="pos">${i+1} of the ${q.length} highlighted. Use ‹ › or the arrow keys to step through them.</p>`:'';
+  let html;
+  if(X.oral){const r=X.R[u.row],mates=X.units.filter(x=>x.row===u.row);
+    html=`<div class="kind">Oral evidence · Session ${r.num}${r.date?', '+fmt(r.date):''}</div>
+    <div class="big" id="dtitle">${esc(u.id)}<span class="of"> of ${X.N} questions</span></div>${minimap(id,L)}${pos}
+    <p class="path">${esc(r.title)}</p><p class="dx">${marked(u.gist)}</p>
+    <dl><dt>Answered by</dt><dd>${u.who.map(w=>`<button type="button" class="tag${hlOn('who',w)?' on':''}" data-who="${esc(w)}" title="${esc((X.P[w]||{}).role||'')}">${esc((X.P[w]||{}).line)}</button>`).join('')}</dd>
+    <dt>Themes</dt><dd>${u.themes.map(tagTheme).join('')}</dd>
+    ${r.url?`<dt>Transcript</dt><dd><a href="${esc(r.url)}">Read session ${r.num} in full</a></dd>`:''}</dl>
+    ${pts.length?`<div class="dpts"><h4>${T.said}<span>${pts.length}</span></h4>${pts.map(p=>ptHTML(p,{inUnit:true})).join('')}</div>`:''}
+    <div class="mates"><h4>The rest of session ${r.num}</h4>${mates.map(m=>`<button type="button" data-go="${esc(m.id)}"${m.id===id?' aria-current="true"':''}><b>${esc(m.id)}</b><span>${esc(clip(m.gist,90))}</span></button>`).join('')}</div>`;
+  }else{const s=u.sub,mates=X.units.filter(x=>x.row===u.row);
+    html=`<div class="kind">Written evidence · ${esc(secName(u.row))}</div>
+    <div class="big" id="dtitle">${esc(u.id)}</div>${minimap(id,L)}${pos}
+    <h3 class="dname">${esc(s.name)}</h3><p class="dx">${marked(u.gist)}</p>
+    <dl><dt>Answers</dt><dd>${u.cfe.length?u.cfe.map(n=>`<button type="button" class="tag${hlOn('cfe',n)?' on':''}" data-cfe="${n}" title="${esc((D.cfe.find(c=>c.n===n)||{}).text||'')}">Question ${n}</button>`).join(''):'<span class="none">None of the questions directly</span>'}</dd>
+    <dt>Themes</dt><dd>${u.themes.map(tagTheme).join('')}</dd>
+    <dt>Length</dt><dd>${num(s.words)} words</dd>
+    ${s.date?`<dt>Published</dt><dd>${fmt(s.date)}</dd>`:''}
+    ${s.url?`<dt>Read it</dt><dd><a href="${esc(s.url)}">The submission in full</a></dd>`:''}</dl>
+    ${pts.length?`<div class="dpts"><h4>${T.said}<span>${pts.length}</span></h4>${pts.map(p=>ptHTML(p,{inUnit:true})).join('')}</div>`:''}
+    <div class="mates"><h4>Others from ${esc(lc(secName(u.row)))}</h4>${mates.map(m=>`<button type="button" data-go="${esc(m.id)}"${m.id===id?' aria-current="true"':''}><b>${esc(m.id)}</b><span>${esc(clip(m.sub.name,80))}</span></button>`).join('')}</div>`;
+  }
+  $('#dbody').innerHTML=html;
+  $('#dprev').disabled=i<=0;$('#dnext').disabled=i<0||i>=q.length-1;
+  $('#dprev').setAttribute('aria-label','Previous '+T.unit);$('#dnext').setAttribute('aria-label','Next '+T.unit);
+  showDrawer(o);paintMap(L);
+  bands.forEach(b=>b.tabIndex=-1);if(bands[u.i])bands[u.i].tabIndex=0;
+  if(o.flash){const el=$(`#dbody [data-p="${CSS.escape(o.flash)}"]`);if(el){el.classList.add('flash');requestAnimationFrame(()=>el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'}))}}
+  syncHash();
+}
+function openDraft(id,o={}){
+  const r=X.DR[id];if(!r)return;
+  st.open={type:'draft',id};
+  const e=evidenceFor(r),s=getShort(),q=visibleDrafts().map(x=>x.id),i=q.indexOf(id),n=D.drafts.indexOf(r)+1,T=X.T,on=s.has(id);
+  $('#dbody').innerHTML=`<div class="kind"><i class="${r.kind==='rec'?'':'con'}"></i>Possible ${r.kind==='rec'?'recommendation':'conclusion'}</div>
+  <div class="big" id="dtitle">${n}<span class="of"> of ${D.drafts.length} drafts</span></div>
+  <p class="dx" style="margin-top:14px">${marked(r.text)}</p>
+  <p><button type="button" class="star" data-star="${esc(r.id)}" aria-pressed="${on}">${on?'★ Shortlisted':'☆ Shortlist'}</button></p>
+  <dl>${r.to?`<dt>Addressed to</dt><dd>${esc(r.to)}</dd>`:''}<dt>Theme</dt><dd>${tagTheme(r.theme)}</dd>
+  <dt>Backed by</dt><dd>${e.voices.length} ${plural(e.voices.length,T.voice,T.voices)}${e.secs.size?' from '+esc(list(D.sectors.filter(x=>e.secs.has(x.id)).map(x=>lc(x.name)))):''}</dd>
+  ${e.ag.length?`<dt>Against</dt><dd>${e.agVoices.length} ${plural(e.agVoices.length,T.voice,T.voices)}</dd>`:''}</dl>
+  ${r.note?`<p class="dnote">${linkify(esc(r.note))}</p>`:''}
+  <div class="dpts"><h4>The evidence for it<span>${e.pts.length}</span></h4>${e.pts.map(p=>ptHTML(p)).join('')||'<p class="none">None recorded.</p>'}</div>
+  ${e.ag.length?`<div class="dpts"><h4>The evidence against<span>${e.ag.length}</span></h4>${e.ag.map(p=>ptHTML(p)).join('')}</div>`:''}`;
+  $('#dprev').disabled=i<=0;$('#dnext').disabled=i<0||i>=q.length-1;
+  $('#dprev').setAttribute('aria-label','Previous draft');$('#dnext').setAttribute('aria-label','Next draft');
+  showDrawer(o);paintMap(lit());syncHash();
+}
+function closeDrawer(){if(!drawer.classList.contains('open'))return;drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');st.open=null;paintMap(lit());syncHash();if(lastFocus&&document.contains(lastFocus))lastFocus.focus({preventScroll:true})}
+function stepBy(d){
+  if(!st.open)return;
+  if(st.open.type==='unit'){const q=seqUnits(),t=q[q.indexOf(st.open.id)+d];if(t)openUnit(t)}
+  else{const q=visibleDrafts().map(x=>x.id),t=q[q.indexOf(st.open.id)+d];if(t)openDraft(t)}
+}
+$('#dclose').addEventListener('click',closeDrawer);
+$('#dprev').addEventListener('click',()=>stepBy(-1));
+$('#dnext').addEventListener('click',()=>stepBy(1));
+addEventListener('keydown',e=>{
+  if(!drawer.classList.contains('open'))return;
+  if(e.key==='Escape')closeDrawer();
+  else if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&!e.target.closest('input,select,textarea,.map')){e.preventDefault();stepBy(e.key==='ArrowRight'?1:-1)}
+});
+document.addEventListener('pointerdown',e=>{if(drawer.classList.contains('open')&&!drawer.contains(e.target)&&!e.target.closest('.band,[data-open],[data-pt],[data-draft],[data-go],[data-theme],[data-who],[data-sector],[data-claim],[data-cfe],[data-star],.controls,.minibar,#toast'))closeDrawer()});
+
+/* ---------- one click handler for everything outside the map ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-star],[data-open],[data-pt],[data-draft],[data-go],[data-theme],[data-who],[data-sector],[data-claim],[data-cfe],[data-clear],[data-dkind],[data-openfile],#closefile,#copyshort,#dlshort');
+  if(!t||t.closest('#map'))return;
+  const d=t.dataset;
+  if(d.star!==undefined)return toggleStar(d.star);
+  if(d.open){e.preventDefault();hideTip();return openUnit(d.open)}
+  if(d.pt){hideTip();const p=X.PT[d.pt];if(p)openUnit(p._u,{flash:p.id});return}
+  if(d.draft)return openDraft(d.draft);
+  if(d.go)return openUnit(d.go);
+  if(d.theme!==undefined)return toggleHl('theme',d.theme);
+  if(d.who!==undefined)return toggleHl('who',d.who);
+  if(d.sector!==undefined)return toggleHl('sector',d.sector);
+  if(d.claim!==undefined)return toggleHl('claim',d.claim);
+  if(d.cfe!==undefined)return toggleHl('cfe',d.cfe);
+  if(d.clear!==undefined)return setHl(null);
+  if(d.dkind){st.dkind=d.dkind;paintDrafts();return}
+  if(d.openfile!==undefined)return $('#file').click();
+  if(t.id==='closefile')return closeFile();
+  if(t.id==='copyshort')return copyShort();
+  if(t.id==='dlshort')return downloadShort();
+});
+
+/* ---------- paint everything for the current highlight ---------- */
+function paint(){
+  const L=lit();
+  paintMap(L);paintCfe(L);paintHeat(L);paintClaims();paintDrafts();paintMore();paintBriefs();status(L);stepLabel(L);mini();
+  if(st.open){st.open.type==='unit'?openUnit(st.open.id,{keep:true,fromHash:true}):openDraft(st.open.id,{keep:true,fromHash:true})}
+  syncHash();
+}
+function stepLabel(L){const b=$('#step');b.hidden=!!L&&!L.size;b.textContent=L?`Read the ${L.size} highlighted, one by one`:`Read all ${X.N} ${X.T.units}, one by one`}
+$('#step').addEventListener('click',()=>{st.open=null;const q=seqUnits();if(q.length)openUnit(q[0])});
+let ctlVisible=true;
+function mini(){const m=$('#minibar'),on=!!st.hl&&!ctlVisible;m.classList.toggle('show',on);m.setAttribute('aria-hidden',String(!on));
+  if(st.hl)$('#minitext').innerHTML='<span class="dot"></span>'+$('#status').innerHTML.replace(/<span class="dot"><\/span>/,'')}
+new IntersectionObserver(es=>{const e=es[0];ctlVisible=e.isIntersecting||e.boundingClientRect.top>0;mini()}).observe($('#controls'));
+$('#miniclear').addEventListener('click',()=>setHl(null));
+$('#minichange').addEventListener('click',()=>{$('#controls').scrollIntoView({behavior:reduce?'auto':'smooth'});$('#q').focus({preventScroll:true})});
+function syncHash(){
+  const p=new URLSearchParams();if(st.hl)p.set(st.hl.type,st.hl.v);
+  if(st.open)p.set(st.open.type==='unit'?'open':'draft',st.open.id);
+  const h=p.toString();history.replaceState(null,'',h?'#'+h:location.pathname+location.search);
+}
+function readHash(){
+  const p=new URLSearchParams(location.hash.slice(1));let hl=null;
+  const ok={theme:v=>X.TH[v],who:v=>X.oral&&X.P[v],sector:v=>X.SE[v],claim:v=>X.CL[v],cfe:v=>!X.oral&&D.cfe.some(c=>c.n===+v),q:v=>v.length>=2};
+  for(const t of Object.keys(ok)){const v=p.get(t);if(v&&ok[t](v)){hl={type:t,v};break}}
+  st.hl=hl;
+  const o=p.get('open'),d=p.get('draft');st.open=o&&X.U[o]?{type:'unit',id:o}:d&&X.DR[d]?{type:'draft',id:d}:null;
+}
+addEventListener('hashchange',()=>{if(!location.hash.includes('='))return;readHash();$('#q').value=st.hl&&st.hl.type==='q'?st.hl.v:'';setPressed();if(!st.open)closeDrawer();paint()});
+
+/* ---------- footer ---------- */
+function footer(){
+  const other=OTHER==='oral'?'oral':'written';
+  $('#foot').innerHTML=`<p><b>About this analysis.</b> ${esc(D.method||'')}${D.basis?` Source: ${esc(D.basis)}.`:''}${D.analysed?` Analysed ${fmt(D.analysed)}.`:''}</p>
+  <p>The paraphrases, themes, stances and drafts are a reading of the evidence to help the committee’s staff think: they are not the committee’s view. Generative AI can misquote and misattribute, so check every quote, figure and reference against the ${X.T.doc} before using it.</p>
+  <p>This page is not linked from the rest of the site and asks search engines not to list it, but its address is public. To explore evidence that is not yet published, or anything else that should stay private, use “Open a data file”: the file is read in your browser and never uploaded.</p>
+  ${D.sample?'':'<p>Quotes from published evidence contain Parliamentary information licensed under the <a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/">Open Parliament Licence v3.0</a>.</p>'}
+  <p>A personal project maintained by Thomas Hornigold, Lords Science &amp; Technology Committee Policy Analyst. Built with generative AI, which may introduce mistakes: always check the underlying evidence for complete accuracy. Contact: <a href="mailto:hornigoldt@parliament.uk">hornigoldt@parliament.uk</a></p>
+  <p>${source.type==='page'?'<a href="data.json" download>Download this page’s data (JSON)</a>. ':''}<a href="__ROOT__${other}-evidence-explorer/">The ${other} evidence explorer</a>. <a href="__ROOT__">Open House of Lords inquiries</a>. Typefaces: Archivo and Newsreader (SIL Open Font License).</p>`;
+}
+
+/* ---------- opening a data file: read in the browser, never uploaded ---------- */
+function check(d){
+  if(!d||typeof d!=='object'||Array.isArray(d))return 'That file is not an evidence explorer data file.';
+  if(d.format!=='evidence-explorer')return 'That file is not an evidence explorer data file: it has no "format": "evidence-explorer".';
+  if(d.version!==1)return `That file uses version ${esc(d.version)} of the format, and this page reads version 1.`;
+  if(d.kind!==PAGE)return `That file holds ${d.kind==='oral'?'oral':'written'} evidence. Open it in the <a href="__ROOT__${OTHER}-evidence-explorer/">${OTHER} evidence explorer</a>.`;
+  const need=['inquiry','sectors','themes','points'].concat(d.kind==='oral'?['sessions','witnesses','questions']:['cfe','submissions']);
+  const miss=need.filter(k=>!d[k]||(Array.isArray(d[k])&&!d[k].length));
+  if(miss.length)return 'That file has no '+esc(list(miss))+'.';
+  if(!d.inquiry.title)return 'That file’s inquiry has no title.';
+  return null;
+}
+function readFile(f){
+  if(!/\.json$/i.test(f.name)&&f.type!=='application/json'){notice('Open a .json data file, such as the one this page’s sample comes from.');return}
+  if(f.size>25e6){notice('That file is too large to be an evidence explorer data file.');return}
+  const rd=new FileReader();
+  rd.onload=()=>{
+    let d;try{d=JSON.parse(rd.result)}catch(e){notice('That file is not valid JSON: '+esc(e.message));return}
+    const err=check(d);if(err){notice(err);return}
+    const prev={D,source};
+    const saved=store.set(FILEKEY,JSON.stringify({name:f.name,at:Date.now(),data:rd.result}));
+    source={type:'file',name:f.name,at:Date.now(),saved};
+    history.replaceState(null,'',location.pathname+location.search);
+    try{start(d);scrollTo(0,0);toast('Opened '+f.name)}
+    catch(e){console.error(e);store.del(FILEKEY);source=prev.source;start(prev.D);notice('That file could not be shown: '+esc(e.message)+'. Check it with evidence_explorer_build.py --check.')}
+  };
+  rd.onerror=()=>notice('That file could not be read.');
+  rd.readAsText(f);
+}
+function closeFile(){store.del(FILEKEY);source={type:'page'};history.replaceState(null,'',location.pathname+location.search);start(SAMPLE);scrollTo(0,0);toast('File closed: back to this page’s own data')}
+$('#openfile').addEventListener('click',()=>$('#file').click());
+$('#file').addEventListener('change',e=>{const f=e.target.files[0];if(f)readFile(f);e.target.value=''});
+let dragN=0;const hasFiles=e=>[...((e.dataTransfer||{}).types||[])].includes('Files');
+addEventListener('dragenter',e=>{if(hasFiles(e)){dragN++;$('#drop').classList.add('on')}});
+addEventListener('dragleave',()=>{if(--dragN<=0){dragN=0;$('#drop').classList.remove('on')}});
+addEventListener('dragover',e=>{if(hasFiles(e))e.preventDefault()});
+addEventListener('drop',e=>{if(!hasFiles(e))return;e.preventDefault();dragN=0;$('#drop').classList.remove('on');const f=e.dataTransfer.files[0];if(f)readFile(f)});
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
+
+/* ---------- start ---------- */
+function start(data){
+  D=data;X=prep(D);memShort=null;
+  st.hl=null;st.open=null;st.dkind='all';st.shortOnly=false;
+  if(drawer.classList.contains('open')){drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true')}
+  header();notice();controls();buildMap();footer();
+  readHash();$('#q').value=st.hl&&st.hl.type==='q'?st.hl.v:'';setPressed();
+  layout(false);paint();
+}
+let first=SAMPLE;
+{const saved=store.get(FILEKEY);
+ if(saved){try{const o=JSON.parse(saved),d=JSON.parse(o.data);if(!check(d)){first=d;source={type:'file',name:o.name,at:o.at,saved:true}}}catch(e){}}}
+try{start(first)}catch(e){console.error(e);if(first===SAMPLE)throw e;store.del(FILEKEY);source={type:'page'};start(SAMPLE);notice('The file kept from last time could not be shown, so it has been closed.')}
+if(!reduce&&!st.hl&&!st.open){
+  bands.forEach(b=>{b.style.transition='none';b.style.clipPath='inset(0 100% 0 0)'});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>bands.forEach((b,i)=>{b.style.transition=`clip-path .5s cubic-bezier(.2,.7,.2,1) ${120+i*9}ms`;b.style.clipPath='inset(0 0 0 0)';
+    b.addEventListener('transitionend',function f(e){if(e.propertyName==='clip-path'){b.style.transition='';b.style.clipPath='';b.removeEventListener('transitionend',f)}})})));
+}
+let rT,lastW=map.clientWidth;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(Math.abs(map.clientWidth-lastW)<2)return;lastW=map.clientWidth;layout(false)},150)});
+}
+</script>
+</body>
+</html>

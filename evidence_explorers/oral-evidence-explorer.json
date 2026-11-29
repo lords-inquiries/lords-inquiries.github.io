@@ -1,0 +1,2029 @@
+{
+ "format": "evidence-explorer",
+ "version": 1,
+ "kind": "oral",
+ "sample": true,
+ "inquiry": {
+  "title": "Keeping orbit open: space sustainability",
+  "committee": "House of Lords Science and Technology Committee"
+ },
+ "headline": "Witnesses agreed that low Earth orbit is filling up faster than the rules are changing, and that the regulator needs more people. They split on how far the UK should move ahead of other countries, and on who should pay to clear up.",
+ "analysed": "2026-11-29",
+ "basis": "Five oral evidence sessions, Q1–62 (invented)",
+ "method": "Invented for illustration. In a real explorer this line says how the analysis was made: for example, read from the transcripts by generative AI (Claude) on a given date, with quotes copied verbatim and every theme, stance and draft a reading of the evidence for discussion.",
+ "sectors": [
+  {
+   "id": "acad",
+   "name": "Academia"
+  },
+  {
+   "id": "ind",
+   "name": "Industry"
+  },
+  {
+   "id": "pub",
+   "name": "Regulators and public bodies",
+   "short": "Public bodies"
+  },
+  {
+   "id": "civ",
+   "name": "Civil society"
+  },
+  {
+   "id": "gov",
+   "name": "Government"
+  }
+ ],
+ "sessions": [
+  {
+   "id": "s1",
+   "date": "2026-02-03",
+   "title": "The state of low Earth orbit"
+  },
+  {
+   "id": "s2",
+   "date": "2026-02-10",
+   "title": "Operators, insurers and debris removal"
+  },
+  {
+   "id": "s3",
+   "date": "2026-02-24",
+   "title": "Licensing and regulation"
+  },
+  {
+   "id": "s4",
+   "date": "2026-03-03",
+   "title": "International rules and tracking"
+  },
+  {
+   "id": "s5",
+   "date": "2026-03-17",
+   "title": "The Government"
+  }
+ ],
+ "witnesses": [
+  {
+   "id": "aa",
+   "name": "Professor Ada Archer",
+   "short": "Archer",
+   "role": "Professor of Space Environment",
+   "org": "University of Anytown",
+   "sector": "acad",
+   "session": "s1"
+  },
+  {
+   "id": "bb",
+   "name": "Dr Ben Bright",
+   "short": "Bright",
+   "role": "Reader in Space Law",
+   "org": "Exampleshire Law School",
+   "sector": "acad",
+   "session": "s1"
+  },
+  {
+   "id": "cc",
+   "name": "Dr Cara Cole",
+   "short": "Cole",
+   "role": "Astronomer",
+   "org": "Northfield Observatory",
+   "sector": "acad",
+   "session": "s1"
+  },
+  {
+   "id": "dd",
+   "name": "Dev Dawson",
+   "short": "Dawson",
+   "role": "Chief Executive",
+   "org": "Sample Orbital Ltd",
+   "sector": "ind",
+   "session": "s2"
+  },
+  {
+   "id": "ee",
+   "name": "Erin Ellis",
+   "short": "Ellis",
+   "role": "Founder",
+   "org": "Tidy Orbit Ltd",
+   "sector": "ind",
+   "session": "s2"
+  },
+  {
+   "id": "ff",
+   "name": "Femi Fisher",
+   "short": "Fisher",
+   "role": "Head of Space Underwriting",
+   "org": "Example Mutual",
+   "sector": "ind",
+   "session": "s2"
+  },
+  {
+   "id": "gg",
+   "name": "Gita Grant",
+   "short": "Grant",
+   "role": "Director of Space Licensing",
+   "org": "Orbital Licensing Office",
+   "sector": "pub",
+   "session": "s3"
+  },
+  {
+   "id": "hh",
+   "name": "Hal Hughes",
+   "short": "Hughes",
+   "role": "Chief Executive",
+   "org": "Small Satellite Association",
+   "sector": "ind",
+   "session": "s3"
+  },
+  {
+   "id": "ii",
+   "name": "Isla Irving",
+   "short": "Irving",
+   "role": "Space Programme Lead",
+   "org": "Clear Skies Trust",
+   "sector": "civ",
+   "session": "s3"
+  },
+  {
+   "id": "jj",
+   "name": "Professor Jon Jarvis",
+   "short": "Jarvis",
+   "role": "Visiting Professor of Space Diplomacy",
+   "org": "Eastport University",
+   "sector": "acad",
+   "session": "s4"
+  },
+  {
+   "id": "kk",
+   "name": "Kemi Khan",
+   "short": "Khan",
+   "role": "Head of Space Tracking",
+   "org": "National Space Surveillance Centre",
+   "sector": "pub",
+   "session": "s4"
+  },
+  {
+   "id": "ll",
+   "name": "Lena Lowe",
+   "short": "Lowe",
+   "role": "Senior Fellow",
+   "org": "Global Commons Forum",
+   "sector": "civ",
+   "session": "s4"
+  },
+  {
+   "id": "mm",
+   "name": "Max Morgan MP",
+   "short": "Morgan",
+   "role": "Minister for Space",
+   "org": "HM Government",
+   "sector": "gov",
+   "session": "s5"
+  },
+  {
+   "id": "nn",
+   "name": "Nia Nolan",
+   "short": "Nolan",
+   "role": "Director of Space Policy",
+   "org": "HM Government",
+   "sector": "gov",
+   "session": "s5"
+  }
+ ],
+ "questions": [
+  {
+   "n": 1,
+   "session": "s1",
+   "words": 980,
+   "themes": [
+    "debris"
+   ],
+   "who": [
+    "aa",
+    "bb",
+    "cc"
+   ],
+   "gist": "How crowded is low Earth orbit, and how quickly is that changing?"
+  },
+  {
+   "n": 2,
+   "session": "s1",
+   "words": 640,
+   "themes": [
+    "debris",
+    "tracking"
+   ],
+   "who": [
+    "aa"
+   ],
+   "gist": "How many objects are tracked, and how fast is the number growing?"
+  },
+  {
+   "n": 3,
+   "session": "s1",
+   "words": 870,
+   "themes": [
+    "debris"
+   ],
+   "who": [
+    "aa",
+    "cc"
+   ],
+   "gist": "What would a cascade of collisions mean in practice?"
+  },
+  {
+   "n": 4,
+   "session": "s1",
+   "words": 720,
+   "themes": [
+    "debris",
+    "rules"
+   ],
+   "who": [
+    "aa",
+    "bb"
+   ],
+   "gist": "Are operators following the existing guidelines on deorbiting?"
+  },
+  {
+   "n": 5,
+   "session": "s1",
+   "words": 560,
+   "themes": [
+    "licensing",
+    "rules"
+   ],
+   "who": [
+    "bb"
+   ],
+   "gist": "Who is liable when satellites collide?"
+  },
+  {
+   "n": 6,
+   "session": "s1",
+   "words": 690,
+   "themes": [
+    "licensing"
+   ],
+   "who": [
+    "bb"
+   ],
+   "gist": "How does UK space law compare with that of other countries?"
+  },
+  {
+   "n": 7,
+   "session": "s1",
+   "words": 810,
+   "themes": [
+    "skies"
+   ],
+   "who": [
+    "cc"
+   ],
+   "gist": "What effect are large constellations having on astronomy?"
+  },
+  {
+   "n": 8,
+   "session": "s1",
+   "words": 540,
+   "themes": [
+    "skies"
+   ],
+   "who": [
+    "cc",
+    "aa"
+   ],
+   "gist": "Can operators make satellites less bright?"
+  },
+  {
+   "n": 9,
+   "session": "s1",
+   "words": 600,
+   "themes": [
+    "tracking"
+   ],
+   "who": [
+    "aa"
+   ],
+   "gist": "Is the UK’s tracking capability good enough for research?"
+  },
+  {
+   "n": 10,
+   "session": "s1",
+   "words": 1120,
+   "themes": [
+    "licensing",
+    "debris"
+   ],
+   "who": [
+    "aa",
+    "bb"
+   ],
+   "gist": "What would a five-year deorbit rule involve?"
+  },
+  {
+   "n": 11,
+   "session": "s1",
+   "words": 650,
+   "themes": [
+    "removal",
+    "money"
+   ],
+   "who": [
+    "aa",
+    "bb"
+   ],
+   "gist": "Is there a market for removing debris?"
+  },
+  {
+   "n": 12,
+   "session": "s1",
+   "words": 760,
+   "themes": [
+    "rules"
+   ],
+   "who": [
+    "bb",
+    "cc"
+   ],
+   "gist": "What role should the UK play internationally?"
+  },
+  {
+   "n": 13,
+   "session": "s1",
+   "words": 520,
+   "themes": [
+    "debris",
+    "licensing",
+    "skies"
+   ],
+   "who": [
+    "aa",
+    "bb",
+    "cc"
+   ],
+   "gist": "What one change would each of you recommend?"
+  },
+  {
+   "n": 14,
+   "session": "s2",
+   "words": 700,
+   "themes": [
+    "debris",
+    "tracking"
+   ],
+   "who": [
+    "dd"
+   ],
+   "gist": "How do operators manage collision risk today?"
+  },
+  {
+   "n": 15,
+   "session": "s2",
+   "words": 620,
+   "themes": [
+    "debris",
+    "tracking"
+   ],
+   "who": [
+    "dd",
+    "ee"
+   ],
+   "gist": "How often do satellites have to manoeuvre to avoid debris?"
+  },
+  {
+   "n": 16,
+   "session": "s2",
+   "words": 780,
+   "themes": [
+    "removal",
+    "money"
+   ],
+   "who": [
+    "ee"
+   ],
+   "gist": "What does it cost to remove a dead satellite?"
+  },
+  {
+   "n": 17,
+   "session": "s2",
+   "words": 1240,
+   "themes": [
+    "removal",
+    "money"
+   ],
+   "who": [
+    "dd",
+    "ee",
+    "ff"
+   ],
+   "gist": "Who should pay for removal: operators or taxpayers?"
+  },
+  {
+   "n": 18,
+   "session": "s2",
+   "words": 690,
+   "themes": [
+    "licensing",
+    "money"
+   ],
+   "who": [
+    "ff"
+   ],
+   "gist": "Can insurers price the risk of debris?"
+  },
+  {
+   "n": 19,
+   "session": "s2",
+   "words": 930,
+   "themes": [
+    "licensing"
+   ],
+   "who": [
+    "dd",
+    "ff"
+   ],
+   "gist": "Are UK liability rules driving operators abroad?"
+  },
+  {
+   "n": 20,
+   "session": "s2",
+   "words": 1010,
+   "themes": [
+    "licensing",
+    "debris"
+   ],
+   "who": [
+    "dd",
+    "ee"
+   ],
+   "gist": "Would a five-year deorbit rule be workable?"
+  },
+  {
+   "n": 21,
+   "session": "s2",
+   "words": 820,
+   "themes": [
+    "licensing",
+    "money"
+   ],
+   "who": [
+    "dd",
+    "ee",
+    "ff"
+   ],
+   "gist": "What would make the UK the best place to license a mission?"
+  },
+  {
+   "n": 22,
+   "session": "s2",
+   "words": 660,
+   "themes": [
+    "removal",
+    "money"
+   ],
+   "who": [
+    "ee"
+   ],
+   "gist": "What would a government contract do for debris removal?"
+  },
+  {
+   "n": 23,
+   "session": "s2",
+   "words": 740,
+   "themes": [
+    "money",
+    "removal"
+   ],
+   "who": [
+    "ee",
+    "ff"
+   ],
+   "gist": "Is private investment available for in-orbit servicing?"
+  },
+  {
+   "n": 24,
+   "session": "s2",
+   "words": 580,
+   "themes": [
+    "skies"
+   ],
+   "who": [
+    "dd"
+   ],
+   "gist": "How are operators responding to astronomers’ concerns?"
+  },
+  {
+   "n": 25,
+   "session": "s2",
+   "words": 700,
+   "themes": [
+    "rules"
+   ],
+   "who": [
+    "dd",
+    "ee",
+    "ff"
+   ],
+   "gist": "How much does international alignment matter to operators?"
+  },
+  {
+   "n": 26,
+   "session": "s2",
+   "words": 560,
+   "themes": [
+    "licensing",
+    "removal",
+    "money"
+   ],
+   "who": [
+    "dd",
+    "ee",
+    "ff"
+   ],
+   "gist": "What one change would each of you recommend?"
+  },
+  {
+   "n": 27,
+   "session": "s3",
+   "words": 900,
+   "themes": [
+    "licensing"
+   ],
+   "who": [
+    "gg",
+    "hh"
+   ],
+   "gist": "How long does it take to get a UK licence?"
+  },
+  {
+   "n": 28,
+   "session": "s3",
+   "words": 760,
+   "themes": [
+    "licensing"
+   ],
+   "who": [
+    "gg"
+   ],
+   "gist": "Why do applications take so long?"
+  },
+  {
+   "n": 29,
+   "session": "s3",
+   "words": 820,
+   "themes": [
+    "licensing"
+   ],
+   "who": [
+    "gg",
+    "ii"
+   ],
+   "gist": "Does the regulator have the staff and skills it needs?"
+  },
+  {
+   "n": 30,
+   "session": "s3",
+   "words": 1380,
+   "themes": [
+    "licensing",
+    "debris"
+   ],
+   "who": [
+    "gg",
+    "hh",
+    "ii"
+   ],
+   "gist": "Should every licence require a deorbit plan with a deadline?"
+  },
+  {
+   "n": 31,
+   "session": "s3",
+   "words": 1150,
+   "themes": [
+    "licensing",
+    "money"
+   ],
+   "who": [
+    "gg",
+    "hh",
+    "ii"
+   ],
+   "gist": "How should liability and insurance requirements be set?"
+  },
+  {
+   "n": 32,
+   "session": "s3",
+   "words": 640,
+   "themes": [
+    "licensing",
+    "money"
+   ],
+   "who": [
+    "hh"
+   ],
+   "gist": "What do small satellite companies need from regulation?"
+  },
+  {
+   "n": 33,
+   "session": "s3",
+   "words": 870,
+   "themes": [
+    "removal",
+    "rules"
+   ],
+   "who": [
+    "ii",
+    "hh"
+   ],
+   "gist": "Is ‘polluter pays’ the right principle for orbit?"
+  },
+  {
+   "n": 34,
+   "session": "s3",
+   "words": 720,
+   "themes": [
+    "skies",
+    "licensing"
+   ],
+   "who": [
+    "ii",
+    "gg",
+    "hh"
+   ],
+   "gist": "Should licence conditions cover brightness?"
+  },
+  {
+   "n": 35,
+   "session": "s3",
+   "words": 520,
+   "themes": [
+    "tracking",
+    "licensing"
+   ],
+   "who": [
+    "gg"
+   ],
+   "gist": "How does the regulator use tracking data?"
+  },
+  {
+   "n": 36,
+   "session": "s3",
+   "words": 610,
+   "themes": [
+    "rules"
+   ],
+   "who": [
+    "gg",
+    "ii"
+   ],
+   "gist": "How does the UK work with other countries’ regulators?"
+  },
+  {
+   "n": 37,
+   "session": "s3",
+   "words": 560,
+   "themes": [
+    "debris",
+    "rules"
+   ],
+   "who": [
+    "ii"
+   ],
+   "gist": "What should sustainability mean for the space sector?"
+  },
+  {
+   "n": 38,
+   "session": "s3",
+   "words": 600,
+   "themes": [
+    "licensing",
+    "debris",
+    "removal"
+   ],
+   "who": [
+    "gg",
+    "hh",
+    "ii"
+   ],
+   "gist": "What one change would each of you recommend?"
+  },
+  {
+   "n": 39,
+   "session": "s4",
+   "words": 840,
+   "themes": [
+    "rules"
+   ],
+   "who": [
+    "jj",
+    "ll"
+   ],
+   "gist": "What progress has been made on international guidelines?"
+  },
+  {
+   "n": 40,
+   "session": "s4",
+   "words": 780,
+   "themes": [
+    "rules"
+   ],
+   "who": [
+    "jj",
+    "ll"
+   ],
+   "gist": "Are binding international rules realistic?"
+  },
+  {
+   "n": 41,
+   "session": "s4",
+   "words": 1060,
+   "themes": [
+    "rules",
+    "licensing"
+   ],
+   "who": [
+    "jj",
+    "ll"
+   ],
+   "gist": "Can the UK lead by setting tougher rules at home?"
+  },
+  {
+   "n": 42,
+   "session": "s4",
+   "words": 720,
+   "themes": [
+    "tracking"
+   ],
+   "who": [
+    "kk"
+   ],
+   "gist": "How does space tracking work, and who provides the data?"
+  },
+  {
+   "n": 43,
+   "session": "s4",
+   "words": 950,
+   "themes": [
+    "tracking"
+   ],
+   "who": [
+    "kk",
+    "jj"
+   ],
+   "gist": "Does the UK depend too much on allied tracking data?"
+  },
+  {
+   "n": 44,
+   "session": "s4",
+   "words": 600,
+   "themes": [
+    "tracking",
+    "money"
+   ],
+   "who": [
+    "kk"
+   ],
+   "gist": "What would a national tracking network cost?"
+  },
+  {
+   "n": 45,
+   "session": "s4",
+   "words": 690,
+   "themes": [
+    "tracking",
+    "money"
+   ],
+   "who": [
+    "kk",
+    "ll"
+   ],
+   "gist": "Could commercial tracking data fill the gap?"
+  },
+  {
+   "n": 46,
+   "session": "s4",
+   "words": 770,
+   "themes": [
+    "tracking",
+    "rules"
+   ],
+   "who": [
+    "kk",
+    "jj"
+   ],
+   "gist": "When a collision looks likely, who decides what happens?"
+  },
+  {
+   "n": 47,
+   "session": "s4",
+   "words": 640,
+   "themes": [
+    "debris",
+    "rules"
+   ],
+   "who": [
+    "jj",
+    "ll"
+   ],
+   "gist": "How have anti-satellite tests affected debris?"
+  },
+  {
+   "n": 48,
+   "session": "s4",
+   "words": 730,
+   "themes": [
+    "rules",
+    "tracking"
+   ],
+   "who": [
+    "ll",
+    "jj"
+   ],
+   "gist": "Is there a case for an international traffic-management body?"
+  },
+  {
+   "n": 49,
+   "session": "s4",
+   "words": 540,
+   "themes": [
+    "skies",
+    "rules"
+   ],
+   "who": [
+    "ll"
+   ],
+   "gist": "How should astronomy be protected internationally?"
+  },
+  {
+   "n": 50,
+   "session": "s4",
+   "words": 580,
+   "themes": [
+    "rules",
+    "tracking"
+   ],
+   "who": [
+    "jj",
+    "kk",
+    "ll"
+   ],
+   "gist": "What one change would each of you recommend?"
+  },
+  {
+   "n": 51,
+   "session": "s5",
+   "words": 760,
+   "themes": [
+    "rules",
+    "debris"
+   ],
+   "who": [
+    "mm"
+   ],
+   "gist": "What is the Government’s ambition for space sustainability?"
+  },
+  {
+   "n": 52,
+   "session": "s5",
+   "words": 1180,
+   "themes": [
+    "licensing",
+    "debris"
+   ],
+   "who": [
+    "mm",
+    "nn"
+   ],
+   "gist": "Will the Government introduce a five-year deorbit rule?"
+  },
+  {
+   "n": 53,
+   "session": "s5",
+   "words": 820,
+   "themes": [
+    "licensing"
+   ],
+   "who": [
+    "nn"
+   ],
+   "gist": "Why are licensing times still so long?"
+  },
+  {
+   "n": 54,
+   "session": "s5",
+   "words": 700,
+   "themes": [
+    "licensing",
+    "money"
+   ],
+   "who": [
+    "mm",
+    "nn"
+   ],
+   "gist": "Will the regulator get more resources?"
+  },
+  {
+   "n": 55,
+   "session": "s5",
+   "words": 880,
+   "themes": [
+    "licensing",
+    "money"
+   ],
+   "who": [
+    "mm"
+   ],
+   "gist": "Will the Government cap operators’ liability?"
+  },
+  {
+   "n": 56,
+   "session": "s5",
+   "words": 940,
+   "themes": [
+    "removal",
+    "money"
+   ],
+   "who": [
+    "mm",
+    "nn"
+   ],
+   "gist": "Will the Government pay for debris-removal missions?"
+  },
+  {
+   "n": 57,
+   "session": "s5",
+   "words": 660,
+   "themes": [
+    "tracking"
+   ],
+   "who": [
+    "nn"
+   ],
+   "gist": "Is the UK’s tracking capability adequate?"
+  },
+  {
+   "n": 58,
+   "session": "s5",
+   "words": 620,
+   "themes": [
+    "rules"
+   ],
+   "who": [
+    "mm"
+   ],
+   "gist": "What is the UK doing at the UN?"
+  },
+  {
+   "n": 59,
+   "session": "s5",
+   "words": 540,
+   "themes": [
+    "skies"
+   ],
+   "who": [
+    "nn"
+   ],
+   "gist": "How will the Government respond to astronomers’ concerns?"
+  },
+  {
+   "n": 60,
+   "session": "s5",
+   "words": 600,
+   "themes": [
+    "money",
+    "removal"
+   ],
+   "who": [
+    "mm"
+   ],
+   "gist": "Where does in-orbit servicing fit in the industrial strategy?"
+  },
+  {
+   "n": 61,
+   "session": "s5",
+   "words": 500,
+   "themes": [
+    "rules",
+    "licensing"
+   ],
+   "who": [
+    "mm",
+    "nn"
+   ],
+   "gist": "When will the Government publish its space sustainability plan?"
+  },
+  {
+   "n": 62,
+   "session": "s5",
+   "words": 450,
+   "themes": [
+    "licensing",
+    "removal"
+   ],
+   "who": [
+    "mm"
+   ],
+   "gist": "What will be different in a year’s time?"
+  }
+ ],
+ "themes": [
+  {
+   "id": "debris",
+   "name": "Debris and collision risk",
+   "summary": "Witnesses agreed that low Earth orbit is getting more crowded and that compliance with existing deorbit guidelines is poor. They described the danger as a steadily rising cost on every mission rather than a sudden catastrophe.",
+   "agree": [
+    "Tracked objects have roughly doubled in a decade (Q2).",
+    "Only about half of satellites follow the 25-year deorbit guideline (Q4)."
+   ],
+   "differ": [
+    "Whether national rules can make much difference while anti-satellite tests continue (Q47)."
+   ],
+   "gaps": [
+    "Defence and security implications were barely raised."
+   ]
+  },
+  {
+   "id": "licensing",
+   "name": "Licensing and regulation",
+   "summary": "The longest thread in the evidence. Industry described UK licensing as slow and its liability rules as uncompetitive; the regulator said most delay comes from incomplete applications. Everyone wanted the regulator better resourced.",
+   "agree": [
+    "The regulator needs more specialist staff (Q29, Q54).",
+    "Low-risk missions need a quicker route (Q30, Q32)."
+   ],
+   "differ": [
+    "Whether a five-year deorbit rule should apply to every mission (Q20, Q30).",
+    "Whether operators’ liability should be capped (Q19, Q31, Q55).",
+    "How long licensing really takes (Q27, Q28)."
+   ],
+   "gaps": [
+    "No evidence from operators who licensed abroad, beyond one company’s account (Q19)."
+   ]
+  },
+  {
+   "id": "removal",
+   "name": "Debris removal and servicing",
+   "summary": "UK firms lead on the hardest technology, docking with dead satellites, but there is no commercial market yet. Witnesses split on who should pay for the first missions.",
+   "agree": [
+    "The technology works, and costs should fall with repeat missions (Q16)."
+   ],
+   "differ": [
+    "Government as first customer, or ‘polluter pays’ (Q17, Q22, Q33)."
+   ],
+   "gaps": [
+    "How removal missions themselves would be licensed and insured."
+   ]
+  },
+  {
+   "id": "rules",
+   "name": "International rules",
+   "summary": "Everyone wanted international agreement. They differed on whether the UK should wait for it or move first and use its own rules as an example.",
+   "agree": [
+    "Operators value one rule they can follow everywhere (Q25).",
+    "UK lawyers and diplomats are respected in negotiations (Q12)."
+   ],
+   "differ": [
+    "Whether the UK should move ahead of international rules (Q25, Q36, Q41)."
+   ],
+   "gaps": [
+    "How the UK would hold operators licensed elsewhere to its rules."
+   ]
+  },
+  {
+   "id": "tracking",
+   "name": "Tracking and data",
+   "summary": "The UK relies heavily on other countries’ tracking data. Witnesses agreed this is a weakness, but not on whether to build a national network or buy commercial data.",
+   "agree": [
+    "Nobody coordinates collision avoidance: operators arrange it between themselves (Q46)."
+   ],
+   "differ": [
+    "Build a national network, or buy commercial and allied data (Q43, Q45, Q57)."
+   ],
+   "gaps": [
+    "No commercial tracking provider gave oral evidence."
+   ]
+  },
+  {
+   "id": "skies",
+   "name": "Dark and quiet skies",
+   "summary": "Astronomers described a fast-growing loss of observing time. Operators said they are already making satellites darker, and opposed fixed limits.",
+   "agree": [
+    "Darker coatings and changes of orientation reduce brightness (Q8, Q24)."
+   ],
+   "differ": [
+    "Voluntary measures, or licence conditions (Q8, Q24, Q34)."
+   ],
+   "gaps": [
+    "Interference with radio astronomy was not discussed."
+   ]
+  },
+  {
+   "id": "money",
+   "name": "Investment and procurement",
+   "summary": "Investors want regulatory certainty and a first customer. The Government named in-orbit servicing as a growth priority but made no funding commitment.",
+   "agree": [
+    "Certainty matters more to investors than grants (Q21, Q23)."
+   ],
+   "differ": [
+    "Whether public money should pay for removal missions (Q17, Q56)."
+   ],
+   "gaps": [
+    "No investor gave oral evidence."
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "theme": "licensing",
+   "short": "Five-year deorbit rule",
+   "text": "The UK should require operators to deorbit satellites within five years of the end of their mission."
+  },
+  {
+   "id": "c2",
+   "theme": "removal",
+   "short": "Government as first customer",
+   "text": "The Government should be the first customer for UK debris-removal missions."
+  },
+  {
+   "id": "c3",
+   "theme": "licensing",
+   "short": "A cap on liability",
+   "text": "Operators’ liability for damage in orbit should be capped, to keep the UK competitive."
+  },
+  {
+   "id": "c4",
+   "theme": "tracking",
+   "short": "A national tracking capability",
+   "text": "The UK needs its own capability to track objects in orbit, not just allied data."
+  },
+  {
+   "id": "c5",
+   "theme": "skies",
+   "short": "Limits on brightness",
+   "text": "Large constellations should be required to limit how bright their satellites are."
+  },
+  {
+   "id": "c6",
+   "theme": "rules",
+   "short": "International agreement first",
+   "text": "The UK should put international agreement ahead of tougher rules of its own."
+  }
+ ],
+ "points": [
+  {
+   "id": "p1",
+   "theme": "debris",
+   "who": "aa",
+   "ref": "Q2",
+   "text": "About 30,000 objects larger than 10 cm are tracked, roughly double the number of a decade ago.",
+   "quote": "We are tracking about 30,000 objects bigger than a cricket ball, and that number has roughly doubled in ten years."
+  },
+  {
+   "id": "p2",
+   "theme": "debris",
+   "who": "aa",
+   "ref": "Q3",
+   "text": "A cascade of collisions would be gradual: some orbits would become steadily more costly to use, then not worth the risk.",
+   "quote": "Kessler syndrome is not a disaster movie. It is a slow tax on every mission, until some altitudes stop being worth the risk."
+  },
+  {
+   "id": "p3",
+   "theme": "debris",
+   "who": "cc",
+   "ref": "Q3",
+   "text": "Science and Earth-observation missions are most exposed, because they need particular orbits.",
+   "quote": "Climate missions need specific orbits. They cannot simply move somewhere quieter."
+  },
+  {
+   "id": "p4",
+   "theme": "debris",
+   "who": "aa",
+   "ref": "Q4",
+   "text": "Only about half of satellites follow the 25-year deorbit guideline at the end of their lives.",
+   "quote": "Compliance with the 25-year guideline is around half. A guideline nobody enforces is not a rule."
+  },
+  {
+   "id": "p5",
+   "theme": "debris",
+   "who": "dd",
+   "ref": "Q15",
+   "text": "One operator’s fleet made more than 400 collision-avoidance manoeuvres last year, each costing fuel and mission life.",
+   "quote": "Our fleet made more than 400 avoidance manoeuvres last year. Every one burns fuel we would rather spend on the mission."
+  },
+  {
+   "id": "p6",
+   "theme": "debris",
+   "who": "ii",
+   "ref": "Q37",
+   "text": "Sustainability should be a condition of operating, not a voluntary extra.",
+   "quote": "Sustainability cannot be something you do once the business plan works. It has to be the price of admission."
+  },
+  {
+   "id": "p7",
+   "theme": "debris",
+   "who": "jj",
+   "ref": "Q47",
+   "text": "Destructive anti-satellite tests caused much of the worst debris, and national rules cannot offset them.",
+   "quote": "One missile test can undo a decade of careful behaviour by every responsible operator."
+  },
+  {
+   "id": "p8",
+   "theme": "debris",
+   "who": "mm",
+   "ref": "Q51",
+   "text": "The Government wants the UK to be the safest and most sustainable place to license a mission.",
+   "quote": "The UK should be the safest and most sustainable place in the world to license a mission."
+  },
+  {
+   "id": "p9",
+   "theme": "licensing",
+   "who": "bb",
+   "ref": "Q6",
+   "text": "UK law starts from unlimited operator liability unless a licence sets a limit, which few competitors do.",
+   "quote": "The default in UK law is unlimited liability. Few of our competitors start from there."
+  },
+  {
+   "id": "p10",
+   "theme": "licensing",
+   "who": "dd",
+   "ref": "Q19",
+   "text": "Sample Orbital moved two missions to another country’s regulator because its liability terms were clearer.",
+   "quote": "We have moved two missions to another regulator, purely because the liability terms were clearer there."
+  },
+  {
+   "id": "p11",
+   "theme": "licensing",
+   "who": "hh",
+   "ref": "Q27",
+   "text": "Small satellite firms wait nine months or more for a licence that takes about three months elsewhere.",
+   "quote": "Our members wait nine months or more for a licence that takes three months elsewhere. Investors notice."
+  },
+  {
+   "id": "p12",
+   "theme": "licensing",
+   "who": "gg",
+   "ref": "Q28",
+   "text": "Two in three applications arrive incomplete, and complete ones are processed much faster.",
+   "quote": "Two in three applications reach us incomplete. Where we get a full application, we are much quicker than our reputation."
+  },
+  {
+   "id": "p13",
+   "theme": "licensing",
+   "who": "gg",
+   "ref": "Q29",
+   "text": "The regulator has about 40 staff and cannot match industry salaries for specialists.",
+   "quote": "We are competing for the same orbital analysts as the companies we regulate, and we cannot match their salaries."
+  },
+  {
+   "id": "p14",
+   "theme": "licensing",
+   "who": "ii",
+   "ref": "Q29",
+   "text": "An under-resourced regulator cannot check deorbit plans properly.",
+   "quote": "A regulator without the people to check deorbit plans is a rubber stamp."
+  },
+  {
+   "id": "p15",
+   "theme": "licensing",
+   "who": "hh",
+   "ref": "Q32",
+   "text": "Low-risk missions need a faster, simpler route to a licence.",
+   "quote": "A cubesat with a two-year life should not go through the same process as a constellation."
+  },
+  {
+   "id": "p16",
+   "theme": "licensing",
+   "who": "nn",
+   "ref": "Q53",
+   "text": "A new digital system should bring typical licensing times down to six months during 2027.",
+   "quote": "We expect the new digital system to bring the typical licence down to six months during 2027."
+  },
+  {
+   "id": "p17",
+   "theme": "licensing",
+   "who": "nn",
+   "ref": "Q54",
+   "text": "The regulator’s budget will rise by a fifth next year.",
+   "quote": "The regulator’s budget will rise by a fifth next year, and recruitment is already under way."
+  },
+  {
+   "id": "p18",
+   "theme": "licensing",
+   "who": "aa",
+   "ref": "Q10",
+   "text": "A five-year rule is achievable with current technology and would do more than anything else to slow the growth of debris.",
+   "quote": "Five years is achievable with today’s technology. The modelling shows it does more for the long-term debris population than anything else on the table.",
+   "claim": "c1",
+   "stance": "for"
+  },
+  {
+   "id": "p19",
+   "theme": "licensing",
+   "who": "bb",
+   "ref": "Q10",
+   "text": "The rule should be a licence condition, with penalties and published compliance.",
+   "quote": "Put it in the licence, attach a penalty, and publish who complies.",
+   "claim": "c1",
+   "stance": "for"
+  },
+  {
+   "id": "p20",
+   "theme": "licensing",
+   "who": "ee",
+   "ref": "Q20",
+   "text": "A deorbit rule would also create demand for removal services.",
+   "quote": "Every rule that says ‘you must leave’ is also a market for someone who can help you leave.",
+   "claim": "c1",
+   "stance": "for"
+  },
+  {
+   "id": "p21",
+   "theme": "licensing",
+   "who": "dd",
+   "ref": "Q20",
+   "text": "Workable only if other major regulators adopt the same rule.",
+   "quote": "We could live with five years. What we cannot live with is five years here and twenty-five years next door.",
+   "claim": "c1",
+   "stance": "mixed"
+  },
+  {
+   "id": "p22",
+   "theme": "licensing",
+   "who": "hh",
+   "ref": "Q30",
+   "text": "Too short for small satellites without propulsion: deadlines should depend on risk.",
+   "quote": "For a small satellite without propulsion, five years is a ban by another name.",
+   "claim": "c1",
+   "stance": "against"
+  },
+  {
+   "id": "p23",
+   "theme": "licensing",
+   "who": "gg",
+   "ref": "Q30",
+   "text": "The regulator would support five years as a default, with exceptions for genuinely low-risk missions.",
+   "quote": "We would support five years as the default, with a clear route for exceptions where the risk is genuinely low.",
+   "claim": "c1",
+   "stance": "for"
+  },
+  {
+   "id": "p24",
+   "theme": "licensing",
+   "who": "ii",
+   "ref": "Q30",
+   "text": "Weaker rules should not become a UK selling point.",
+   "quote": "The UK should not be the place where weaker rules are a selling point.",
+   "claim": "c1",
+   "stance": "for"
+  },
+  {
+   "id": "p25",
+   "theme": "licensing",
+   "who": "mm",
+   "ref": "Q52",
+   "text": "The Government will consult on five years, but wants to move with international partners.",
+   "quote": "We will consult on five years. We want to move with our partners, not alone.",
+   "claim": "c1",
+   "stance": "mixed"
+  },
+  {
+   "id": "p26",
+   "theme": "removal",
+   "who": "ee",
+   "ref": "Q22",
+   "text": "One government contract to remove a UK satellite would let the industry prove itself and attract investment.",
+   "quote": "One government contract to remove a UK satellite would do more for this industry than any grant scheme.",
+   "claim": "c2",
+   "stance": "for"
+  },
+  {
+   "id": "p27",
+   "theme": "removal",
+   "who": "ff",
+   "ref": "Q23",
+   "text": "Investors want a paying customer, and for now only government is a plausible first one.",
+   "quote": "Investors want to see a paying customer. At the moment the only plausible first customer is government.",
+   "claim": "c2",
+   "stance": "for"
+  },
+  {
+   "id": "p28",
+   "theme": "removal",
+   "who": "hh",
+   "ref": "Q38",
+   "text": "Government should buy removal as a service, as it buys launches.",
+   "quote": "Government buying the service, as it buys launches, is how you create a market.",
+   "claim": "c2",
+   "stance": "for"
+  },
+  {
+   "id": "p29",
+   "theme": "removal",
+   "who": "dd",
+   "ref": "Q17",
+   "text": "Operators, not taxpayers, should pay to clean up.",
+   "quote": "If the taxpayer pays to clean up, nobody has a reason to stop making a mess.",
+   "claim": "c2",
+   "stance": "against"
+  },
+  {
+   "id": "p30",
+   "theme": "removal",
+   "who": "ii",
+   "ref": "Q33",
+   "text": "Public money is justified for old debris with no owner, not for today’s operators.",
+   "quote": "Paying to clear abandoned rocket bodies is a public good. Paying for today’s operators to tidy up is a subsidy.",
+   "claim": "c2",
+   "stance": "mixed"
+  },
+  {
+   "id": "p31",
+   "theme": "removal",
+   "who": "nn",
+   "ref": "Q56",
+   "text": "The Government is considering a demonstration mission but made no funding commitment.",
+   "quote": "We are actively considering a demonstration mission, but I cannot give you a funding commitment today.",
+   "claim": "c2",
+   "stance": "mixed"
+  },
+  {
+   "id": "p32",
+   "theme": "licensing",
+   "who": "dd",
+   "ref": "Q19",
+   "text": "A published cap at a sensible level would bring missions back to the UK.",
+   "quote": "A published cap, at a sensible level, would bring missions back to the UK within a year.",
+   "claim": "c3",
+   "stance": "for"
+  },
+  {
+   "id": "p33",
+   "theme": "licensing",
+   "who": "hh",
+   "ref": "Q31",
+   "text": "Unlimited liability is uninsurable for start-ups.",
+   "quote": "Unlimited liability is uninsurable for a start-up. In practice it means you cannot fly from here.",
+   "claim": "c3",
+   "stance": "for"
+  },
+  {
+   "id": "p34",
+   "theme": "licensing",
+   "who": "ff",
+   "ref": "Q18",
+   "text": "Insurers can cover a cap, but caps should reward good behaviour such as credible deorbit plans.",
+   "quote": "We can insure a cap. We would rather the cap was tied to good behaviour, so the safest operators pay least.",
+   "claim": "c3",
+   "stance": "mixed"
+  },
+  {
+   "id": "p35",
+   "theme": "licensing",
+   "who": "bb",
+   "ref": "Q5",
+   "text": "A cap moves the cost of accidents onto taxpayers and other operators.",
+   "quote": "A cap does not make the risk smaller. It just moves it onto the taxpayer and everyone else in orbit.",
+   "claim": "c3",
+   "stance": "against"
+  },
+  {
+   "id": "p36",
+   "theme": "licensing",
+   "who": "ii",
+   "ref": "Q31",
+   "text": "Lowering liability while debris grows sends the wrong signal.",
+   "quote": "Lowering liability while debris grows sends exactly the wrong signal.",
+   "claim": "c3",
+   "stance": "against"
+  },
+  {
+   "id": "p37",
+   "theme": "licensing",
+   "who": "gg",
+   "ref": "Q31",
+   "text": "The regulator already sets limits case by case; publishing how it does so would give operators certainty.",
+   "quote": "We already set limits case by case. Publishing the framework would give operators more certainty.",
+   "claim": "c3",
+   "stance": "mixed"
+  },
+  {
+   "id": "p38",
+   "theme": "licensing",
+   "who": "mm",
+   "ref": "Q55",
+   "text": "No blanket cap: limits will stay case by case, under review.",
+   "quote": "A single blanket cap would not reflect the very different risks of different missions.",
+   "claim": "c3",
+   "stance": "mixed"
+  },
+  {
+   "id": "p39",
+   "theme": "tracking",
+   "who": "kk",
+   "ref": "Q43",
+   "text": "Most data on objects over the UK comes from other countries’ sensors, a risk the UK has chosen to run.",
+   "quote": "Most of what we know about objects over the UK comes from someone else’s sensors. That is a risk we have chosen, not one we have to accept.",
+   "claim": "c4",
+   "stance": "for"
+  },
+  {
+   "id": "p40",
+   "theme": "tracking",
+   "who": "jj",
+   "ref": "Q43",
+   "text": "In a crisis, data belongs to whoever owns the sensors.",
+   "quote": "In a crisis, the data you rely on belongs to whoever owns the sensors.",
+   "claim": "c4",
+   "stance": "for"
+  },
+  {
+   "id": "p41",
+   "theme": "tracking",
+   "who": "aa",
+   "ref": "Q9",
+   "text": "Research needs better data on debris between 1 and 10 cm than allied catalogues provide.",
+   "quote": "The objects that worry me most are between one and ten centimetres, and nobody’s catalogue covers them well.",
+   "claim": "c4",
+   "stance": "for"
+  },
+  {
+   "id": "p42",
+   "theme": "tracking",
+   "who": "ll",
+   "ref": "Q45",
+   "text": "Commercial tracking is improving fast: the UK should buy before it builds.",
+   "quote": "Commercial tracking is improving fast. The UK should buy before it builds.",
+   "claim": "c4",
+   "stance": "mixed"
+  },
+  {
+   "id": "p43",
+   "theme": "tracking",
+   "who": "nn",
+   "ref": "Q57",
+   "text": "Tracking is a priority, but the Government favours partnerships and commercial data.",
+   "quote": "We think partnerships and commercial data will give us most of what we need.",
+   "claim": "c4",
+   "stance": "mixed"
+  },
+  {
+   "id": "p44",
+   "theme": "tracking",
+   "who": "dd",
+   "ref": "Q14",
+   "text": "Operators already buy better commercial data; a national system would duplicate it.",
+   "quote": "We already buy better data than any government system gives us. Duplicating that would be money badly spent.",
+   "claim": "c4",
+   "stance": "against"
+  },
+  {
+   "id": "p45",
+   "theme": "tracking",
+   "who": "kk",
+   "ref": "Q44",
+   "text": "A credible national network would cost £150–250 million over ten years.",
+   "quote": "A credible national network would be in the region of £150 to £250 million over ten years."
+  },
+  {
+   "id": "p46",
+   "theme": "tracking",
+   "who": "kk",
+   "ref": "Q46",
+   "text": "When a collision looks likely, nobody is in charge: operators coordinate informally.",
+   "quote": "When two objects are on course to collide, nobody is in charge. Operators email each other."
+  },
+  {
+   "id": "p47",
+   "theme": "skies",
+   "who": "cc",
+   "ref": "Q7",
+   "text": "On some nights a third of survey images have satellite streaks.",
+   "quote": "On some nights a third of our survey images have satellite streaks. That is not a nuisance; it is lost science.",
+   "claim": "c5",
+   "stance": "for"
+  },
+  {
+   "id": "p48",
+   "theme": "skies",
+   "who": "cc",
+   "ref": "Q8",
+   "text": "Darker coatings and better orientation work, so mitigation should not be optional.",
+   "quote": "Operators have shown it can be done. It should not be optional.",
+   "claim": "c5",
+   "stance": "for"
+  },
+  {
+   "id": "p49",
+   "theme": "skies",
+   "who": "ii",
+   "ref": "Q34",
+   "text": "Brightness limits belong in the licence conditions for large constellations.",
+   "claim": "c5",
+   "stance": "for"
+  },
+  {
+   "id": "p50",
+   "theme": "skies",
+   "who": "dd",
+   "ref": "Q24",
+   "text": "Operators have halved brightness voluntarily, but oppose fixed limits while the technology moves on.",
+   "quote": "A fixed legal limit now would freeze the technology at today’s level.",
+   "claim": "c5",
+   "stance": "mixed"
+  },
+  {
+   "id": "p51",
+   "theme": "skies",
+   "who": "hh",
+   "ref": "Q34",
+   "text": "Rules written for megaconstellations would hit small operators who are not the problem.",
+   "quote": "Brightness rules written for megaconstellations would land hardest on small operators who are not the problem.",
+   "claim": "c5",
+   "stance": "against"
+  },
+  {
+   "id": "p52",
+   "theme": "skies",
+   "who": "ll",
+   "ref": "Q49",
+   "text": "The night sky needs international protection, as radio spectrum has.",
+   "quote": "The night sky is a shared resource. It needs the same protection we give to radio frequencies.",
+   "claim": "c5",
+   "stance": "for"
+  },
+  {
+   "id": "p53",
+   "theme": "rules",
+   "who": "jj",
+   "ref": "Q41",
+   "text": "UK rules that competitors ignore protect nobody; the UK’s influence lies in diplomacy.",
+   "quote": "Orbit has no borders. A UK rule that our competitors ignore protects nobody’s satellite.",
+   "claim": "c6",
+   "stance": "for"
+  },
+  {
+   "id": "p54",
+   "theme": "rules",
+   "who": "ll",
+   "ref": "Q40",
+   "text": "Treaties are years away but standards bodies move in months, so that is where to put the effort.",
+   "quote": "Binding treaties are years away, but standards bodies can move in months.",
+   "claim": "c6",
+   "stance": "for"
+  },
+  {
+   "id": "p55",
+   "theme": "rules",
+   "who": "dd",
+   "ref": "Q25",
+   "text": "Operators value one rule they can follow everywhere over any particular deadline.",
+   "quote": "Alignment matters more to us than the precise number. Give us one rule we can follow everywhere.",
+   "claim": "c6",
+   "stance": "for"
+  },
+  {
+   "id": "p56",
+   "theme": "rules",
+   "who": "ee",
+   "ref": "Q25",
+   "text": "Being the toughest regulator could attract responsible operators.",
+   "quote": "Being the toughest regulator can be a selling point. The best operators want to be seen to fly clean.",
+   "claim": "c6",
+   "stance": "against"
+  },
+  {
+   "id": "p57",
+   "theme": "rules",
+   "who": "gg",
+   "ref": "Q36",
+   "text": "Move with partners where possible, and ahead of them where the evidence is clear.",
+   "quote": "We should move with partners where we can, and ahead of them where the evidence is clear.",
+   "claim": "c6",
+   "stance": "mixed"
+  },
+  {
+   "id": "p58",
+   "theme": "rules",
+   "who": "mm",
+   "ref": "Q58",
+   "text": "The Government’s priority is a rule that every spacefaring nation follows.",
+   "quote": "The prize is a rule that every spacefaring nation follows. That is where we are putting our diplomatic effort.",
+   "claim": "c6",
+   "stance": "for"
+  },
+  {
+   "id": "p59",
+   "theme": "removal",
+   "who": "ee",
+   "ref": "Q16",
+   "text": "Removing one large dead satellite costs tens of millions of pounds today; repeat missions should cost far less.",
+   "quote": "The first removal mission costs tens of millions. The tenth should cost a fraction of that."
+  },
+  {
+   "id": "p60",
+   "theme": "money",
+   "who": "ee",
+   "ref": "Q23",
+   "text": "UK firms lead on docking technology but could be bought by overseas rivals within two years.",
+   "quote": "We are ahead on the hardest part, the docking. Whether we stay a UK company depends on the next two years."
+  },
+  {
+   "id": "p61",
+   "theme": "money",
+   "who": "mm",
+   "ref": "Q60",
+   "text": "In-orbit servicing is named as a growth priority, but with no budget attached yet."
+  },
+  {
+   "id": "p62",
+   "theme": "rules",
+   "who": "bb",
+   "ref": "Q12",
+   "text": "UK space lawyers are respected in international drafting.",
+   "quote": "We punch above our weight in the drafting room."
+  },
+  {
+   "id": "p63",
+   "theme": "rules",
+   "who": "jj",
+   "ref": "Q39",
+   "text": "Voluntary international guidelines exist, but compliance is patchy and nobody measures it."
+  }
+ ],
+ "figures": [
+  {
+   "value": "30,000",
+   "text": "objects larger than 10 cm tracked in orbit, about double the number of a decade ago",
+   "who": "aa",
+   "ref": "Q2",
+   "theme": "debris",
+   "check": "Compare with the latest published catalogue figure."
+  },
+  {
+   "value": "About half",
+   "text": "of satellites follow the 25-year deorbit guideline",
+   "who": "aa",
+   "ref": "Q4",
+   "theme": "debris",
+   "check": "Ask for the source: compliance figures vary by orbit and year."
+  },
+  {
+   "value": "400+",
+   "text": "collision-avoidance manoeuvres by one operator’s fleet in a year",
+   "who": "dd",
+   "ref": "Q15",
+   "theme": "debris",
+   "check": "The company’s own figure: ask for it in writing."
+  },
+  {
+   "value": "9 months+",
+   "text": "for a UK licence for a small satellite, against about 3 months elsewhere",
+   "who": "hh",
+   "ref": "Q27",
+   "theme": "licensing",
+   "check": "Disputed by the regulator (Q28): compare with its published processing times."
+  },
+  {
+   "value": "2 in 3",
+   "text": "licence applications arrive incomplete",
+   "who": "gg",
+   "ref": "Q28",
+   "theme": "licensing"
+  },
+  {
+   "value": "About 40",
+   "text": "staff at the regulator",
+   "who": "gg",
+   "ref": "Q29",
+   "theme": "licensing"
+  },
+  {
+   "value": "Tens of millions",
+   "text": "of pounds to remove one large dead satellite today",
+   "who": "ee",
+   "ref": "Q16",
+   "theme": "removal",
+   "check": "Ask for a costed estimate."
+  },
+  {
+   "value": "£150–250m",
+   "text": "over ten years for a credible national tracking network",
+   "who": "kk",
+   "ref": "Q44",
+   "theme": "tracking",
+   "check": "Ask how the range was reached and what it would buy."
+  },
+  {
+   "value": "A third",
+   "text": "of survey images streaked by satellites on some nights",
+   "who": "cc",
+   "ref": "Q7",
+   "theme": "skies"
+  },
+  {
+   "value": "+20%",
+   "text": "rise in the regulator’s budget next year",
+   "who": "nn",
+   "ref": "Q54",
+   "theme": "licensing",
+   "check": "A Government commitment: follow up in its response."
+  },
+  {
+   "value": "6 months",
+   "text": "target for a typical licence during 2027",
+   "who": "nn",
+   "ref": "Q53",
+   "theme": "licensing",
+   "check": "A Government commitment: follow up in its response."
+  }
+ ],
+ "drafts": [
+  {
+   "id": "d1",
+   "kind": "con",
+   "theme": "debris",
+   "text": "Low Earth orbit is filling faster than the rules that govern it are changing. Without deorbit requirements that are enforced, the cost and risk of using the most valuable orbits will keep rising.",
+   "basis": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "against": []
+  },
+  {
+   "id": "d2",
+   "kind": "rec",
+   "theme": "licensing",
+   "text": "The Government should make a five-year post-mission deorbit requirement the default condition of a UK licence, with a published route to exceptions for genuinely low-risk missions.",
+   "to": "The Government and the Orbital Licensing Office",
+   "basis": [
+    "p18",
+    "p19",
+    "p20",
+    "p23",
+    "p24"
+   ],
+   "against": [
+    "p21",
+    "p22"
+   ],
+   "note": "Industry is split: operators want alignment with other regulators (Q20); small satellite firms oppose a flat rule (Q30). The exceptions route answers the second point, not the first."
+  },
+  {
+   "id": "d3",
+   "kind": "rec",
+   "theme": "licensing",
+   "text": "The Government should fund the regulator to recruit the specialists it needs, and the regulator should publish its licensing times every quarter against the six-month target.",
+   "to": "The Government; the Orbital Licensing Office",
+   "basis": [
+    "p11",
+    "p13",
+    "p14",
+    "p16",
+    "p17"
+   ],
+   "against": []
+  },
+  {
+   "id": "d4",
+   "kind": "con",
+   "theme": "licensing",
+   "text": "Some of the delay in licensing comes from incomplete applications. Clearer guidance and a fast track for low-risk missions would help applicants and the regulator alike.",
+   "basis": [
+    "p11",
+    "p12",
+    "p15"
+   ],
+   "against": []
+  },
+  {
+   "id": "d5",
+   "kind": "rec",
+   "theme": "licensing",
+   "text": "Rather than a blanket cap, the Government should publish a framework for liability limits that rewards good behaviour, such as a credible deorbit plan.",
+   "to": "The Government",
+   "basis": [
+    "p9",
+    "p10",
+    "p34",
+    "p37",
+    "p38"
+   ],
+   "against": [
+    "p32",
+    "p35",
+    "p36"
+   ],
+   "note": "Witnesses split three ways: a cap (industry), no cap (academics and civil society), or limits tied to behaviour (the insurer and the regulator)."
+  },
+  {
+   "id": "d6",
+   "kind": "rec",
+   "theme": "removal",
+   "text": "The Government should commit to a demonstration contract to remove a defunct UK-owned satellite, acting as first customer for UK debris-removal firms.",
+   "to": "The Government",
+   "basis": [
+    "p26",
+    "p27",
+    "p28",
+    "p59",
+    "p60"
+   ],
+   "against": [
+    "p29",
+    "p30"
+   ],
+   "note": "Should public money be limited to debris with no current owner, as Clear Skies Trust suggested (Q33)?"
+  },
+  {
+   "id": "d7",
+   "kind": "rec",
+   "theme": "tracking",
+   "text": "The Government should set out which tracking capabilities the UK must hold itself, and buy the rest from commercial and allied providers.",
+   "to": "The Government",
+   "basis": [
+    "p39",
+    "p40",
+    "p41",
+    "p42",
+    "p43"
+   ],
+   "against": [
+    "p44"
+   ]
+  },
+  {
+   "id": "d8",
+   "kind": "rec",
+   "theme": "skies",
+   "text": "The regulator should make brightness mitigation a licence condition for large constellations, set with astronomers and operators.",
+   "to": "The Orbital Licensing Office",
+   "basis": [
+    "p47",
+    "p48",
+    "p49",
+    "p52"
+   ],
+   "against": [
+    "p50",
+    "p51"
+   ]
+  },
+  {
+   "id": "d9",
+   "kind": "con",
+   "theme": "rules",
+   "text": "Rules at home and diplomacy abroad are not alternatives: the UK’s influence in international negotiations depends on credible rules of its own.",
+   "basis": [
+    "p53",
+    "p54",
+    "p56",
+    "p57",
+    "p58"
+   ],
+   "against": []
+  },
+  {
+   "id": "d10",
+   "kind": "rec",
+   "theme": "tracking",
+   "text": "The Government should press for an international system to coordinate collision avoidance, starting with shared data standards.",
+   "to": "The Government",
+   "basis": [
+    "p46",
+    "p54",
+    "p63"
+   ],
+   "against": []
+  }
+ ],
+ "followups": [
+  {
+   "text": "Ask the regulator for its published processing times, to settle the dispute between Q27 and Q28.",
+   "theme": "licensing",
+   "why": "Industry and the regulator gave very different figures."
+  },
+  {
+   "text": "Invite written evidence from insurers on how liability limits linked to behaviour could be priced.",
+   "theme": "licensing",
+   "why": "Only one insurer gave oral evidence (Q18)."
+  },
+  {
+   "text": "Ask the Government for the dates of its consultation on a five-year rule.",
+   "theme": "licensing",
+   "why": "The Minister committed to consult but gave no timetable (Q52)."
+  },
+  {
+   "text": "Decide whether the inquiry should cover defence and security.",
+   "theme": "debris",
+   "why": "No witness covered them."
+  },
+  {
+   "text": "Ask commercial tracking firms what share of the UK’s needs they could meet, and at what cost.",
+   "theme": "tracking",
+   "why": "Witnesses disagreed about buying or building (Q43, Q45)."
+  }
+ ]
+}
