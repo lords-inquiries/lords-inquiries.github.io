@@ -181,6 +181,31 @@
      "publication": [],
      "responseDeadline": "2027-01-26T00:00:00"
     }
+   },
+   {
+    "id": 23309,
+    "description": "1st Report - \u201cScience and technology superpower\u201d: more than a slogan?",
+    "publicationStartDate": "2022-08-04T00:01:00",
+    "hlPaper": 47,
+    "type": {
+     "id": 1,
+     "name": "Report"
+    },
+    "businesses": [
+     {
+      "id": 6522,
+      "title": "Delivering a UK science and technology strategy"
+     }
+    ],
+    "respondingDepartment": {
+     "id": 1,
+     "name": "Department for Business, Energy and Industrial Strategy"
+    },
+    "governmentResponses": [
+     34236
+    ],
+    "additionalContentUrl": "https://committees.parliament.uk/publications/23309/documents/172140/default/",
+    "documents": []
    }
   ],
   "2": [
@@ -214,6 +239,17 @@
     "description": "Government response",
     "publicationStartDate": "2024-05-20T00:00:00",
     "responseToPublicationId": 43779
+   },
+   {
+    "id": 34236,
+    "description": "Government response to \u201cScience and technology superpower\u201d: more than a slogan?",
+    "publicationStartDate": "2023-03-06T16:00:00",
+    "responseToPublicationId": 23309,
+    "documents": [
+     {
+      "documentId": 188473
+     }
+    ]
    }
   ]
  },

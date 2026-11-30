@@ -1,0 +1,1239 @@
+{
+ "title": "“Science and technology superpower”: more than a slogan?",
+ "committee": "House of Lords Science and Technology Committee",
+ "number": "1st Report of Session 2022–23",
+ "paper": "HL Paper 47",
+ "session": "2022-23",
+ "published": "2022-08-04",
+ "gr_due": "2022-10-04",
+ "gr": {
+  "label": "on 6 March 2023",
+  "url": "https://committees.parliament.uk/publications/34236/documents/188473/default/"
+ },
+ "pdf": "https://committees.parliament.uk/publications/23309/documents/172140/default/",
+ "page_offset": 2,
+ "work": "https://committees.parliament.uk/work/6522/delivering-a-uk-science-and-technology-strategy/",
+ "card": false,
+ "finding": "there must be a laser focus on implementation, or ‘science and tech superpower’ will become an empty slogan.",
+ "finding_note": "From the committee’s summary. It found welcome ambitions, money and new bodies, but no overarching plan, few measurable outcomes and too little evidence of delivery.",
+ "priorities_label": "Six themes",
+ "priorities_short": "the six themes",
+ "priority_phrase": "one of six themes that follow the report’s own headings",
+ "priorities_note": "The six themes are ours: they follow the report’s headings, except that its paragraphs on industry engagement and the services sector sit with the 2.4% target, and those on scale-up and the Government as an investor sit with the levers for private investment. Which paragraph sits under which theme is our reading.",
+ "chapters": [
+  {
+   "n": 2,
+   "title": "Defining a science and technology strategy"
+  },
+  {
+   "n": 3,
+   "title": "The 2.4% target"
+  }
+ ],
+ "sections": [
+  {
+   "id": 1,
+   "ch": 2,
+   "h1": "The Government’s strategy",
+   "h2": "The benefits of clear targets"
+  },
+  {
+   "id": 2,
+   "ch": 2,
+   "h1": "The Government’s strategy",
+   "h2": "Consolidating other strategies"
+  },
+  {
+   "id": 3,
+   "ch": 2,
+   "h1": "Importance of a long-term strategy",
+   "h2": ""
+  },
+  {
+   "id": 4,
+   "ch": 2,
+   "h1": "International science and technology strategy",
+   "h2": "Own–collaborate–access"
+  },
+  {
+   "id": 5,
+   "ch": 2,
+   "h1": "International science and technology strategy",
+   "h2": "Official Development Assistance"
+  },
+  {
+   "id": 6,
+   "ch": 2,
+   "h1": "Organisations to deliver a UK science and technology strategy",
+   "h2": "Work of the National Science and Technology Council and the Office for Science and Technology Strategy"
+  },
+  {
+   "id": 7,
+   "ch": 2,
+   "h1": "Organisations to deliver a UK science and technology strategy",
+   "h2": "Representation on the National Science and Technology Council"
+  },
+  {
+   "id": 8,
+   "ch": 2,
+   "h1": "Organisations to deliver a UK science and technology strategy",
+   "h2": "Remits of the National Science and Technology Council and the Office for Science and Technology Strategy"
+  },
+  {
+   "id": 9,
+   "ch": 2,
+   "h1": "Organisations to deliver a UK science and technology strategy",
+   "h2": "UK Research and Innovation"
+  },
+  {
+   "id": 10,
+   "ch": 2,
+   "h1": "Organisations to deliver a UK science and technology strategy",
+   "h2": "Government departments"
+  },
+  {
+   "id": 11,
+   "ch": 2,
+   "h1": "Organisations to deliver a UK science and technology strategy",
+   "h2": "Science advice in Government"
+  },
+  {
+   "id": 12,
+   "ch": 2,
+   "h1": "Organisations to deliver a UK science and technology strategy",
+   "h2": "Science and technology in the civil service"
+  },
+  {
+   "id": 13,
+   "ch": 3,
+   "h1": "Meeting and explaining the 2.4% target",
+   "h2": ""
+  },
+  {
+   "id": 14,
+   "ch": 3,
+   "h1": "Government levers to increase research and development spending",
+   "h2": "Role of regulation"
+  },
+  {
+   "id": 15,
+   "ch": 3,
+   "h1": "Government levers to increase research and development spending",
+   "h2": "Public procurement"
+  },
+  {
+   "id": 16,
+   "ch": 3,
+   "h1": "Industry engagement",
+   "h2": ""
+  },
+  {
+   "id": 17,
+   "ch": 3,
+   "h1": "Services sector and the structure of the UK economy",
+   "h2": ""
+  },
+  {
+   "id": 18,
+   "ch": 3,
+   "h1": "Scale-up funding",
+   "h2": ""
+  },
+  {
+   "id": 19,
+   "ch": 3,
+   "h1": "The Government as an investor",
+   "h2": "Investment at later technology readiness levels"
+  }
+ ],
+ "priorities": [
+  {
+   "id": "strategy",
+   "title": "Strategy, targets and metrics",
+   "summary": "Say what being a “science and tech superpower” means, with measurable outcomes and an implementation plan for each priority area; publish metrics and let an independent body report on progress; consolidate the many sector strategies; and keep policy steady for the long term, with cross-party support."
+  },
+  {
+   "id": "international",
+   "title": "International collaboration",
+   "summary": "Explain how the own–collaborate–access framework applies to specific technologies, recognise that the UK cannot reproduce Horizon Europe at home, and rebuild the UK’s reputation as a partner after cuts to Official Development Assistance."
+  },
+  {
+   "id": "machinery",
+   "title": "The machinery of government",
+   "summary": "Make the National Science and Technology Council meet ten to twelve times a year, have its office publish its decisions and plans, add Defra and DfE as members, clarify the remits of the new bodies and who is accountable, and put a science minister in the cabinet."
+  },
+  {
+   "id": "expertise",
+   "title": "UKRI, departments and science advice",
+   "summary": "Clarify what UKRI is for and protect blue-skies research, let it settle after the reviews, avoid duplication between departments and UKRI, give every department an independent Chief Scientific Adviser, and bring more science and engineering graduates into the civil service."
+  },
+  {
+   "id": "target",
+   "title": "The 2.4% target",
+   "summary": "Avoid a boom-and-bust cycle in R&D funding, say what the extra money should achieve, engage intensively with industry, and explain how the services sector and the structure of the economy fit with the 2.4% target."
+  },
+  {
+   "id": "levers",
+   "title": "Levers for private investment",
+   "summary": "Pick areas such as AI where the UK can lead on regulation, set up sector taskforces on regulatory reform, set aside part of public procurement for technology priorities, take a portfolio approach to risk, reform tax credits, pensions and procurement with stakeholders, and back companies to scale up here."
+  }
+ ],
+ "actors": [
+  {
+   "id": "gov",
+   "name": "The Government",
+   "full": "The Government"
+  },
+  {
+   "id": "nstc",
+   "name": "NSTC",
+   "full": "The National Science and Technology Council, the cabinet committee on science and technology"
+  },
+  {
+   "id": "osts",
+   "name": "OSTS",
+   "full": "The Office for Science and Technology Strategy, which supported the NSTC"
+  },
+  {
+   "id": "ukri",
+   "name": "UKRI",
+   "full": "UK Research and Innovation"
+  },
+  {
+   "id": "depts",
+   "name": "Departments",
+   "full": "Government departments"
+  },
+  {
+   "id": "defra",
+   "name": "Defra",
+   "full": "The Department for Environment, Food and Rural Affairs"
+  },
+  {
+   "id": "dfe",
+   "name": "DfE",
+   "full": "The Department for Education"
+  }
+ ],
+ "topics": [
+  {
+   "id": "targets",
+   "name": "Targets and metrics",
+   "re": "target|metric|measurable|outcome",
+   "flags": "i",
+   "words": "targets, metrics, measurable outcomes"
+  },
+  {
+   "id": "longterm",
+   "name": "The long term",
+   "re": "long[- ]term|cross-party|frequent policy changes|boom-and-bust|certain policy environment",
+   "flags": "i",
+   "words": "the long term, cross-party support, frequent policy changes, boom and bust"
+  },
+  {
+   "id": "accountability",
+   "name": "Accountability",
+   "re": "accountab",
+   "flags": "i",
+   "words": "accountability"
+  },
+  {
+   "id": "nstc",
+   "name": "NSTC and OSTS",
+   "re": "National Science and Technology Council|Office for Science and Technology",
+   "flags": "",
+   "words": "the National Science and Technology Council and its Office"
+  },
+  {
+   "id": "minister",
+   "name": "Ministers",
+   "re": "[Mm]inister",
+   "flags": "",
+   "words": "ministers, including the science minister"
+  },
+  {
+   "id": "ukri",
+   "name": "UKRI",
+   "re": "UK Research and Innovation",
+   "flags": "",
+   "words": "UK Research and Innovation"
+  },
+  {
+   "id": "intl",
+   "name": "International",
+   "re": "international|Horizon|Official Development Assistance|own–collaborate|partner",
+   "flags": "i",
+   "words": "international collaboration, Horizon Europe, aid, partners"
+  },
+  {
+   "id": "people",
+   "name": "People and expertise",
+   "re": "skills|people|civil service|fast stream|scientists and engineers|Chief Scientific Advis|expert",
+   "flags": "i",
+   "words": "people and skills, the civil service, Chief Scientific Advisers, expertise"
+  },
+  {
+   "id": "industry",
+   "name": "Industry and investors",
+   "re": "industry|private sector|investor|scale[- ]up|late-stage|start-ups|companies",
+   "flags": "i",
+   "words": "industry, private investment, investors, scale-up"
+  },
+  {
+   "id": "regulation",
+   "name": "Regulation",
+   "re": "regulat",
+   "flags": "i",
+   "words": "regulation and regulatory reform"
+  },
+  {
+   "id": "procurement",
+   "name": "Procurement",
+   "re": "procure",
+   "flags": "i",
+   "words": "public procurement"
+  },
+  {
+   "id": "risk",
+   "name": "Risk",
+   "re": "\\brisk",
+   "flags": "i",
+   "words": "risk and risk aversion"
+  },
+  {
+   "id": "tax",
+   "name": "Tax credits and pensions",
+   "re": "tax credit|pension",
+   "flags": "i",
+   "words": "R&D tax credits, pension fund rules"
+  },
+  {
+   "id": "gdp",
+   "name": "The 2.4% target",
+   "re": "2\\.4%",
+   "flags": "",
+   "words": "the target to spend 2.4% of GDP on R&D"
+  }
+ ],
+ "recs": [
+  {
+   "n": 1,
+   "ch": 2,
+   "sec": 1,
+   "pri": "strategy",
+   "kind": "con",
+   "text": "We welcome the indication that the Government is thinking more strategically about UK science and technology and recognises that the UK cannot be “world-beating” at everything. But the ambition to become a science and technology superpower by 2030 risks not being realised, as there are few details about how this will be defined or delivered.",
+   "para": 17,
+   "page": 12,
+   "to": [],
+   "words": 55
+  },
+  {
+   "n": 2,
+   "ch": 2,
+   "sec": 1,
+   "pri": "strategy",
+   "kind": "con",
+   "text": "The priority areas of science and technology that the Government has outlined are very broad and it is unclear whether these areas will be narrowed down. A strategy needs specific, measurable outcomes and a delivery plan.",
+   "para": 18,
+   "page": 12,
+   "to": [],
+   "words": 36
+  },
+  {
+   "n": 3,
+   "ch": 2,
+   "sec": 1,
+   "pri": "strategy",
+   "kind": "rec",
+   "text": "The Government should set out specifically what it wants to achieve in each of the broad areas of science and technology that it has identified. There should be a clear implementation plan including measurable targets and key outcomes in priority areas, and an explanation of how they will be delivered.",
+   "para": 18,
+   "page": 12,
+   "to": [
+    "gov"
+   ],
+   "words": 50
+  },
+  {
+   "n": 4,
+   "ch": 2,
+   "sec": 1,
+   "pri": "strategy",
+   "kind": "con",
+   "text": "We welcome the Office for Science and Technology Strategy’s commitment to establish and to publish metrics, by the end of 2022, to define the “science and tech superpower” ambition. This is necessary if “science and tech superpower” is to become more than slogan.",
+   "para": 20,
+   "page": 13,
+   "to": [],
+   "words": 43
+  },
+  {
+   "n": 5,
+   "ch": 2,
+   "sec": 1,
+   "pri": "strategy",
+   "kind": "rec",
+   "text": "The Government should update Parliament on its progress on developing metrics by the end of 2022. Once metrics are available, an independent body should be empowered to monitor progress towards the Government’s science and technology targets and to report annually to Parliament and government.",
+   "para": 20,
+   "page": 13,
+   "to": [
+    "gov"
+   ],
+   "words": 44
+  },
+  {
+   "n": 6,
+   "ch": 2,
+   "sec": 2,
+   "pri": "strategy",
+   "kind": "con",
+   "text": "The proliferation of disparate strategies is confusing and it raises concerns about a lack of coherence and delivery.",
+   "para": 23,
+   "page": 13,
+   "to": [],
+   "words": 18
+  },
+  {
+   "n": 7,
+   "ch": 2,
+   "sec": 2,
+   "pri": "strategy",
+   "kind": "rec",
+   "text": "In defining an overarching implementation plan, the Government should consolidate existing sector-specific strategies that are working well and monitor progress against them to ensure that they provide a clear and consistent message.",
+   "para": 23,
+   "page": 13,
+   "to": [
+    "gov"
+   ],
+   "words": 32
+  },
+  {
+   "n": 8,
+   "ch": 2,
+   "sec": 3,
+   "pri": "strategy",
+   "kind": "con",
+   "text": "Research and development is a long-term endeavour. It has been undermined by frequent policy changes especially when strategies that are supposed to be long-term are abandoned after a few years.",
+   "para": 27,
+   "page": 15,
+   "to": [],
+   "words": 30
+  },
+  {
+   "n": 9,
+   "ch": 2,
+   "sec": 3,
+   "pri": "strategy",
+   "kind": "rec",
+   "text": "The Government should make every effort to establish science and technology policy for the long term, building on existing policies and with clear, cross-party support.",
+   "para": 27,
+   "page": 15,
+   "to": [
+    "gov"
+   ],
+   "words": 25
+  },
+  {
+   "n": 10,
+   "ch": 2,
+   "sec": 4,
+   "pri": "international",
+   "kind": "con",
+   "text": "The own–collaborate–access framework is a useful starting point for approaching international science and technology policy. But it is insufficiently understood and poorly applied. It is not clear whether decisions have been taken on how the framework will apply to specific technologies.",
+   "para": 34,
+   "page": 16,
+   "to": [],
+   "words": 41
+  },
+  {
+   "n": 11,
+   "ch": 2,
+   "sec": 4,
+   "pri": "international",
+   "kind": "rec",
+   "text": "The Government must clarify the own–collaborate–access framework by publishing the areas of technology where it will be applied, and by explaining how it intends to balance owning, collaborating or accessing in these areas.",
+   "para": 34,
+   "page": 16,
+   "to": [
+    "gov"
+   ],
+   "words": 33
+  },
+  {
+   "n": 12,
+   "ch": 2,
+   "sec": 5,
+   "pri": "international",
+   "kind": "con",
+   "text": "The Government’s inconsistent approach to international scientific collaboration has severely undermined the aspiration to be a “science and tech superpower.” The UK’s reputation and scientific capability have been damaged by the cuts to Official Development Assistance and the ongoing lack of association with Horizon Europe. The UK must be seen as a reliable partner, and the Government must recognise that it cannot reproduce the benefits of international collaborations domestically.",
+   "para": 42,
+   "page": 19,
+   "to": [],
+   "words": 69
+  },
+  {
+   "n": 13,
+   "ch": 2,
+   "sec": 5,
+   "pri": "international",
+   "kind": "rec",
+   "text": "A cross-Government science strategy must recognise the importance of international collaborations and steps must be taken to rebuild the UK’s reputation as a partner.",
+   "para": 42,
+   "page": 19,
+   "to": [
+    "gov"
+   ],
+   "words": 24
+  },
+  {
+   "n": 14,
+   "ch": 2,
+   "sec": 6,
+   "pri": "machinery",
+   "kind": "con",
+   "text": "We are concerned that the National Science and Technology Council has met only three times in the first year since it was established in July 2021.",
+   "para": 47,
+   "page": 21,
+   "to": [],
+   "words": 26
+  },
+  {
+   "n": 15,
+   "ch": 2,
+   "sec": 6,
+   "pri": "machinery",
+   "kind": "rec",
+   "text": "The National Science and Technology Council should meet regularly and frequently. Given the importance of science and technology to the UK, ten to twelve times per year seems more appropriate than three or four.",
+   "para": 47,
+   "page": 21,
+   "to": [
+    "nstc"
+   ],
+   "words": 34
+  },
+  {
+   "n": 16,
+   "ch": 2,
+   "sec": 6,
+   "pri": "machinery",
+   "kind": "con",
+   "text": "We are also surprised that no substantive documents have been produced by the Office for Science and Technology Strategy.",
+   "para": 48,
+   "page": 21,
+   "to": [],
+   "words": 19
+  },
+  {
+   "n": 17,
+   "ch": 2,
+   "sec": 6,
+   "pri": "machinery",
+   "kind": "rec",
+   "text": "The Office for Science and Technology Strategy should publish the outcomes of the Council’s decisions, and its substantive plans for the specific areas of cross-government working that it has identified. It is critical that this strategy is communicated widely.",
+   "para": 48,
+   "page": 21,
+   "to": [
+    "osts"
+   ],
+   "words": 39
+  },
+  {
+   "n": 18,
+   "ch": 2,
+   "sec": 7,
+   "pri": "machinery",
+   "kind": "con",
+   "text": "The right people and the right science and technology skills will be crucial to becoming a “science and tech superpower.”",
+   "para": 50,
+   "page": 21,
+   "to": [],
+   "words": 20
+  },
+  {
+   "n": 19,
+   "ch": 2,
+   "sec": 7,
+   "pri": "machinery",
+   "kind": "rec",
+   "text": "The Office for Science and Technology Strategy should include “people and skills” as a core strand in its work to coordinate a science and technology strategy across Government.",
+   "para": 50,
+   "page": 21,
+   "to": [
+    "osts"
+   ],
+   "words": 28
+  },
+  {
+   "n": 20,
+   "ch": 2,
+   "sec": 7,
+   "pri": "machinery",
+   "kind": "con",
+   "text": "Given the centrality of the Department for Environment, Food and Rural Affairs and the Department for Education to science and technology, there is a compelling case that they should be present at every meeting of the National Science and Technology Council.",
+   "para": 51,
+   "page": 21,
+   "to": [],
+   "words": 41
+  },
+  {
+   "n": 21,
+   "ch": 2,
+   "sec": 7,
+   "pri": "machinery",
+   "kind": "rec",
+   "text": "The Department for Environment, Food and Rural Affairs and the Department for Education should have representatives as full members of the National Science and Technology Council.",
+   "para": 51,
+   "page": 21,
+   "to": [
+    "nstc",
+    "defra",
+    "dfe"
+   ],
+   "words": 26
+  },
+  {
+   "n": 22,
+   "ch": 2,
+   "sec": 8,
+   "pri": "machinery",
+   "kind": "con",
+   "text": "We welcome the establishment of a cabinet level committee for discussing and directing matters of science and technology in the form of the National Science and Technology Council and its supporting body the Office for Science and Technology Strategy. But, a year after their establishment, the remits of these bodies remain unclear. We do not know how they will interact with existing bodies, such as UK Research and Innovation. Without clarification we cannot be confident that they will add any value to an already complex landscape.",
+   "para": 57,
+   "page": 24,
+   "to": [],
+   "words": 86
+  },
+  {
+   "n": 23,
+   "ch": 2,
+   "sec": 8,
+   "pri": "machinery",
+   "kind": "rec",
+   "text": "We urge the Government to clarify the remits of the National Science and Technology Council and the Office for Science and Technology Strategy. It should set out how they interact with existing Government bodies, especially UK Research and Innovation. These organisations should simplify and organise the science and technology landscape, not complicate it further.",
+   "para": 57,
+   "page": 24,
+   "to": [
+    "gov",
+    "nstc",
+    "osts"
+   ],
+   "words": 54
+  },
+  {
+   "n": 24,
+   "ch": 2,
+   "sec": 8,
+   "pri": "machinery",
+   "kind": "con",
+   "text": "There need to be clear lines of accountability for policies that cut across departments. It should be clear which individual is accountable.",
+   "para": 58,
+   "page": 25,
+   "to": [],
+   "words": 22
+  },
+  {
+   "n": 25,
+   "ch": 2,
+   "sec": 8,
+   "pri": "machinery",
+   "kind": "rec",
+   "text": "The National Science and Technology Council and Office for Science and Technology Strategy must identify the areas of cross-departmental work they will coordinate. They should identify individuals to be accountable for specific elements of the strategy, and ensure they have appropriate levers to do so.",
+   "para": 58,
+   "page": 25,
+   "to": [
+    "nstc",
+    "osts"
+   ],
+   "words": 45
+  },
+  {
+   "n": 26,
+   "ch": 2,
+   "sec": 8,
+   "pri": "machinery",
+   "kind": "con",
+   "text": "We are concerned that the position of Minister for Science, Research, and Innovation was vacant at the time of writing.",
+   "para": 59,
+   "page": 25,
+   "to": [],
+   "words": 20
+  },
+  {
+   "n": 27,
+   "ch": 2,
+   "sec": 8,
+   "pri": "machinery",
+   "kind": "rec",
+   "text": "Accountability for the delivery of the Government’s overall science and technology strategy should sit with the minister responsible for science and technology, which should be a cabinet-level position.",
+   "para": 59,
+   "page": 25,
+   "to": [
+    "gov"
+   ],
+   "words": 28
+  },
+  {
+   "n": 28,
+   "ch": 2,
+   "sec": 9,
+   "pri": "expertise",
+   "kind": "con",
+   "text": "UK Research and Innovation is expected to deliver on a range of Government priorities as well as its core function of funding excellent research. It has to respond to priorities from multiple bodies, including the Department for Business, Energy and Industrial Strategy, its research councils, and now potentially the National Science and Technology Council and Office for Science and Technology Strategy.",
+   "para": 67,
+   "page": 28,
+   "to": [],
+   "words": 61
+  },
+  {
+   "n": 29,
+   "ch": 2,
+   "sec": 9,
+   "pri": "expertise",
+   "kind": "rec",
+   "text": "The role and accountabilities of UK Research and Innovation and its board, particularly as they apply to wider Government policies, must be clarified. It is critical that the organisation is sufficiently and flexibly resourced, and well-connected across government. It should not lose focus on funding blue-skies research.",
+   "para": 67,
+   "page": 28,
+   "to": [
+    "gov",
+    "ukri"
+   ],
+   "words": 47
+  },
+  {
+   "n": 30,
+   "ch": 2,
+   "sec": 9,
+   "pri": "expertise",
+   "kind": "con",
+   "text": "UK Research and Innovation is affected by numerous reviews despite only being established in 2018. It is not realistic to expect it to function as well as it could in such a context.",
+   "para": 68,
+   "page": 28,
+   "to": [],
+   "words": 33
+  },
+  {
+   "n": 31,
+   "ch": 2,
+   "sec": 9,
+   "pri": "expertise",
+   "kind": "rec",
+   "text": "Once the reviews are finished, UK Research and Innovation should be allowed to operate in a more certain policy environment.",
+   "para": 68,
+   "page": 28,
+   "to": [
+    "gov"
+   ],
+   "words": 20
+  },
+  {
+   "n": 32,
+   "ch": 2,
+   "sec": 10,
+   "pri": "expertise",
+   "kind": "con",
+   "text": "We welcome the increase in research and development funding for Government departments. But we are concerned that this could result in duplication of work being done by UK Research and Innovation. Some departments have published areas of research interest, but some have not, and many have not updated them for some time.",
+   "para": 74,
+   "page": 31,
+   "to": [],
+   "words": 52
+  },
+  {
+   "n": 33,
+   "ch": 2,
+   "sec": 10,
+   "pri": "expertise",
+   "kind": "rec",
+   "text": "Departments should co-ordinate with UK Research and Innovation on research activities to address their areas of research interest, and on managing grants, to avoid duplication. Departmental areas of research interest should be updated annually and specific research questions identified.",
+   "para": 74,
+   "page": 31,
+   "to": [
+    "depts",
+    "ukri"
+   ],
+   "words": 39
+  },
+  {
+   "n": 34,
+   "ch": 2,
+   "sec": 11,
+   "pri": "expertise",
+   "kind": "con",
+   "text": "The Chief Scientific Adviser network is effective and well-coordinated. It presents an important opportunity to align scientific objectives across Government and to support the role of the National Science and Technology Council.",
+   "para": 80,
+   "page": 33,
+   "to": [],
+   "words": 32
+  },
+  {
+   "n": 35,
+   "ch": 2,
+   "sec": 11,
+   "pri": "expertise",
+   "kind": "rec",
+   "text": "The Government science capability review recommendations on Chief Scientific Advisers should be implemented. Every department should have an independent, external expert as Chief Scientific Adviser, and departments should be able to hire additional science advisers if expertise is required on a topic. Part of the role of a Chief Scientific Adviser should be in approving departmental research and development spending.",
+   "para": 80,
+   "page": 33,
+   "to": [
+    "gov",
+    "depts"
+   ],
+   "words": 60
+  },
+  {
+   "n": 36,
+   "ch": 2,
+   "sec": 12,
+   "pri": "expertise",
+   "kind": "con",
+   "text": "The civil service needs more science capability, not just in specialist roles and not only by direct employment. It needs effective processes for drawing on outside expertise. The Government acknowledges the need for more scientists in the civil service and the ambition that we heard from Sir Patrick Vallance to approach 50 per cent of science and engineering graduates for recruitment to the civil service generalist fast stream is welcome. This target needs regular monitoring and reporting.",
+   "para": 85,
+   "page": 34,
+   "to": [],
+   "words": 77
+  },
+  {
+   "n": 37,
+   "ch": 2,
+   "sec": 12,
+   "pri": "expertise",
+   "kind": "rec",
+   "text": "The Office for Science and Technology Strategy should monitor progress towards the target to increase the number of science and engineering graduates on the fast stream. The Government should record the number of scientists and engineers in departments and their specialisms.",
+   "para": 86,
+   "page": 35,
+   "to": [
+    "osts",
+    "gov"
+   ],
+   "words": 41
+  },
+  {
+   "n": 38,
+   "ch": 3,
+   "sec": 13,
+   "pri": "target",
+   "kind": "con",
+   "text": "We welcome the substantial planned uplift in Government spending on research and development towards the 2.4% of GDP target. It has the potential to be transformational for UK science and technology, even though it would still leave the UK behind other OECD countries. But increasing research intensity to such an extent is highly ambitious and previous attempts have failed. It will not be achievable with business as usual policies.",
+   "para": 94,
+   "page": 38,
+   "to": [],
+   "words": 69
+  },
+  {
+   "n": 39,
+   "ch": 3,
+   "sec": 13,
+   "pri": "target",
+   "kind": "con",
+   "text": "We are concerned that the economic context may threaten the Government’s commitment to research and development.",
+   "para": 95,
+   "page": 38,
+   "to": [],
+   "words": 16
+  },
+  {
+   "n": 40,
+   "ch": 3,
+   "sec": 13,
+   "pri": "target",
+   "kind": "rec",
+   "text": "A boom-and-bust cycle in research and development funding must be avoided. The Government should go beyond an abstract percentage of GDP target and explain what benefits it wants to achieve with the additional funding.",
+   "para": 95,
+   "page": 38,
+   "to": [
+    "gov"
+   ],
+   "words": 34
+  },
+  {
+   "n": 41,
+   "ch": 3,
+   "sec": 14,
+   "pri": "levers",
+   "kind": "con",
+   "text": "The Government wants to become a “regulatory superpower”. Regulations can make countries more attractive to investors, but companies operating in international markets are concerned about regulatory divergence.",
+   "para": 107,
+   "page": 43,
+   "to": [],
+   "words": 27
+  },
+  {
+   "n": 42,
+   "ch": 3,
+   "sec": 14,
+   "pri": "levers",
+   "kind": "rec",
+   "text": "The Government should work with industry and the research base to identify the areas, such as artificial intelligence, in which the UK can take a global lead in regulation.",
+   "para": 107,
+   "page": 43,
+   "to": [
+    "gov"
+   ],
+   "words": 29
+  },
+  {
+   "n": 43,
+   "ch": 3,
+   "sec": 14,
+   "pri": "levers",
+   "kind": "con",
+   "text": "Deregulation for its own sake will not automatically spur innovation, and regulations can incentivise innovators by providing a clear direction of travel. It is not at all clear what role the Government envisages for regulatory reform in a science and technology strategy.",
+   "para": 108,
+   "page": 43,
+   "to": [],
+   "words": 42
+  },
+  {
+   "n": 44,
+   "ch": 3,
+   "sec": 14,
+   "pri": "levers",
+   "kind": "rec",
+   "text": "Sector-based taskforces should be established, providing a single point of contact with industry, to identify opportunities for regulatory reform, explaining how they will encourage innovation.",
+   "para": 108,
+   "page": 43,
+   "to": [
+    "gov"
+   ],
+   "words": 25
+  },
+  {
+   "n": 45,
+   "ch": 3,
+   "sec": 15,
+   "pri": "levers",
+   "kind": "con",
+   "text": "The Government wants to use public procurement to encourage the development and deployment of new technologies, but has not identified the technologies that will be supported. Value for money rules governing expenditure of public money are vital, but they do not always work for investments in developing companies and technologies: risk is inherent in the process and benefits may accrue only in the long-term.",
+   "para": 116,
+   "page": 45,
+   "to": [],
+   "words": 64
+  },
+  {
+   "n": 46,
+   "ch": 3,
+   "sec": 15,
+   "pri": "levers",
+   "kind": "rec",
+   "text": "The role that public procurement will play in a science and technology strategy needs to be clarified. The Government should set out which technologies, or areas of technology, it will support through public procurement. A proportion of public procurement spending should be set aside to support defined areas of technological priority, with the value for money rules being interpreted appropriately. The flexible interpretation of value for money rules should apply to future funding decisions, not just the initial procurement decision.",
+   "para": 116,
+   "page": 45,
+   "to": [
+    "gov"
+   ],
+   "words": 80
+  },
+  {
+   "n": 47,
+   "ch": 3,
+   "sec": 15,
+   "pri": "levers",
+   "kind": "con",
+   "text": "The Government has identified risk aversion as a cultural factor that limits investment in research and development in the UK. This may be true, but we have not heard any concrete proposals on how to change it.",
+   "para": 117,
+   "page": 45,
+   "to": [],
+   "words": 37
+  },
+  {
+   "n": 48,
+   "ch": 3,
+   "sec": 15,
+   "pri": "levers",
+   "kind": "rec",
+   "text": "The Government must explain how it will address any cultural risk aversion in the UK. It needs to set out its own approach to risk when it comes to public money. It should adopt a portfolio approach to risky investments, supported by appropriate expert input, and it must acknowledge that some failed ventures are an inevitable part of the process.",
+   "para": 117,
+   "page": 45,
+   "to": [
+    "gov"
+   ],
+   "words": 60
+  },
+  {
+   "n": 49,
+   "ch": 3,
+   "sec": 15,
+   "pri": "levers",
+   "kind": "con",
+   "text": "The Government has identified potential levers to increase research and development spending, such as tax credits, reforming pension fund rules and public procurement. But many of these areas for reform are perennial suggestions and we heard concerningly few specifics about why this attempt will be different.",
+   "para": 118,
+   "page": 46,
+   "to": [],
+   "words": 46
+  },
+  {
+   "n": 50,
+   "ch": 3,
+   "sec": 15,
+   "pri": "levers",
+   "kind": "rec",
+   "text": "The Government should work with stakeholders to identify how tax credits, pension fund rules and public procurement will need to change, how these changes would support innovation and how this would lead to different outcomes from past attempts to stimulate business research and development investment. These changes must be communicated clearly to potential investors.",
+   "para": 118,
+   "page": 46,
+   "to": [
+    "gov"
+   ],
+   "words": 54
+  },
+  {
+   "n": 51,
+   "ch": 3,
+   "sec": 15,
+   "pri": "levers",
+   "kind": "rec",
+   "text": "Reforms to tax credits, intellectual property regulations and public procurement could be driven by government taskforces in each area, providing a single point of feedback for stakeholders to propose reforms. These should be headed by individuals given accountability for the delivery of each element of reform across government.",
+   "para": 119,
+   "page": 46,
+   "to": [
+    "gov"
+   ],
+   "words": 48
+  },
+  {
+   "n": 52,
+   "ch": 3,
+   "sec": 16,
+   "pri": "target",
+   "kind": "con",
+   "text": "To increase private sector research and development spending towards the 2.4% target, a step change in the level of engagement with industry is needed. Industry witnesses welcomed the idea of a strategic approach to science and technology, but were often unclear about the Government’s plans and policies.",
+   "para": 124,
+   "page": 47,
+   "to": [],
+   "words": 47
+  },
+  {
+   "n": 53,
+   "ch": 3,
+   "sec": 16,
+   "pri": "target",
+   "kind": "rec",
+   "text": "The Office for Science and Technology must engage intensively with industry to define and implement a science and technology strategy in order to meet the 2.4% of GDP target.",
+   "para": 124,
+   "page": 47,
+   "to": [
+    "osts"
+   ],
+   "words": 29
+  },
+  {
+   "n": 54,
+   "ch": 3,
+   "sec": 17,
+   "pri": "target",
+   "kind": "con",
+   "text": "Outside the life sciences sector, the UK has a limited manufacturing base. A successful science and technology strategy will need to recognise the existing structure of the UK economy and have a plan to grow the UK’s manufacturing base, if that is the intention.",
+   "para": 128,
+   "page": 50,
+   "to": [],
+   "words": 44
+  },
+  {
+   "n": 55,
+   "ch": 3,
+   "sec": 17,
+   "pri": "target",
+   "kind": "rec",
+   "text": "The Government should explain what role the services sector will play in increased research and development spending and outline how the 2.4% target fits with the structure of the UK’s economy.",
+   "para": 128,
+   "page": 50,
+   "to": [
+    "gov"
+   ],
+   "words": 31
+  },
+  {
+   "n": 56,
+   "ch": 3,
+   "sec": 18,
+   "pri": "levers",
+   "kind": "con",
+   "text": "The UK supports many start-ups, but companies often leave when they reach a certain size because of the capital or expertise available in countries like the United States. This is a long-standing problem which has proved difficult to address. It is welcome that the Government has identified mechanisms to increase scale-up funding, but specific policy changes in these areas have not been set out.",
+   "para": 135,
+   "page": 51,
+   "to": [],
+   "words": 64
+  },
+  {
+   "n": 57,
+   "ch": 3,
+   "sec": 18,
+   "pri": "levers",
+   "kind": "rec",
+   "text": "The Government must develop clear incentives to encourage late-stage investors and support companies to scale-up. The recommendations of the Life Sciences Scale-up Taskforce should be published. The Government should explore mechanisms to recoup investments from companies that have received public money if they move abroad.",
+   "para": 135,
+   "page": 51,
+   "to": [
+    "gov"
+   ],
+   "words": 45
+  },
+  {
+   "n": 58,
+   "ch": 3,
+   "sec": 19,
+   "pri": "levers",
+   "kind": "con",
+   "text": "The Government discusses using public funding in a number of ways: to support companies in their early stages; to de-risk investments for the private sector; to provide later-stage capital for a smaller number of focus areas; and to encourage scale-up of industries in the UK. It is not clear how the Government sees its role as a technology investor.",
+   "para": 142,
+   "page": 54,
+   "to": [],
+   "words": 59
+  },
+  {
+   "n": 59,
+   "ch": 3,
+   "sec": 19,
+   "pri": "levers",
+   "kind": "rec",
+   "text": "The Government should explain what it wants public innovation investment to achieve, which technologies and sectors it wants to support, and which mechanisms it will use to provide funding in each case.",
+   "para": 142,
+   "page": 54,
+   "to": [
+    "gov"
+   ],
+   "words": 32
+  }
+ ],
+ "para_pages": {
+  "1": 7,
+  "2": 7,
+  "3": 8,
+  "4": 8,
+  "5": 8,
+  "6": 9,
+  "7": 9,
+  "8": 9,
+  "9": 10,
+  "10": 10,
+  "11": 10,
+  "12": 11,
+  "13": 11,
+  "14": 11,
+  "15": 11,
+  "16": 12,
+  "17": 12,
+  "18": 12,
+  "19": 12,
+  "20": 13,
+  "21": 13,
+  "22": 13,
+  "23": 13,
+  "24": 13,
+  "25": 14,
+  "26": 14,
+  "27": 15,
+  "28": 15,
+  "29": 15,
+  "30": 15,
+  "31": 16,
+  "32": 16,
+  "33": 16,
+  "34": 16,
+  "35": 17,
+  "36": 17,
+  "37": 17,
+  "38": 18,
+  "39": 18,
+  "40": 19,
+  "41": 19,
+  "42": 19,
+  "43": 19,
+  "44": 20,
+  "45": 20,
+  "46": 20,
+  "47": 21,
+  "48": 21,
+  "49": 21,
+  "50": 21,
+  "51": 21,
+  "52": 21,
+  "53": 23,
+  "54": 24,
+  "55": 24,
+  "56": 24,
+  "57": 24,
+  "58": 25,
+  "59": 25,
+  "60": 25,
+  "61": 26,
+  "62": 26,
+  "63": 26,
+  "64": 27,
+  "65": 27,
+  "66": 27,
+  "67": 28,
+  "68": 28,
+  "69": 28,
+  "70": 29,
+  "71": 29,
+  "72": 30,
+  "73": 30,
+  "74": 31,
+  "75": 31,
+  "76": 31,
+  "77": 32,
+  "78": 32,
+  "79": 32,
+  "80": 33,
+  "81": 33,
+  "82": 33,
+  "83": 34,
+  "84": 34,
+  "85": 34,
+  "86": 35,
+  "87": 36,
+  "88": 36,
+  "89": 37,
+  "90": 37,
+  "91": 37,
+  "92": 37,
+  "93": 38,
+  "94": 38,
+  "95": 38,
+  "96": 38,
+  "97": 38,
+  "98": 40,
+  "99": 40,
+  "100": 41,
+  "101": 41,
+  "102": 42,
+  "103": 42,
+  "104": 42,
+  "105": 42,
+  "106": 43,
+  "107": 43,
+  "108": 43,
+  "109": 43,
+  "110": 44,
+  "111": 44,
+  "112": 44,
+  "113": 44,
+  "114": 44,
+  "115": 45,
+  "116": 45,
+  "117": 45,
+  "118": 46,
+  "119": 46,
+  "120": 46,
+  "121": 46,
+  "122": 46,
+  "123": 47,
+  "124": 47,
+  "125": 47,
+  "126": 49,
+  "127": 49,
+  "128": 50,
+  "129": 50,
+  "130": 50,
+  "131": 50,
+  "132": 51,
+  "133": 51,
+  "134": 51,
+  "135": 51,
+  "136": 52,
+  "137": 52,
+  "138": 52,
+  "139": 53,
+  "140": 54,
+  "141": 54,
+  "142": 54
+ }
+}
