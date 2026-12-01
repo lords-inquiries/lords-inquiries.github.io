@@ -182,7 +182,7 @@ footer p{max-width:84ch;margin:0 0 8px}footer a{color:var(--ink)}
 <section class="band" id="one-off-sessions" style="padding-top:0"><div class="wrap">
 <h2>One-off evidence sessions</h2>
 <div class="beta" role="note"><b>Beta: under review.</b> This list is picked by hand and is still being checked, so it may be incomplete or change. Always check the official transcript before quoting it.</div>
-<p class="sub">Sessions held outside the committee's inquiries since 2021: with Secretaries of State, the leaders of science bodies, and on single topics. Each is dated by the day it was held.</p>
+<p class="sub">Sessions since 2021 with Secretaries of State and science ministers, the leaders of science bodies, and on single topics, most of them held outside the committee's inquiries. Each is dated by the day it was held.</p>
 <div id="oneoffs"></div>
 </div></section>
 
@@ -305,8 +305,8 @@ function sess(e,past){
   };
   const group=(g,i)=>`<section class="oog${g.wide?' wide':''}" style="order:${i}"><h3>${esc(g.title)}</h3><ol>${g.items.map(item).join('')}</ol></section>`;
   // two stacks of cards, each card going to the shorter stack; on narrow screens the stacks dissolve and the cards keep the file's order
-  const stacks=[[],[]],h=[0,0];
-  O.filter(g=>!g.wide).forEach((g,i)=>{const s=h[0]<=h[1]?0:1;stacks[s].push(group(g,i));h[s]+=1.5+g.items.reduce((n,x)=>n+1+(x.with?.3:0)+(x.also.length?.5:0),0)});
+  const stacks=[[],[]],h=[0,0],lines=t=>Math.ceil((t||'').length/55);
+  O.filter(g=>!g.wide).forEach((g,i)=>{const s=h[0]<=h[1]?0:1;stacks[s].push(group(g,i));h[s]+=2+g.items.reduce((n,x)=>n+2+lines(x.role)+lines(x.with)+(x.also.length?1:0),0)});
   if(O.length)$('#oneoffs').innerHTML=(h[0]?`<div class="oocols">${stacks.map(s=>`<div class="oocol">${s.join('')}</div>`).join('')}</div>`:'')+O.filter(g=>g.wide).map(group).join('');else $('#one-off-sessions').hidden=true;
 }
 
