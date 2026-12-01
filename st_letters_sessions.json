@@ -169,10 +169,12 @@
       "show": true,
       "items": [
         {"d": "2026-03-03", "who": "Liz Kendall MP", "role": "Secretary of State for Science, Innovation and Technology", "with": "With Lord Vallance of Balham, Minister of State, and Emran Mian, Permanent Secretary", "url": "https://committees.parliament.uk/oralevidence/17264/html/"},
+        {"d": "2025-07-15", "who": "Lord Vallance of Balham", "role": "Minister for Science, Research and Innovation", "with": "With Hannah Boardman, Director of Technologies, Growth and Security. Part of the inquiry into financing and scaling UK science and technology", "url": "https://committees.parliament.uk/oralevidence/16322/html/"},
         {"d": "2025-01-21", "who": "Ed Miliband MP", "role": "Secretary of State for Energy Security and Net Zero", "with": "With Chris Stark, Head of Mission Control for Clean Power 2030. A joint session with the Environment and Climate Change Committee", "url": "https://committees.parliament.uk/oralevidence/15264/html/"},
         {"d": "2024-11-05", "who": "Peter Kyle MP", "role": "Secretary of State for Science, Innovation and Technology", "with": "With Alexandra Jones and Emran Mian, Directors General", "url": "https://committees.parliament.uk/oralevidence/14972/html/"},
         {"d": "2024-10-15", "who": "Lord Vallance of Balham", "role": "Minister for Science, Research and Innovation", "with": "With Alexandra Jones, Director General, and Dr Isabel Webb, Deputy Director. On his responsibilities as Science Minister, and the last session of the engineering biology inquiry", "url": "https://committees.parliament.uk/oralevidence/14940/html/"},
         {"d": "2024-03-12", "who": "Michelle Donelan MP", "role": "Secretary of State for Science, Innovation and Technology", "with": "With Sarah Munby, Permanent Secretary", "url": "https://committees.parliament.uk/oralevidence/14464/html/"},
+        {"d": "2022-05-23", "who": "Kwasi Kwarteng MP", "role": "Secretary of State for Business, Energy and Industrial Strategy", "with": "With Alexandra Jones, Director of Science, Research and Innovation. Part of the inquiry into delivering a UK science and technology strategy", "url": "https://committees.parliament.uk/oralevidence/10293/html/"},
         {"d": "2022-03-22", "who": "George Freeman MP", "role": "Minister for Science, Research and Innovation", "with": "With Alexandra Jones, Director of Science, Research and Innovation. Part of the inquiry into delivering a UK science and technology strategy", "url": "https://committees.parliament.uk/oralevidence/9902/html/"},
         {"d": "2021-04-15", "who": "Kwasi Kwarteng MP", "role": "Secretary of State for Business, Energy and Industrial Strategy", "with": "On Government R&D funding in 2021", "url": "https://committees.parliament.uk/oralevidence/2034/html/", "letter": "cuts-to-science-research-funding"}
       ]
@@ -202,7 +204,8 @@
       "show": true,
       "items": [
         {"d": "2024-10-22", "who": "Professor Dame Angela McLean", "with": "Also took questions for the engineering biology inquiry", "url": "https://committees.parliament.uk/oralevidence/14948/html/"},
-        {"d": "2024-02-13", "who": "Professor Dame Angela McLean", "url": "https://committees.parliament.uk/oralevidence/14276/html/"}
+        {"d": "2024-02-13", "who": "Professor Dame Angela McLean", "url": "https://committees.parliament.uk/oralevidence/14276/html/"},
+        {"d": "2022-03-22", "who": "Sir Patrick Vallance", "role": "Now Lord Vallance of Balham", "with": "Part of the inquiry into delivering a UK science and technology strategy, the same morning as George Freeman", "url": "https://committees.parliament.uk/oralevidence/10004/html/"}
       ]
     },
     {
