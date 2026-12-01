@@ -19,11 +19,11 @@
 BRIEF: a short presentation of one of the Lords Science and Technology Committee's policy letters: what the committee heard,
   what its letter asked the Government, and how the Government's reply answered. One template, filled from letters/<slug>.json.
 IDEA: the letter itself. A white sheet on committee notepaper carries the letter's own words in its own type: its bold passages
-  are marked as if with a highlighter, and its questions stay in italics, numbered in the margin. The committee writes in Lords
+  stay bold, and its questions stay in italics, numbered in the margin. The committee writes in Lords
   red; the Government replies in teal. On the last slides the numbered questions come back, each filled in by how much of it the
   reply answered.
 PALETTE: blue-black ink and cool paper. Ink #121B2E for dark slides, paper #F1F3F6 for light ones, white sheets, Lords red for
-  the committee, teal for the reply, and a gold highlighter for the letter's bold type. The reply's four outcomes use one teal in
+  the committee, teal for the reply, and gold for the question lines on the opening slide. The reply's four outcomes use one teal in
   four fills (full, half, dashed, empty), always with a label, so no outcome depends on colour.
 TYPE: shared with the report presentations: Newsreader for the letter's words, the quotes and the questions; Archivo, condensed,
   for titles, figures and labels.
@@ -34,10 +34,10 @@ MOTION: one moment each. On the opening slide the letter's questions are written
 @font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
 @font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
 :root{--sans:"Archivo",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;--padX:max(5vw,24px)}
-[data-tone=dark]{--bg:#121B2E;--fg:#EDF1F7;--mute:#A8B2C4;--line:#2A3752;--panel:#1A2640;--red:#E5677A;--teal:#45C29E;--onteal:#0D1C17;--mark:rgba(217,180,74,.34);color-scheme:dark}
-[data-tone=light]{--bg:#F1F3F6;--fg:#121B2E;--mute:#556074;--line:#D2D8E1;--panel:#FFFFFF;--red:#A3172B;--teal:#147A64;--onteal:#fff;--mark:rgba(201,162,39,.34);color-scheme:light}
+[data-tone=dark]{--bg:#121B2E;--fg:#EDF1F7;--mute:#A8B2C4;--line:#2A3752;--panel:#1A2640;--red:#E5677A;--teal:#45C29E;--onteal:#0D1C17;color-scheme:dark}
+[data-tone=light]{--bg:#F1F3F6;--fg:#121B2E;--mute:#556074;--line:#D2D8E1;--panel:#FFFFFF;--red:#A3172B;--teal:#147A64;--onteal:#fff;color-scheme:light}
 /* the letter's sheets stay white on every slide */
-.sheet,.page{--fg:#121B2E;--mute:#556074;--line:#DCE1E8;--red:#A3172B;--mark:rgba(201,162,39,.36);color:var(--fg)}
+.sheet,.page{--fg:#121B2E;--mute:#556074;--line:#DCE1E8;--red:#A3172B;color:var(--fg)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 @media (min-width:821px) and (min-height:600px){html{scroll-snap-type:y mandatory}}
@@ -79,7 +79,7 @@ h3{font:700 19px/1.2 var(--sans);font-stretch:86%;margin:0 0 10px}
 .btn.primary{background:var(--fg);color:var(--bg)}
 .btn.primary:hover{filter:brightness(1.12)}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
-strong.hl,.hl{font-weight:650;background:linear-gradient(transparent 30%,var(--mark) 30%,var(--mark) 94%,transparent 94%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+strong.hl,.hl{font-weight:700}
 blockquote{margin:0}
 .q-cite{display:block;margin-top:8px;font:500 14px/1.4 var(--sans);color:var(--mute);font-style:normal}
 .q-cite b{color:var(--fg);font-weight:650}

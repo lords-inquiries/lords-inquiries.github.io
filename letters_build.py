@@ -35,8 +35,9 @@ e = html.escape
 
 
 def md(s):
-    """Escape, then mark the letter's own bold type (**like this**) with the highlighter."""
-    return re.sub(r"\*\*(.+?)\*\*", r'<strong class="hl">\1</strong>', e(s or ""))
+    """Escape, then set the letter's own bold type (**like this**) in bold."""
+    s = re.sub(r"\*\*(.+?)\*\*", r'<strong class="hl">\1</strong>', e(s or ""))
+    return re.sub(r"(\d+–\d+)", r'<span style="white-space:nowrap">\1</span>', s)  # keep ranges like 11–16 on one line
 
 
 WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split()
