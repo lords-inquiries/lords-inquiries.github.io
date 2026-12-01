@@ -626,6 +626,137 @@ def apply_overrides(reports):
         log(f"Scheduled Lords debate for {r['t'][:50]!r}: {date}")
 
 
+CURATED = "st_letters_sessions.json"
+YMD = re.compile(r"\d{4}-\d{2}-\d{2}")
+PUB_DOC = re.compile(r"^https://committees\.parliament\.uk/publications/(\d+)/documents/(\d+)/")
+ORAL_DOC = re.compile(r"^https://committees\.parliament\.uk/oralevidence/(\d+)/")
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", (s or "").lower()).strip("-")
+
+
+def curated():
+    """The hand-picked policy letters and one-off evidence sessions since 2021 (beta), from st_letters_sessions.json.
+    Entries with "show": false stay in the file for review but are left off the page. A bad entry is logged
+    and skipped; a missing or unreadable file just leaves the two sections out."""
+    out = {"letters": [], "oneoffs": []}
+    path = os.path.join(HERE, CURATED)
+    if not os.path.exists(path):
+        return out
+    try:
+        with open(path, encoding="utf-8") as f:
+            cur = json.load(f)
+    except Exception as e:
+        log(f"{CURATED} could not be read, leaving those sections out: {e}")
+        return out
+
+    def link(x):
+        u = str((x or {}).get("url") or "")
+        return u if u.startswith("https://") else ""
+
+    def dated(x):
+        d = str((x or {}).get("d") or "")
+        return d if YMD.fullmatch(d) else ""
+
+    hidden = 0
+    for e in cur.get("letters") or []:
+        if e.get("show") is False:
+            hidden += 1
+            continue
+        topic = str(e.get("topic") or "")
+        ls = [{"d": dated(x), "url": link(x), "label": str(x.get("label") or "")} for x in e.get("letters") or []]
+        rs = [{"d": dated(x), "url": link(x), "from": str(x.get("from") or "")} for x in e.get("responses") or []]
+        if not topic or not ls or any(not (x["d"] and x["url"]) for x in ls + rs):
+            log(f"{CURATED}: letter {topic!r} needs a topic, and a YYYY-MM-DD date and https link for each letter and response; left out")
+            continue
+        ev = e.get("evidence")
+        ev = {"v": str(ev.get("v") or "Evidence"), "n": str(ev.get("n") or ""), "url": link(ev)} if isinstance(ev, dict) else None
+        out["letters"].append({"id": slug(e.get("id") or topic), "topic": topic, "about": str(e.get("about") or ""),
+                               "evidence": ev, "letters": ls, "responses": rs})
+    out["letters"].sort(key=lambda e: e["letters"][0]["d"], reverse=True)
+
+    shown = {e["id"] for e in out["letters"]}
+    for g in cur.get("sessions") or []:
+        if g.get("show") is False:
+            hidden += 1
+            continue
+        items = []
+        for it in g.get("items") or []:
+            if it.get("show") is False:
+                hidden += 1
+                continue
+            name = str(it.get("who") or it.get("topic") or "")
+            if not (dated(it) and link(it) and name):
+                log(f"{CURATED}: session {name!r} needs a YYYY-MM-DD date, an https link and a 'who' or 'topic'; left out")
+                continue
+            letter = slug(it.get("letter"))
+            items.append({"d": dated(it), "who": str(it.get("who") or ""), "role": str(it.get("role") or ""),
+                          "topic": str(it.get("topic") or ""), "with": str(it.get("with") or ""), "url": link(it),
+                          "label": str(it.get("label") or ""), "letter": letter if letter in shown else "",
+                          "also": [{"label": str(a.get("label") or "Related document"), "d": dated(a), "url": link(a)}
+                                   for a in it.get("also") or [] if link(a)]})
+        if items:
+            items.sort(key=lambda x: x["d"], reverse=True)
+            out["oneoffs"].append({"title": str(g.get("title") or "Sessions"), "wide": bool(g.get("wide")), "items": items})
+    n = sum(len(g["items"]) for g in out["oneoffs"])
+    log(f"{CURATED}: {len(out['letters'])} policy letters and {n} one-off sessions shown; {hidden} entries hidden for review")
+    return out
+
+
+def api_once(path):
+    req = urllib.request.Request(f"{COMMITTEES_API}/{path}", headers={"Accept": "application/json", "User-Agent": "lords-inquiries/1.0"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
+def check_curated(cur):
+    """Live builds only: look up each hand-picked letter, response and transcript in the Committees API, and log
+    anything that doesn't match (a document that isn't there, or a different date). It never stops the build."""
+    checks = []
+    for e in cur["letters"]:
+        checks += [(x["url"], x["d"], f"letter on {e['topic']!r}") for x in e["letters"]]
+        checks += [(x["url"], x["d"], f"response on {e['topic']!r}") for x in e["responses"]]
+        if e["evidence"] and e["evidence"]["url"]:
+            checks.append((e["evidence"]["url"], "", f"evidence for {e['topic']!r}"))
+    for g in cur["oneoffs"]:
+        for it in g["items"]:
+            name = it["who"] or it["topic"]
+            checks.append((it["url"], it["d"], f"session with {name!r}"))
+            checks += [(a["url"], a["d"], f"{a['label']!r} after the session with {name!r}") for a in it["also"]]
+    seen, matched, problems = set(), 0, []
+    for url, d, what in checks:
+        if url in seen:
+            continue
+        seen.add(url)
+        try:
+            m = PUB_DOC.match(url)
+            if m:
+                p = api_once(f"Publications/{m.group(1)}")
+                ids = {str(pick(x, "documentId", "id")) for x in pick(p, "documents", default=[]) or []}
+                got = day(pick(p, "publicationStartDate"))
+                if m.group(2) not in ids:
+                    problems.append(f"{what}: document {m.group(2)} is not in publication {m.group(1)} ({', '.join(sorted(ids)) or 'none'})")
+                elif d and got != d:
+                    problems.append(f"{what}: published {got}, the list says {d}")
+                else:
+                    matched += 1
+                continue
+            m = ORAL_DOC.match(url)
+            if m:
+                o = api_once(f"OralEvidence/{m.group(1)}")
+                got = day(pick(o, "meetingDate", "activityStartDate"))
+                if d and got != d:
+                    problems.append(f"{what}: transcript {m.group(1)} is of a meeting on {got}, the list says {d}")
+                else:
+                    matched += 1
+        except Exception as e:
+            problems.append(f"{what}: could not check {url} ({e})")
+    log(f"{CURATED}: {matched} letters, responses and transcripts match the Committees API; {len(problems)} to look at")
+    for p in problems:
+        log(f"  {CURATED} check: {p}")
+
+
 def explorers():
     """Map 'HL Paper N (session)' to the recommendations explorer page for that report,
     and to its lead departments (the report JSON's optional "lead" list)."""
@@ -854,6 +985,13 @@ def main():
     DEBUG = a.debug
     now = dt.datetime.now(UTC).replace(microsecond=0)
     data = build(Sample(a.sample) if a.sample else Live(), now)
+    cur = curated()
+    if not a.sample:
+        try:
+            check_curated(cur)
+        except Exception as e:
+            log(f"{CURATED}: link check failed, continuing: {e}")
+    data.update(cur)
 
     n = len(data["reports"])
     n_gr = sum(1 for r in data["reports"] if r["gr"])
@@ -861,6 +999,7 @@ def main():
     print(f"S&T: {n} reports, {n_gr} with government response, {n_deb} with a matched Lords debate")
     n_pdf = sum(1 for r in data["reports"] if r["url"].endswith(".pdf"))
     print(f"S&T: {n_pdf} of {n} report links go straight to a PDF")
+    print(f"S&T: {len(data['letters'])} policy letters and {sum(len(g['items']) for g in data['oneoffs'])} one-off sessions, hand-picked (beta)")
     if DEBUG:
         for r in data["reports"][:40]:
             log(f"  {r['d']} | {r['t'][:60]} | we={r.get('we')} oe={r.get('oe')} | gr={[g['d'] for g in r['gr']]} | deb={r.get('deb', {}).get('t')}")

@@ -96,6 +96,34 @@ details.past{margin-top:12px}details.past summary{cursor:pointer;font-weight:600
 @media(max-width:600px){.sess{grid-template-columns:1fr}}
 .beta{border:2px dashed var(--gold);background:light-dark(#fdf8e6,#2a2412);border-radius:6px;padding:12px 16px;margin:0 0 18px;font-size:15px}
 .beta b{color:light-dark(#7a5c00,#f0cf5a)}
+/* policy letters (beta): each letter is a row with a three-stage track, like the reports above */
+.track.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pl h3{margin-top:0}
+.pl{scroll-margin-top:16px}
+.also{font-size:14px;color:var(--mute);margin:8px 0 0}
+.also a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+.pl:target{background:light-dark(#fdf8e6,#2a2412);box-shadow:-12px 0 0 light-dark(#fdf8e6,#2a2412),12px 0 0 light-dark(#fdf8e6,#2a2412)}
+/* one-off sessions (beta): a card for each office or body, then the single-topic sessions in one wide card */
+.oocols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;align-items:start}
+@media(max-width:860px){.oocols{display:flex;flex-direction:column}.oocol{display:contents}}
+.oog{border:1px solid var(--line);border-radius:6px;background:var(--card);padding:16px 18px 6px;margin:0 0 24px}
+.oog h3{font:600 20px/1.2 "Source Serif 4",Georgia,serif;margin:0 0 4px}
+.oog ol{list-style:none;margin:0;padding:0}
+.oog li{display:grid;grid-template-columns:100px minmax(0,1fr);gap:2px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.oog .od{font:600 17px/1.3 "Source Serif 4",Georgia,serif;color:var(--red)}
+.oog .on{font-weight:600}
+.oog .or,.oog .ow{display:block;font-size:14px;color:var(--mute)}
+.oog .links{margin-top:6px}
+.oog.wide ol{columns:2 380px;column-gap:28px}
+.oog.wide li{break-inside:avoid}
+/* phones: each stage of a letter becomes one compact line, its label on the left */
+@media(max-width:520px){
+  .track.t3{grid-template-columns:1fr;gap:6px}
+  .track.t3 .st{display:grid;grid-template-columns:86px minmax(0,1fr);column-gap:12px;min-height:0;padding:8px 12px}
+  .track.t3 .st .k{grid-row:1/span 2;padding-top:2px}
+  .track.t3 .st .v,.track.t3 .st .n{grid-column:2}
+  .oog li{grid-template-columns:1fr}
+}
 .evgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .evbox{border:1px solid var(--line);border-radius:6px;padding:16px;background:var(--card)}
 .evbox h3{font:600 20px/1.2 "Source Serif 4",Georgia,serif;margin:0 0 10px}
@@ -144,6 +172,20 @@ footer p{max-width:84ch;margin:0 0 8px}footer a{color:var(--ink)}
 <div id="list"></div>
 </div></section>
 
+<section class="band" id="policy-letters" style="padding-top:0"><div class="wrap">
+<h2>Policy letters</h2>
+<div class="beta" role="note"><b>Beta: under review.</b> This list is picked by hand and is still being checked, so it may be incomplete or change. Always check the official document before quoting it.</div>
+<p class="sub">Letters since 2021 in which the committee, usually through its Chair, makes recommendations to ministers outside a full report: the evidence behind each letter, the letter itself and the Government's reply. Letters and replies are dated by when the committee published them.</p>
+<div id="letters"></div>
+</div></section>
+
+<section class="band" id="one-off-sessions" style="padding-top:0"><div class="wrap">
+<h2>One-off evidence sessions</h2>
+<div class="beta" role="note"><b>Beta: under review.</b> This list is picked by hand and is still being checked, so it may be incomplete or change. Always check the official transcript before quoting it.</div>
+<p class="sub">Sessions held outside the committee's inquiries since 2021: with Secretaries of State, the leaders of science bodies, and on single topics. Each is dated by the day it was held.</p>
+<div id="oneoffs"></div>
+</div></section>
+
 <section class="band" id="evidence-search" style="padding-top:0"><div class="wrap">
 <h2>Search the evidence</h2>
 <div class="beta" role="note"><b>Beta: experimental feature.</b> This search is new and may miss documents, show out-of-date text or rank results oddly. Always check the official document before quoting it.</div>
@@ -155,7 +197,7 @@ footer p{max-width:84ch;margin:0 0 8px}footer a{color:var(--ink)}
 </div></section>
 
 <footer class="band"><div class="wrap">
-<p>Sources: UK Parliament Committees API (reports, Government responses, evidence, sessions) and the Hansard API (Lords debates). Evidence search uses <a href="https://pagefind.app">Pagefind</a>; documents are published under the Open Parliament Licence. Refreshed every morning. Debates are matched to reports automatically by title, so a debate that was held under a different title may be missing.</p>
+<p>Sources: UK Parliament Committees API (reports, Government responses, evidence, sessions) and the Hansard API (Lords debates). Policy letters and one-off sessions are picked by hand from the committee's publications. Evidence search uses <a href="https://pagefind.app">Pagefind</a>; documents are published under the Open Parliament Licence. Refreshed every morning. Debates are matched to reports automatically by title, so a debate that was held under a different title may be missing.</p>
 <p>An unofficial tool, not a Parliament service. A personal project maintained by Thomas Hornigold, Lords Science &amp; Technology Committee Policy Analyst.</p>
 <p>Built with generative AI, which may introduce mistakes: always check the underlying report or website for complete accuracy.</p>
 <p>Contact: <a href="mailto:hornigoldt@parliament.uk">hornigoldt@parliament.uk</a></p>
@@ -240,6 +282,32 @@ function sess(e,past){
   const up=EV.filter(e=>(e.e||e.s)>=nowIso), past=EV.filter(e=>(e.e||e.s)<nowIso).reverse();
   $('#upcoming').innerHTML=up.length?up.map(e=>sess(e,false)).join(''):'<div class="empty">No public evidence sessions are scheduled yet. Subscribe to get new ones as soon as they are announced.</div>';
   if(past.length){$('#pastsum').textContent='Recent sessions ('+past.length+')';$('#past').innerHTML=past.map(e=>sess(e,true)).join('')}else $('#pastwrap').hidden=true;
+}
+
+// ----- policy letters and one-off sessions (beta; picked by hand in st_letters_sessions.json) -----
+{
+  const L=DATA.letters||[],O=DATA.oneoffs||[];
+  const also=xs=>xs.length?`<p class="also">Also: ${xs.map(x=>`<a href="${esc(x.url)}">${esc(x.t)}</a>${x.d?', '+esc(fmt(x.d)):''}`).join(' · ')}</p>`:'';
+  const letter=e=>{
+    const l0=e.letters[0],r0=e.responses[0],ev=e.evidence;
+    const more=[...e.letters.slice(1).map(x=>({t:x.label||'Another letter',d:x.d,url:x.url})),
+      ...e.responses.slice(1).map(x=>({t:x.from?'Response from '+x.from:'Another response',d:x.d,url:x.url}))];
+    return `<article class="rep pl" id="letter-${esc(e.id)}"><div><h3><a href="${esc(l0.url)}">${esc(e.topic)}</a></h3><div class="about">${esc(e.about)}</div>${also(more)}</div>
+  <div class="track t3">${ev&&ev.url?stage('Evidence',esc(ev.v),esc(ev.n),ev.url,true):stage('Evidence','None linked','','',false)}${stage('Letter',esc(fmt(l0.d)),esc(l0.label),l0.url,true)}${r0?stage('Government response',esc(fmt(r0.d)),r0.from?'From '+esc(r0.from):'',r0.url,true):stage('Government response','None published','','',false)}</div></article>`;
+  };
+  if(L.length)$('#letters').innerHTML=L.map(letter).join('');else $('#policy-letters').hidden=true;
+  const item=x=>{
+    const name=x.who||x.topic,label=x.label||'Transcript';
+    const links=[`<a href="${esc(x.url)}" aria-label="${esc(label+': '+name+', '+fmt(x.d))}">${esc(label)}</a>`,
+      ...x.also.map(a=>`<a href="${esc(a.url)}">${esc(a.label)}${a.d?', '+esc(fmt(a.d)):''}</a>`),
+      ...(x.letter?[`<a href="#letter-${esc(x.letter)}">${(L.find(e=>e.id===x.letter)||{letters:[{d:''}]}).letters[0].d>x.d?'The letter that followed':'The related letter'}</a>`]:[])];
+    return `<li><span class="od">${esc(fmt(x.d))}</span><div><span class="on">${esc(name)}</span>${x.role?`<span class="or">${esc(x.role)}</span>`:''}${x.with?`<span class="ow">${esc(x.with)}</span>`:''}<div class="links">${links.join('')}</div></div></li>`;
+  };
+  const group=(g,i)=>`<section class="oog${g.wide?' wide':''}" style="order:${i}"><h3>${esc(g.title)}</h3><ol>${g.items.map(item).join('')}</ol></section>`;
+  // two stacks of cards, each card going to the shorter stack; on narrow screens the stacks dissolve and the cards keep the file's order
+  const stacks=[[],[]],h=[0,0];
+  O.filter(g=>!g.wide).forEach((g,i)=>{const s=h[0]<=h[1]?0:1;stacks[s].push(group(g,i));h[s]+=1.5+g.items.reduce((n,x)=>n+1+(x.with?.3:0)+(x.also.length?.5:0),0)});
+  if(O.length)$('#oneoffs').innerHTML=(h[0]?`<div class="oocols">${stacks.map(s=>`<div class="oocol">${s.join('')}</div>`).join('')}</div>`:'')+O.filter(g=>g.wide).map(group).join('');else $('#one-off-sessions').hidden=true;
 }
 
 // ----- evidence search (beta) -----

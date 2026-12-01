@@ -1,0 +1,228 @@
+{
+  "_about": "Hand-picked lists for two beta sections of the Science and Technology tracker: the committee's policy letters to ministers since 2021, and its one-off evidence sessions since 2021. Edit freely. Set \"show\": false to keep an entry here but leave it off the page. Dates are YYYY-MM-DD: for letters and responses, the date the committee published them; for sessions, the day the session was held. Links go to the documents on committees.parliament.uk. 'letter' on a session is the 'id' of a policy letter it led to. 'from' is shown after 'From', so include 'the' where it reads better. '_note' fields are reminders for review and are never shown.",
+
+  "letters": [
+    {
+      "id": "maths-education",
+      "show": true,
+      "topic": "Maths education",
+      "about": "Lord Mair, the Chair, to Bridget Phillipson MP, Secretary of State for Education.",
+      "evidence": {"v": "One-off session", "n": "4 Mar 2025, two panels", "url": "https://committees.parliament.uk/work/8947/default/publications/oral-evidence/"},
+      "letters": [
+        {"d": "2025-05-21", "url": "https://committees.parliament.uk/publications/48032/documents/251204/default/"}
+      ],
+      "responses": [
+        {"d": "2025-06-24", "from": "Catherine McKinnell MP, Department for Education", "url": "https://committees.parliament.uk/publications/48483/documents/253963/default/"}
+      ]
+    },
+    {
+      "id": "science-visa-policy",
+      "show": true,
+      "topic": "Science visa policy",
+      "about": "Baroness Brown of Cambridge, the Chair, to the Home Secretary, the Chancellor and the Science Minister. Lord Mair followed up in May 2025, also writing to the Prime Minister.",
+      "evidence": {"v": "One-off session", "n": "7 Jan 2025", "url": "https://committees.parliament.uk/oralevidence/15206/html/"},
+      "letters": [
+        {"d": "2025-02-04", "url": "https://committees.parliament.uk/publications/46483/documents/236519/default/"},
+        {"d": "2025-05-07", "label": "Follow-up letter", "url": "https://committees.parliament.uk/publications/47762/documents/249587/default/"}
+      ],
+      "responses": [
+        {"d": "2025-06-24", "from": "Seema Malhotra MP, Home Office", "url": "https://committees.parliament.uk/publications/48484/documents/253964/default/"}
+      ],
+      "_note": "The Government response is titled 'Government response to letter on Visa Policy for STEM talent'; it may answer the May follow-up rather than the February letter."
+    },
+    {
+      "id": "vaccine-resilience-for-the-next-pandemic",
+      "show": true,
+      "topic": "Vaccine resilience for the next pandemic",
+      "about": "Baroness Brown of Cambridge, the Chair, to Pat McFadden MP, Chancellor of the Duchy of Lancaster.",
+      "evidence": {"v": "One-off session", "n": "8 Oct 2024", "url": "https://committees.parliament.uk/oralevidence/14935/html/"},
+      "letters": [
+        {"d": "2024-12-05", "url": "https://committees.parliament.uk/publications/45865/documents/227678/default/"}
+      ],
+      "responses": [
+        {"d": "2025-03-10", "from": "the Chancellor of the Duchy of Lancaster", "url": "https://committees.parliament.uk/publications/46994/documents/242965/default/"}
+      ]
+    },
+    {
+      "id": "visa-policy-for-stem-talent",
+      "show": true,
+      "topic": "Visa policy for STEM talent",
+      "about": "Baroness Brown of Cambridge, the Chair, to Suella Braverman MP, Home Secretary, following up the committee's letter on people and skills in STEM.",
+      "evidence": {"v": "Inquiry", "n": "People and skills in UK STEM, 2022", "url": "https://committees.parliament.uk/work/6838/default/publications/oral-evidence/"},
+      "letters": [
+        {"d": "2023-06-13", "url": "https://committees.parliament.uk/publications/40341/documents/196983/default/"}
+      ],
+      "responses": [
+        {"d": "2023-09-08", "from": "Suella Braverman MP, Home Secretary", "url": "https://committees.parliament.uk/publications/41353/documents/203230/default/"}
+      ]
+    },
+    {
+      "id": "clinical-academics-in-the-nhs",
+      "show": true,
+      "topic": "Clinical academics in the NHS",
+      "about": "Baroness Brown of Cambridge, the Chair, to Steve Barclay MP, Secretary of State for Health and Social Care.",
+      "evidence": {"v": "Short inquiry", "n": "Four transcripts, 2022", "url": "https://committees.parliament.uk/work/7064/default/publications/oral-evidence/"},
+      "letters": [
+        {"d": "2023-01-26", "url": "https://committees.parliament.uk/publications/33678/documents/184035/default/"}
+      ],
+      "responses": [
+        {"d": "2023-04-28", "from": "the Department of Health and Social Care", "url": "https://committees.parliament.uk/publications/39367/documents/193341/default/"},
+        {"d": "2023-04-28", "from": "the Medical Research Council", "url": "https://committees.parliament.uk/publications/39370/documents/193345/default/"}
+      ]
+    },
+    {
+      "id": "people-and-skills-in-uk-stem",
+      "show": true,
+      "topic": "People and skills in UK STEM",
+      "about": "Baroness Brown of Cambridge, the Chair, to George Freeman MP, science minister, concluding the committee's inquiry.",
+      "evidence": {"v": "Inquiry", "n": "Ten transcripts, 2022", "url": "https://committees.parliament.uk/work/6838/default/publications/oral-evidence/"},
+      "letters": [
+        {"d": "2022-12-15", "url": "https://committees.parliament.uk/publications/33254/documents/179987/default/"}
+      ],
+      "responses": [
+        {"d": "2023-03-06", "from": "the Department for Science, Innovation and Technology", "url": "https://committees.parliament.uk/publications/34237/documents/188474/default/"}
+      ]
+    },
+    {
+      "id": "cuts-to-science-research-funding",
+      "show": true,
+      "topic": "Cuts to science research funding",
+      "about": "Lord Patel, the Chair, to Boris Johnson MP, Prime Minister, and Rishi Sunak MP, Chancellor of the Exchequer.",
+      "evidence": {"v": "Session with the Business Secretary", "n": "15 Apr 2021, after the letters", "url": "https://committees.parliament.uk/oralevidence/2034/html/"},
+      "letters": [
+        {"d": "2021-03-26", "label": "To the Prime Minister", "url": "https://committees.parliament.uk/publications/5295/documents/52891/default/"},
+        {"d": "2021-03-26", "label": "To the Chancellor", "url": "https://committees.parliament.uk/publications/5294/documents/52890/default/"}
+      ],
+      "responses": [
+        {"d": "2021-05-19", "from": "Rishi Sunak MP, Chancellor of the Exchequer", "url": "https://committees.parliament.uk/publications/5938/documents/67555/default/"}
+      ]
+    },
+
+    {
+      "id": "machinery-of-government-changes",
+      "show": false,
+      "topic": "Machinery of government changes",
+      "about": "Lord Mair, the Chair, to Jonathan Reynolds MP, Secretary of State for Business, Innovation, Science and Trade.",
+      "evidence": null,
+      "letters": [
+        {"d": "2026-09-02", "url": "https://committees.parliament.uk/publications/54649/documents/303696/default/"}
+      ],
+      "responses": [
+        {"d": "2026-09-15", "from": "Jonathan Reynolds MP", "url": "https://committees.parliament.uk/publications/55038/documents/305143/default/"}
+      ],
+      "_note": "For review: the topic is taken from the reply's file name ('Machinery of Government changes'). The letter itself is dated 22 July 2026."
+    },
+    {
+      "id": "eu-programmes-investment",
+      "show": false,
+      "topic": "EU programmes: immediate investment for UK R&D",
+      "about": "Baroness Brown of Cambridge, the Chair, to George Freeman MP, science minister.",
+      "evidence": null,
+      "letters": [
+        {"d": "2022-11-30", "url": "https://committees.parliament.uk/publications/31817/documents/178843/default/"}
+      ],
+      "responses": [],
+      "_note": "For review: no published response found."
+    },
+    {
+      "id": "appointment-of-a-science-minister",
+      "show": false,
+      "topic": "Appointment of a science minister",
+      "about": "Baroness Brown of Cambridge, the Chair, to Liz Truss MP, Prime Minister.",
+      "evidence": null,
+      "letters": [
+        {"d": "2022-09-27", "url": "https://committees.parliament.uk/publications/28830/documents/174034/default/"}
+      ],
+      "responses": [],
+      "_note": "For review: no published response found."
+    },
+    {
+      "id": "digital-europe",
+      "show": false,
+      "topic": "Digital Europe programme",
+      "about": "Baroness Brown of Cambridge, the Chair, to Chris Philp MP, Department for Digital, Culture, Media and Sport.",
+      "evidence": null,
+      "letters": [
+        {"d": "2022-04-21", "url": "https://committees.parliament.uk/publications/21939/documents/163120/default/"}
+      ],
+      "responses": [],
+      "_note": "For review: no published response found."
+    },
+    {
+      "id": "nature-based-solutions-at-cop26",
+      "show": false,
+      "topic": "Nature-based solutions at COP26",
+      "about": "Lord Patel, the Chair, to Alok Sharma MP, COP26 President, during the committee's inquiry into nature-based solutions.",
+      "evidence": {"v": "Inquiry", "n": "Nature-based solutions for climate change", "url": "https://committees.parliament.uk/work/1294/default/publications/oral-evidence/"},
+      "letters": [
+        {"d": "2021-10-15", "url": "https://committees.parliament.uk/publications/7506/documents/79045/default/"}
+      ],
+      "responses": [
+        {"d": "2022-01-31", "from": "Alok Sharma MP, COP26 President", "url": "https://committees.parliament.uk/publications/8680/documents/88195/default/"}
+      ],
+      "_note": "For review: an interim letter written during an inquiry that ended in a report."
+    }
+  ],
+
+  "sessions": [
+    {
+      "title": "Secretaries of State",
+      "show": true,
+      "items": [
+        {"d": "2026-03-03", "who": "Liz Kendall MP", "role": "Science, Innovation and Technology", "with": "With Lord Vallance of Balham, Minister of State, and Emran Mian, Permanent Secretary", "url": "https://committees.parliament.uk/oralevidence/17264/html/"},
+        {"d": "2024-11-05", "who": "Peter Kyle MP", "role": "Science, Innovation and Technology", "with": "With Alexandra Jones and Emran Mian, Directors General", "url": "https://committees.parliament.uk/oralevidence/14972/html/"},
+        {"d": "2024-03-12", "who": "Michelle Donelan MP", "role": "Science, Innovation and Technology", "with": "With Sarah Munby, Permanent Secretary", "url": "https://committees.parliament.uk/oralevidence/14464/html/"},
+        {"d": "2021-04-15", "who": "Kwasi Kwarteng MP", "role": "Business, Energy and Industrial Strategy", "with": "On Government R&D funding in 2021", "url": "https://committees.parliament.uk/oralevidence/2034/html/", "letter": "cuts-to-science-research-funding"}
+      ]
+    },
+    {
+      "title": "Advanced Research and Invention Agency (ARIA)",
+      "show": true,
+      "items": [
+        {"d": "2026-09-08", "who": "Dr Kathleen Fisher", "role": "Chief Executive", "url": "https://committees.parliament.uk/oralevidence/18076/html/"},
+        {"d": "2024-11-12", "who": "Matt Clifford and Ilan Gur", "role": "Chair and Chief Executive", "url": "https://committees.parliament.uk/oralevidence/14988/html/",
+         "also": [
+           {"label": "The committee's follow-up letter", "d": "2025-01-31", "url": "https://committees.parliament.uk/publications/46479/documents/236194/default/"},
+           {"label": "ARIA's answers", "d": "2025-02-27", "url": "https://committees.parliament.uk/publications/46848/documents/241088/default/"}
+         ]}
+      ]
+    },
+    {
+      "title": "UK Research and Innovation (UKRI)",
+      "show": true,
+      "items": [
+        {"d": "2026-07-14", "who": "Professor Sir Ian Chapman", "role": "Chief Executive", "url": "https://committees.parliament.uk/oralevidence/17976/html/"},
+        {"d": "2025-10-28", "who": "Professor Dame Ottoline Leyser", "role": "Former Chief Executive", "url": "https://committees.parliament.uk/oralevidence/16596/html/"}
+      ]
+    },
+    {
+      "title": "Government Chief Scientific Adviser",
+      "show": true,
+      "items": [
+        {"d": "2024-10-22", "who": "Professor Dame Angela McLean", "with": "Also took questions for the engineering biology inquiry", "url": "https://committees.parliament.uk/oralevidence/14948/html/"},
+        {"d": "2024-02-13", "who": "Professor Dame Angela McLean", "url": "https://committees.parliament.uk/oralevidence/14276/html/"}
+      ]
+    },
+    {
+      "title": "Royal Society",
+      "show": true,
+      "items": [
+        {"d": "2025-09-09", "who": "Sir Adrian Smith", "role": "President", "url": "https://committees.parliament.uk/oralevidence/16425/html/"}
+      ]
+    },
+    {
+      "title": "Single-topic sessions",
+      "show": true,
+      "wide": true,
+      "items": [
+        {"d": "2026-01-13", "topic": "Physics teachers", "with": "The Gatsby Charitable Foundation and the Institute of Physics", "url": "https://committees.parliament.uk/oralevidence/17006/html/"},
+        {"d": "2025-03-04", "topic": "Maths education", "with": "Bobby Seagull, National Numeracy, the Learning and Work Institute, the Academy for the Mathematical Sciences, Wolfram Research Europe and Mathematics Education Innovation", "url": "https://committees.parliament.uk/work/8947/default/publications/oral-evidence/", "label": "Transcripts", "letter": "maths-education"},
+        {"d": "2025-01-14", "topic": "The antimicrobial potential of bacteriophages", "with": "Professor Michael Brockhurst, Professor Joanne Santini, Professor Martha Clokie, Dr Jason Clark and Dr Clare Trippett", "url": "https://committees.parliament.uk/work/8791/default/publications/oral-evidence/", "label": "Transcripts"},
+        {"d": "2025-01-07", "topic": "Science visa policy", "with": "Professor Dame Karen Holford, Shuyeb Muquit, Universities UK International and the Royal Society", "url": "https://committees.parliament.uk/oralevidence/15206/html/", "letter": "science-visa-policy"},
+        {"d": "2024-10-08", "topic": "Lessons from the COVID-19 vaccine rollout", "with": "Dr Sandy Douglas, Dr Adam Ritchie, Professor Catherine Green and Dr James Miskin", "url": "https://committees.parliament.uk/oralevidence/14935/html/", "letter": "vaccine-resilience-for-the-next-pandemic"},
+        {"d": "2024-03-19", "topic": "University spin-out companies", "with": "The University of Oxford and the British Private Equity and Venture Capital Association", "url": "https://committees.parliament.uk/oralevidence/14536/html/"},
+        {"d": "2023-06-13", "topic": "Independent review of UK clinical trials", "with": "Lord O'Shaughnessy, who led the review", "url": "https://committees.parliament.uk/oralevidence/13319/html/"}
+      ]
+    }
+  ]
+}
