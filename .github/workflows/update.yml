@@ -58,6 +58,12 @@ jobs:
         continue-on-error: true
         run: python recs_build.py --out site/recommendations
 
+      # Short presentations of the committee's policy letters (data in letters/;
+      # fonts from the step above). Linked from the tracker's policy letters.
+      - name: Build the policy letter presentations
+        continue-on-error: true
+        run: python letters_build.py --out site/letters
+
       # Unlisted working tools for exploring an inquiry's evidence (data in
       # evidence_explorers/; fonts from the step above). No page links to them.
       - name: Build the evidence explorers

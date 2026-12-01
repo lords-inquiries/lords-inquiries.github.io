@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<meta name="description" content="__DESC__">
+<meta property="og:type" content="website">
+<meta property="og:title" content="__OGTITLE__">
+<meta property="og:description" content="__DESC__">
+<meta property="og:url" content="__URL__">
+<meta property="og:image" content="__OG__">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="preload" href="__FONTS__archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="__FONTS__newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/*
+BRIEF: a short presentation of one of the Lords Science and Technology Committee's policy letters: what the committee heard,
+  what its letter asked the Government, and how the Government's reply answered. One template, filled from letters/<slug>.json.
+IDEA: the letter itself. A white sheet on committee notepaper carries the letter's own words in its own type: its bold passages
+  are marked as if with a highlighter, and its questions stay in italics, numbered in the margin. The committee writes in Lords
+  red; the Government replies in teal. On the last slides the numbered questions come back, each filled in by how much of it the
+  reply answered.
+PALETTE: blue-black ink and cool paper. Ink #121B2E for dark slides, paper #F1F3F6 for light ones, white sheets, Lords red for
+  the committee, teal for the reply, and a gold highlighter for the letter's bold type. The reply's four outcomes use one teal in
+  four fills (full, half, dashed, empty), always with a label, so no outcome depends on colour.
+TYPE: shared with the report presentations: Newsreader for the letter's words, the quotes and the questions; Archivo, condensed,
+  for titles, figures and labels.
+MOTION: one moment each. On the opening slide the letter's questions are written in, line by line. On the reply's scorecard the
+  fourteen question marks fill in turn to show what the reply did. Nothing else moves unless the reader asks.
+*/
+@font-face{font-family:"Archivo";src:url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2-variations"),url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+:root{--sans:"Archivo",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;--padX:max(5vw,24px)}
+[data-tone=dark]{--bg:#121B2E;--fg:#EDF1F7;--mute:#A8B2C4;--line:#2A3752;--panel:#1A2640;--red:#E5677A;--teal:#45C29E;--onteal:#0D1C17;--mark:rgba(217,180,74,.34);color-scheme:dark}
+[data-tone=light]{--bg:#F1F3F6;--fg:#121B2E;--mute:#556074;--line:#D2D8E1;--panel:#FFFFFF;--red:#A3172B;--teal:#147A64;--onteal:#fff;--mark:rgba(201,162,39,.34);color-scheme:light}
+/* the letter's sheets stay white on every slide */
+.sheet,.page{--fg:#121B2E;--mute:#556074;--line:#DCE1E8;--red:#A3172B;--mark:rgba(201,162,39,.36);color:var(--fg)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+@media (min-width:821px) and (min-height:600px){html{scroll-snap-type:y mandatory}}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--sans);font-stretch:100%;overflow-x:clip;transition:background-color .5s}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skiplink{position:absolute;left:12px;top:-60px;z-index:60;background:var(--bg);padding:8px 12px;border:2px solid var(--teal)}
+.skiplink:focus{top:12px}
+
+/* fixed chrome */
+.chrome{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px var(--padX);font-size:14px;color:var(--fg);pointer-events:none;transition:color .4s}
+.chrome a{pointer-events:auto}
+.chrome .home{max-width:52vw}
+.chrome .pill{border:1.5px solid currentColor;border-radius:999px;padding:7px 15px;text-decoration:none;font-weight:600;white-space:nowrap}
+.chrome .pill:hover{background:var(--fg);color:var(--bg)}
+.pager{position:fixed;left:var(--padX);bottom:16px;z-index:40;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--fg);transition:color .4s}
+.pager button{width:38px;height:38px;border-radius:50%;border:1.5px solid currentColor;background:var(--bg);color:inherit;cursor:pointer;font:400 18px/1 var(--sans);transition:background-color .4s}
+.pager button:hover:not(:disabled){background:var(--fg);color:var(--bg)}
+.pager button:disabled{opacity:.3;cursor:default}
+.pager #count{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pager #slidename{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
+
+/* slides */
+.slide{position:relative;min-height:100vh;min-height:100svh;display:grid;align-items:center;padding:84px var(--padX) 88px;background:var(--bg);color:var(--fg);scroll-snap-align:start}
+.frame{width:100%;max-width:1200px;margin:0 auto}
+h1{margin:0;font:800 clamp(60px,8.4vw,136px)/.88 var(--sans);font-stretch:66%;letter-spacing:-.01em;text-wrap:balance}
+h2{font:700 clamp(30px,3.3vw,50px)/1.02 var(--sans);font-stretch:80%;letter-spacing:-.01em;margin:0 0 16px;text-wrap:balance;max-width:22ch}
+h3{font:700 19px/1.2 var(--sans);font-stretch:86%;margin:0 0 10px}
+.kick{font:600 15px/1.3 var(--sans);color:var(--red);margin:0 0 12px}
+.lede{font:400 clamp(18px,1.35vw,21px)/1.45 var(--serif);margin:0 0 20px;max-width:56ch}
+.sub{font:400 clamp(19px,1.5vw,23px)/1.4 var(--serif);margin:22px 0 14px;max-width:38ch}
+.meta{font-size:14.5px;color:var(--mute);margin:0;max-width:54ch}
+.small{font-size:13.5px;line-height:1.5;color:var(--mute);max-width:84ch;margin:18px 0 0}
+.hint{font-size:13.5px;color:var(--mute);margin:22px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--fg);background:transparent;color:var(--fg);font:600 15.5px var(--sans);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--fg);color:var(--bg)}
+.btn.primary{background:var(--fg);color:var(--bg)}
+.btn.primary:hover{filter:brightness(1.12)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+strong.hl,.hl{font-weight:650;background:linear-gradient(transparent 30%,var(--mark) 30%,var(--mark) 94%,transparent 94%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+blockquote{margin:0}
+.q-cite{display:block;margin-top:8px;font:500 14px/1.4 var(--sans);color:var(--mute);font-style:normal}
+.q-cite b{color:var(--fg);font-weight:650}
+
+/* 1. cover: the letter on notepaper, its questions written in */
+.cover{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:center}
+.cover h1 span{display:block}
+.cover h1 .rule{width:2.1em;height:.07em;background:var(--red);margin:.22em 0 0}
+.page-wrap{margin:0;justify-self:end;width:100%;max-width:420px}
+.page{background:#fff;border-radius:3px;aspect-ratio:1/1.32;width:100%;padding:26px 28px;box-shadow:10px 10px 0 -2px var(--bg),10px 10px 0 -1px var(--line);font:500 9.5px/1.3 var(--sans);position:relative}
+.page .lh{display:flex;justify-content:space-between;align-items:end;border-bottom:2px solid var(--red);padding-bottom:7px;margin-bottom:14px;color:var(--red);font-weight:700;font-size:10px}
+.page .lh small{font-weight:500;color:var(--mute)}
+.page .to{margin:0 0 4px;color:var(--mute)}
+.page .dt{text-align:right;margin:0 0 8px;color:var(--mute)}
+.page .ar{margin:9px 0 4px;font-weight:700;font-size:9.5px;color:var(--fg)}
+.page i{display:block;height:4px;border-radius:2px;background:#DCE1E8;margin:4px 0}
+.page .qb{display:flex;align-items:center;gap:6px;margin:4px 0}
+.page .qb em{font:700 8.5px var(--sans);font-style:normal;color:var(--red);width:14px;text-align:right;flex:none}
+.page .qb i{flex:none;margin:0;height:5px;background:rgba(201,162,39,.8);transform-origin:left;animation:write .32s cubic-bezier(.3,.7,.3,1) both;animation-delay:calc(.3s + var(--d) * .07s)}
+.page .qb{margin:3px 0}
+@keyframes write{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.page .sig{margin-top:10px;color:var(--mute)}
+.cover .qcount{margin:14px 0 0;font:500 14px/1.4 var(--sans);color:var(--mute)}
+.cover .qcount b{color:var(--fg)}
+
+/* 2. why it wrote */
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;align-items:center}
+.concerns{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:18px}
+.concerns li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:18px;align-items:start;padding-top:14px;border-top:1px solid var(--line)}
+.concerns .big{font:800 clamp(38px,3.6vw,56px)/.95 var(--sans);font-stretch:68%;color:var(--red)}
+.concerns p{margin:0;padding-top:4px;font:400 18px/1.45 var(--serif)}
+.waffle{margin:0}
+.waffle .grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:330px}
+.waffle .grid i{aspect-ratio:1;border-radius:3px;background:var(--line)}
+.waffle .grid i.on{background:var(--red)}
+.waffle figcaption{margin-top:12px;font:400 14.5px/1.45 var(--sans);color:var(--mute);max-width:40ch}
+.areas{margin:22px 0 0;font-size:14.5px;color:var(--mute);max-width:70ch}
+
+/* 3. who it heard */
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:8px}
+.panel h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.panel h3 a{font:500 14px var(--sans);color:var(--mute)}
+.wit{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.wit blockquote{font:italic 400 18.5px/1.42 var(--serif)}
+.wit .q-cite span{display:block}
+
+/* 4–7. the letter, theme by theme */
+.theme{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:start}
+.sheet{background:#fff;border-radius:3px;border-top:4px solid var(--red);padding:26px 30px 22px;box-shadow:8px 8px 0 -2px var(--bg),8px 8px 0 -1px var(--line)}
+.sheet .kick{margin-bottom:6px}
+.sheet h2{font-size:clamp(28px,2.6vw,40px);max-width:none;color:#121B2E}
+.ltext p{margin:0 0 12px;font:400 18px/1.5 var(--serif)}
+.ask{margin:4px 0 14px;padding-left:14px;border-left:3px solid var(--red);font:italic 400 18px/1.5 var(--serif)}
+.qs{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
+.qs .qh{font:600 13.5px var(--sans);color:var(--mute);margin:0 0 8px}
+.qs ol{list-style:none;margin:0;padding:0}
+.qs li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;margin:0 0 10px;font:italic 400 16.5px/1.45 var(--serif)}
+.qn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--red);color:var(--red);font:700 13px/1 var(--sans);font-style:normal;margin-top:1px}
+.ev{display:grid;gap:22px;padding-top:8px}
+.ev .kick{margin:0}
+.ev .item{border-top:1px solid var(--line);padding-top:14px}
+.ev .bignum{font:800 clamp(52px,5vw,76px)/.9 var(--sans);font-stretch:66%;color:var(--red)}
+.ev .bignum+p{margin:2px 0 8px;font:600 15px/1.35 var(--sans)}
+.ev blockquote{font:italic 400 18px/1.45 var(--serif)}
+.ev .ctx{font:500 14px/1.4 var(--sans);color:var(--mute);margin:0 0 6px}
+.bars{display:grid;gap:7px;margin:4px 0 12px}
+.ev .t{font:600 15px/1.35 var(--sans);margin:0 0 8px}
+.bars .r{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:14px}
+.bars .track{height:16px;border-radius:2px;background:var(--line)}
+.bars .fill{height:100%;border-radius:2px 4px 4px 2px;background:var(--mute)}
+.bars .r.hi .fill{background:var(--red)}
+.bars .v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.ev .src{font-size:13px;line-height:1.4;color:var(--mute);margin:-4px 0 10px}
+.people{display:flex;gap:8px;margin:2px 0 8px}
+.people svg{width:34px;height:52px}
+.people .on{fill:var(--red)}.people .off{fill:var(--line)}
+
+/* 8. the reply */
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:10px}
+.rcol h3{border-top:3px solid var(--teal);padding-top:10px;font-size:18px}
+.rp{margin:0 0 14px;font:400 15px/1.4 var(--sans)}
+.rp b{display:block;font:800 clamp(38px,3.2vw,52px)/.95 var(--sans);font-stretch:66%;color:var(--teal);margin-bottom:3px}
+.rcol blockquote{font:italic 400 17px/1.45 var(--serif);margin:0 0 4px}
+.rcol .qnote{font-size:13.5px;color:var(--mute);margin:0 0 14px}
+
+/* 9. the scorecard */
+.tk{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:start}
+.sumline{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.legend{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14.5px}
+.legend li{display:flex;align-items:center;gap:7px}
+.legend b{font-variant-numeric:tabular-nums}
+.mk{flex:none;width:16px;height:21px;border-radius:3px;border:1.5px solid var(--teal);position:relative;overflow:hidden;background:transparent;transition:background-color .3s,border-color .3s}
+.mk.answered{background:var(--teal)}
+.mk.partly{background:linear-gradient(to top,var(--teal) 50%,transparent 50%)}
+.mk.later{border-style:dashed}
+.mk.later::after{content:"";position:absolute;left:3px;right:3px;top:50%;height:1.5px;background:var(--teal)}
+.mk.none{border-color:var(--mute);opacity:.85}
+.sumline .mk{width:22px;height:29px}
+.mk.blank{background:transparent!important;border-style:solid;border-color:var(--line)}
+.mk.blank::after{display:none}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
+.grp h3{font-size:15px;margin:0 0 6px;color:var(--mute);font-weight:650}
+h2.wide{max-width:none}
+.tile{display:grid;grid-template-columns:auto 22px minmax(0,1fr);gap:9px;align-items:center;width:100%;text-align:left;background:transparent;border:0;border-radius:6px;padding:5px 8px;margin:0 0 1px;color:var(--fg);font:500 14.5px/1.3 var(--sans);cursor:pointer}
+.tile .tn{font:700 13px var(--sans);color:var(--mute);text-align:right}
+.tile:hover{background:var(--panel)}
+.tile[aria-pressed=true]{background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--teal)}
+.detail{background:var(--panel);border-radius:6px;padding:20px 22px;border-top:4px solid var(--teal);min-height:280px}
+.detail .st{display:flex;align-items:center;gap:8px;font:650 15px var(--sans);color:var(--teal);margin:0 0 12px}
+.detail .dq{font:italic 400 17px/1.45 var(--serif);margin:0 0 14px}
+.detail .dq .qn{margin-right:8px}
+.detail .dr{font:400 15.5px/1.5 var(--sans);margin:0;padding-top:12px;border-top:1px solid var(--line)}
+.detail .dr b{font-weight:650}
+
+/* 10. close */
+.links{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:14px;max-width:68ch}
+.links a{font:650 18px var(--sans)}
+.links span{display:block;color:var(--mute);font-size:14.5px}
+
+@media (max-width:1060px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){
+  .cover,.two,.theme,.tk,.panels{grid-template-columns:1fr;gap:28px}
+  .page-wrap{justify-self:start;max-width:340px}
+  .groups{grid-template-columns:1fr}
+  .detail{min-height:0}
+}
+@media (max-width:820px){
+  .slide{min-height:0;padding:76px var(--padX) 72px}
+  .slide:first-child{min-height:100svh}
+  .chrome{position:absolute}
+  .pager #slidename{display:none}
+  .concerns li{grid-template-columns:1fr;gap:4px}
+  .sheet{padding:20px 18px 16px}
+  .rgrid{grid-template-columns:1fr}
+  .sumline{gap:5px}.sumline .mk{width:16px;height:21px}
+}
+@media (max-width:560px){.chrome .pill{display:none}.chrome .home{max-width:none}}
+@media (min-width:821px) and (max-height:820px){
+  .slide{padding-top:64px;padding-bottom:64px}
+  h1{font-size:min(8.4vw,13.5vh)}
+  h2{font-size:min(3.3vw,6.2vh);margin-bottom:10px}
+  .sub{font-size:18.5px;margin:16px 0 10px}
+  .meta{font-size:13.5px}
+  .acts{margin-top:18px}
+  .hint{display:none}
+  .lede{font-size:17px;margin-bottom:14px}
+  .page-wrap{max-width:330px}
+  .page{padding:18px 22px;font-size:8.5px}.page .lh{margin-bottom:9px}.page i{margin:3px 0}.page .qb{margin:2px 0}.page .ar{margin:6px 0 3px}
+  .concerns{gap:10px}.concerns li{padding-top:10px}.concerns .big{font-size:42px}.concerns p{font-size:16.5px}
+  .waffle .grid{max-width:270px}
+  .areas{margin-top:14px}
+  .wit{gap:12px}.wit blockquote{font-size:16.5px}
+  .sheet{padding:18px 26px 14px}
+  .sheet h2{font-size:min(2.6vw,5vh)}
+  .ltext p,.ask{font-size:16px;line-height:1.45;margin-bottom:8px}
+  .qs{margin-top:10px;padding-top:10px}
+  .qs li{font-size:15px;line-height:1.4;margin-bottom:6px}
+  .ev{gap:12px}.ev blockquote{font-size:16px}.ev .bignum{font-size:54px}.ev .item{padding-top:10px}
+  .rgrid{gap:20px}.rp{font-size:14px;margin-bottom:10px}.rp b{font-size:40px}.rcol blockquote{font-size:15.5px}
+  .sumline{margin-bottom:8px}.sumline .mk{width:18px;height:24px}
+  .legend{margin-bottom:10px}
+  .grp h3{margin-bottom:2px}
+  .tile{padding:3px 8px;font-size:14px}
+  .groups{gap:8px 24px}
+  .detail{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.page .qb i{animation:none}}
+</style>
+</head>
+<body data-tone="dark">
+<a class="skiplink" href="#close">Skip to the links to the letter and the reply</a>
+<header class="chrome"><a class="home" href="__ROOT__science-and-technology/#policy-letters">Lords Science and Technology Committee: policy letters</a><a class="pill" href="__LETTER__">Read the letter (PDF)</a></header>
+
+<main id="deck">
+<!--__SLIDES__-->
+</main>
+
+<nav class="pager" aria-label="Slides"><button type="button" id="prev" aria-label="Previous slide">‹</button><span id="count"></span><button type="button" id="next-btn" aria-label="Next slide">›</button><span id="slidename"></span></nav>
+
+<script>
+{
+const DATA=/*__DATA__*/null;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const slides=$$('.slide');
+let active=-1;const hooks={};
+
+/* the scorecard: pick a question to read it with the reply */
+const Q=Object.fromEntries(DATA.questions.map(q=>[q.n,q])),ST=Object.fromEntries(DATA.statuses.map(s=>[s.id,s]));
+const detail=$('#detail');
+function pick(n){
+  const q=Q[n],s=ST[q.status];
+  $$('.tile').forEach(t=>t.setAttribute('aria-pressed',String(+t.dataset.n===n)));
+  detail.innerHTML=`<p class="st"><span class="mk ${q.status}" aria-hidden="true"></span>${s.label}</p>
+<p class="dq"><span class="qn" aria-hidden="true">${n}</span><span class="vh">Question ${n}: </span>${q.qh}</p>
+<p class="dr"><b>The reply:</b> ${q.rh}</p>`;
+}
+document.addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;pick(+t.dataset.n);
+  if(matchMedia('(max-width:900px)').matches)detail.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})});
+if(detail)pick(DATA.questions[0].n);
+/* the one moment on the scorecard: each question's mark fills in turn */
+hooks['scorecard']=()=>{
+  const marks=$$('#scorecard .sumline .mk, #scorecard .tile .mk');if(reduce)return;
+  const order=[...DATA.questions].map(q=>q.n);
+  marks.forEach(m=>m.classList.add('blank'));
+  order.forEach((n,i)=>setTimeout(()=>$$(`#scorecard [data-mk="${n}"]`).forEach(m=>m.classList.remove('blank')),300+i*90));
+};
+
+/* slides */
+function activate(i){
+  if(i===active)return;active=i;const s=slides[i];
+  document.body.dataset.tone=s.dataset.tone;
+  $('#count').textContent=`${i+1} of ${slides.length}`;$('#slidename').textContent=s.dataset.name;
+  $('#prev').disabled=i===0;$('#next-btn').disabled=i===slides.length-1;
+  const h=hooks[s.id];if(h&&!h.done){h.done=1;h()}
+  history.replaceState(null,'',i?'#'+s.id:location.pathname+location.search);
+}
+const snapOn=()=>matchMedia('(min-width:821px) and (min-height:600px)').matches;
+function goTo(i){
+  i=Math.max(0,Math.min(slides.length-1,i));const s=slides[i];
+  s.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  const h=s.querySelector('h1,h2');if(h){h.setAttribute('tabindex','-1');setTimeout(()=>h.focus({preventScroll:true}),reduce?0:650)}
+}
+$('#prev').addEventListener('click',()=>goTo(active-1));
+$('#next-btn').addEventListener('click',()=>goTo(active+1));
+document.addEventListener('click',e=>{if(e.target.closest('[data-next]')){goTo(active+1);return}const g=e.target.closest('[data-go]');if(g)goTo(+g.dataset.go)});
+addEventListener('keydown',e=>{
+  if(!snapOn()||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.target.closest('input,select,textarea,[contenteditable]'))return;
+  const k=e.key;let d=0;
+  if(k==='ArrowDown'||k==='ArrowRight'||k==='PageDown'||(k===' '&&!e.shiftKey))d=1;
+  else if(k==='ArrowUp'||k==='ArrowLeft'||k==='PageUp'||(k===' '&&e.shiftKey))d=-1;
+  else if(k==='Home'){e.preventDefault();goTo(0);return}else if(k==='End'){e.preventDefault();goTo(slides.length-1);return}
+  if(d){e.preventDefault();
+    const b=slides[active].getBoundingClientRect(),beh=reduce?'auto':'smooth';
+    if(d>0&&b.bottom>innerHeight+4){scrollBy({top:Math.min(b.bottom-innerHeight,innerHeight*.8),behavior:beh});return}
+    if(d<0&&b.top<-4){scrollBy({top:Math.max(b.top,-innerHeight*.8),behavior:beh});return}
+    goTo(active+d)}
+});
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)activate(slides.indexOf(e.target))})},{rootMargin:'-50% 0px -50% 0px'});
+const startAt=slides.findIndex(s=>'#'+s.id===location.hash);
+if(startAt>0)slides[startAt].scrollIntoView({behavior:'auto'});
+activate(Math.max(0,startAt));
+slides.forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>

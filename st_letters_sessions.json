@@ -1,11 +1,12 @@
 {
-  "_about": "Hand-picked lists for two beta sections of the Science and Technology tracker: the committee's policy letters to ministers since 2021, and its one-off evidence sessions since 2021. Edit freely. Set \"show\": false to keep an entry here but leave it off the page. Dates are YYYY-MM-DD: for letters and responses, the date the committee published them; for sessions, the day the session was held. Links go to the documents on committees.parliament.uk. 'letter' on a session is the 'id' of a policy letter it led to. 'from' is shown after 'From', so include 'the' where it reads better. '_note' fields are reminders for review and are never shown.",
+  "_about": "Hand-picked lists for two beta sections of the Science and Technology tracker: the committee's policy letters to ministers since 2021, and its one-off evidence sessions since 2021. Edit freely. Set \"show\": false to keep an entry here but leave it off the page. Dates are YYYY-MM-DD: for letters and responses, the date the committee published them; for sessions, the day the session was held. Links go to the documents on committees.parliament.uk. 'letter' on a session is the 'id' of a policy letter it led to. 'viz' on a letter links its presentation (built from letters/<slug>.json). 'from' is shown after 'From', so include 'the' where it reads better. '_note' fields are reminders for review and are never shown.",
 
   "letters": [
     {
       "id": "maths-education",
       "show": true,
       "topic": "Maths education",
+      "viz": "../letters/maths-education/",
       "about": "Lord Mair, the Chair, to Bridget Phillipson MP, Secretary of State for Education.",
       "evidence": {"v": "One-off session", "n": "4 Mar 2025, two panels", "url": "https://committees.parliament.uk/work/8947/default/publications/oral-evidence/"},
       "letters": [

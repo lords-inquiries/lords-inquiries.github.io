@@ -1,0 +1,458 @@
+{
+  "_about": "Content for the maths education letter's slides, built by letters_build.py into /letters/maths-education/. Quotes are verbatim: from the letter (and the witnesses as its annex quotes them, with question numbers from the transcripts) or from the Government's reply. In 'letter', 'ask' and question 'q' text, **double asterisks** mark the letter's own bold type; questions are set in italics, as in the letter. 'areas' lists the areas the letter covers, in running text. Each question's 'status' and 'reply' note are our reading of the reply, not an official assessment.",
+  "slug": "maths-education",
+  "title": "Maths education",
+  "sub": "The committee’s letter to the Education Secretary after a one-off evidence session, and the Government’s reply, in {slides} slides: what the committee heard, what it asked, and how the reply answered.",
+  "description": "The House of Lords Science and Technology Committee’s May 2025 letter to the Education Secretary on maths education, and the Government’s reply, in ten slides: what the committee heard, what it asked, and how the reply answered.",
+  "letter": {
+    "from": "Lord Mair",
+    "from_role": "Chair",
+    "to": "Bridget Phillipson MP",
+    "to_role": "Secretary of State for Education",
+    "dated": "2025-05-20",
+    "published": "2025-05-21",
+    "url": "https://committees.parliament.uk/publications/48032/documents/251204/default/"
+  },
+  "reply": {
+    "from": "Catherine McKinnell MP",
+    "from_role": "Minister for School Standards, Department for Education",
+    "dated": "2025-06-13",
+    "published": "2025-06-24",
+    "url": "https://committees.parliament.uk/publications/48483/documents/253963/default/"
+  },
+  "session": {
+    "date": "2025-03-04",
+    "about": "a one-off evidence session on the future of maths education in the UK",
+    "transcripts": [
+      {
+        "panel": "First panel",
+        "topic": "maths in schools",
+        "who": "Lynne McClure, Conrad Wolfram and Charlie Stripp",
+        "url": "https://committees.parliament.uk/oralevidence/15474/html/"
+      },
+      {
+        "panel": "Second panel",
+        "topic": "adult numeracy",
+        "who": "Alex Stevenson, Bobby Seagull and Sam Sims",
+        "url": "https://committees.parliament.uk/oralevidence/15475/html/"
+      }
+    ]
+  },
+  "areas": [
+    "teacher recruitment and retention",
+    "functional maths qualifications alongside GCSE maths",
+    "maths education for the age of AI",
+    "funding adult numeracy",
+    "a national campaign for adult numeracy"
+  ],
+  "concerns": [
+    {
+      "big": "30%",
+      "quote": "the current GCSE examination system fails 30% of students",
+      "after": "who cannot reach Grade 4 in maths even after resits, and so have no way to show their numeracy."
+    },
+    {
+      "big": "10+ years",
+      "quote": "the UK has missed its targets to recruit specialist maths teachers for over a decade, despite generous bursaries",
+      "after": ""
+    },
+    {
+      "big": "Half",
+      "quote": "half of the adult population in the UK has low numeracy skills, and yet the UK will not have a flagship adult numeracy scheme after Multiply",
+      "after": ""
+    }
+  ],
+  "waffle": {
+    "n": 30,
+    "of": 100,
+    "caption": "The letter: “around 30% of students unable to obtain Grade 4 even after resits”. Each square is one student in a hundred."
+  },
+  "witnesses": [
+    {
+      "panel": 1,
+      "name": "Lynne McClure",
+      "role": "Chair, Academy for the Mathematical Sciences’ Education Workstream",
+      "quote": "GCSE is a bit of a disaster for pretty well 40% of the population because they do not pass.",
+      "ref": "Q 1"
+    },
+    {
+      "panel": 1,
+      "name": "Conrad Wolfram",
+      "role": "Founder, Wolfram Research Europe",
+      "quote": "By the time people are solving quadratic equations by hand, they are starting to wonder why they are doing that, and they have a point.",
+      "ref": "Q 2"
+    },
+    {
+      "panel": 1,
+      "name": "Charlie Stripp",
+      "role": "Chief Executive, Mathematics Education Innovation",
+      "quote": "children in disadvantaged areas are disproportionately affected by teacher shortage.",
+      "ref": "Q 3"
+    },
+    {
+      "panel": 2,
+      "name": "Alex Stevenson",
+      "role": "Deputy Director, Learning and Work Institute",
+      "quote": "In 2023–24, adult participation in numeracy learning was around 23,000 adults. That figure is down by two-thirds from a decade earlier.",
+      "ref": "Q 8"
+    },
+    {
+      "panel": 2,
+      "name": "Bobby Seagull",
+      "role": "Maths teacher, broadcaster and writer",
+      "quote": "The headline statistic is that one in two adults has the numeracy skills that we would expect from an 11 year-old primary school child.",
+      "ref": "Q 8"
+    },
+    {
+      "panel": 2,
+      "name": "Sam Sims",
+      "role": "Chief Executive, National Numeracy",
+      "quote": "we have to have around a third of people failing by design",
+      "ref": "Q 14"
+    }
+  ],
+  "themes": [
+    {
+      "id": "teachers",
+      "title": "Teacher recruitment and retention",
+      "letter": [
+        "The UK has a long-standing shortage of mathematics and STEM specialist teachers, and has missed recruitment targets for over a decade despite generous bursaries.",
+        "Maintaining adequate staffing levels is foundational to any other ambitions for mathematics education in the UK."
+      ],
+      "ask": "",
+      "questions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "evidence": [
+        {
+          "type": "stat",
+          "big": "63%",
+          "label": "of the target for new maths teachers was met last year",
+          "quote": "last year only 63% of the target to recruit new maths teachers was met.",
+          "who": "Charlie Stripp",
+          "ref": "Q 3"
+        },
+        {
+          "type": "bars",
+          "title": "Maths graduates who go into teaching",
+          "unit": "%",
+          "rows": [
+            {
+              "label": "Post-1992 universities",
+              "value": 23,
+              "hi": true
+            },
+            {
+              "label": "Russell Group",
+              "value": 6.5
+            },
+            {
+              "label": "‘Golden Triangle’",
+              "value": 2
+            }
+          ],
+          "quote": "several universities are now closing their maths departments, and they happen to be the low-tariff universities",
+          "who": "Lynne McClure",
+          "ref": "Q 3",
+          "source": "Figures from Lynne McClure’s written evidence (MTS0002), as the letter gives them."
+        }
+      ],
+      "short": "Teachers"
+    },
+    {
+      "id": "qualifications",
+      "title": "Functional maths qualifications alongside GCSE",
+      "letter": [
+        "The current structure of mathematics education, with a strong emphasis on obtaining a Grade 4 (pass) at GCSE Maths, fails far too many students. **Grade boundaries are adjusted so a similar proportion of students obtain a passing grade each year, which leaves around 30% of students unable to obtain Grade 4 even after resits, with nothing to show for their mathematics education.**"
+      ],
+      "ask": "There is an argument for the **creation of a widely recognised, criterion-based, functional mathematics qualification** in the UK that allows school leavers and adult learners alike to demonstrate the numeracy skills needed for life.",
+      "questions": [
+        5,
+        6
+      ],
+      "evidence": [
+        {
+          "type": "bars",
+          "title": "Students who reach Grade 4 in GCSE maths by 19",
+          "unit": "%",
+          "rows": [
+            {
+              "label": "Grade 3 at 16",
+              "value": 45
+            },
+            {
+              "label": "Grade 2 at 16",
+              "value": 13
+            }
+          ],
+          "quote": "Of the students who get a grade 3 in GCSE maths at 16 … only about 45% manage to achieve a grade 4 by the time they are 19. If they start with a grade 2, only 13% achieve a grade 4 or above by 19.",
+          "who": "Charlie Stripp",
+          "ref": ""
+        },
+        {
+          "type": "quote",
+          "quote": "like that driving test approach where everybody has a chance of passing it",
+          "who": "Sam Sims",
+          "ref": "Q 14",
+          "context": "Arguing for a numeracy qualification that everyone can pass"
+        }
+      ],
+      "short": "Qualifications"
+    },
+    {
+      "id": "adults",
+      "title": "Adult numeracy: funding and a national campaign",
+      "letter": [
+        "Adult numeracy levels in the UK are concerningly low, with over half of the adult population having only low numeracy skills.",
+        "The UK now risks a problem on the supply side, too, with the conclusion of the Multiply programme leaving a significant gap in provision intended to tackle this problem.",
+        "There is a need to address the demand side, as well as the supply side, when improving adult numeracy."
+      ],
+      "ask": "",
+      "questions": [
+        7,
+        8,
+        9
+      ],
+      "evidence": [
+        {
+          "type": "people",
+          "n": 2,
+          "of": 5,
+          "label": "adults know they can get a free maths course",
+          "quote": "only two in five adults are even aware that you can get a free course in maths.",
+          "who": "Alex Stevenson",
+          "ref": "Q 10"
+        },
+        {
+          "type": "quote",
+          "quote": "we need to be able to build on what we have learned and the innovations that have come from Multiply.",
+          "who": "Sam Sims",
+          "ref": "Q 15",
+          "context": "On Multiply, which ended in March 2025"
+        }
+      ],
+      "short": "Adult numeracy"
+    },
+    {
+      "id": "ai",
+      "title": "Maths education for the age of AI",
+      "letter": [
+        "In the medium-term, there is a case for reforming the curriculum properly to reflect the widespread use of computers in practical mathematics, for an AI and data-driven age.",
+        "Without this, there is a risk that maths education is increasingly seen as irrelevant. However, changing the curriculum overnight will prove difficult."
+      ],
+      "ask": "",
+      "questions": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "evidence": [
+        {
+          "type": "quote",
+          "quote": "our education system is a bit of a relic from the Victorian era … there is definitely a case for wholesale change, but can you change a whole system overnight?",
+          "who": "Bobby Seagull",
+          "ref": "Q 10",
+          "context": ""
+        },
+        {
+          "type": "quote",
+          "quote": "Universities spend a lot of time teaching people how to code. They should have done that in school.",
+          "who": "Charlie Stripp",
+          "ref": "Q 4",
+          "context": ""
+        }
+      ],
+      "short": "Maths for the age of AI"
+    }
+  ],
+  "statuses": [
+    {
+      "id": "answered",
+      "label": "Answered",
+      "note": "The reply answers the question."
+    },
+    {
+      "id": "partly",
+      "label": "Partly answered",
+      "note": "The reply answers part of it, or describes related measures."
+    },
+    {
+      "id": "later",
+      "label": "Left to later work",
+      "note": "The reply points to a review or evaluation still to come."
+    },
+    {
+      "id": "none",
+      "label": "Not addressed",
+      "note": "The reply does not take it up."
+    }
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "theme": "teachers",
+      "short": "Plans for the crisis in maths teaching",
+      "status": "answered",
+      "q": "What plans do the Government have to address the apparent crisis in mathematics teaching?",
+      "reply": "Sets out a commitment to 6,500 more teachers over the Parliament, pay rises of almost 10% over two years, a £233 million package of training incentives and retention payments of up to £6,000 a year."
+    },
+    {
+      "n": 2,
+      "theme": "teachers",
+      "short": "CPD, part-time work, a wider pool of recruits, retraining",
+      "status": "answered",
+      "q": "We have heard that policies to expand access to CPD, to extend flexibility to teachers who wish to work part-time, to recruit from a wider pool of graduates and post-graduates, and to support training programmes for other subject teachers to become mathematics specialists could help resolve this problem: **what, if any, consideration is the Government giving to these recruitment measures?**",
+      "reply": "Points to professional development through 40 Maths Hubs and the Advanced Mathematics Support Programme, “greater flexibility opportunities”, a new Teacher Degree Apprenticeship with a salary grant pilot in maths, subject knowledge courses, and a programme for non-specialists who teach maths."
+    },
+    {
+      "n": 3,
+      "theme": "teachers",
+      "short": "Academy trust incentives and subject-specialist careers",
+      "status": "partly",
+      "q": "Other policies suggested to us that could help improve recruitment and retention included preserving flexibilities for multi-Academy trusts around subject-specific retention bursaries and incentives, as well as reforming career trajectories for teachers to allow subject-specific career development––**has the Government given consideration to these policy options?**",
+      "reply": "Describes national retention payments targeted at maths and other STEM subjects, and says strong career pathways are key, but does not mention academy trusts’ flexibilities or careers for subject specialists."
+    },
+    {
+      "n": 4,
+      "theme": "teachers",
+      "short": "Closures of maths departments at post-92 universities",
+      "status": "none",
+      "q": "What assessment has been made of the long-term implications for maths teacher recruitment of the closures of post-92 Mathematics departments, and what plans are there to address those implications?",
+      "reply": "Does not mention the closures."
+    },
+    {
+      "n": 5,
+      "theme": "qualifications",
+      "short": "A functional maths qualification",
+      "status": "later",
+      "q": "**In that context, are such functional qualifications being given serious consideration by the Government?**",
+      "reply": "Notes that Functional Skills Qualifications already exist, and leaves the question to the Curriculum and Assessment Review, whose final report was due in the autumn."
+    },
+    {
+      "n": 6,
+      "theme": "qualifications",
+      "short": "The Lords 11–16 education committee’s recommendations",
+      "status": "none",
+      "q": "**Will it reconsider the recommendations made by the Lords Education for 11–16 Year Olds Committee?**",
+      "reply": "Does not mention that committee or its recommendations."
+    },
+    {
+      "n": 7,
+      "theme": "adults",
+      "short": "A replacement for Multiply",
+      "status": "later",
+      "q": "**What plans are there for a replacement adult numeracy skills programme to follow the conclusion of Multiply?**",
+      "reply": "Announces no replacement. Describes the existing legal entitlement to free maths courses and Tailored Learning, and says the Multiply evaluation, due in 2026, will inform future provision."
+    },
+    {
+      "n": 8,
+      "theme": "adults",
+      "short": "Lessons from Multiply",
+      "status": "later",
+      "q": "How are lessons to be learned from Multiply and the forthcoming assessment of that programme, in order to keep and expand the innovative elements of the programme that worked well to engage adults in learning …?",
+      "reply": "Says evidence of what works, from the Multiply evaluation and from randomised control trials, both due in 2026, will inform future provision."
+    },
+    {
+      "n": 9,
+      "theme": "adults",
+      "short": "A national campaign for adult numeracy",
+      "status": "partly",
+      "q": "What consideration has been given to a national campaign for adult numeracy, and promoting flexible adult numeracy education through intervention points such as workplaces, employment programmes, or social prescribing?",
+      "reply": "Does not mention a campaign. Describes Tailored Learning, which can be held in community venues and includes new employer-facing courses."
+    },
+    {
+      "n": 10,
+      "theme": "ai",
+      "short": "Adapting the curriculum to AI and data science",
+      "status": "answered",
+      "q": "**What work is the Department for Education undertaking to consider how the curriculum can be adapted to the age of AI and data science?**",
+      "reply": "Says this is one of four key areas for the next phase of the Curriculum and Assessment Review, alongside a pilot of AI courses run by the Advanced Mathematics Support Programme."
+    },
+    {
+      "n": 11,
+      "theme": "ai",
+      "short": "A curriculum futures workstream that runs trials",
+      "status": "none",
+      "q": "Will the Digital, AI and Technology panel be able to assist the DfE in setting up a specific workstream for curriculum futures **that can fund and conduct trials of what works well in integrating AI tools and computers** into mathematical education?",
+      "reply": "Describes the task and finish group’s three aims, but not a workstream for curriculum futures or trials."
+    },
+    {
+      "n": 12,
+      "theme": "ai",
+      "short": "Trials of AI tools and computers in maths",
+      "status": "partly",
+      "q": "Have any trials of this approach been conducted, or are any planned?",
+      "reply": "Describes a pilot from September 2025 of AI courses for 360 teachers and 450 students in data science, machine learning and AI, rather than trials of AI tools in maths teaching."
+    },
+    {
+      "n": 13,
+      "theme": "ai",
+      "short": "The Royal Society and Maths Horizons reports",
+      "status": "none",
+      "q": "Is the Department taking into account the Royal Society’s Mathematics Futures report, or the Maths Horizons project report, which call for the greater integration of data, statistics, and computational tools into the mathematics syllabus?",
+      "reply": "Does not mention either report."
+    },
+    {
+      "n": 14,
+      "theme": "ai",
+      "short": "When the AI task and finish group will report",
+      "status": "answered",
+      "q": "When can we expect to see recommendations from the Digital, AI and Technology Task and Finish Group?",
+      "reply": "Its recommendations will not be published: “instead, they will inform our policy making”."
+    }
+  ],
+  "reply_points": [
+    {
+      "theme": "teachers",
+      "items": [
+        {
+          "big": "6,500",
+          "text": "more teachers across secondary and special schools and colleges over the Parliament: the Government’s commitment"
+        },
+        {
+          "big": "£233m",
+          "text": "package of financial incentives for initial teacher training"
+        },
+        {
+          "big": "£6,000",
+          "text": "a year after tax, at most, in retention payments for early career teachers in key STEM subjects, including maths, in disadvantaged schools and all FE colleges"
+        }
+      ]
+    },
+    {
+      "theme": "qualifications",
+      "quote": "the expectation for study of maths and English should remain, but with greater nuance in measures to ensure that as many learners as possible can achieve positive outcomes.",
+      "quote_note": "The reply, giving the Curriculum and Assessment Review’s interim view. Its final report was due in the autumn.",
+      "items": []
+    },
+    {
+      "theme": "adults",
+      "items": [
+        {
+          "big": "230,370",
+          "text": "adults studied maths up to Level 2 with the Department’s support in 2023/24, not counting Multiply"
+        },
+        {
+          "big": "2026",
+          "text": "when the Multiply evaluation and the findings of trials on adult numeracy are due"
+        }
+      ]
+    },
+    {
+      "theme": "ai",
+      "items": [
+        {
+          "big": "£8.2m",
+          "text": "more for the Advanced Mathematics Support Programme, focused on girls and disadvantaged students, with an AI pilot for 360 teachers and 450 students"
+        }
+      ],
+      "quote": "We are not expecting to publish their recommendations – instead, they will inform our policy making.",
+      "quote_note": "On the Digital, AI and Technology Task and Finish Group."
+    }
+  ]
+}
