@@ -1,0 +1,479 @@
+{
+  "_about": "Content for the vaccine resilience letter's slides, built by letters_build.py into /letters/vaccine-resilience/. Quotes are verbatim: from the letter (and the witnesses as its evidence summary quotes them, with question numbers from the transcripts) or from the Government's reply. The letter's first three pages are a scan, transcribed by hand. In 'letter' and recommendation 'q' text, **double asterisks** mark the letter's own bold type; recommendations are set in italics, as in the letter, except those marked 'roman', which the letter sets upright. The reply numbers the letter's four recommendations; we split them into the eleven things they ask for, labelled 1a to 4. Each one's 'status' and 'reply' note are our reading of the reply, not an official assessment.",
+  "slug": "vaccine-resilience",
+  "title": "Vaccine resilience for the next pandemic",
+  "sub": "The committee’s letter on making vaccines for the next pandemic, and the Government’s reply, in {slides} slides: what the committee heard, what it recommended, and how the reply answered.",
+  "description": "The House of Lords Science and Technology Committee’s December 2024 letter to the Chancellor of the Duchy of Lancaster on vaccine resilience for the next pandemic, and the Government’s reply, in ten slides: what the committee heard, what it recommended, and how the reply answered.",
+  "letter": {
+    "from": "Baroness Brown of Cambridge",
+    "from_role": "Chair",
+    "to": "Pat McFadden MP",
+    "to_role": "Chancellor of the Duchy of Lancaster",
+    "dated": "2024-12-04",
+    "published": "2024-12-05",
+    "url": "https://committees.parliament.uk/publications/45865/documents/227678/default/"
+  },
+  "letter_note": "Its second part summarises the evidence.",
+  "reply": {
+    "from": "Pat McFadden MP",
+    "from_role": "Chancellor of the Duchy of Lancaster",
+    "dated": "2025-03-04",
+    "published": "2025-03-10",
+    "url": "https://committees.parliament.uk/publications/46994/documents/243025/default/"
+  },
+  "session": {
+    "date": "2024-10-08",
+    "about": "a one-off evidence session on lessons from the COVID-19 vaccine rollout",
+    "transcripts": [
+      {
+        "panel": "8 October 2024",
+        "heading": "8 October 2024: people behind the Oxford vaccine",
+        "date": "2024-10-08",
+        "topic": "COVID-19 vaccine development and future pandemic preparedness",
+        "who": "Sandy Douglas, Adam Ritchie, Catherine Green and James Miskin",
+        "link": "Transcript of the session on 8 October 2024",
+        "url": "https://committees.parliament.uk/oralevidence/14935/html/"
+      },
+      {
+        "panel": "15 October 2024",
+        "heading": "15 October 2024: the Minister for Science",
+        "date": "2024-10-15",
+        "topic": "the Science Minister’s responsibilities, vaccines included",
+        "who": "Lord Vallance of Balham, with Alexandra Jones of the Department for Science, Innovation and Technology",
+        "link": "Transcript of the session on 15 October 2024",
+        "url": "https://committees.parliament.uk/oralevidence/14940/html/"
+      }
+    ]
+  },
+  "why_lede": "What the committee heard was “inspiring, but also troubling”, its letter says. Its interest had been prompted by “a series of worrying developments in recent years”:",
+  "concerns": [
+    {
+      "big": "VMIC",
+      "quote": "the sale, while still under construction, of the Vaccine Manufacturing and Innovation Centre (VMIC) in Oxfordshire, and its subsequent mothballing",
+      "after": ""
+    },
+    {
+      "big": "Liverpool",
+      "quote": "reports that a planned reduction in state aid threatened AstraZeneca’s proposed Liverpool vaccine manufacturing facility",
+      "after": ""
+    },
+    {
+      "big": "Moderna",
+      "quote": "a perceived over-reliance on the Government’s Moderna Strategic Partnership",
+      "after": ""
+    }
+  ],
+  "headline": {
+    "label": "The letter’s headline message",
+    "quote": "the UK must have a resilient, diversified domestic vaccine manufacturing sector, from research through to clinical trials and large-scale manufacturing. This is a critically important sovereign capability for security against the next pandemic."
+  },
+  "areas": [
+    "UK domestic vaccine manufacturing capacity",
+    "the UK Biological Security Strategy",
+    "the Moderna partnership and supporting a range of vaccine technologies",
+    "long-term funding for key facilities, collaborations, and organisations"
+  ],
+  "heard_lede": "Four people behind the Oxford–AstraZeneca vaccine gave evidence on 8 October 2024, and the Minister for Science a week later. Their words are quoted as the letter gives them, with question numbers from the transcripts.",
+  "witnesses": [
+    {
+      "panel": 1,
+      "name": "Sandy Douglas",
+      "role": "Associate Professor, Jenner Institute, University of Oxford",
+      "quote": "the really big players—the US, Japan—are investing orders of magnitude more money in vaccine technology than we are.",
+      "ref": "Q 18"
+    },
+    {
+      "panel": 1,
+      "name": "Adam Ritchie",
+      "role": "Senior Vaccinologist, Jenner Institute, University of Oxford",
+      "quote": "In 2020, as a country we were at the front of the queue in many ways. Now I am not sure that we are not right near the back of it.",
+      "ref": "Q 6"
+    },
+    {
+      "panel": 1,
+      "name": "Catherine Green",
+      "role": "Associate Professor, Wellcome Centre for Human Genetics, University of Oxford",
+      "quote": "no strategic funding. All my projects are funded on a project-by-project basis",
+      "ref": "Q 1"
+    },
+    {
+      "panel": 1,
+      "name": "James Miskin",
+      "role": "Former Chief Technical Officer, Oxford Biomedica",
+      "quote": "another organisation, like a peacetime vaccine taskforce, that has the duty to co-ordinate and create that joined-up thinking is missing. I think that closing that concept off was a mistake.",
+      "ref": "Q 6"
+    },
+    {
+      "panel": 2,
+      "name": "Lord Vallance",
+      "role": "Minister for Science, Research and Innovation",
+      "quote": "You need facilities that are being used, so we need to make sure that we have a vibrant vaccine sector in the UK.",
+      "ref": "Q 222"
+    },
+    {
+      "panel": 2,
+      "name": "Lord Vallance",
+      "role": "Minister for Science, Research and Innovation",
+      "quote": "Making sure that we have a plan for a successful [vaccines] industry is the best defence",
+      "ref": "Q 223"
+    },
+    {
+      "panel": 2,
+      "name": "Lord Vallance",
+      "role": "Minister for Science, Research and Innovation",
+      "quote": "if the Vaccine Taskforce had failed, which was the most likely outcome at the beginning, it would have been slated as a waste of public money and a terrible thing for somebody to have done.",
+      "ref": "Q 234"
+    }
+  ],
+  "themes": [
+    {
+      "id": "manufacturing",
+      "title": "UK domestic vaccine manufacturing capacity",
+      "short": "Manufacturing capacity",
+      "letter": [
+        "**The UK needs to ensure it retains robust vaccine manufacturing and scale-up capacity for the next pandemic, but it is falling behind other countries.**",
+        "**Regular government procurement of novel vaccines seems a sensible way of achieving this and keeping the vaccine ecosystem active and operational.**"
+      ],
+      "ask": "",
+      "questions": [
+        1,
+        2
+      ],
+      "evidence": [
+        {
+          "type": "stat",
+          "big": "325m",
+          "label": "doses a year that the EU’s contracts keep four manufacturers ready to make",
+          "quote": "ready, warm-lit, stocked, staffed and have the process to produce up to 325 million doses in a year when the EU says so",
+          "who": "Sandy Douglas",
+          "ref": "Q 5"
+        },
+        {
+          "type": "quote",
+          "context": "On buying vaccines at risk",
+          "quote": "if you are not responding quickly and find out that you did not need to respond nine times out of ten, you are responding too slowly",
+          "who": "Adam Ritchie",
+          "ref": "Q 13"
+        },
+        {
+          "type": "quote",
+          "context": "On a peacetime taskforce",
+          "quote": "There is a danger that a task force that you set up in peacetime might just drift a bit. It needs focus and for somebody to say ‘I’m in charge of this’.",
+          "who": "Lord Vallance",
+          "ref": "Q 225"
+        }
+      ]
+    },
+    {
+      "id": "biosecurity",
+      "title": "UK Biological Security Strategy",
+      "short": "Biological Security Strategy",
+      "letter": [
+        "**The Committee welcomes the UK’s 2023 Biological Security Strategy, which is an ambitious strategy for safeguarding against the next pandemic. However, the strategy requires continued focus on implementation, and this risks falling behind other Government priorities. Our witnesses in the vaccine development and manufacturing industry were not aware of tangible actions resulting from the strategy, or who was taking overall responsibility for its delivery.**"
+      ],
+      "ask": "",
+      "questions": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "evidence": [
+        {
+          "type": "quote",
+          "context": "On the Biological Security Strategy",
+          "quote": "no one has reached out to us or our peers on what we should do with vaccines under this strategy",
+          "who": "Adam Ritchie",
+          "ref": "Q 8"
+        },
+        {
+          "type": "quote",
+          "context": "On developing the Oxford vaccine in 2020",
+          "quote": "There was no established relationship with anybody who might make a rapid decision to invest some money in making a vaccine quickly. Who even has that responsibility in government?",
+          "who": "Sandy Douglas",
+          "ref": "Q 3"
+        },
+        {
+          "type": "quote",
+          "context": "On who was responsible for pandemic preparedness",
+          "quote": "this was exactly the challenge we found in 2020, which was that it was benign neglect … there was not somebody who thought it was their job",
+          "who": "Lord Vallance",
+          "ref": "Q 223"
+        }
+      ]
+    },
+    {
+      "id": "technologies",
+      "title": "Moderna partnership and supporting a range of vaccine technologies",
+      "short": "Range of technologies",
+      "letter": [
+        "**The Moderna partnership is welcome, but future pandemics are hard to predict and their underlying pathogens may not be amenable to mRNA vaccines.**"
+      ],
+      "ask": "",
+      "questions": [
+        8,
+        9,
+        10
+      ],
+      "evidence": [
+        {
+          "type": "matrix",
+          "title": "Types of vaccine covered",
+          "cols": [
+            "mRNA",
+            "Viral vector",
+            "Protein"
+          ],
+          "rows": [
+            {
+              "label": "EU FAB contracts",
+              "on": [
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "label": "Moderna partnership",
+              "on": [
+                1,
+                0,
+                0
+              ]
+            }
+          ],
+          "source": "As the letter describes them: the EU’s contracts provide for “mRNA vaccines, but also viral-vector and protein-based options”, while the agreement with Moderna “covered only mRNA solutions”.",
+          "quote": "between those, I would be quite confident that if a vaccine could be made … they would be able to make it.",
+          "who": "Sandy Douglas",
+          "ref": "Q 12"
+        },
+        {
+          "type": "quote",
+          "context": "",
+          "quote": "you absolutely cannot look at it and say that messenger RNA is the answer to all vaccine problems. I do not believe it is.",
+          "who": "Lord Vallance",
+          "ref": "Q 224"
+        }
+      ]
+    },
+    {
+      "id": "funding",
+      "title": "Long-term funding for key facilities, collaborations, and organisations",
+      "short": "Long-term funding",
+      "letter": [
+        "**The Committee welcomes the Government’s plans to provide 10-year R&D budgets to certain key institutions and research projects. If implemented appropriately (as a floor and not a ceiling), this can provide a continuity of scientific expertise and capacity which cannot be guaranteed with fickle regular grant funding.**"
+      ],
+      "ask": "",
+      "questions": [
+        11
+      ],
+      "evidence": [
+        {
+          "type": "stat",
+          "big": "£2.5m",
+          "label": "a year: the turnover of a small-scale facility like Oxford’s, which makes the first clinical-grade batches of new vaccines",
+          "quote": "those small-scale facilities, which are the first step on the road, are not hugely expensive",
+          "who": "Sandy Douglas",
+          "ref": "Q 2"
+        },
+        {
+          "type": "quote",
+          "context": "On the Oxford facility’s “precarious” funding",
+          "quote": "points in the last decade where one individual leaving post could have led to the facility falling over.",
+          "who": "Sandy Douglas",
+          "ref": "Q 2"
+        }
+      ]
+    }
+  ],
+  "asks": {
+    "noun": "recommendation",
+    "plural": "recommendations",
+    "heading": "It recommended",
+    "score_title": "How the reply answered the letter’s recommendations",
+    "note": "The reply numbers the letter’s four recommendations; we split them into the eleven things they ask for.",
+    "cover": "The letter’s <b>four recommendations</b>, split here into the <b>eleven things</b> they ask for."
+  },
+  "statuses": [
+    {
+      "id": "answered",
+      "label": "Taken up",
+      "note": "The reply commits to it, or describes it as under way."
+    },
+    {
+      "id": "partly",
+      "label": "Partly taken up",
+      "note": "The reply takes up part of it, or describes related measures."
+    },
+    {
+      "id": "later",
+      "label": "Left to later work",
+      "note": "The reply leaves it to an inquiry or a spending review still to come."
+    },
+    {
+      "id": "none",
+      "label": "Not taken up",
+      "note": "The reply does not take it up."
+    }
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "label": "1a",
+      "theme": "manufacturing",
+      "short": "A peacetime vaccines taskforce, buying vaccines at risk",
+      "status": "none",
+      "q": "**The Government should consider setting up a “peacetime vaccines taskforce” that can commission and procure doses of vaccines to be manufactured when there are novel virus outbreaks around the world. This could be empowered to undertake at-risk procurement of domestically developed vaccines, including design, testing in clinical trials, and scaled manufacturing.**",
+      "reply": "Says taskforces are “particularly effective for achieving discrete, time-bounded objectives”. Points instead to the Vaccine Development and Evaluation Centre, led by the UK Health Security Agency and set up since the pandemic, and to the Office for Life Sciences as the Government’s interface with industry."
+    },
+    {
+      "n": 2,
+      "label": "1b",
+      "theme": "manufacturing",
+      "short": "A Chief Vaccines Officer to lead it",
+      "status": "later",
+      "q": "**It should be led by a single responsible owner––the Chief Vaccines Officer––who has industry experience and provides a single point of contact for the vaccine sector, and is empowered to procure novel vaccines.**",
+      "reply": "Says a Chief Vaccines Officer “would require a clear and compelling mandate beyond comparable roles in UKHSA and OLS”, and will consider the idea in light of the Covid Inquiry’s hearings on vaccines and therapeutics (Module 4)."
+    },
+    {
+      "n": 3,
+      "label": "2a",
+      "theme": "biosecurity",
+      "short": "Recommit to the Strategy",
+      "status": "answered",
+      "q": "**The Government should recommit to the Biological Security Strategy.**",
+      "reply": "Says the Government has adopted the 2023 Strategy, and in doing so reaffirmed the UK’s commitment to preparing for future pandemics."
+    },
+    {
+      "n": 4,
+      "label": "2b",
+      "theme": "biosecurity",
+      "short": "Regular updates on progress, especially on vaccines",
+      "status": "answered",
+      "q": "**It should provide regular updates on progress towards the outcomes in the Biological Security Strategy––in particular, how the vaccine and therapeutic outcomes are performing.**",
+      "reply": "Commits to updating Parliament on progress every year, after a written ministerial statement in October 2024. The Cabinet Office monitors progress on every outcome, including outcome 14, on vaccines and therapeutics."
+    },
+    {
+      "n": 5,
+      "label": "2c",
+      "theme": "biosecurity",
+      "short": "Enough resources for the agencies",
+      "status": "none",
+      "q": "**It must provide the relevant agencies with sufficient resources to achieve their goals**",
+      "reply": "Does not mention resources for the agencies."
+    },
+    {
+      "n": 6,
+      "label": "2d",
+      "theme": "biosecurity",
+      "short": "Clear lines of responsibility, visible to partners",
+      "status": "partly",
+      "q": "**there must be clear lines of responsibility within Government as to who is responsible for delivering on each outcome. This should also be apparent to the key industry and academic institutions the Government needs to partner with to make the Strategy a success.**",
+      "reply": "Describes a lead Minister and senior responsible owner in the Cabinet Office, and a responsible department for each of the Strategy’s fifteen outcomes, which engage “across government and the private sector”. It does not mention academic institutions."
+    },
+    {
+      "n": 7,
+      "label": "2e",
+      "theme": "biosecurity",
+      "short": "Regular pandemic “fire drills”",
+      "status": "answered",
+      "q": "**These connections can be maintained and enhanced by conducting regular “fire drills” for pandemic preparedness.**",
+      "reply": "Points to the largest ever national response exercise, announced in January 2025 and due in the autumn, and to the Strategy’s commitment to “regular domestic and international exercising”."
+    },
+    {
+      "n": 8,
+      "label": "3a",
+      "theme": "technologies",
+      "short": "A portfolio of vaccine technologies",
+      "status": "answered",
+      "roman": true,
+      "q": "**The UK must pursue expertise and capacity in a portfolio of vaccine technologies.**",
+      "reply": "Describes capabilities beyond Moderna’s mRNA vaccines: an advance purchase agreement for over 100 million pandemic flu vaccines, over 5 million doses of H5 influenza vaccine, and a fund of up to £520m for life sciences manufacturing, including vaccines."
+    },
+    {
+      "n": 9,
+      "label": "3b",
+      "theme": "technologies",
+      "short": "A taskforce remit to support that portfolio",
+      "status": "none",
+      "q": "**Any peacetime vaccines taskforce should have in its remit a goal to support a portfolio of different vaccine technologies.**",
+      "reply": "Does not mention it. The reply does not take up a peacetime vaccines taskforce (see 1a)."
+    },
+    {
+      "n": 10,
+      "label": "3c",
+      "theme": "technologies",
+      "short": "Clarity on what the Moderna partnership covers",
+      "status": "partly",
+      "q": "**The Committee would welcome clarity around which aspects of pandemic and vaccine preparedness are covered by the Moderna partnership.**",
+      "reply": "Says Moderna is investing over £1 billion in UK R&D and building a centre at Harwell that “will be able to manufacture a range of respiratory mRNA vaccines”. It does not say whether the partnership covers contingency planning, or viruses that are not respiratory."
+    },
+    {
+      "n": 11,
+      "label": "4",
+      "theme": "funding",
+      "short": "10-year budgets for pandemic readiness",
+      "status": "later",
+      "q": "**The Government should consider using its 10-year R&D budgets to support institutes, regulators, and research groups that are critical for pandemic readiness, including researchers who develop and design vaccines and therapeutics and enable stage 1 clinical trial manufacturing, so that there is no risk we will lose out on vaccine expertise due to short-term grant funding.**",
+      "reply": "Commits to 10-year budgets for “key R&D activities”, with details to come in the spring as part of the Spending Review, but does not say whether they will cover pandemic readiness. Sets out £20.4bn for R&D in 2025/26."
+    }
+  ],
+  "reply_points": [
+    {
+      "theme": "manufacturing",
+      "items": [],
+      "quote": "Taskforces are particularly effective for achieving discrete, time-bounded objectives",
+      "quote_note": "On a peacetime vaccines taskforce. The reply points instead to the UK Health Security Agency’s Vaccine Development and Evaluation Centre, and will consider a Chief Vaccines Officer in light of the Covid Inquiry’s hearings on vaccines."
+    },
+    {
+      "theme": "biosecurity",
+      "items": [
+        {
+          "big": "15",
+          "text": "strategic outcomes, each with a responsible department, overseen by a lead Minister in the Cabinet Office"
+        },
+        {
+          "big": "Annual",
+          "text": "updates to Parliament on progress, after a written statement in October 2024"
+        },
+        {
+          "big": "2025",
+          "text": "the largest ever national response exercise, due in the autumn"
+        }
+      ]
+    },
+    {
+      "theme": "technologies",
+      "items": [
+        {
+          "big": "£1bn+",
+          "text": "that Moderna is investing in UK R&D, including a centre at Harwell to make respiratory mRNA vaccines"
+        },
+        {
+          "big": "100m+",
+          "text": "pandemic flu vaccines, access to which is secured by an advance purchase agreement with CSL Seqirus"
+        },
+        {
+          "big": "£520m",
+          "text": "fund for life sciences manufacturing, including vaccines, over five years from 2025"
+        }
+      ]
+    },
+    {
+      "theme": "funding",
+      "items": [
+        {
+          "big": "£20.4bn",
+          "text": "for R&D in 2025/26, including £13.9bn for the Department for Science, Innovation and Technology, a real-terms rise of 8.5%"
+        },
+        {
+          "big": "£2bn",
+          "text": "for health R&D through the Department of Health and Social Care"
+        }
+      ],
+      "quote": "Further details will be set out in the Spring as part of the next phase of the Spending Review.",
+      "quote_note": "On 10-year budgets for key R&D activities."
+    }
+  ]
+}
