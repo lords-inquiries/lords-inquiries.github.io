@@ -62,4 +62,10 @@ To refresh the site straight away, open the **Actions** tab, choose **Update sit
 
 ## Committees at a glance
 
-`committees_build.py` builds `/committees/`: every Lords and joint committee with its chair, current inquiries (from the main page's `data.json`), next public evidence session and latest report. Which group each committee sits in (sessional, international, ad hoc, joint and legislative, domestic) is set in `committees_groups.json`; committees not listed there are placed by type.
+`committees_build.py` builds the home page (`/`): every Lords and joint committee with its chair, current inquiries (from the main page's `data.json`), next public evidence session and latest report. Which group each committee sits in (sessional, international, ad hoc, joint and legislative, domestic) is set in `committees_groups.json`; committees not listed there are placed by type.
+
+## Site structure
+
+- `/` the committees dashboard (`committees_build.py`); its data is at `/committees/data.json`, and `/committees/` forwards to `/`.
+- `/inquiries/` open inquiries and calls for evidence (`build.py`); its data and RSS feed stay at `/data.json` and `/feed.xml`.
+- `/science-and-technology/` the Science and Technology Committee reports tracker (`st_build.py`), with its report presentations, explorers and letters below it.

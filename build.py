@@ -224,9 +224,12 @@ def rss(data, now):
                 d=html.escape(f"{cname}. {when}."), p=format_datetime(opened)))
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
             "<title>Open House of Lords calls for evidence</title>"
-            f"<link>{html.escape(SITE_URL)}</link>"
+            f"<link>{html.escape(SITE_URL)}inquiries/</link>"
             "<description>Lords and joint committee calls for evidence currently accepting written submissions. Unofficial.</description>"
             f"<lastBuildDate>{format_datetime(now)}</lastBuildDate>" + "".join(entries) + "</channel></rss>\n")
+
+
+REDIRECT = '<!DOCTYPE html>\n<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n<title>{title}</title><meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{to}">\n<script>location.replace("{to}"+location.hash)</script></head>\n<body style="font:16px/1.5 system-ui,sans-serif;padding:24px"><p>{title} has moved. <a href="{to}">Continue to the page</a>.</p></body></html>\n'
 
 
 def write_site(data, out, now):
@@ -235,8 +238,15 @@ def write_site(data, out, now):
         tpl = f.read()
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     page = tpl.replace("/*__DATA__*/null", blob).replace("__REPO__", html.escape(REPO_URL))
-    with open(os.path.join(out, "index.html"), "w") as f:
+    # The page lives at /inquiries/; the home page is the committees dashboard
+    # (committees_build.py). data.json and feed.xml stay at the root so links to them keep working.
+    os.makedirs(os.path.join(out, "inquiries"), exist_ok=True)
+    with open(os.path.join(out, "inquiries", "index.html"), "w") as f:
         f.write(page)
+    # Fallback home page, replaced by committees_build.py: if that step fails,
+    # the home page forwards here rather than showing nothing.
+    with open(os.path.join(out, "index.html"), "w") as f:
+        f.write(REDIRECT.format(title="Open House of Lords inquiries", to="inquiries/"))
     with open(os.path.join(out, "data.json"), "w") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
     with open(os.path.join(out, "feed.xml"), "w") as f:

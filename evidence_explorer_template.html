@@ -384,7 +384,7 @@ footer b{color:var(--ink);font-weight:600}
 <body>
 <div class="wrap">
 <nav class="top" aria-label="Site">
-<span class="crumbs"><a href="__ROOT__">Open House of Lords inquiries</a><span class="kinds" id="kinds"><a href="__ROOT__oral-evidence-explorer/" data-kind="oral">Oral evidence</a><a href="__ROOT__written-evidence-explorer/" data-kind="written">Written evidence</a></span></span>
+<span class="crumbs"><a href="__ROOT__inquiries/">Open House of Lords inquiries</a><span class="kinds" id="kinds"><a href="__ROOT__oral-evidence-explorer/" data-kind="oral">Oral evidence</a><a href="__ROOT__written-evidence-explorer/" data-kind="written">Written evidence</a></span></span>
 <span class="fileops"><button type="button" class="filebtn" id="openfile">Open a data file</button><input type="file" id="file" accept=".json,application/json" hidden></span>
 </nav>
 <div class="notice" id="notice" role="status"></div>
@@ -1033,7 +1033,7 @@ function footer(){
   <p>This page is not linked from the rest of the site and asks search engines not to list it, but its address is public. To explore evidence that is not yet published, or anything else that should stay private, use “Open a data file”: the file is read in your browser and never uploaded.</p>
   ${D.sample?'':'<p>Quotes from published evidence contain Parliamentary information licensed under the <a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/">Open Parliament Licence v3.0</a>.</p>'}
   <p>A personal project maintained by Thomas Hornigold, Lords Science &amp; Technology Committee Policy Analyst. Built with generative AI, which may introduce mistakes: always check the underlying evidence for complete accuracy. Contact: <a href="mailto:hornigoldt@parliament.uk">hornigoldt@parliament.uk</a></p>
-  <p>${source.type==='page'?'<a href="data.json" download>Download this page’s data (JSON)</a>. ':''}<a href="__ROOT__${other}-evidence-explorer/">The ${other} evidence explorer</a>. <a href="__ROOT__">Open House of Lords inquiries</a>. Typefaces: Archivo and Newsreader (SIL Open Font License).</p>`;
+  <p>${source.type==='page'?'<a href="data.json" download>Download this page’s data (JSON)</a>. ':''}<a href="__ROOT__${other}-evidence-explorer/">The ${other} evidence explorer</a>. <a href="__ROOT__inquiries/">Open House of Lords inquiries</a>. Typefaces: Archivo and Newsreader (SIL Open Font License).</p>`;
 }
 
 /* ---------- opening a data file: read in the browser, never uploaded ---------- */

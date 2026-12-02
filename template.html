@@ -24,6 +24,7 @@ header{background:var(--band);color:#fff;border-bottom:3px solid var(--gold)}
 h1{font:600 clamp(32px,5vw,50px)/1.05 "Source Serif 4",Georgia,serif;margin:0 0 10px;text-wrap:balance}
 header p{margin:0;max-width:66ch;color:#f6dfe3}
 .meta{margin-top:14px;font-size:14px;color:#f0c9d0}
+.crumb{font-size:14px;margin:0 0 12px;color:#f0c9d0}.crumb a{color:#fff}
 h2{font:600 26px/1.15 "Source Serif 4",Georgia,serif;margin:0 0 6px}
 .sub{color:var(--mute);margin:0 0 18px;font-size:15px}
 .notices{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
@@ -64,10 +65,10 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header class="band"><div class="wrap">
+<p class="crumb"><a href="../">← Lords committees at a glance</a></p>
 <h1>Open House of Lords inquiries and calls for evidence</h1>
 <p>Every current inquiry run by a Lords select committee, plus joint committees with Lords members, on one page. Open calls for evidence are at the top, with the time left to submit.</p>
 <p class="meta" id="meta"></p>
-<p class="meta"><a href="committees/" style="color:#fff">All Lords committees at a glance →</a></p>
 </div></header>
 
 <section class="band"><div class="wrap">
@@ -97,7 +98,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 <p>A personal project maintained by Thomas Hornigold, Lords Science &amp; Technology Committee Policy Analyst.</p>
 <p>Built with generative AI, which may introduce mistakes: always check the underlying report or website for complete accuracy.</p>
 <p>Contact: <a href="mailto:hornigoldt@parliament.uk">hornigoldt@parliament.uk</a></p>
-<p><a href="committees/">Lords committees at a glance</a> · <a href="science-and-technology/">Science and Technology Committee reports tracker</a> · <a href="data.json">Download the data (JSON)</a> · <a href="feed.xml">RSS feed of open calls</a> · <a href="__REPO__">Source code</a></p>
+<p><a href="../">Lords committees at a glance</a> · <a href="../science-and-technology/">Science and Technology Committee reports tracker</a> · <a href="../data.json">Download the data (JSON)</a> · <a href="../feed.xml">RSS feed of open calls</a> · <a href="__REPO__">Source code</a></p>
 </div></footer>
 <div class="toast" id="toast" role="status"></div>
 

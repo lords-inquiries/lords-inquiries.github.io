@@ -52,7 +52,7 @@ jobs:
         continue-on-error: true
         run: |
           python committees_build.py --data /tmp/test-site/data.json --sample tests/committees_sample.json --now 2026-11-30T12:00:00Z --out /tmp/test-committees
-          python committees_build.py --data site/data.json --out site/committees
+          python committees_build.py --data site/data.json --out site
 
       # A separate section; if it fails, the main page still publishes.
       - name: Build the Science and Technology Committee reports tracker
@@ -128,7 +128,10 @@ jobs:
           for i in 1 2 3 4 5 6 7 8 9 10; do
             live=$(curl -s "https://lords-inquiries.github.io/data.json?nocache=$RANDOM$i" | python -c "import sys,json;print(json.load(sys.stdin)['generated'])" || true)
             echo "built=$built live=$live"
-            [ "$live" = "$built" ] && exit 0
+            if [ "$live" = "$built" ]; then
+              echo "home page: built=[$(grep -o '<title>[^<]*' site/index.html | head -1)] live=[$(curl -s "https://lords-inquiries.github.io/?nocache=$RANDOM" | grep -o '<title>[^<]*' | head -1)]"
+              exit 0
+            fi
             sleep 30
           done
           echo "::warning::Live site still shows $live, expected $built"

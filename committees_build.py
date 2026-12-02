@@ -6,8 +6,11 @@ so nothing is fetched twice), the next public evidence session and the latest
 report. Committees are grouped as set out in committees_groups.json.
 
 Usage:
-    python committees_build.py --data site/data.json --out site/committees
+    python committees_build.py --data site/data.json --out site
     python committees_build.py --data /tmp/test-site/data.json --sample tests/committees_sample.json --out /tmp/test-committees
+
+The page is the site's home page (<out>/index.html). Its data goes to
+<out>/committees/data.json, and <out>/committees/ forwards to the home page.
 """
 import argparse
 import concurrent.futures as cf
@@ -240,7 +243,7 @@ def build_page_data(src, items, now, groups_cfg):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", required=True, help="the main page's data.json (current inquiries)")
-    ap.add_argument("--out", default="site/committees")
+    ap.add_argument("--out", default="site", help="site root: the page becomes <out>/index.html")
     ap.add_argument("--sample")
     ap.add_argument("--now", help="pretend the current time is this ISO datetime (UTC), for testing")
     a = ap.parse_args()
@@ -256,15 +259,18 @@ def main():
     print(f"Committees page: {shown} committees; " + ", ".join(f"{g['key']} {len(g['c'])}" for g in data["groups"]))
     if shown < 10:
         sys.exit("Too few committees found: refusing to publish.")
-    os.makedirs(a.out, exist_ok=True)
+    os.makedirs(os.path.join(a.out, "committees"), exist_ok=True)
     with open(os.path.join(HERE, "committees_template.html")) as f:
         tpl = f.read()
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     with open(os.path.join(a.out, "index.html"), "w") as f:
         f.write(tpl.replace("/*__DATA__*/null", blob))
-    with open(os.path.join(a.out, "data.json"), "w") as f:
+    with open(os.path.join(a.out, "committees", "data.json"), "w") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
-    print(f"Wrote {a.out}/index.html and data.json")
+    # The page used to live at /committees/: forward old links to the home page.
+    with open(os.path.join(a.out, "committees", "index.html"), "w") as f:
+        f.write(build.REDIRECT.format(title="Lords committees at a glance", to="../"))
+    print(f"Wrote {a.out}/index.html, committees/data.json and the /committees/ forwarding page")
 
 
 if __name__ == "__main__":
