@@ -11,7 +11,6 @@
         172,
         175,
         230,
-        515,
         697,
         430,
         193
@@ -20,14 +19,15 @@
     {
       "key": "international",
       "title": "International committees",
-      "blurb": "Europe, international relations and defence, treaties, the Windsor Framework, justice and home affairs, and industry and regulators.",
+      "blurb": "Europe, international relations and defence, treaties, the Windsor Framework, justice and home affairs, industry and regulators, and environment and climate change.",
       "ids": [
         516,
         448,
         360,
         769,
         517,
-        519
+        519,
+        515
       ]
     },
     {
