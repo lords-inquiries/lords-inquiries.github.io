@@ -41,7 +41,7 @@ input,select{font:16px "Libre Franklin",sans-serif;color:var(--ink);background:v
 .grp{padding-top:28px;scroll-margin-top:16px}
 .grp>h2,.grp summary h2{font:600 26px/1.15 "Source Serif 4",Georgia,serif;margin:0 0 4px;display:inline}
 .grp .sub{color:var(--mute);margin:6px 0 16px;font-size:15px}
-.grp summary{cursor:pointer;min-height:44px;list-style-position:outside}
+.grp>details>summary{cursor:pointer;min-height:44px;list-style-position:outside}
 .trays{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
 .tray{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
 .tray.hot{border-top-color:var(--red)}
@@ -56,7 +56,7 @@ input,select{font:16px "Libre Franklin",sans-serif;color:var(--ink);background:v
 .chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--chip);white-space:nowrap;margin-top:4px}
 .chip.open{background:var(--red);color:#fff}
 .chip.rep{background:light-dark(#efe7cf,#3a321a)}
-details.more summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--mute);padding:8px 0;min-height:40px}
+details.more summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--mute);padding:8px 0;min-height:40px;list-style-position:inside}
 .none{font-size:14px;color:var(--mute);margin:0}
 .foot{font-size:14px;display:grid;gap:6px;margin-top:2px}
 .foot .k{display:block;font-size:12px;font-weight:600;color:var(--mute)}
@@ -86,7 +86,8 @@ footer p{max-width:84ch;margin:0 0 8px}footer a{color:var(--ink)}
 </div></main>
 
 <footer class="band"><div class="wrap">
-<p>Source: UK Parliament Committees API: committees, chairs, current inquiries (as on the <a href="../">open inquiries page</a>), public evidence sessions in the next six weeks and each committee's latest report. Refreshed every morning. Private meetings are not shown.</p>
+<p>Source: UK Parliament Committees API: committees, chairs, current inquiries (as on the <a href="../">open inquiries page</a>), public evidence sessions in the next six weeks and each committee's latest report. Private meetings are not shown.</p>
+<p>This page updates daily at around 6am (UK time).</p>
 <p>An unofficial tool, not a Parliament service. A personal project maintained by Thomas Hornigold, Lords Science &amp; Technology Committee Policy Analyst.</p>
 <p>Built with generative AI, which may introduce mistakes: always check the underlying report or website for complete accuracy.</p>
 <p>Contact: <a href="mailto:hornigoldt@parliament.uk">hornigoldt@parliament.uk</a></p>
@@ -126,7 +127,7 @@ function chip(x){
 function li(x){return `<li><a href="${work(x.i)}">${esc(x.t)}</a><br>${chip(x)}</li>`}
 function tray(c){
   const items=[...c.items].sort((a,b)=>isOpen(b)-isOpen(a)||(b.o||'').localeCompare(a.o||''));
-  const head=items.slice(0,4),rest=items.slice(4);
+  const head=items.slice(0,2),rest=items.slice(2);
   const who=[c.chair?'Chair: '+esc(c.chair):'',c.sub?'Sub-committee of '+esc(c.sub):'',c.appt?'Appointed '+esc(fmt(c.appt)):'',c.email?`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:''].filter(Boolean).join(' · ');
   const list=items.length?`<ul class="inq">${head.map(li).join('')}</ul>${rest.length?`<details class="more"><summary>${rest.length} more ${rest.length===1?'inquiry':'inquiries'}</summary><ul class="inq">${rest.map(li).join('')}</ul></details>`:''}`
     :`<p class="none">${c.leg?'Scrutinises legislation as it arrives, so it runs no inquiries.':'No current inquiries.'}</p>`;
