@@ -1,0 +1,853 @@
+{
+ "title": "The neglected pollutants: the effects of artificial light and noise on human health",
+ "committee": "House of Lords Science and Technology Committee",
+ "number": "2nd Report of Session 2022–23",
+ "paper": "HL Paper 232",
+ "session": "2022-23",
+ "published": "2023-07-19",
+ "gr_due": "2023-09-19",
+ "gr": {
+  "label": "on 1 December 2023",
+  "url": "https://committees.parliament.uk/publications/42401/documents/210714/default/"
+ },
+ "pdf": "https://committees.parliament.uk/publications/40937/documents/199438/default/",
+ "page_offset": 2,
+ "work": "https://committees.parliament.uk/work/7256/the-effects-of-artificial-light-and-noise-on-human-health/",
+ "card": false,
+ "finding": "light and noise remain neglected pollutants, poorly understood and poorly regulated",
+ "finding_note": "From the committee’s summary. Noise and light pollution contribute to adverse health outcomes including heart disease and premature death, it found, but the Government’s approach is confused: no targets, no national monitoring of light, and the levers spread across departments and local councils.",
+ "priorities_label": "Six themes",
+ "priorities_short": "the six themes",
+ "priority_phrase": "one of six themes that group the report’s headings",
+ "priorities_note": "The six themes are ours. They group the report’s headings: the evidence on noise forms the first, the evidence on light and on light therapy and green social prescribing the second, mapping noise and monitoring light the third, national policy, targets and lighting guidance the fourth, interventions and net zero the fifth, and co-ordination across government and with local authorities the sixth. Which paragraph sits under which theme is our reading.",
+ "chapters": [
+  {
+   "n": 2,
+   "title": "Scientific evidence of health effects"
+  },
+  {
+   "n": 3,
+   "title": "Public policy implications"
+  }
+ ],
+ "sections": [
+  {
+   "id": 1,
+   "ch": 2,
+   "h1": "Noise",
+   "h2": "Emerging evidence for health impacts of noise"
+  },
+  {
+   "id": 2,
+   "ch": 2,
+   "h1": "Noise",
+   "h2": "Areas for further research"
+  },
+  {
+   "id": 3,
+   "ch": 2,
+   "h1": "Noise",
+   "h2": "An independent advisory panel for noise"
+  },
+  {
+   "id": 4,
+   "ch": 2,
+   "h1": "Light",
+   "h2": "Evidence for the health impacts of artificial light at night"
+  },
+  {
+   "id": 5,
+   "ch": 2,
+   "h1": "Light",
+   "h2": "Other health effects from artificial light"
+  },
+  {
+   "id": 6,
+   "ch": 2,
+   "h1": "Light",
+   "h2": "Mapping light pollution and human exposure to artificial light at night"
+  },
+  {
+   "id": 7,
+   "ch": 2,
+   "h1": "Light",
+   "h2": "Expert advisory group on circadian rhythms and light"
+  },
+  {
+   "id": 8,
+   "ch": 2,
+   "h1": "Issues affecting noise and light",
+   "h2": "Possible beneficial effects of light and noise on human health"
+  },
+  {
+   "id": 9,
+   "ch": 3,
+   "h1": "Noise",
+   "h2": "National noise policy"
+  },
+  {
+   "id": 10,
+   "ch": 3,
+   "h1": "Noise",
+   "h2": "Interventions to reduce noise pollution"
+  },
+  {
+   "id": 11,
+   "ch": 3,
+   "h1": "Light",
+   "h2": "A national statement of light pollution policy"
+  },
+  {
+   "id": 12,
+   "ch": 3,
+   "h1": "Light",
+   "h2": "Promoting good lighting practice"
+  },
+  {
+   "id": 13,
+   "ch": 3,
+   "h1": "Light",
+   "h2": "Light pollution as a statutory nuisance"
+  },
+  {
+   "id": 14,
+   "ch": 3,
+   "h1": "Issues affecting noise and light",
+   "h2": "Implications of net-zero policy"
+  },
+  {
+   "id": 15,
+   "ch": 3,
+   "h1": "Issues affecting noise and light",
+   "h2": "Cross-departmental co-ordination"
+  },
+  {
+   "id": 16,
+   "ch": 3,
+   "h1": "Issues affecting noise and light",
+   "h2": "Co-ordination with local authorities"
+  }
+ ],
+ "priorities": [
+  {
+   "id": "noise",
+   "title": "How noise harms health",
+   "summary": "The evidence that noise harms health is growing. Assess it with the UK Health Security Agency, fund a research programme on noise and health, and set up an independent expert panel, as there is for air pollution."
+  },
+  {
+   "id": "light",
+   "title": "Light and the body clock",
+   "summary": "Light at night may harm health by disrupting sleep and the body clock, and glare and flicker trouble some people. Research how, build a team of experts in UKHSA, and look at light boxes and green social prescribing."
+  },
+  {
+   "id": "measure",
+   "title": "Measure and map",
+   "summary": "Light pollution is not measured, and noise maps show only averages. Agree a way to monitor light, publish the new noise maps, use them to update the burden of disease, and map the peaks and pitch of noise too."
+  },
+  {
+   "id": "policy",
+   "title": "National policies and a target",
+   "summary": "Re-emphasise the Noise Policy Statement for England and check that it is used, set a target to cut the disease burden from noise, and issue a Light Policy Statement that builds in the lighting professions’ good practice."
+  },
+  {
+   "id": "reduce",
+   "title": "Reduce at source",
+   "summary": "Reduce noise at source first, then restrict it on its way, then remodel the places where people hear it. Use the maps to find the most cost-effective interventions, and deal early with the noise and light of net zero."
+  },
+  {
+   "id": "who",
+   "title": "Who is responsible?",
+   "summary": "The levers sit in many departments and with local councils. Review DEFRA’s role, make clear who is responsible in each department, collect the local data, and give councils the resources to act."
+  }
+ ],
+ "actors": [
+  {
+   "id": "gov",
+   "name": "The Government",
+   "full": "The Government"
+  },
+  {
+   "id": "defra",
+   "name": "DEFRA",
+   "full": "The Department for Environment, Food and Rural Affairs"
+  },
+  {
+   "id": "ukhsa",
+   "name": "UKHSA",
+   "full": "The UK Health Security Agency"
+  },
+  {
+   "id": "nice",
+   "name": "NICE",
+   "full": "The National Institute for Health and Care Excellence"
+  },
+  {
+   "id": "nihr",
+   "name": "NIHR",
+   "full": "The National Institute for Health and Care Research"
+  },
+  {
+   "id": "dluhc",
+   "name": "DLUHC",
+   "full": "The Department for Levelling Up, Housing and Communities (since 2024 the Ministry of Housing, Communities and Local Government)"
+  },
+  {
+   "id": "las",
+   "name": "Local authorities",
+   "full": "Local authorities"
+  },
+  {
+   "id": "depts",
+   "name": "Other departments",
+   "full": "Government departments other than DEFRA"
+  }
+ ],
+ "topics": [
+  {
+   "id": "sleep",
+   "name": "Sleep and the body clock",
+   "re": "sleep|circadian|body clock|light history|mood|alertness",
+   "flags": "i",
+   "words": "sleep, circadian rhythms, mood, alertness"
+  },
+  {
+   "id": "burden",
+   "name": "Heart disease and the disease burden",
+   "re": "cardiovascular|metabolic|disease|health outcomes",
+   "flags": "i",
+   "words": "cardiovascular, metabolic, disease burden"
+  },
+  {
+   "id": "research",
+   "name": "Research",
+   "re": "research|stud(y|ies)|laboratory|epidemiolog",
+   "flags": "i",
+   "words": "research, studies, epidemiology"
+  },
+  {
+   "id": "metrics",
+   "name": "Noise metrics",
+   "re": "metric|pitch|intermittency|peak volume|decibel",
+   "flags": "i",
+   "words": "metrics, pitch, intermittency, peak volume, decibels"
+  },
+  {
+   "id": "mapping",
+   "name": "Mapping and monitoring",
+   "re": "mapping|monitor|survey|tracking|measured",
+   "flags": "i",
+   "words": "mapping, monitoring, surveys"
+  },
+  {
+   "id": "targets",
+   "name": "Targets",
+   "re": "target|Environmental Improvement Plan",
+   "flags": "i",
+   "words": "targets, the Environmental Improvement Plan"
+  },
+  {
+   "id": "planning",
+   "name": "Planning",
+   "re": "planning",
+   "flags": "i",
+   "words": "planning"
+  },
+  {
+   "id": "local",
+   "name": "Local authorities",
+   "re": "local authorit|local government|local policy|local level",
+   "flags": "i",
+   "words": "local authorities, local government"
+  },
+  {
+   "id": "guidance",
+   "name": "Lighting practice",
+   "re": "lighting|good practice|best practice|best-practice",
+   "flags": "i",
+   "words": "lighting guidance, good practice"
+  },
+  {
+   "id": "led",
+   "name": "LEDs, glare and flicker",
+   "re": "\\bLEDs?\\b|[Gg]lare|[Ff]licker|[Dd]azzle",
+   "flags": "",
+   "words": "LEDs, glare, flicker, dazzle"
+  },
+  {
+   "id": "advice",
+   "name": "Expert advice",
+   "re": "advisory|expert",
+   "flags": "i",
+   "words": "advisory panels, experts"
+  },
+  {
+   "id": "therapy",
+   "name": "Light therapy and nature",
+   "re": "light boxes|therap|social prescribing|beneficial",
+   "flags": "i",
+   "words": "light boxes, therapies, green social prescribing"
+  },
+  {
+   "id": "netzero",
+   "name": "Net zero",
+   "re": "net zero|climate change",
+   "flags": "i",
+   "words": "net zero, climate change"
+  },
+  {
+   "id": "coord",
+   "name": "Co-ordination",
+   "re": "co-ordinat|interdepartmental|departments|Department for|responsibility",
+   "flags": "i",
+   "words": "co-ordination, departments, responsibility"
+  }
+ ],
+ "recs": [
+  {
+   "n": 1,
+   "ch": 2,
+   "sec": 1,
+   "pri": "noise",
+   "kind": "con",
+   "text": "There is increasing epidemiological evidence of the harmful effects of noise on human health. Aggregated over the whole population, even small effects on the individual can be a significant public health concern. New evidence is likely to change the understanding of these effects, for example the role played by intermittency.",
+   "para": 16,
+   "page": 11,
+   "to": [],
+   "words": 50
+  },
+  {
+   "n": 2,
+   "ch": 2,
+   "sec": 1,
+   "pri": "noise",
+   "kind": "rec",
+   "text": "DEFRA should work with the UK Health Security Agency and other organisations to assess the significant, growing evidence on the health effects of noise. This should include refining existing estimates for the disease burden from well-established health impacts of noise pollution, for example on the cardiovascular system. UKHSA should also assess whether health effects for which evidence is emerging, such as on the metabolic system, meet the evidentiary threshold for policy action.",
+   "para": 16,
+   "page": 11,
+   "to": [
+    "defra",
+    "ukhsa"
+   ],
+   "words": 72
+  },
+  {
+   "n": 3,
+   "ch": 2,
+   "sec": 2,
+   "pri": "noise",
+   "kind": "con",
+   "text": "More laboratory and field studies are needed to supplement epidemiological evidence and to establish the mechanisms by which noise might affect health. The current metrics used to characterise noise pollution are mostly long-term average intensity (decibel) metrics, which do not capture peak volume, pitch and intermittency. The latter influence annoyance and may correlate more closely with health outcomes but are not widely measured. Quantifying the health effects of interventions to reduce exposure is important for cost-benefit analyses.",
+   "para": 27,
+   "page": 13,
+   "to": [],
+   "words": 77
+  },
+  {
+   "n": 4,
+   "ch": 2,
+   "sec": 2,
+   "pri": "noise",
+   "kind": "rec",
+   "text": "The UK should seek opportunities to collaborate with similar countries, sharing research data and methodologies. Alongside these efforts, DEFRA should commission and fund a research programme into noise and health. This should include:\n• large-scale epidemiological studies, including long-term longitudinal studies, which can make use of international big data;\n• laboratory-based studies establishing mechanisms for health impacts;\n• field studies establishing the indoor exposure to noise, which can contribute to mapping the indoor exposure to noise;\n• interdisciplinary studies to understand the variation in response caused by non-acoustic factors;\n• modelling and experimental studies into the health effects of interventions to reduce noise; and\n• whether alternative metrics for noise, including pitch and intermittency, should be measured and used to better understand health outcomes.",
+   "para": 28,
+   "page": 14,
+   "to": [
+    "gov",
+    "defra"
+   ],
+   "words": 124
+  },
+  {
+   "n": 5,
+   "ch": 2,
+   "sec": 3,
+   "pri": "noise",
+   "kind": "con",
+   "text": "Although UKHSA has a noise and health team which summarises research in this field for policymakers, there is no advisory group as there is for air pollution.",
+   "para": 30,
+   "page": 14,
+   "to": [],
+   "words": 27
+  },
+  {
+   "n": 6,
+   "ch": 2,
+   "sec": 3,
+   "pri": "noise",
+   "kind": "rec",
+   "text": "An interdisciplinary, independent advisory panel should be established to provide independent advice to the Government and a forum for new evidence, particularly on emerging health effects and technologies, to be assessed.",
+   "para": 30,
+   "page": 14,
+   "to": [
+    "gov"
+   ],
+   "words": 31
+  },
+  {
+   "n": 7,
+   "ch": 2,
+   "sec": 4,
+   "pri": "light",
+   "kind": "con",
+   "text": "There are concerns that light pollution has been increasing rapidly in recent years. Evidence for the health effects of light pollution is at a less mature stage than noise pollution, but it may influence health by disrupting circadian rhythms and sleep.",
+   "para": 35,
+   "page": 16,
+   "to": [],
+   "words": 41
+  },
+  {
+   "n": 8,
+   "ch": 2,
+   "sec": 4,
+   "pri": "light",
+   "kind": "rec",
+   "text": "The Government should commission research to establish how light intensity, wavelength, duration, time of exposure, light history and age affect the circadian system. This should move beyond laboratory-based studies and investigate more realistic light exposure patterns for humans. Such knowledge would provide an evidence base for guidelines that could mitigate the harmful effects of light pollution on human biology, including the circadian system, mood and alertness.",
+   "para": 35,
+   "page": 16,
+   "to": [
+    "gov"
+   ],
+   "words": 66
+  },
+  {
+   "n": 9,
+   "ch": 2,
+   "sec": 5,
+   "pri": "light",
+   "kind": "con",
+   "text": "Flicker, glare and dazzle can cause visual disturbance. There is not clear evidence that LEDs cause ill-effects in healthy people when used properly. However, there is widespread concern that the LED rollout has been associated with poor lighting practice and over-lighting.",
+   "para": 40,
+   "page": 17,
+   "to": [],
+   "words": 41
+  },
+  {
+   "n": 10,
+   "ch": 2,
+   "sec": 5,
+   "pri": "light",
+   "kind": "rec",
+   "text": "Research should be carried out in order to establish the level of risk from glare, flicker, and dazzle, for example in night-time driving.",
+   "para": 40,
+   "page": 17,
+   "to": [
+    "gov"
+   ],
+   "words": 23
+  },
+  {
+   "n": 11,
+   "ch": 2,
+   "sec": 6,
+   "pri": "measure",
+   "kind": "con",
+   "text": "Regulating light pollution is difficult if it is not measured; our current approach is inadequate. It is also difficult to assess the health implications if it is not known how people are exposed to light pollution, particularly indoors at night.",
+   "para": 45,
+   "page": 18,
+   "to": [],
+   "words": 40
+  },
+  {
+   "n": 12,
+   "ch": 2,
+   "sec": 6,
+   "pri": "measure",
+   "kind": "rec",
+   "text": "DEFRA should establish a standard methodology for tracking, monitoring and reporting on light pollution. This should be in place by the next five-year Environmental Improvement Plan cycle. The Government should commission a regular survey to track light pollution once the methodology is agreed. The research should aim to understand both indoor and outdoor exposure to artificial light at night, so its health impact can be quantified.",
+   "para": 45,
+   "page": 18,
+   "to": [
+    "defra",
+    "gov"
+   ],
+   "words": 66
+  },
+  {
+   "n": 13,
+   "ch": 2,
+   "sec": 7,
+   "pri": "light",
+   "kind": "rec",
+   "text": "The Government should have a team of experts in UKHSA, on circadian rhythms and impacts of light on health to act as a single point for evidence gathering and co-opting external expertise. As the field develops, it may be appropriate to set up an independent advisory panel, as for noise and air pollution.",
+   "para": 47,
+   "page": 19,
+   "to": [
+    "gov",
+    "ukhsa"
+   ],
+   "words": 53
+  },
+  {
+   "n": 14,
+   "ch": 2,
+   "sec": 8,
+   "pri": "light",
+   "kind": "rec",
+   "text": "The National Institute for Health and Care Excellence should review evidence for the effectiveness of therapies such as light boxes that might promote improved circadian rhythms and therefore physical and mental health.",
+   "para": 53,
+   "page": 20,
+   "to": [
+    "nice"
+   ],
+   "words": 32
+  },
+  {
+   "n": 15,
+   "ch": 2,
+   "sec": 8,
+   "pri": "light",
+   "kind": "rec",
+   "text": "The National Institute for Health and Care Research should commission research to establish the mechanisms by which green social prescribing may affect health.",
+   "para": 54,
+   "page": 20,
+   "to": [
+    "nihr"
+   ],
+   "words": 23
+  },
+  {
+   "n": 16,
+   "ch": 3,
+   "sec": 9,
+   "pri": "policy",
+   "kind": "con",
+   "text": "The Noise Policy Statement for England sets a good overall framework for noise policy but should be re-emphasised. DEFRA does not collect the data that demonstrate national policy interfaces with local policy appropriately.",
+   "para": 60,
+   "page": 22,
+   "to": [],
+   "words": 33
+  },
+  {
+   "n": 17,
+   "ch": 3,
+   "sec": 9,
+   "pri": "policy",
+   "kind": "rec",
+   "text": "The Government should collect data to determine whether planning authorities and other relevant parties are making use of the Noise Policy Statement for England.",
+   "para": 60,
+   "page": 22,
+   "to": [
+    "gov"
+   ],
+   "words": 24
+  },
+  {
+   "n": 18,
+   "ch": 3,
+   "sec": 9,
+   "pri": "policy",
+   "kind": "rec",
+   "text": "There should be a specific noise reduction target for the regulation of noise pollution. Strict decibel exposure limits are impractical, but a target based on reducing the calculated exposure to, and hence disease burden from, noise pollution would allow cost-effective interventions to be pursued. This target should be in place for the next five-year Environmental Improvement Plan cycle.",
+   "para": 61,
+   "page": 22,
+   "to": [
+    "defra"
+   ],
+   "words": 58
+  },
+  {
+   "n": 19,
+   "ch": 3,
+   "sec": 9,
+   "pri": "measure",
+   "kind": "con",
+   "text": "The Committee welcomes DEFRA’s noise pollution mapping and modelling exercise, which provides an opportunity for a renewed focus on noise pollution. However, mapping is only the first step: interventions to reduce the noise burden must follow.",
+   "para": 65,
+   "page": 23,
+   "to": [],
+   "words": 36
+  },
+  {
+   "n": 20,
+   "ch": 3,
+   "sec": 9,
+   "pri": "measure",
+   "kind": "rec",
+   "text": "The Government should use its mapping to identify key cost-effective interventions. The noise mapping and modelling should be made public. The Government should use this to update the burden of disease calculations used for noise pollution, including any new scientific evidence. Policy on noise pollution should be updated accordingly. This should include funding to carry out public health interventions that reduce noise burden in line with its noise reduction target.",
+   "para": 65,
+   "page": 23,
+   "to": [
+    "gov"
+   ],
+   "words": 70
+  },
+  {
+   "n": 21,
+   "ch": 3,
+   "sec": 9,
+   "pri": "measure",
+   "kind": "rec",
+   "text": "It is essential that the Government commit to extending the mapping beyond 24-hour averaged noise exposure to include metrics of pitch, peak volume and intermittency of exposure.",
+   "para": 66,
+   "page": 24,
+   "to": [
+    "gov"
+   ],
+   "words": 27
+  },
+  {
+   "n": 22,
+   "ch": 3,
+   "sec": 10,
+   "pri": "reduce",
+   "kind": "con",
+   "text": "The hierarchy of interventions for noise pollution should be: reduce, restrict, remodel. It is generally more effective to reduce noise at source, through planning and engineering, than it is to restrict transmission using sound barriers or to remodel the receiver’s environment with sound insulation.",
+   "para": 73,
+   "page": 25,
+   "to": [],
+   "words": 44
+  },
+  {
+   "n": 23,
+   "ch": 3,
+   "sec": 10,
+   "pri": "reduce",
+   "kind": "rec",
+   "text": "Mapping and modelling tools should be used to identify the most cost-effective interventions to reduce the disease burden of noise pollution, including determining where retrofits make sense. Information on how to reduce noise pollution must be made available at the planning stage for infrastructure projects, as intervention at source is generally more effective.",
+   "para": 73,
+   "page": 25,
+   "to": [
+    "gov"
+   ],
+   "words": 53
+  },
+  {
+   "n": 24,
+   "ch": 3,
+   "sec": 11,
+   "pri": "policy",
+   "kind": "rec",
+   "text": "The Government should issue a Light Policy Statement for England which details the Government’s policy on minimising light pollution and the roles it expects different departments to play.",
+   "para": 81,
+   "page": 27,
+   "to": [
+    "gov"
+   ],
+   "words": 28
+  },
+  {
+   "n": 25,
+   "ch": 3,
+   "sec": 12,
+   "pri": "policy",
+   "kind": "con",
+   "text": "Good practice guidance for lighting already exists.",
+   "para": 84,
+   "page": 27,
+   "to": [],
+   "words": 7
+  },
+  {
+   "n": 26,
+   "ch": 3,
+   "sec": 12,
+   "pri": "policy",
+   "kind": "rec",
+   "text": "The Light Policy Statement and planning guidance should incorporate up-to-date guidance from the Society of Light and Lighting, the Institution of Lighting Professionals and the Chartered Institute of Building Services Engineers, on best practice for lighting.",
+   "para": 84,
+   "page": 27,
+   "to": [
+    "gov"
+   ],
+   "words": 36
+  },
+  {
+   "n": 27,
+   "ch": 3,
+   "sec": 13,
+   "pri": "policy",
+   "kind": "rec",
+   "text": "The Government should make clear that exempt facilities are still expected to conform to best-practice lighting guidelines.",
+   "para": 87,
+   "page": 28,
+   "to": [
+    "gov"
+   ],
+   "words": 17
+  },
+  {
+   "n": 28,
+   "ch": 3,
+   "sec": 13,
+   "pri": "who",
+   "kind": "rec",
+   "text": "Local authorities should report on complaints about light pollution to Department for Levelling Up, Housing and Communities so that central government can compare local authorities and highlight any issues.",
+   "para": 88,
+   "page": 28,
+   "to": [
+    "las",
+    "dluhc"
+   ],
+   "words": 29
+  },
+  {
+   "n": 29,
+   "ch": 3,
+   "sec": 14,
+   "pri": "reduce",
+   "kind": "rec",
+   "text": "The Government should take steps to ensure that the implications of the technological shifts required for net zero and adapting to climate change for noise and light pollution are understood and addressed early on.",
+   "para": 91,
+   "page": 28,
+   "to": [
+    "gov"
+   ],
+   "words": 34
+  },
+  {
+   "n": 30,
+   "ch": 3,
+   "sec": 15,
+   "pri": "who",
+   "kind": "con",
+   "text": "Light and noise pollution cut across a number of departments. The levers for acting on problems identified by DEFRA often sit in other departments, such as the Department for Transport. This is unlike other pollutants, where DEFRA takes ownership of mapping and, through public bodies, regulation. There seemed to be little co-ordination between departmental policies in these areas.",
+   "para": 95,
+   "page": 29,
+   "to": [],
+   "words": 58
+  },
+  {
+   "n": 31,
+   "ch": 3,
+   "sec": 15,
+   "pri": "who",
+   "kind": "rec",
+   "text": "The status of light and noise pollution as policy areas under the aegis of DEFRA should be reviewed and interdepartmental co-ordination on these issues strengthened. The Government should make clear where in each affected department responsibility for noise and light pollution lies. Other departments should apply the environmental principles in the Environment Act 2021 to their approach to light and noise pollution.",
+   "para": 95,
+   "page": 29,
+   "to": [
+    "gov",
+    "depts"
+   ],
+   "words": 62
+  },
+  {
+   "n": 32,
+   "ch": 3,
+   "sec": 16,
+   "pri": "who",
+   "kind": "con",
+   "text": "It is unclear how, and how consistently, national policies are implemented at local authority level. The Committee remains unconvinced that co-ordination on these issues is sufficiently effective. DEFRA does not appear to be receiving the information it needs to conclude whether its policies are being effectively implemented by local authorities and trends in that effectiveness over time. It is also unclear whether local government actions on noise and light pollution feed back data into DEFRA about whether the policies are successful.",
+   "para": 100,
+   "page": 30,
+   "to": [],
+   "words": 81
+  },
+  {
+   "n": 33,
+   "ch": 3,
+   "sec": 16,
+   "pri": "who",
+   "kind": "rec",
+   "text": "The Department for Levelling Up, Housing and Communities should set out what resources local authorities should have to respond adequately to light and noise pollution policies. Local authorities should be sufficiently resourced and incentivised, both in funding and access to information and expertise, to ensure they can properly regulate light and noise pollution.",
+   "para": 100,
+   "page": 30,
+   "to": [
+    "dluhc"
+   ],
+   "words": 53
+  }
+ ],
+ "para_pages": {
+  "1": 7,
+  "2": 7,
+  "3": 7,
+  "4": 7,
+  "5": 8,
+  "6": 8,
+  "7": 9,
+  "8": 9,
+  "9": 9,
+  "10": 10,
+  "11": 10,
+  "12": 10,
+  "13": 10,
+  "14": 10,
+  "15": 11,
+  "16": 11,
+  "17": 11,
+  "18": 11,
+  "19": 12,
+  "20": 12,
+  "21": 12,
+  "22": 12,
+  "23": 13,
+  "24": 13,
+  "25": 13,
+  "26": 13,
+  "27": 13,
+  "28": 14,
+  "29": 14,
+  "30": 14,
+  "31": 14,
+  "32": 15,
+  "33": 15,
+  "34": 16,
+  "35": 16,
+  "36": 16,
+  "37": 17,
+  "38": 17,
+  "39": 17,
+  "40": 17,
+  "41": 17,
+  "42": 18,
+  "43": 18,
+  "44": 18,
+  "45": 18,
+  "46": 18,
+  "47": 19,
+  "48": 19,
+  "49": 19,
+  "50": 19,
+  "51": 19,
+  "52": 20,
+  "53": 20,
+  "54": 20,
+  "55": 21,
+  "56": 21,
+  "57": 21,
+  "58": 21,
+  "59": 21,
+  "60": 22,
+  "61": 22,
+  "62": 23,
+  "63": 23,
+  "64": 23,
+  "65": 23,
+  "66": 24,
+  "67": 24,
+  "68": 24,
+  "69": 24,
+  "70": 24,
+  "71": 25,
+  "72": 25,
+  "73": 25,
+  "74": 25,
+  "75": 25,
+  "76": 26,
+  "77": 26,
+  "78": 26,
+  "79": 26,
+  "80": 26,
+  "81": 27,
+  "82": 27,
+  "83": 27,
+  "84": 27,
+  "85": 27,
+  "86": 28,
+  "87": 28,
+  "88": 28,
+  "89": 28,
+  "90": 28,
+  "91": 28,
+  "92": 28,
+  "93": 29,
+  "94": 29,
+  "95": 29,
+  "96": 29,
+  "97": 30,
+  "98": 30,
+  "99": 30,
+  "100": 30
+ }
+}

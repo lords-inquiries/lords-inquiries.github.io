@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* Links made for the explorer go to its home */
+if(/(^#|&)(to|topic|q|r|by|pri)=/.test(location.hash))location.replace('explore/'+location.hash);</script>
+<title>“The neglected pollutants”: the Lords report on artificial light, noise and health in brief, and what happened next</title>
+<meta name="description" content="The House of Lords Science and Technology Committee’s 2023 report on the effects of artificial light and noise on human health, in 18 slides: what it found, what it recommended, and what has happened since, from England’s new noise maps to the first official work on light and health.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The neglected pollutants: artificial light, noise and health">
+<meta property="og:description" content="The Lords Science and Technology Committee’s 2023 report in 18 slides: what it found, what it recommended, and three years of what followed.">
+<meta property="og:url" content="__URL__">
+<meta property="og:image" content="__OG__">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="preload" href="__FONTS__archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="__FONTS__newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/*
+BRIEF: a splash presentation for the Lords report "The neglected pollutants: the effects of artificial light and noise on
+  human health" (HL Paper 232, 2023). The first half takes readers through what the committee found about noise, light
+  and health, and its six themes; the second half follows the three years after (noise maps, the first official work on
+  light and health, planning and heat pumps) and which recommendations later policy followed, then hands over to the explorer.
+IDEA: the report is drawn as a street at night. Each of its 33 numbered conclusions and recommendations is a building, in
+  one row with a district for each chapter; longer paragraphs make taller buildings, so the roofline reads like a sound
+  level trace. The recommendations have their lights on, the conclusions are dark. On the opening slide the buildings rise
+  like the bars of a sound meter, then the lights come on and the sky starts to glow. On every other slide the street runs
+  along the foot of the screen, where the buildings for that slide stay lit. In the second half the lights show what
+  followed: every window lit if later policy followed a recommendation, half of them if it went some way, and an empty
+  outline if we found no sign. The glow over the street fades with them.
+PALETTE: sodium light at night. Dark slides are night navy, light slides the pale grey-blue of an overcast morning, and
+  anything lit is the amber of a sodium street lamp; on light slides the street stays a dusk silhouette. Charts that compare
+  two series pair that amber with the cool blue of LED light, validated for both surfaces. TYPE: shared with the other
+  report pages: Archivo (condensed, for headings and numbers) and Newsreader.
+MOTION: one orchestrated moment: the street rises and lights up on the opening slide. Later, windows switch off or stay lit
+  once when the reader reaches the second half. Diagrams play once when their slide opens; everything else answers the reader.
+*/
+@font-face{font-family:"Archivo";src:url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2-variations"),url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+:root{--sans:"Archivo",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;--padX:max(5vw,24px)}
+[data-tone=dark]{--bg:#111A2C;--fg:#EEF1F6;--mute:#A7B0C0;--line:#28324A;--glass:#1A2438;--soft:#5D6880;--hi:#F5A83B;--onhi:#1B1206;--face:#2A3550;--edge:#46526E;--h1:#D98A26;--h2:#628ED9;--bface:#232D46;--bedge:#3A4663;--bwin:#0C1222;--blit:#F5A83B;--bline:#3A4663;--bnone:#F5A83B;color-scheme:dark}
+[data-tone=light]{--bg:#E8ECF2;--fg:#151C2B;--mute:#55607A;--line:#C9D0DC;--glass:#DCE2EB;--soft:#9AA3B5;--hi:#9A5203;--onhi:#fff;--face:#C3CBD8;--edge:#8E99AD;--h1:#B3620A;--h2:#2F68C4;--bface:#38435E;--bedge:#38435E;--bwin:#222B42;--blit:#F2A33A;--bline:#8E99AD;--bnone:#9A5203;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+@media (min-width:821px) and (min-height:640px){html{scroll-snap-type:y mandatory}}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--sans);font-stretch:100%;overflow-x:clip;transition:background-color .5s}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skiplink{position:absolute;left:12px;top:-60px;z-index:60;background:var(--bg);padding:8px 12px;border:2px solid var(--hi)}
+.skiplink:focus{top:12px}
+
+/* fixed chrome */
+.chrome{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px var(--padX);font-size:14px;color:var(--fg);pointer-events:none;transition:color .4s}
+.chrome a{pointer-events:auto}
+.chrome .pill{border:1.5px solid currentColor;border-radius:999px;padding:7px 15px;text-decoration:none;font-weight:600;white-space:nowrap}
+.chrome .pill:hover{background:var(--fg);color:var(--bg)}
+.pager{position:fixed;left:var(--padX);bottom:16px;z-index:40;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--fg);transition:color .4s}
+.pager button{width:38px;height:38px;border-radius:50%;border:1.5px solid currentColor;background:var(--bg);color:inherit;cursor:pointer;font:400 18px/1 var(--sans);transition:background-color .4s}
+.pager button:hover:not(:disabled){background:var(--fg);color:var(--bg)}
+.pager button:disabled{opacity:.3;cursor:default}
+.pager #count{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pager #slidename{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(37vw - var(--padX) - 177px)}
+
+/* the street */
+#board{position:fixed;left:0;top:0;z-index:20;pointer-events:none;overflow:visible}
+#board .hit{pointer-events:auto;cursor:pointer;fill:transparent}
+#board .ground{fill:none;stroke:var(--bline);stroke-width:1.5;stroke-linecap:round;transition:stroke .5s}
+#board .bd{transition:opacity .35s}
+#board .bd.off,#board .ln.off{opacity:.26}
+#board .bo{fill:var(--bface);stroke:var(--bedge);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;transition:fill .5s,stroke .5s}
+#board .door{fill:var(--bwin);transition:fill .5s}
+#board .w{fill:var(--bwin);transition:fill .3s}
+#board .w.on{fill:var(--blit)}
+#board.stag .w{transition-delay:calc(var(--d,0s) + var(--e,0s))}
+#board.stag .bo,#board.stag .door{transition-delay:var(--d,0s)}
+#board [data-s=none] .bo{fill:var(--bg);stroke:var(--bnone);stroke-width:1.5}
+#board [data-s=none] .door{fill:var(--bg)}
+#board [data-s=none] .w{fill:var(--bg)}
+#board .bd.lt .bo{stroke:var(--fg);stroke-width:1.6}
+#board .ln{font:700 11.5px var(--sans);font-stretch:72%;text-anchor:middle;transition:opacity .35s,fill .5s;fill:var(--mute)}
+#board .ln.on{fill:var(--fg)}
+#board .labs text,#board .leg text{font:500 12.5px var(--sans);fill:var(--mute)}
+#board .glow{pointer-events:none}
+.bed{display:none}
+#tip{position:fixed;z-index:50;pointer-events:none;width:min(350px,calc(100vw - 16px));background:var(--bg);color:var(--fg);border:1px solid var(--fg);padding:10px 12px 11px;font-size:13px;line-height:1.4;opacity:0;transition:opacity .1s;box-shadow:4px 4px 0 var(--line)}
+#tip b{display:block;font-size:14px}
+#tip .x{font:15px/1.4 var(--serif);margin-top:4px}
+#tip .st{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+#tip .st i{font-style:normal;font-weight:700;color:var(--hi)}
+#tip .go{color:var(--mute);margin-top:6px}
+
+/* slides */
+.slide{position:relative;min-height:100vh;min-height:100svh;display:grid;align-items:center;padding:84px var(--padX) 84px;background:var(--bg);color:var(--fg);scroll-snap-align:start}
+.frame{width:100%;max-width:1240px;margin:0 auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:32px clamp(32px,5vw,84px);align-items:center}
+h1{margin:0;text-wrap:balance}
+h1 .t1{display:block;font:820 clamp(56px,7vw,118px)/.9 var(--sans);font-stretch:62%;letter-spacing:-.008em;color:var(--hi);text-indent:-.04em}
+h1 .t2{display:block;font:italic 400 clamp(30px,3.2vw,52px)/1.04 var(--serif);letter-spacing:-.01em;margin-top:.34em;max-width:17em}
+h2{font:700 clamp(32px,3.5vw,54px)/1 var(--sans);font-stretch:82%;letter-spacing:-.012em;margin:0 0 18px;text-wrap:balance;max-width:21ch}
+h2.quote{font:400 clamp(32px,3.6vw,56px)/1.08 var(--serif);font-style:italic;letter-spacing:-.01em;max-width:22ch;margin-bottom:24px}
+h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
+.kicker{font:650 14.5px var(--sans);color:var(--hi);margin:0 0 10px}
+.sub{font:400 clamp(19px,1.5vw,23px)/1.4 var(--serif);margin:0 0 12px;max-width:36ch}
+.meta{font-size:14.5px;color:var(--mute);margin:0;max-width:52ch}
+.lede{font:400 clamp(18px,1.32vw,21px)/1.46 var(--serif);margin:0;max-width:44ch}
+.lede+.lede{margin-top:12px}
+.hint{font-size:13.5px;line-height:1.45;color:var(--mute);max-width:50ch;margin:24px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--fg);background:transparent;color:var(--fg);font:600 15.5px var(--sans);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--fg);color:var(--bg)}
+.btn.primary{background:var(--hi);border-color:var(--hi);color:var(--onhi)}
+.btn.primary:hover{background:var(--hi);color:var(--onhi);filter:brightness(1.1)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+@media (min-width:821px){
+  .s-band{align-items:start;padding-top:max(96px,12vh);padding-bottom:calc(min(230px,27vh) + 40px)}
+  .s-title .frame{max-width:none;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px clamp(32px,5vw,90px);align-items:start}
+  .s-band.s-close .frame{max-width:none}
+}
+.s-title h1{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.s-title .side{animation:rise .9s .15s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+
+/* quotes, recommendations, links */
+.pull{position:relative;margin:0 0 18px;font:400 clamp(18px,1.4vw,22px)/1.36 var(--serif);font-style:italic;max-width:40ch}
+.pull::before{content:"\201C";position:absolute;left:-.52em;top:-.06em;color:var(--hi);font-size:1.7em;line-height:1}
+.lede+.pull{margin-top:20px}
+.pull cite{display:block;font:400 13.5px/1.4 var(--sans);font-style:normal;color:var(--mute);margin-top:6px;max-width:52ch}
+.recs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.recs a{display:grid;grid-template-columns:2.6rem minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.recs .n{font:800 28px/1 var(--sans);font-stretch:62%;padding-top:2px;transition:color .2s}
+.recs .t{font-size:15px;line-height:1.42}
+.recs a:hover .n,.recs a:focus-visible .n{color:var(--hi)}
+.recs a:hover .t{text-decoration:underline;text-decoration-color:var(--hi)}
+.more{display:inline-block;margin-top:14px;font-weight:650;color:var(--hi);text-decoration:none;border-bottom:1.5px solid var(--hi);padding-bottom:1px}
+.more:hover{border-bottom-width:3px}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0;max-width:50ch}
+.theme .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:24px clamp(32px,4.5vw,72px);align-items:start;margin-top:4px}
+.theme h2{max-width:34ch}
+.theme .lede{margin-bottom:16px}
+
+/* illustrations */
+.ill{margin:0;position:relative}
+.ill svg{display:block;width:100%;height:auto;overflow:visible;max-width:100%}
+.ill text{font-family:var(--sans);font-size:12.5px;fill:var(--fg)}
+.ill text.m{fill:var(--mute)}
+.ill text.b{font-weight:700}
+.ill text.r{fill:var(--hi);font-weight:700}
+.ill text.big{font:800 26px var(--sans);font-stretch:62%}
+.ill text.huge{font:800 44px var(--sans);font-stretch:62%}
+.ill text.halo,.ill .halo text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.ill .grid line,.ill line.gl{stroke:var(--line);stroke-width:1}
+.ill .base{stroke:var(--fg);stroke-width:1.2}
+.ill .lead{stroke:var(--mute);stroke-width:1;fill:none}
+.ill figcaption{font-size:13.5px;line-height:1.45;color:var(--mute);margin-top:10px;max-width:64ch;min-height:2.9em}
+.ill figcaption b{color:var(--fg)}
+.ill figcaption a{color:var(--fg)}
+.ill .ctitle{font-size:13.5px;font-weight:600;color:var(--fg);margin:0 0 10px;max-width:58ch}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0 0}
+.seg{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--fg);border-radius:20px;padding:2px}
+.seg button{border:0;background:none;color:var(--fg);border-radius:999px;padding:5px 13px;font:500 13.5px var(--sans);cursor:pointer;min-height:32px}
+.seg button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.seg button:hover:not([aria-pressed=true]){background:var(--glass)}
+.sa,.sb,.sc{transition:opacity .6s}
+[data-state=a] .sb,[data-state=a] .sc,[data-state=b] .sa,[data-state=b] .sc,[data-state=c] .sa,[data-state=c] .sb{opacity:0;pointer-events:none;visibility:hidden}
+[data-state=a] .sa,[data-state=b] .sb,[data-state=c] .sc{transition-delay:.2s}
+.swap{position:relative}
+.swap>.sb,.swap>.sc{position:absolute;left:0;top:0;width:100%}
+.swap.stack{display:grid}
+.swap.stack>.sa,.swap.stack>.sb{position:static;grid-area:1/1}
+/* shared marks */
+.ill .on{fill:var(--hi)}
+.ill .offc{fill:none;stroke:var(--soft);stroke-width:1.2}
+.ill .dim{fill:var(--soft)}
+.ill .face{fill:var(--face)}
+.ill .bar{fill:var(--hi)}
+.ill .bar2{fill:var(--soft)}
+.ill .ghost{fill:none;stroke:var(--mute);stroke-width:1.3;stroke-dasharray:4 3}
+.ill .ref{stroke:var(--fg);stroke-width:1.2;stroke-dasharray:5 4}
+.ill .c1{fill:var(--h1)}.ill .c2{fill:var(--h2)}
+.ill .l1{fill:none;stroke:var(--h1);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.ill .l2{fill:none;stroke:var(--h2);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.ill .lh{fill:none;stroke:var(--hi);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.ill .pop{transform-box:fill-box;transform-origin:center;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.ill.pre .pop,.pre .pop{transform:scale(.3);opacity:0}
+.ill .grow{transform-box:fill-box;transform-origin:left center;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pre .grow{transform:scaleX(0)}
+.ill .growy{transform-box:fill-box;transform-origin:center bottom;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pre .growy{transform:scaleY(0)}
+.ill .fade{transition:opacity .7s .2s}
+.pre .fade{opacity:0}
+.ill .draw{transition:stroke-dashoffset 1.4s cubic-bezier(.3,.6,.2,1)}
+.hkey{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin:0 0 8px}
+.hkey span{display:inline-flex;align-items:center;gap:6px}
+.hkey i{display:inline-block;width:14px;height:3px;border-radius:2px}
+.hkey .k1{background:var(--h1)}.hkey .k2{background:var(--h2)}
+.ctip{position:absolute;z-index:5;pointer-events:none;background:var(--bg);color:var(--fg);border:1px solid var(--fg);padding:6px 9px;font-size:12.5px;line-height:1.35;white-space:nowrap;opacity:0;transition:opacity .1s;box-shadow:3px 3px 0 var(--line)}
+.ctip b{font-weight:700}
+.ill .xh{stroke:var(--fg);stroke-width:1;stroke-dasharray:3 3;opacity:0;pointer-events:none}
+.ill .hov{fill:transparent;cursor:crosshair}
+.ill.hovering .pop{opacity:.12;transition:opacity .2s}
+
+/* the six problems */
+.seven{list-style:none;margin:0;padding:0;border-top:2px solid var(--fg);counter-reset:s}
+.seven li{border-bottom:1px solid var(--line)}
+.seven button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:left;border:0;background:none;color:inherit;padding:8px 4px 8px 0;font:inherit;font-size:15.5px;line-height:1.38;cursor:default;border-radius:3px}
+.seven button::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:24px;height:27px;border-radius:3px 3px 1px 1px;background:var(--face);color:var(--fg);font:800 15px/1 var(--sans);font-stretch:72%;transition:background-color .2s,color .2s}
+.seven button:hover::before,.seven button:focus-visible::before,.seven button.on::before{background:var(--hi);color:var(--onhi)}
+.seven button:hover,.seven button.on{background:var(--glass)}
+
+/* columns of named things */
+.pcols{display:grid;gap:10px;align-items:start}
+.pcols.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pcol h4{margin:0 0 8px;font:700 13.5px/1.25 var(--sans);padding-top:8px;border-top:2px solid var(--fg)}
+.pcol h4 span{display:block;font-weight:400;color:var(--mute)}
+.pcol ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.pcol li{background:var(--glass);color:var(--fg);border-radius:3px;padding:6px 8px 7px 24px;font:500 13px/1.3 var(--sans);position:relative}
+.pcol li::before{content:"";position:absolute;left:8px;top:9px;width:8px;height:10px;border-radius:1.5px;background:var(--hi)}
+.pcol li.k2::before{opacity:.55}
+.pcol li.k3::before{background:none;box-shadow:inset 0 0 0 1.5px var(--hi)}
+.pcol li small{display:block;font-weight:400;color:var(--mute);font-size:12px;margin-top:2px}
+
+/* two histories */
+.hist{display:grid;grid-template-columns:3.4em minmax(0,1fr) minmax(0,1fr);border-top:2px solid var(--fg);font-size:13.5px;line-height:1.32}
+.hist>*{padding:7px 8px 7px 0;border-bottom:1px solid var(--line)}
+.hist .hh{font:700 13.5px var(--sans);padding-top:8px}
+.hist .yr{font:800 19px/1.05 var(--sans);font-stretch:62%;padding-top:6px}
+.hist .ev{position:relative;padding-left:15px}
+.hist .ev::before{content:"";position:absolute;left:0;top:11px;width:8px;height:8px;border-radius:1.5px;background:var(--hi)}
+.hist .no{color:var(--soft)}
+.hist .both{grid-column:span 2;padding-left:15px;position:relative}
+.hist .both::before{content:"";position:absolute;left:0;top:11px;width:8px;height:8px;border-radius:1.5px;box-shadow:inset 0 0 0 1.5px var(--hi)}
+
+/* then and now */
+.quotes{display:grid;gap:14px}
+.qc{border-left:4px solid var(--soft);padding:4px 0 6px 16px}
+.qc.now{border-left-color:var(--hi)}
+.qc .qy{font:700 13.5px var(--sans);color:var(--mute);margin:0 0 4px}
+.qc.now .qy{color:var(--hi)}
+.qc blockquote{margin:0;font:italic 400 clamp(17px,1.3vw,20px)/1.38 var(--serif)}
+.qc p{margin:6px 0 0;font-size:13.5px;line-height:1.42;color:var(--mute)}
+.qc p a{color:var(--fg)}
+
+/* themes */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 28px;margin-top:26px}
+.card{display:grid;grid-template-rows:auto auto 1fr auto;gap:6px;text-align:left;border:0;border-top:2px solid var(--fg);background:none;color:inherit;padding:14px 0 18px;cursor:pointer;font:inherit}
+.card .ct{font:650 18px/1.18 var(--sans);font-stretch:90%}
+.card .cs{font-size:13.5px;line-height:1.42;color:var(--mute)}
+.card .strip{display:flex;align-items:flex-end;gap:3px;height:20px;margin-top:6px}
+.card .strip i{display:block;width:10px;height:14px;border-radius:2px 2px 1px 1px;background:var(--face);box-shadow:inset 0 0 0 1px var(--edge)}
+.card .strip i.on{background:var(--hi);box-shadow:none}
+.card .cc{font-size:13px;color:var(--mute)}
+.card:hover .ct,.card:focus-visible .ct{text-decoration:underline;text-decoration-color:var(--hi);text-underline-offset:4px}
+
+/* the follow-up timeline */
+.tl2{position:relative;margin-top:18px}
+.tl2 .lane{display:grid;grid-template-columns:9em minmax(0,1fr);align-items:center;border-top:1px solid var(--line)}
+.tl2 .lane:last-of-type{border-bottom:1px solid var(--line)}
+.tl2 .ln{font:600 13.5px/1.2 var(--sans);color:var(--mute);padding-right:12px}
+.tl2 .track{position:relative;--h:44px;height:var(--h)}
+.tl2 .axis{display:grid;grid-template-columns:9em minmax(0,1fr)}
+.tl2 .ticks{position:relative;height:22px}
+.tl2 .ticks span{position:absolute;top:4px;font:600 12.5px var(--sans);color:var(--mute);transform:translateX(-50%)}
+.tl2 .yr{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line);pointer-events:none}
+.tl2 .rep{position:absolute;top:0;bottom:0;border-left:2px solid var(--fg);pointer-events:none}
+.tl2 .rep span{position:absolute;left:6px;top:-20px;font:700 12.5px var(--sans);white-space:nowrap}
+.tl2 .ev{position:absolute;width:14px;height:16px;margin-left:-7px;border:0;padding:0;border-radius:3px 3px 1px 1px;background:var(--fg);cursor:pointer;transition:transform .15s,background-color .2s}
+.tl2 .ev:hover{transform:scale(1.25)}
+.tl2 .ev[aria-pressed=true]{background:var(--hi);transform:scale(1.35);box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--hi)}
+.tl2 .ev.m{top:calc(var(--h) / 2 - 8px)}.tl2 .ev.u{top:calc(var(--h) * .1)}.tl2 .ev.d{top:calc(var(--h) * .9 - 16px)}
+.evd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 22px;align-items:start;margin-top:14px;min-height:6.6em}
+.evd .nav{display:flex;gap:8px;grid-row:span 3}
+.evd .nav button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--fg);background:none;color:var(--fg);cursor:pointer;font:400 18px/1 var(--sans)}
+.evd .nav button:hover{background:var(--fg);color:var(--bg)}
+.evd .nav button:disabled{opacity:.3;cursor:default}
+.evd .when{font:700 14px var(--sans);color:var(--hi)}
+.evd .what{font:650 19px/1.2 var(--sans);font-stretch:90%}
+.evd .why{font-size:14.5px;line-height:1.45;color:var(--mute);max-width:90ch}
+.evd .why a{color:var(--fg)}
+
+/* lists of what moved */
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.lv li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.42}
+.lv b{font-weight:700}
+.lv a{color:inherit}
+
+/* recommendation by recommendation */
+.rb-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:4px 0 14px}
+.rb-key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--mute)}
+.rb-key span{display:inline-flex;align-items:center;gap:7px}
+.gl{display:inline-block;width:13px;height:16px;border-radius:2px 2px 1px 1px;background:var(--face);flex:none;box-shadow:inset 0 0 0 1.5px var(--edge)}
+.gl.full{background:var(--hi);box-shadow:none}
+.gl.part{background:linear-gradient(to top,var(--hi) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--hi)}
+.gl.none{background:transparent;box-shadow:inset 0 0 0 1.5px var(--hi)}
+.rbl{list-style:none;margin:0;padding:0;border-top:2px solid var(--fg)}
+.rbl li{display:grid;grid-template-columns:3.6rem minmax(0,1fr) minmax(0,1.3fr);gap:6px 18px;padding:9px 0;border-bottom:1px solid var(--line);align-items:start}
+.rbl .no{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit;font:800 26px/1 var(--sans);font-stretch:62%}
+.rbl .no:hover{color:var(--hi)}
+@media (min-width:821px) and (min-height:640px){.rbl{max-height:calc(100vh - 384px);overflow-y:auto;scrollbar-width:thin}.rbl.fadeb{-webkit-mask-image:linear-gradient(#000 calc(100% - 40px),transparent);mask-image:linear-gradient(#000 calc(100% - 40px),transparent)}}
+.rbl .rt{font-size:14.5px;line-height:1.38}
+.rbl .rs{font-size:13.5px;line-height:1.42;color:var(--mute)}
+.rbl .rs b{color:var(--fg);font-weight:700}
+.rbl .rs a{color:var(--fg)}
+
+/* close */
+.s-close h2.quote{max-width:24ch;font-size:clamp(34px,4.3vw,68px)}
+@media (min-width:821px) and (max-height:900px){.s-close h2.quote{font-size:min(4.3vw,7vh)}}
+.small{font-size:12.5px;line-height:1.5;color:var(--mute);margin:22px 0 0;max-width:150ch}
+.links{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;max-width:1240px}
+.links li{border-top:2px solid var(--fg);padding:12px 0 0}
+.links a{font:650 16.5px/1.25 var(--sans);font-stretch:92%;text-decoration-color:var(--hi)}
+.links span{display:block;font-size:13.5px;line-height:1.42;color:var(--mute);margin-top:4px}
+
+@media (max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.links{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}}
+/* shorter laptop screens: fit each slide to the screen */
+@media (min-width:821px) and (max-height:900px){
+  .slide{padding-top:max(62px,8.6vh);padding-bottom:max(70px,9.4vh)}
+  .s-band{padding-top:max(76px,10.4vh);padding-bottom:calc(min(230px,27vh) + 40px)}
+  h1 .t1{font-size:min(7vw,11.6vh)}
+  h1 .t2{font-size:min(3.2vw,5.2vh)}
+  h2{font-size:min(3.5vw,5.6vh);margin-bottom:min(16px,1.8vh)}
+  h2.quote{font-size:min(3.6vw,6vh)}
+  .sub{font-size:min(1.5vw,2.6vh)}
+  .lede{font-size:min(1.32vw,2.3vh)}
+  .theme .lede{margin-bottom:min(16px,1.8vh)}
+  .pull{font-size:min(1.4vw,2.5vh);margin-bottom:min(18px,2vh)}
+  .acts{margin-top:min(28px,3vh)}
+  .hint{margin-top:min(24px,2.6vh)}
+  .ill svg{max-height:44vh}
+  .ill figcaption{margin-top:6px}
+  .ctl{margin-top:8px}
+  .recs a{padding:min(10px,1.05vh) 0}
+  .recs .t{font-size:min(15px,1.95vh)}
+  .recs .n{font-size:min(28px,3.6vh)}
+  .more{margin-top:min(14px,1.6vh)}
+  .theme .kicker{margin-bottom:4px}
+  .cards{margin-top:min(26px,2.4vh)}
+  .card{padding:min(14px,1.4vh) 0 min(18px,1.8vh)}
+  .card .cs{font-size:min(13.5px,1.9vh)}
+  .seven button{padding:min(8px,.85vh) 4px min(8px,.85vh) 0;font-size:min(15.5px,2.05vh)}
+  .tl2{margin-top:min(18px,1.8vh)}
+  .tl2 .track{--h:min(44px,5.6vh)}
+  .evd{margin-top:min(14px,1.4vh)}
+  .evd .what{font-size:min(19px,2.5vh)}
+  .evd .why{font-size:min(14.5px,1.95vh)}
+  .rbl li{padding:min(9px,.95vh) 0}
+  .rbl .rt{font-size:min(14.5px,1.95vh)}
+  .rbl .rs{font-size:min(13.5px,1.8vh)}
+  .rbl .no{font-size:min(26px,3.4vh)}
+  .lv li{padding:min(9px,.95vh) 0;font-size:min(14.5px,1.95vh)}
+  .pcol li{font-size:min(13px,1.75vh);padding:min(6px,.7vh) 8px min(7px,.8vh) 24px}
+  .hist{font-size:min(13.5px,1.85vh)}
+  .hist>*{padding-top:min(7px,.8vh);padding-bottom:min(7px,.8vh)}
+  .qc blockquote{font-size:min(1.3vw,2.4vh)}
+  .qc p{font-size:min(13.5px,1.85vh)}
+  .small{margin-top:min(22px,2.2vh)}
+  .links{margin-top:min(24px,2.4vh)}
+}
+@media (max-width:820px){
+  .chrome{position:absolute}
+  .chrome .home{display:none}
+  .pager{display:none}
+  .bed{display:block;position:fixed;left:0;right:0;bottom:0;height:58px;background:var(--bg);border-top:1px solid var(--line);z-index:19;transition:background-color .4s}
+  .slide{padding:76px 20px 96px;min-height:auto}
+  .slide.s-title,.slide.s-close{min-height:100svh}
+  .two,.theme .cols{grid-template-columns:1fr}
+  .s-title .side{margin-top:20px}
+  .cards{grid-template-columns:1fr}
+  .pull{margin-left:.6em}
+  .pcols.c3{grid-template-columns:1fr}
+  .tl2 .lane,.tl2 .axis{grid-template-columns:5.6em minmax(0,1fr)}
+  .tl2 .ln{font-size:12px}
+  .tl2 .rep span{display:none}
+  .rbl li{grid-template-columns:2.6rem minmax(0,1fr)}
+  .rbl .rs{grid-column:2}
+  .lv li{grid-template-columns:1fr;gap:2px}
+  .links{grid-template-columns:1fr;row-gap:16px}
+  .evd{grid-template-columns:1fr}
+  .evd .nav{grid-row:auto}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:0s!important;transition-delay:0s!important}}
+@media print{.chrome,.pager,#board,.bed,#tip{display:none}.slide{min-height:auto;break-after:page}}
+</style>
+</head>
+<body data-tone="dark">
+<a class="skiplink" href="explore/">Skip to all 33 conclusions and recommendations</a>
+<header class="chrome"><a class="home" href="__ROOT__science-and-technology/">Lords Science and Technology Committee reports</a><a class="pill" href="explore/">All 33 conclusions and recommendations</a></header>
+
+<main id="deck">
+
+<section class="slide s-title s-band" id="start" data-tone="dark" data-cut="hero" data-name="Start" aria-labelledby="h-start">
+<div class="frame">
+<h1 id="h-start"><span class="t1">The neglected pollutants<span class="vh">:</span></span> <span class="t2">the effects of artificial light and noise on human health</span></h1>
+<div class="side">
+<p class="sub">The House of Lords Science and Technology Committee’s 2023 report on how light and noise affect our health, in 18 slides: what it found, what it recommended, and what has happened since.</p>
+<p class="meta">2nd Report of Session 2022–23 (HL Paper 232), published 19 July 2023. An unofficial guide, not a Parliament publication.</p>
+<div class="acts"><button type="button" class="btn primary" data-next>Start</button><a class="btn" href="explore/">See all 33 conclusions and recommendations</a></div>
+<p class="hint">Scroll, swipe or use the arrow keys. The street below is the report: each of its 33 conclusions and recommendations is a building, in a district for each chapter, and the recommendations have their lights on. In the second half, the lights show what happened next. Point at a building to read it.</p>
+</div>
+</div>
+</section>
+
+<section class="slide" id="verdict" data-tone="light" data-name="The verdict" aria-labelledby="h-verdict">
+<div class="frame two">
+<div>
+<h2 class="quote" id="h-verdict">“Yet light and noise remain neglected pollutants, poorly understood and poorly regulated.”</h2>
+<p class="lede">Noise and light pollution contribute to a range of health problems, including heart disease and premature death, the committee found. Both can disrupt sleep and the body’s internal clock (summary).</p>
+<p class="lede">But the Government’s approach was “confused”, and the committee’s summary set out why.</p>
+</div>
+<figure class="ill" id="ill-seven">
+<p class="ctitle">Six problems, from the committee’s summary</p>
+<ol class="seven" id="seven">
+<li><button type="button" data-lit="1 2">Noise raises the risk of heart disease and stroke. The risk to each person may be small, but millions are exposed.</button></li>
+<li><button type="button" data-lit="3 4 5 6">The evidence has gaps: bigger studies, better measures than averages, and what cutting noise does for health. And no expert group weighs it.</button></li>
+<li><button type="button" data-lit="7 8 9 10 11 12 13">Light pollution seems to be getting worse, but no one monitors it, so its effects on sleep and health are hard to measure.</button></li>
+<li><button type="button" data-lit="16 17 18 24 25 26 27">There are no targets. The 25 Year Environment Plan mentions noise and light only briefly.</button></li>
+<li><button type="button" data-lit="19 20 21 22 23">DEFRA’s new noise maps are welcome, but without action to reduce noise they will not improve anyone’s health.</button></li>
+<li><button type="button" data-lit="28 30 31 32 33">The levers sit in other departments and with local councils, and no evidence is collected on whether policy works.</button></li>
+</ol>
+<figcaption id="seven-cap" aria-live="polite">Point at a problem to light the conclusions and recommendations that deal with it below. The grouping is ours.</figcaption></figure>
+</div>
+</section>
+
+<section class="slide" id="burden" data-tone="dark" data-lit="1 2" data-name="Noise and health" aria-labelledby="h-burden">
+<div class="frame two">
+<div>
+<h2 id="h-burden">A small risk, multiplied by millions</h2>
+<p class="lede">There is good evidence that noise annoys people and disturbs their sleep, and now that it raises the risk of heart disease, above all heart attacks linked to road traffic (paragraph 7). For each person the extra risk may be small, but across a whole population it adds up (conclusion 1).</p>
+<blockquote class="pull">noise annoyance, sleep disturbance, fight or flight reaction, and non-specific stressor.”<cite>Professor Anna Hansell, on the ways noise can harm health (<a data-para="9">paragraph 9</a>).</cite></blockquote>
+</div>
+<figure class="ill" id="ill-burden" data-state="a">
+<div class="ctl" style="margin:0 0 12px"><div class="seg" role="group" aria-label="Show"><button type="button" data-state="a" aria-pressed="true">The burden</button><button type="button" data-state="b" aria-pressed="false">How loud is harmful?</button></div></div>
+<div class="swap"><svg viewBox="0 0 540 290" class="sa pre" role="img" aria-label="A grid of 100 squares, 40 of them lit: 40 per cent of the population exposed to harmful levels of road traffic noise. 130,000 healthy life years lost to noise in the UK in 2018. In Europe, 48,000 new cases of heart disease and 12,000 premature deaths a year."></svg>
+<svg viewBox="0 0 540 290" class="sb pre" role="img" aria-label="A scale of decibels from 20 to 140. Leaves rustling or a whisper, 30. Average room noise, 40 to 50. Background music, 60. Average office noise, 70. Inside an aeroplane or underground carriage, 80. Hairdryer, 90. Nightclub or rock concert, 110. Jet engines, 135. Lines mark the levels above which the WHO found harm: 55 decibels averaged over 24 hours and 50 at night."></svg></div>
+<figcaption id="burden-cap" aria-live="polite"></figcaption></figure>
+</div>
+</section>
+
+<section class="slide" id="lux" data-tone="light" data-lit="7 8" data-name="Light and health" aria-labelledby="h-lux">
+<div class="frame two">
+<div>
+<h2 id="h-lux">From starlight to sunlight</h2>
+<p class="lede">Artificial light at night could harm health by disturbing sleep and circadian rhythms, the body’s internal clock (paragraph 32). The evidence is less mature than for noise (conclusion 7). What matters to the body clock is not only how bright light is, but its colour, timing and duration, and the light that came before (paragraph 32).</p>
+<blockquote class="pull">insomnia … obesity, type 2 diabetes, heart disease, elevated blood pressure, depression and cancer.”<cite>Professor Kenneth Wright, on health effects linked to disrupted circadian rhythms (<a data-para="10">paragraph 10</a>).</cite></blockquote>
+</div>
+<figure class="ill" id="ill-lux" data-state="a">
+<div class="ctl" style="margin:0 0 12px"><div class="seg" role="group" aria-label="Show"><button type="button" data-state="a" aria-pressed="true">Everyday light</button><button type="button" data-state="b" aria-pressed="false">A healthy day</button></div></div>
+<div class="swap"><svg viewBox="0 0 540 300" class="sa pre" role="img" aria-label="A scale of light in lux, each step ten times brighter. Starlight, 0.0001. Full moon, 0.25 to 1. Typical indoor lighting, 80. Sunrise or sunset, 400. A well-lit office, 500. Overcast day outdoors, 1,000. Daylight, 10,000. Intense, direct sunlight, 100,000."></svg>
+<svg viewBox="0 0 540 300" class="sb pre" role="img" aria-label="Bars stepping down through the day: the Manchester guidelines for healthy adults, in melanopic EDI, are at least 250 during the day, at most 10 before sleep, and at most 1 while asleep."></svg></div>
+<figcaption id="lux-cap" aria-live="polite"></figcaption></figure>
+</div>
+</section>
+
+<section class="slide" id="themes" data-tone="dark" data-name="Six themes" aria-labelledby="h-themes">
+<div class="frame">
+<h2 id="h-themes">Six themes, 33 points</h2>
+<p class="lede" style="max-width:74ch">The report makes 33 numbered points: 12 conclusions about what the committee found and 21 recommendations asking someone to act. We group them into six themes that follow the report’s headings. Choose one to go to it; the second half of this guide, from slide 12, follows what happened next.</p>
+<div class="cards" id="cards"></div>
+</div>
+</section>
+
+<section class="slide theme" id="evidence" data-tone="light" data-pri="noise" data-name="Theme 1: noise and health" aria-labelledby="h-evidence">
+<div class="frame">
+<p class="kicker">Theme 1 of 6</p>
+<h2 id="h-evidence">How noise harms health</h2>
+<div class="cols">
+<div>
+<p class="lede">The evidence is growing fast: half the studies in UKHSA’s 2022 review had been published in the previous five years (paragraph 15). But most of it is epidemiological, it rests on averages that miss pitch, peaks and intermittency, and few studies test what cutting noise does for health (conclusion 3; paragraph 25).</p>
+<blockquote class="pull">there are handfuls of studies on noise, compared with the thousands of studies on air pollution.”<cite>Professor Anna Hansell (<a data-para="18">paragraph 18</a>).</cite></blockquote>
+<ul class="recs">
+<li><a href="explore/#r=2"><span class="n"><span class="vh">Recommendation </span>2</span><span class="t">Work with UKHSA to assess the growing evidence, refine the disease burden, and test emerging effects such as on metabolism.</span></a></li>
+<li><a href="explore/#r=4"><span class="n"><span class="vh">Recommendation </span>4</span><span class="t">Fund a research programme on noise and health, from long-term studies to what cutting noise achieves, and share data abroad.</span></a></li>
+<li><a href="explore/#r=6"><span class="n"><span class="vh">Recommendation </span>6</span><span class="t">Set up an independent, interdisciplinary advisory panel on noise, as there is for air pollution.</span></a></li>
+</ul>
+<a class="more" data-more="noise" href="explore/#pri=noise"></a>
+</div>
+<figure class="ill" id="ill-ev" data-state="a">
+<div class="ctl" style="margin:0 0 12px"><div class="seg" role="group" aria-label="Show"><button type="button" data-state="a" aria-pressed="true">The evidence</button><button type="button" data-state="b" aria-pressed="false">Not just the sound</button></div></div>
+<div class="swap stack"><div class="pcols c3 sa">
+<div class="pcol"><h4>Good evidence<span>WHO guidelines, 2018</span></h4><ul><li>Annoyance</li><li>Sleep disturbance</li><li>Heart disease<small>strongest for heart attacks and road traffic</small></li></ul></div>
+<div class="pcol"><h4>Some evidence<span>outside the heart</span></h4><ul><li class="k2">Metabolic effects<small>for example, diabetes</small></li></ul></div>
+<div class="pcol"><h4>Emerging or inconsistent<span>not always counted</span></h4><ul><li class="k3">Children’s cognition<small>not seen consistently across sources</small></li><li class="k3">Cancer<small>findings “quite inconsistent”</small></li><li class="k3">Respiratory disease<small>a few studies</small></li></ul></div>
+</div>
+<svg viewBox="0 0 540 250" class="sb pre" role="img" aria-label="A grid of 100 squares, 30 of them lit: perhaps as little as 30 per cent of noise annoyance is related to the sound itself, and up to 70 per cent to other factors such as age, sex and attitude to the source."></svg></div>
+<figcaption id="ev-cap" aria-live="polite"></figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="slide theme" id="bodyclock" data-tone="dark" data-pri="light" data-name="Theme 2: light and the body clock" aria-labelledby="h-bodyclock">
+<div class="frame">
+<p class="kicker">Theme 2 of 6</p>
+<h2 id="h-bodyclock">Light and the body clock</h2>
+<div class="cols">
+<div>
+<p class="lede">Light pollution seems to be growing, though no one knows how fast (paragraph 42). LEDs are cheap and efficient, so more lights are used than needed, and dazzle from car headlights is a growing complaint (paragraphs 37–38). Light can heal too: bright light boxes are used to treat depression (paragraph 49).</p>
+<blockquote class="pull">there is nothing intrinsically unhealthy about LEDs, but … we can use more of them and light more”<cite>Dr Luke Price, UK Health Security Agency (<a data-para="38">paragraph 38</a>).</cite></blockquote>
+<ul class="recs">
+<li><a href="explore/#r=8"><span class="n"><span class="vh">Recommendation </span>8</span><span class="t">Research how light’s intensity, colour, timing and duration, past light and age affect the body clock, in real life.</span></a></li>
+<li><a href="explore/#r=10"><span class="n"><span class="vh">Recommendation </span>10</span><span class="t">Research the risks of glare, flicker and dazzle, for example in night-time driving.</span></a></li>
+<li><a href="explore/#r=13"><span class="n"><span class="vh">Recommendation </span>13</span><span class="t">Build a team of experts on circadian rhythms and light in UKHSA, and in time perhaps an independent panel.</span></a></li>
+<li><a href="explore/#r=14"><span class="n"><span class="vh">Recommendation </span>14</span><span class="t">Ask NICE to review the evidence for therapies such as light boxes.</span></a></li>
+</ul>
+<a class="more" data-more="light" href="explore/#pri=light"></a>
+</div>
+<figure class="ill" id="ill-glow">
+<p class="ctitle">How fast is light pollution growing? Two estimates</p>
+<div class="hkey" aria-hidden="true"><span><i class="k1"></i>People counting stars: 10% a year</span><span><i class="k2"></i>Satellites: 2–3% a year</span></div>
+<svg viewBox="0 0 540 270" class="pre" role="img" aria-label="Lines showing what each estimate would mean from 2011 to 2022. At 10 per cent a year, light pollution would be 2.9 times its 2011 level by 2022. At 2 to 3 per cent a year, 1.2 to 1.4 times."></svg>
+<div class="ctip" aria-hidden="true"></div>
+<figcaption>Citizen scientists counting stars suggest sky glow grows by about 10% a year; satellite data suggest 2–3% (<a data-para="42">paragraph 42</a>). Satellites see less of the light from blue-rich LEDs, which may explain the gap (footnote 71). The lines are our calculation of what each rate would mean over 2011 to 2022, the years of the star counts.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="slide theme" id="measure" data-tone="light" data-pri="measure" data-name="Theme 3: measure and map" aria-labelledby="h-measure">
+<div class="frame">
+<p class="kicker">Theme 3 of 6</p>
+<h2 id="h-measure">Measure and map</h2>
+<div class="cols">
+<div>
+<p class="lede">Noise must be mapped by law; light need not be (paragraph 41). DEFRA’s new £6 million noise model covers every road and railway, and the minister called it “the first of its kind in the world” (paragraph 63). But it maps only averages. For light, the most detailed map of England is still CPRE’s 2016 Night Blight map, from satellite data (paragraph 41).</p>
+<blockquote class="pull">There are a lot of limitations to our ability to do that right now”<cite>Rebecca Pow MP, the minister, on a central map of light pollution (<a data-para="43">paragraph 43</a>).</cite></blockquote>
+<ul class="recs">
+<li><a href="explore/#r=12"><span class="n"><span class="vh">Recommendation </span>12</span><span class="t">Agree a standard way to track and report light pollution, indoors and out, by the next Environmental Improvement Plan.</span></a></li>
+<li><a href="explore/#r=20"><span class="n"><span class="vh">Recommendation </span>20</span><span class="t">Publish the noise maps, use them to find cost-effective interventions, and update the disease burden.</span></a></li>
+<li><a href="explore/#r=21"><span class="n"><span class="vh">Recommendation </span>21</span><span class="t">Map more than 24-hour averages: pitch, peak volume and intermittency too.</span></a></li>
+</ul>
+<a class="more" data-more="measure" href="explore/#pri=measure"></a>
+</div>
+<figure class="ill" id="ill-model" data-state="a">
+<div class="ctl" style="margin:0 0 12px"><div class="seg" role="group" aria-label="Show"><button type="button" data-state="a" aria-pressed="true">The noise model</button><button type="button" data-state="b" aria-pressed="false">Averages and peaks</button></div></div>
+<div class="swap"><svg viewBox="0 0 540 270" class="sa pre" role="img" aria-label="Three steps of DEFRA’s noise model. Input data: a noise level for each stretch of road and railway, from its slope, traffic speeds and vehicle types. Propagation: how the sound fades over the terrain and weather between source and home. Receiver: the sound at the outside of every home. The output is how many people are exposed above a threshold, and the burden of disease."></svg>
+<svg viewBox="0 0 540 270" class="sb pre" role="img" aria-label="An illustration, not measured data: two nights with the same average noise level of 55 decibels. One is a steady hum between about 52 and 58 decibels. The other is quiet, about 40 decibels, broken by a few loud events near 75 decibels."></svg></div>
+<figcaption id="model-cap" aria-live="polite"></figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="slide theme" id="policy" data-tone="dark" data-pri="policy" data-name="Theme 4: policy and targets" aria-labelledby="h-policy">
+<div class="frame">
+<p class="kicker">Theme 4 of 6</p>
+<h2 id="h-policy">National policies and a target</h2>
+<div class="cols">
+<div>
+<p class="lede">Noise has had a national policy statement since 2010, which witnesses thought sound but too little used; light has none (paragraphs 56 and 74). There are no targets for either (paragraph 58). Good guidance on lighting already exists, but is not always followed (paragraph 83).</p>
+<blockquote class="pull">almost every recommendation … is still valid and should still be done but has not been”<cite>Ruskin Hartley, International Dark-Sky Association, on the Royal Commission’s 2009 report on artificial light (<a data-para="76">paragraph 76</a>).</cite></blockquote>
+<ul class="recs">
+<li><a href="explore/#r=18"><span class="n"><span class="vh">Recommendation </span>18</span><span class="t">Set a target to cut exposure to noise, and so its disease burden, for the next Environmental Improvement Plan.</span></a></li>
+<li><a href="explore/#r=24"><span class="n"><span class="vh">Recommendation </span>24</span><span class="t">Issue a Light Policy Statement for England, with each department’s role.</span></a></li>
+<li><a href="explore/#r=26"><span class="n"><span class="vh">Recommendation </span>26</span><span class="t">Build the lighting professions’ best practice into that statement and into planning guidance.</span></a></li>
+<li><a href="explore/#r=27"><span class="n"><span class="vh">Recommendation </span>27</span><span class="t">Make clear that places exempt from light nuisance law should still light well.</span></a></li>
+</ul>
+<a class="more" data-more="policy" href="explore/#pri=policy"></a>
+</div>
+<figure class="ill" id="ill-hist">
+<p class="ctitle">Two pollutants, two histories</p>
+<div class="hist" role="table" aria-label="Milestones in national policy on noise and on light, 2005 to 2023">
+<div class="hh" role="columnheader"><span class="vh">Year</span></div><div class="hh" role="columnheader">Noise</div><div class="hh" role="columnheader">Light</div>
+<div class="yr">2005</div><div class="no">–</div><div class="ev">Artificial light becomes a statutory nuisance</div>
+<div class="yr">2009</div><div class="no">–</div><div class="ev">A Royal Commission reports on artificial light in the environment</div>
+<div class="yr">2010</div><div class="ev">A Noise Policy Statement for England sets out a long-term vision</div><div class="ev">The Government responds to the Royal Commission</div>
+<div class="yr">2012</div><div class="no">–</div><div class="ev">A new planning framework replaces PPS 23; a planned lighting section never comes</div>
+<div class="yr">2013</div><div class="no">–</div><div class="ev">DEFRA updates its policy on artificial light</div>
+<div class="yr">2018</div><div class="both">The 25 Year Environment Plan: both to be “managed effectively”, with no targets</div>
+<div class="yr">2021</div><div class="no">–</div><div class="ev">The All-Party Parliamentary Group for Dark Skies proposes ten policies</div>
+<div class="yr">2023</div><div class="both">The Environmental Improvement Plan mentions neither</div>
+</div>
+<figcaption>From paragraphs <a data-para="55">55</a>, <a data-para="75">75</a>–<a data-para="78">78</a> and <a data-para="86">86</a> and footnote 92 of the report. DEFRA’s light policy update is dated December 2013. Light has had reviews, responses and proposals, but no policy statement.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="slide theme" id="reduce" data-tone="light" data-pri="reduce" data-name="Theme 5: reduce at source" aria-labelledby="h-reduce">
+<div class="frame">
+<p class="kicker">Theme 5 of 6</p>
+<h2 id="h-reduce">Reduce at source</h2>
+<div class="cols">
+<div>
+<p class="lede">How to cut noise is well understood (paragraph 67). Best is at the source; then on its way, with barriers; last, in the home, with insulation. Quiet new roads and railways are easier than retrofitting old ones (paragraph 72). And net zero will change what we hear, from heat pumps to electric cars (paragraph 89).</p>
+<blockquote class="pull">the most radical change in the soundscape we have experienced”<cite>Dr Antonio Torija Martínez, on the move to electric vehicles (<a data-para="89">paragraph 89</a>).</cite></blockquote>
+<ul class="recs">
+<li><a href="explore/#r=23"><span class="n"><span class="vh">Recommendation </span>23</span><span class="t">Use the maps to find the most cost-effective ways to cut the disease burden, and give planners noise information early.</span></a></li>
+<li><a href="explore/#r=29"><span class="n"><span class="vh">Recommendation </span>29</span><span class="t">Understand, early, the noise and light that net zero technologies will bring, and deal with them.</span></a></li>
+</ul>
+<a class="more" data-more="reduce" href="explore/#pri=reduce"></a>
+</div>
+<figure class="ill" id="ill-hier">
+<p class="ctitle">Reduce, restrict, remodel: the order the committee recommended</p>
+<svg viewBox="0 0 540 290" class="pre" role="img" aria-label="Three steps, best first. Reduce: at the source, with quieter road surfaces, tyres, rails and wheels; to cut noise by 3 decibels, half the sound energy at the source must go. Restrict: on the way, a barrier can halve railway noise, 10 decibels or more, but beside a six-lane road it might cut 3. Remodel: at home, insulation, the last resort."></svg>
+<figcaption>Conclusion 22, with figures from Richard Greer of Arup and from DEFRA (<a data-para="67">paragraphs 67</a>–<a data-para="69">69</a>). Insulation “should always be the last place we go”, Mr Greer said.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="slide theme" id="who" data-tone="dark" data-pri="who" data-name="Theme 6: who is responsible?" aria-labelledby="h-who">
+<div class="frame">
+<p class="kicker">Theme 6 of 6</p>
+<h2 id="h-who">Who is responsible?</h2>
+<div class="cols">
+<div>
+<p class="lede">DEFRA leads on noise and light, but many levers sit elsewhere: transport with the Department for Transport, planning and councils’ funding with DLUHC (paragraphs 92–99). DEFRA said it highlighted problems for others to act on, which the committee found inadequate (summary). And nothing comes back from councils to show whether policy works (paragraph 97).</p>
+<blockquote class="pull">We do not audit what [local authorities] do”<cite>Dr Bill Parish, DEFRA (<a data-para="97">paragraph 97</a>).</cite></blockquote>
+<ul class="recs">
+<li><a href="explore/#r=28"><span class="n"><span class="vh">Recommendation </span>28</span><span class="t">Have councils report complaints about light pollution to DLUHC, so that areas can be compared.</span></a></li>
+<li><a href="explore/#r=31"><span class="n"><span class="vh">Recommendation </span>31</span><span class="t">Review DEFRA’s role, say who is responsible in each department, and apply the environmental principles.</span></a></li>
+<li><a href="explore/#r=33"><span class="n"><span class="vh">Recommendation </span>33</span><span class="t">Set out the resources councils need to deal with light and noise, and fund them to do it.</span></a></li>
+</ul>
+<a class="more" data-more="who" href="explore/#pri=who"></a>
+</div>
+<figure class="ill" id="ill-loop">
+<p class="ctitle">A loop with a gap: who does what on noise and light</p>
+<svg viewBox="0 0 540 300" class="pre" role="img" aria-label="A loop of four parts. DEFRA sets policy on noise and light and maps noise, and highlights issues to other departments: Transport, Levelling Up, Business and Energy, and Health, which hold many of the levers. They set planning policy and fund councils. Local authorities enforce nuisance law and decide planning applications, and residents complain to them. Nothing comes back from councils to DEFRA."></svg>
+<figcaption>From paragraphs <a data-para="92">92</a>–<a data-para="99">99</a> and the summary. Councils do not have to report on complaints, or on how national policy works locally, so “even where there is a policy in place, the evidence is not being collected to see whether it is effective”.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="slide" id="since" data-tone="light" data-status="1" data-name="What happened next" aria-labelledby="h-since">
+<div class="frame">
+<p class="kicker">Part two: what happened next</p>
+<h2 id="h-since" style="max-width:none">Three years of follow-up</h2>
+<p class="lede" style="max-width:84ch">The Government responded in December 2023. Since then every road and railway in England has been mapped for noise, the Government’s advisers have begun work on light and health, and planning policy has changed. Some of this matches what the committee asked for; we do not claim the report caused it. Choose an event to read about it, and to light the recommendations it echoes in the street below.</p>
+<div class="tl2" id="tl2" role="group" aria-label="Events since the report, by date"></div>
+<div class="evd" id="evd" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="slide" id="mapped" data-tone="dark" data-status="1" data-lit="2 18 19 20 21 23" data-name="Noise since" aria-labelledby="h-mapped">
+<div class="frame two">
+<div>
+<h2 id="h-mapped">Mapped, but not yet reduced</h2>
+<p class="lede">In October 2024 Defra published noise maps that, for the first time, model every public road and railway in England. On them, about four in five people live where road noise averages 50 decibels or more over the day, evening and night. The report’s 40% came from earlier maps that covered only roads with high traffic volumes.</p>
+<p class="lede">Officials are reviewing the health evidence and how noise’s costs are valued. But there is no target: “The science is not yet able to support a meaningful target that does not have all sorts of perverse outcomes,” the minister told peers in 2024. In 2026 the UK Noise Association said Defra’s noise team had two part-time staff.</p>
+</div>
+<figure class="ill" id="ill-expo" data-state="a">
+<div class="ctl" style="margin:0 0 12px"><div class="seg" role="group" aria-label="Show"><button type="button" data-state="a" aria-pressed="true">Day, evening and night</button><button type="button" data-state="b" aria-pressed="false">At night</button></div></div>
+<div class="swap"><svg viewBox="0 0 540 290" class="sa pre" role="img" aria-label="A curve of the share of people in England exposed to road traffic noise at or above each level, averaged over the day, evening and night, from the 2022 maps. 98 per cent at 40 decibels or more, 80 per cent at 50, 32 per cent at 55, 14 per cent at 60, 6 per cent at 65 and under 2 per cent at 70. The median is 52 decibels."></svg>
+<svg viewBox="0 0 540 290" class="sb pre" role="img" aria-label="The same curve for noise at night. 91 per cent at 35 decibels or more, 54 per cent at 40, 25 per cent at 45, 14 per cent at 50, 8 per cent at 55 and 3 per cent at 60. The median is 40 decibels."></svg></div>
+<div class="ctip" aria-hidden="true"></div>
+<figcaption id="expo-cap" aria-live="polite"></figcaption></figure>
+</div>
+</section>
+
+<section class="slide" id="lightsince" data-tone="light" data-status="1" data-lit="8 10 12 13 24 26" data-name="Light since" aria-labelledby="h-lightsince">
+<div class="frame two">
+<div>
+<h2 id="h-lightsince">First steps on light</h2>
+<p class="lede">There is still no Light Policy Statement, and no national monitoring of light pollution: “major technical and data issues” had to be resolved first, the Government said in 2023.</p>
+<p class="lede">But work has begun. By April 2024 UKHSA had set up a working group to consider what a UK lighting strategy might look like. In 2025 the Committee on Medical Aspects of Radiation in the Environment, which advises the Government, began a review of the evidence on light and health. And a study for the Department for Transport confirmed that brighter headlights cause more glare.</p>
+</div>
+<figure class="ill" id="ill-glare">
+<p class="ctitle">What 1,850 drivers said about headlight glare</p>
+<svg viewBox="0 0 540 250" class="pre" role="img" aria-label="A grid of 100 squares, 33 of them lit. 96 per cent of drivers surveyed think most or some headlights are too bright. 33 per cent drive less at night, or have stopped, because of glare."></svg>
+<figcaption>From the survey of UK drivers in TRL’s study for the Department for Transport, made public in November 2025 (<a href="https://www.trl.co.uk/publications/glare-from-road-vehicle-lighting-on-uk-roads">TRL</a>; figures as reported by <a href="https://www.expressandstar.com/uk-news/brighter-headlights-more-likely-to-cause-glare-for-drivers-study-finds-5656777">PA</a> and <a href="https://www.autoexpress.co.uk/news/368170/are-car-headlights-too-bright-uk-launch-review-stop-drivers-being-dazzled">Auto Express</a>). Each square is 1% of drivers surveyed. The committee had asked for research on glare, for example in night-time driving (recommendation 10).</figcaption></figure>
+</div>
+</section>
+
+<section class="slide" id="levers" data-tone="dark" data-status="1" data-lit="23 26 28 29 31 33" data-name="Planning, heat pumps and councils" aria-labelledby="h-levers">
+<div class="frame two">
+<div>
+<h2 id="h-levers">Planning, heat pumps and councils</h2>
+<ul class="lv">
+<li><b>Heat pumps</b><span>Since May 2025, air source heat pumps no longer have to stand a metre from a boundary to avoid needing planning permission, but must meet a noise standard, MCS 020 a) (<a href="https://www.legislation.gov.uk/uksi/2025/560/contents/made">legislation.gov.uk</a>). A 2023 review had found modern heat pumps generally quiet (<a href="https://www.ioa.org.uk/node/24367">IOA</a>).</span></li>
+<li><b>Councils</b><span>Councils’ money comes through the Local Government Finance Settlement, the minister wrote in 2024. We found no requirement to report complaints about light. In 2026 the Institute of Acoustics described a “shocking lack of resource” for noise, nationally and locally (<a href="https://www.the-ies.org/node/8481">IES</a>).</span></li>
+<li><b>Departments</b><span>“Defra can bring noise and light to the table but it is for other departments to assess the issues,” the minister told peers in 2024 (<a href="https://parallelparliament.co.uk/debate/2024-05-09/lords/grand-committee/artificial-light-and-noise-effects-on-human-health-science-and-technology-committee-report">debate</a>). We found no review of Defra’s role.</span></li>
+</ul>
+</div>
+<figure class="ill" id="ill-nppf">
+<p class="ctitle">What England’s planning framework says about artificial light</p>
+<div class="quotes">
+<div class="qc"><p class="qy">When the report was written</p><blockquote>“limit the impact of light pollution from artificial light on local amenity, intrinsically dark landscapes and nature conservation”</blockquote><p>The 2021 framework, as quoted in the report (<a data-para="77">paragraph 77</a>): light as a matter of amenity, dark skies and nature.</p></div>
+<div class="qc now"><p class="qy">Since August 2026</p><blockquote>“avoiding exposure to … noise, artificial light … which could have an unacceptable adverse effect on health”</blockquote><p>Policy P3 of the revised framework (<a href="https://www.gov.uk/guidance/national-planning-policy-framework-chapter-17-pollution-public-protection-and-security-p1-6">GOV.UK</a>), one of the new national policies for deciding planning applications; local policies that conflict with them now carry very little weight (<a href="https://www.local.gov.uk/parliament/briefings-and-responses/changes-national-planning-policy-framework-nppf-and-other">LGA</a>).</p></div>
+</div>
+</figure>
+</div>
+</section>
+
+<section class="slide" id="tracker" data-tone="light" data-status="1" data-name="Recommendation by recommendation" aria-labelledby="h-tracker">
+<div class="frame">
+<h2 id="h-tracker" style="max-width:none">Recommendation by recommendation</h2>
+<div class="rb-top">
+<p class="lede" id="rb-lede" style="max-width:78ch"></p>
+<div class="rb-key" aria-hidden="true"><span><i class="gl full"></i>Followed</span><span><i class="gl part"></i>In part</span><span><i class="gl none"></i>No sign found</span></div>
+</div>
+<div class="ctl" style="margin:0 0 12px"><div class="seg many" role="group" aria-label="Theme" id="rb-tabs"></div></div>
+<ul class="rbl" id="rbl" aria-live="polite"></ul>
+</div>
+</section>
+
+<section class="slide s-band s-close" id="close" data-tone="dark" data-cut="hero" data-status="1" data-lit="all" data-name="A renewed focus" aria-labelledby="h-close">
+<div class="frame">
+<h2 class="quote" id="h-close">“A renewed focus on these pollutants … would lead to meaningful improvements in public health and quality of life in the UK.”</h2>
+<p class="lede" style="max-width:68ch">So the committee concluded in 2023. Three years on, every road and railway in England has been mapped for noise, the Government’s advisers have begun to review light and health, and planning policy names artificial light as a risk to health. But there is no target for noise, no national monitoring of light and no Light Policy Statement. In July 2026 Lord Krebs, a member of the committee, said noise “remains a neglected pollutant”.</p>
+</div>
+</section>
+
+<section class="slide" id="next" data-tone="dark" data-status="1" data-lit="all" data-name="Read more" aria-labelledby="h-next">
+<div class="frame">
+<h2 id="h-next">Read more</h2>
+<ul class="links">
+<li><a data-pdf href="#">The full report (PDF)</a><span>HL Paper 232, published 19 July 2023.</span></li>
+<li><a href="https://committees.parliament.uk/publications/42401/documents/210714/default/">The Government’s response (PDF)</a><span>Published 1 December 2023.</span></li>
+<li><a href="https://parallelparliament.co.uk/debate/2024-05-09/lords/grand-committee/artificial-light-and-noise-effects-on-human-health-science-and-technology-committee-report">The Lords debate</a><span>Peers debated the report in Grand Committee on 9 May 2024.</span></li>
+<li><a data-work href="#">The inquiry’s page</a><span>All the oral and written evidence, and the letters that followed the report.</span></li>
+</ul>
+<div class="acts"><a class="btn primary" href="explore/">Explore all 33 conclusions and recommendations</a><button type="button" class="btn" data-go="0">Back to the start</button></div>
+<p class="small">An unofficial guide, not a Parliament service. Quotes and figures in the first half come from the report, with paragraph numbers; the line chart of light pollution’s growth is our calculation from the rates in the report, and the comparison of two nights is an illustration. The second half draws on the sources linked on each slide; we could not open the Government’s response or the minister’s 2024 letter directly, so what they say is taken from their published extracts, the 2024 debate and reports of them. Whether later policy followed, partly followed or showed no sign of following a recommendation is our reading, not the committee’s or the Government’s, and a change that echoes a recommendation was not necessarily caused by it. Much of the policy since applies to England only. The summaries of recommendations are ours, so check the report for the exact wording. Contains Parliamentary information licensed under the <a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/">Open Parliament Licence v3.0</a>. Typefaces: Archivo and Newsreader (SIL Open Font License).</p>
+<p class="small" style="margin-top:6px">A personal project maintained by Thomas Hornigold, Lords Science &amp; Technology Committee Policy Analyst. Built with generative AI, which may introduce mistakes: always check the underlying report or website for complete accuracy. Contact: <a href="mailto:hornigoldt@parliament.uk">hornigoldt@parliament.uk</a></p>
+</div>
+</section>
+
+</main>
+
+<nav class="pager" aria-label="Slides"><button type="button" id="prev" aria-label="Previous slide">‹</button><span id="count">1 of 18</span><button type="button" id="next-btn" aria-label="Next slide">›</button><span id="slidename"></span></nav>
+<div class="bed" aria-hidden="true"></div>
+<svg id="board" aria-hidden="true"><defs><linearGradient id="skyglow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--blit);stop-opacity:0"/><stop offset="1" style="stop-color:var(--blit);stop-opacity:.22"/></linearGradient></defs></svg>
+<div id="tip" aria-hidden="true"></div>
+
+<script>
+(()=>{
+const D=/*__DATA__*/null;
+const R=D.recs,N=R.length;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isRec=r=>r.kind==='rec';
+const nRec=R.filter(isRec).length;
+const plain=t=>t.replace(/\n• /g,' ');
+const clip=(s,n)=>s.length>n?s.slice(0,n).replace(/\s+\S*$/,'')+'…':s;
+const priSet=id=>new Set(R.filter(r=>r.pri===id).map(r=>r.n));
+const slides=$$('.slide');
+const NS='http://www.w3.org/2000/svg';
+const svgEl=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e};
+const txt=(parent,x,y,s,attrs={})=>{const a={x,y,...attrs};if(a['font-size']){a.style=`font-size:${a['font-size']}px;${a.style||''}`;delete a['font-size']}const t=svgEl('text',a,parent);t.textContent=s;return t};
+const paraHref=n=>D.pdf+'#page='+(D.para_pages[n]||1);
+const linkParas=el=>el.querySelectorAll('[data-para]').forEach(a=>{a.href=paraHref(a.dataset.para)});
+const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+const backOut=k=>{const c1=1.4,c3=c1+1;return 1+c3*Math.pow(k-1,3)+c1*Math.pow(k-1,2)};
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,k)=>a+(b-a)*k;
+const q=v=>v.toFixed(2);
+const fmt=n=>n.toLocaleString('en-GB');
+function animate(ms,fn,done){if(reduce){fn(1);done&&done();return()=>{}}let id,t0=performance.now();const step=now=>{const k=clamp((now-t0)/ms);fn(k);if(k<1)id=requestAnimationFrame(step);else done&&done()};id=requestAnimationFrame(step);return()=>cancelAnimationFrame(id)}
+function rng(seed){let s=(seed>>>0)||1;return()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296}}
+const dt=s=>Date.parse(s+'T12:00:00Z');
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const fmtD=s=>{const [y,m,d]=s.split('-').map(Number);return d?`${d} ${MON[m-1]} ${y}`:`${MON[m-1]} ${y}`};
+
+linkParas(document);
+$$('[data-pdf]').forEach(a=>{a.href=D.pdf});
+$$('[data-work]').forEach(a=>{a.href=D.work});
+$$('[data-more]').forEach(a=>{const n=priSet(a.dataset.more).size;a.textContent=`See all ${n} paragraphs in this theme in the explorer`});
+
+/* ================= what followed each recommendation: our reading, with sources ================= */
+const SRC={
+ gr:['the Government’s response','https://committees.parliament.uk/publications/42401/documents/210714/default/'],
+ moore:['the minister’s 2024 letter','https://committees.parliament.uk/publications/44620/documents/221633/default/'],
+ debate:['the 2024 debate','https://parallelparliament.co.uk/debate/2024-05-09/lords/grand-committee/artificial-light-and-noise-effects-on-human-health-science-and-technology-committee-report'],
+ ies26:['the IES on the third anniversary','https://www.the-ies.org/node/8481'],
+ igcb:['the contract notice','https://www.contractsfinder.service.gov.uk/Notice/93dbd750-9055-436f-8469-779e5d69a798'],
+ comare:['COMARE’s subcommittees','https://assets.publishing.service.gov.uk/media/6890bc2325ba7325501b09cb/COMARE_Subcommittees_and_working_groups_-_July_2025.pdf'],
+ trl:['TRL','https://www.trl.co.uk/publications/glare-from-road-vehicle-lighting-on-uk-roads'],
+ trlae:['Auto Express','https://www.autoexpress.co.uk/news/368170/are-car-headlights-too-bright-uk-launch-review-stop-drivers-being-dazzled'],
+ cpre:['CPRE','https://www.cpre.org.uk/news/cpre-responds-to-the-environmental-improvement-plan/'],
+ greengage:['the trial','https://www.ecehh.org/research/greengage-pilot-rct/'],
+ nihr:['NIHR','https://www.nihr.ac.uk/funding/greenspace-and-natural-environments/2025269'],
+ maps:['GOV.UK','https://gov.uk/government/publications/strategic-noise-mapping-2022/explaining-the-2022-noise-maps'],
+ h5:['Defra’s indicator','https://www.gov.uk/government/publications/environmental-indicator-framework-theme-h-biosecurity-chemical-and-noise/environmental-indicator-framework-theme-h-biosecurity-chemical-and-noise'],
+ octave:['data.gov.uk','https://www.data.gov.uk/dataset/road-noise-octave-band-data-england-round-4'],
+ hpioa:['the IOA','https://www.ioa.org.uk/node/24367'],
+ hp25:['the 2025 order','https://www.legislation.gov.uk/uksi/2025/560/contents/made'],
+ epps:['GOV.UK','https://www.gov.uk/government/news/environmental-principles-duty-comes-into-force'],
+};
+const ST={full:'Followed',part:'In part',none:'No sign found'};
+const IMPACT={
+ 2:{s:'full',w:'Defra convened its Interdepartmental Group on Costs and Benefits (Noise) to assess the latest research with UKHSA, and UKHSA is extending its burden of disease estimates to more outcomes, particularly diabetes and stroke. In 2024 Defra commissioned work on valuing noise’s effects on annoyance and sleep.',src:['gr','igcb']},
+ 4:{s:'part',w:'Reviews commissioned for Defra’s analysts have covered noise and annoyance, sleep and the heart, and officials keep up international links. We found no research programme of the breadth the committee set out.',src:['gr','igcb']},
+ 6:{s:'none',w:'The Government relied on its own officials’ group instead. In July 2026 speakers marking the report’s third anniversary said no independent expert committee on noise had been set up.',src:['gr','ies26']},
+ 8:{s:'none',w:'We found no research programme of this kind. COMARE’s Light and Health Subcommittee, set up in 2025, is reviewing what is known about light and health, and what more is needed for guidelines.',src:['comare']},
+ 10:{s:'full',w:'The Department for Transport commissioned TRL to study headlight glare. Its report (2025) found brighter headlamps more likely to cause glare, and the department plans more research to inform international lighting rules.',src:['trl','trlae']},
+ 12:{s:'none',w:'The Government said “major technical and data issues” had to be resolved first, and in 2024 that it could not yet commit to a timeframe. CPRE said the 2025 Environmental Improvement Plan left a critical gap on monitoring light pollution.',src:['gr','debate','cpre']},
+ 13:{s:'part',w:'By 2024 UKHSA had set up a working group on what a UK lighting strategy might look like, and COMARE, an independent advisory committee, set up a subcommittee on light and health (2025). We found no dedicated UKHSA team on circadian rhythms.',src:['moore','comare']},
+ 14:{s:'none',w:'We found no NICE review of light therapy since the report.',src:[]},
+ 15:{s:'part',w:'NIHR has funded a pilot trial of nature-based activities on prescription for mild to moderate depression and anxiety, and in 2025 opened a call for research on the health effects of changing access to green and blue space. Both test effects more than mechanisms.',src:['greengage','nihr']},
+ 17:{s:'none',w:'We found no national collection of data on how the Noise Policy Statement is used. In 2026 speakers marking the report’s anniversary said its implementation had not improved.',src:['ies26']},
+ 18:{s:'none',w:'The Government declined: “The science is not yet able to support a meaningful target”, the minister told peers in 2024. In 2026 there was still no national plan with measurable targets, speakers marking the anniversary said.',src:['debate','ies26']},
+ 20:{s:'part',w:'The maps were published in October 2024 and now feed a national indicator of exposure to road noise; burden of disease estimates are being updated. We found no national programme of interventions, or funding, to cut noise.',src:['maps','h5','gr']},
+ 21:{s:'part',w:'The Government said pitch is already in Defra’s model, and data by frequency band from the 2022 maps is published. For intermittency, it said, there are no agreed standards for modelling.',src:['gr','octave']},
+ 23:{s:'part',w:'The maps are public, so planners and councils can use them. We found no national work to identify the most cost-effective interventions, or new requirement to give noise information early in planning.',src:['maps']},
+ 24:{s:'none',w:'The Government said too little was yet known about the effects of artificial light to inform a Light Policy Statement. A UKHSA working group is considering what a UK lighting strategy might look like.',src:['gr','moore']},
+ 26:{s:'none',w:'With no Light Policy Statement, we found no step to build the professions’ guidance into it or into planning guidance. In 2024 the Lighting Liaison Group was exploring guidance on light pollution for councils.',src:['moore']},
+ 27:{s:'none',w:'We found no statement on lighting at facilities exempt from nuisance law.',src:[]},
+ 28:{s:'none',w:'We found no requirement for councils to report complaints about light pollution to central government.',src:[]},
+ 29:{s:'part',w:'After a 2023 review found modern heat pumps generally quiet, new planning rules in 2025 dropped the one-metre boundary rule but require units to meet a noise standard. We found no wider look at the light and noise of net zero.',src:['hpioa','hp25']},
+ 31:{s:'part',w:'Since November 2023 ministers must have due regard to five environmental principles when making policy. But we found no review of Defra’s role: it can bring noise and light “to the table”, the minister said in 2024, but other departments must assess the issues.',src:['epps','debate']},
+ 33:{s:'none',w:'Councils’ money comes through the Local Government Finance Settlement, the minister wrote in 2024. In 2026 the Institute of Acoustics described a “shocking lack of resource” in central and local government.',src:['moore','ies26']},
+};
+const SHORT={
+ 2:'Work with UKHSA to assess the growing evidence on noise and health, refine the disease burden, and test emerging effects such as on metabolism.',
+ 4:'Commission and fund a research programme on noise and health, from long-term studies to what cutting noise achieves, and share data with other countries.',
+ 6:'Set up an independent, interdisciplinary advisory panel on noise, as there is for air pollution.',
+ 8:'Commission research on how light’s intensity, colour, duration and timing, past light and age affect the body clock, in realistic conditions.',
+ 10:'Research the risks of glare, flicker and dazzle, for example in night-time driving.',
+ 12:'Agree a standard way to track and report light pollution, indoors and out, by the next Environmental Improvement Plan, then survey it regularly.',
+ 13:'Build a team of experts on circadian rhythms and light in UKHSA, and in time perhaps an independent advisory panel.',
+ 14:'Ask NICE to review the evidence for therapies, such as light boxes, that may improve circadian rhythms and health.',
+ 15:'Ask NIHR to commission research on how green social prescribing affects health.',
+ 17:'Collect data on whether planning authorities and others use the Noise Policy Statement for England.',
+ 18:'Set a target to cut exposure to noise, and so its disease burden, for the next Environmental Improvement Plan.',
+ 20:'Publish the noise maps, use them to find cost-effective interventions and update the disease burden, and fund action to cut noise.',
+ 21:'Extend noise mapping beyond 24-hour averages to pitch, peak volume and intermittency.',
+ 23:'Use the maps to find the most cost-effective ways to cut the disease burden, and give planners noise information early.',
+ 24:'Issue a Light Policy Statement for England, setting out the policy on light pollution and each department’s role.',
+ 26:'Build the lighting professions’ best-practice guidance into the Light Policy Statement and planning guidance.',
+ 27:'Make clear that places exempt from light nuisance law should still follow best-practice lighting.',
+ 28:'Have councils report complaints about light pollution to DLUHC, so that areas can be compared.',
+ 29:'Understand and deal early with the noise and light that net zero and adapting to climate change will bring.',
+ 31:'Review DEFRA’s role, strengthen co-ordination, say who is responsible in each department, and apply the environmental principles.',
+ 33:'Set out the resources councils need to deal with light and noise, and fund and equip them to do it.',
+};
+const srcLinks=keys=>keys.map(k=>`<a href="${SRC[k][1]}">${esc(SRC[k][0])}</a>`).join(', ');
+const statCount=s=>R.filter(r=>isRec(r)&&IMPACT[r.n].s===s).length;
+
+/* ================= the street: the report as 33 buildings, a district for each chapter ================= */
+const bd=$('#board');
+const CHS=D.chapters.map(c=>c.n);
+const ROWS=CHS.map(ch=>R.filter(r=>r.ch===ch));
+const rowOf=R.map(r=>CHS.indexOf(r.ch));
+const WD=R.map(r=>r.words),W0=Math.min(...WD),W1=Math.max(...WD);
+const AMIN=.95,AMAX=3;
+/* height for the length of the paragraph; a roof of three kinds, so the street reads as a street */
+const A=R.map(r=>AMIN+(AMAX-AMIN)*Math.pow((r.words-W0)/(W1-W0),.75));
+const rndB=rng(23),ROOF=R.map(()=>{const v=rndB();return v<.45?0:v<.75?1:2});
+const WIN=R.map((r,i)=>{const a=A[i],tm=ROOF[i]?.3:.17,out=[],rows=Math.max(1,Math.floor((a-tm-.3-.22)/.34)+1);
+  for(let k=0;k<rows;k++)for(let c=0;c<3;c++)out.push({x:.1+c*.3,y:-a+tm+k*.34,r:k,c});return out});
+const roofPath=i=>{const a=A[i];
+  if(ROOF[i]===1)return `M0,0V${q(-a+.2)}H.16V${q(-a)}H.84V${q(-a+.2)}H1V0Z`;
+  if(ROOF[i]===2)return `M0,0V${q(-a+.12)}H.6V${q(-a)}H.76V${q(-a+.12)}H1V0Z`;
+  return `M0,0V${q(-a)}H1V0Z`};
+const glow=svgEl('rect',{class:'glow',fill:'url(#skyglow)',opacity:0},bd);
+const gGround=svgEl('g',{},bd),gLab=svgEl('g',{class:'labs'},bd),gB=svgEl('g',{},bd),gNum=svgEl('g',{},bd),gLeg=svgEl('g',{class:'leg'},bd),gHit=svgEl('g',{},bd);
+const grounds=CHS.map(()=>svgEl('path',{class:'ground'},gGround));
+const labs=D.chapters.map(c=>txt(gLab,0,0,`Chapter ${c.n}: ${c.title}`));
+const rndW=rng(77);
+const B=R.map((r,i)=>{
+  const g=svgEl('g',{class:'bd'},gB);g.style.setProperty('--d',(i*.016+rndW()*.2).toFixed(3)+'s');
+  const b=svgEl('g',{},g);
+  svgEl('path',{class:'bo',d:roofPath(i)},b);
+  svgEl('rect',{class:'door',x:.4,y:-.24,width:.2,height:.24},b);
+  const wins=WIN[i].map(w=>{const e=svgEl('rect',{class:'w',x:q(w.x),y:q(w.y),width:.2,height:.22},b);e.style.setProperty('--e',(rndW()*.45).toFixed(3)+'s');return e});
+  return{g,b,wins,num:txt(gNum,0,0,'',{class:'ln'})}});
+const hits=R.map(r=>{const h=svgEl('rect',{class:'hit'},gHit);h.dataset.n=r.n;return h});
+const front=i=>isRec(R[i])?'r':'c',status=i=>isRec(R[i])?IMPACT[R[i].n].s:'c';
+let cur=R.map((r,i)=>front(i)),rise=R.map(()=>1),groundK=[1,1];
+let mix=1,lit=null,stat=0,raf=0,G=null,litShare=1;
+const ONAT=B.map(x=>x.wins.map(()=>0));
+const maxLit=R.reduce((s,r,i)=>s+(isRec(r)?WIN[i].length:0),0);
+const winLit=(i,k)=>{const s=cur[i],w=WIN[i][k];return s==='r'||s==='full'||(s==='part'&&(w.r+w.c)%2===0)};
+function paintWins(t){let n=0;B.forEach((x,i)=>{x.g.dataset.s=cur[i];x.wins.forEach((e,k)=>{const on=winLit(i,k)&&ONAT[i][k]<=t;if(on)n++;e.classList.toggle('on',on)})});litShare=n/maxLit}
+function geo(){
+  const W=innerWidth,H=innerHeight,mob=W<=820,pad=Math.max(W*.05,24);
+  let sx0,sx1,base,cg,smax;
+  if(mob){sx0=12;sx1=W-12;base=H-13;cg=8;smax=34}
+  else{sx0=Math.round(W*.37);sx1=W-pad;base=H-16;cg=16;smax=clamp(H*.062,32,54)}
+  const sp=(sx1-sx0-cg)/N,sw=Math.min(sp*.74,smax/AMAX);
+  const S=R.map((r,i)=>({x:sx0+i*sp+(rowOf[i]?cg:0)+(sp-sw)/2,y:base,s:sw}));
+  if(mob)return{S,H:null,mob,sp};
+  const L=W-2*pad,hcg=Math.max(28,W*.024),hsp=(L-hcg)/N,HB=Math.min(250,H*.29);
+  const hw=Math.min(hsp*.78,(HB-100)/AMAX),hbase=H-70;
+  const Hh=R.map((r,i)=>({x:pad+i*hsp+(rowOf[i]?hcg:0)+(hsp-hw)/2,y:hbase,s:hw}));
+  const top=hbase-hw*AMAX;
+  return{S,H:Hh,mob,sp,hsp,top,lab:{y:top-24,lx:0,ly:0}};
+}
+function setR(el,x,y,w,h){el.setAttribute('x',q(x));el.setAttribute('y',q(y));el.setAttribute('width',q(Math.max(0,w)));el.setAttribute('height',q(Math.max(0,h)))}
+function draw(){
+  if(!G)return;
+  const m=G.H?mix:0,gap=(G.H?lerp(G.sp,G.hsp,m):G.sp);
+  R.forEach((r,i)=>{
+    const s=G.S[i],h=G.H?G.H[i]:s,x=lerp(s.x,h.x,m),y=lerp(s.y,h.y,m),sc=lerp(s.s,h.s,m),k=rise[i],X=B[i];
+    X.b.setAttribute('transform',`translate(${q(x)},${q(y)}) scale(${q(sc)},${q(sc*Math.max(.001,k))})`);
+    const on=!!lit&&lit.has(r.n);
+    X.g.setAttribute('class','bd'+(lit?(on?' lt':' off'):''));
+    const showN=!!G.H&&m>.98&&k>=1&&sc>=18;
+    X.num.textContent=showN?String(r.n):'';
+    if(showN){X.num.setAttribute('x',q(x+sc/2));X.num.setAttribute('y',q(y-sc*A[i]-6));X.num.style.fontSize=clamp(sc*.4,9,12)+'px';X.num.setAttribute('class','ln'+(cur[i]==='c'?'':' on')+(lit&&!on?' off':''))}
+    const hh=sc*A[i]*Math.max(0,k);setR(hits[i],x-(gap-sc)/2,y-hh-12,gap,hh+16);
+  });
+  grounds.forEach((p,j)=>{const a=ROWS[j][0].n-1,b=ROWS[j][ROWS[j].length-1].n-1;
+    const s0=G.S[a],h0=G.H?G.H[a]:s0,s1=G.S[b],h1=G.H?G.H[b]:s1;
+    const x0=lerp(s0.x,h0.x,m)-5,x1=lerp(s1.x,h1.x,m)+lerp(s1.s,h1.s,m)+5,y=lerp(s0.y,h0.y,m)+.75;
+    p.setAttribute('d',`M${q(x0)},${q(y)}H${q(x1)}`);
+    if(groundK[j]<1){const len=x1-x0;p.style.strokeDasharray=len;p.style.strokeDashoffset=len*(1-groundK[j])}else{p.style.strokeDasharray='';p.style.strokeDashoffset=''}});
+  if(G.lab){labs.forEach((t,j)=>{t.setAttribute('x',q(G.H[ROWS[j][0].n-1].x));t.setAttribute('y',q(G.lab.y))});gLeg.setAttribute('transform',`translate(${q(G.lab.lx)},${q(G.lab.ly)})`)}
+  gLab.setAttribute('opacity',(G.H?m:0).toFixed(2));gLeg.setAttribute('opacity',(G.H?m:0).toFixed(2));
+  /* the glow over the street follows how many windows are lit */
+  const gy=G.S[0].y+(G.H?(G.H[0].y-G.S[0].y)*m:0),gt=G.H?lerp(G.S[0].y-80,G.top-70,m):gy-80;
+  setR(glow,0,gt,innerWidth,gy-gt);
+  glow.setAttribute('opacity',((G.H?m:0)*litShare*(document.body.dataset.tone==='dark'?1:.4)).toFixed(3));
+}
+function legend(){
+  gLeg.innerHTML='';if(!G||!G.lab)return;
+  const ll=13,items=stat?[['full',`Followed (${statCount('full')})`],['part',`In part (${statCount('part')})`],['none',`No sign found (${statCount('none')})`],['c','Conclusion']]:[['r',`Recommendation (${nRec})`],['c',`Conclusion (${N-nRec})`]];
+  let x=0;
+  items.forEach(([s,l])=>{
+    const g=svgEl('g',{class:'bd'},gLeg);g.dataset.s=s;
+    const b=svgEl('g',{transform:`translate(${x},4) scale(${ll})`},g);
+    svgEl('path',{class:'bo',d:'M0,0V-1.35H1V0Z'},b);
+    [[.12,-1.18],[.58,-1.18],[.12,-.66],[.58,-.66]].forEach(([wx,wy],k)=>{const on=s==='r'||s==='full'||(s==='part'&&(k===0||k===3));svgEl('rect',{class:'w'+(on?' on':''),x:wx,y:wy,width:.3,height:.32},b)});
+    const t=txt(gLeg,x+ll+8,4,l);x+=ll+8+t.getComputedTextLength()+22});
+  const wide=x-22,right=innerWidth-Math.max(innerWidth*.05,24);
+  const j=ROWS.length-1,l3=G.H[ROWS[j][0].n-1].x+labs[j].getComputedTextLength()+30;
+  G.lab.lx=right-wide;G.lab.ly=G.lab.y-4;
+  if(G.lab.lx<l3)G.lab.ly=G.lab.y-30;
+}
+function size(){bd.setAttribute('width',innerWidth);bd.setAttribute('height',innerHeight);bd.setAttribute('viewBox',`0 0 ${innerWidth} ${innerHeight}`);G=geo();legend()}
+function tweenMix(to,ms=950){cancelAnimationFrame(raf);if(reduce||!G||!G.H){mix=to;draw();return}const m0=mix,t0=performance.now();
+  const step=now=>{const k=Math.min(1,(now-t0)/ms);mix=m0+(to-m0)*ease(k);draw();if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+/* in the second half each recommendation's windows show what followed; the change ripples along the street */
+let stagT=0;
+function setStatus(st){
+  stat=st;legend();
+  bd.classList.add('stag');clearTimeout(stagT);stagT=setTimeout(()=>bd.classList.remove('stag'),reduce?0:1500);
+  cur=R.map((r,i)=>st?status(i):front(i));paintWins(Infinity);draw();
+}
+function setLit(s){lit=s;draw()}
+const tip=$('#tip');
+bd.addEventListener('pointerover',e=>{const h=e.target.closest('.hit');if(!h||e.pointerType==='touch')return;const r=R[h.dataset.n-1];
+  const im=stat&&isRec(r)?IMPACT[r.n]:null;
+  tip.innerHTML=`<b>${isRec(r)?'Recommendation':'Conclusion'} ${r.n}</b><div class="x">${esc(clip(plain(r.text),im?120:170))}</div>`+(im?`<div class="st"><i>${ST[im.s]}.</i> ${esc(clip(im.w,190))}</div>`:'')+`<div class="go">Select to read it in the explorer</div>`;
+  const bx=h.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
+  tip.style.left=Math.max(8,Math.min(innerWidth-tw-8,bx.left+bx.width/2-tw/2))+'px';tip.style.top=Math.max(8,bx.top-th-10)+'px';tip.style.opacity=1});
+bd.addEventListener('pointerout',e=>{if(e.target.closest('.hit'))tip.style.opacity=0});
+bd.addEventListener('click',e=>{const h=e.target.closest('.hit');if(h)location.href='explore/#r='+h.dataset.n});
+
+/* ================= slides ================= */
+let active=-1;const hooks={};
+function litFor(s){
+  if(s.dataset.lit==='all')return null;
+  if(s.dataset.lit)return new Set(s.dataset.lit.split(' ').map(Number));
+  if(s.dataset.pri)return priSet(s.dataset.pri);
+  return null;
+}
+function activate(i){
+  if(i===active)return;active=i;const s=slides[i];
+  document.body.dataset.tone=s.dataset.tone;
+  $('#count').textContent=`${i+1} of ${slides.length}`;$('#slidename').textContent=s.dataset.name;
+  $('#prev').disabled=i===0;$('#next-btn').disabled=i===slides.length-1;
+  lit=litFor(s);
+  tweenMix(s.dataset.cut==='hero'?1:0);
+  const st=s.dataset.status?1:0;
+  if(st!==stat)setStatus(st);else draw();
+  slides.forEach((x,j)=>{const h=hooks[x.id];if(!h)return;if(j===i){h.start&&h.start()}else if(h.on){h.stop&&h.stop()}h.on=j===i});
+  history.replaceState(null,'',i?'#'+s.id:location.pathname+location.search);
+}
+const snapOn=()=>matchMedia('(min-width:821px) and (min-height:640px)').matches;
+function goTo(i){
+  i=Math.max(0,Math.min(slides.length-1,i));const s=slides[i];
+  s.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  const h=s.querySelector('h1,h2');if(h){h.setAttribute('tabindex','-1');setTimeout(()=>h.focus({preventScroll:true}),reduce?0:650)}
+}
+$('#prev').addEventListener('click',()=>goTo(active-1));
+$('#next-btn').addEventListener('click',()=>goTo(active+1));
+document.addEventListener('click',e=>{const n=e.target.closest('[data-next]');if(n){goTo(active+1);return}const g=e.target.closest('[data-go]');if(g&&/^\d+$/.test(g.dataset.go))goTo(+g.dataset.go)});
+addEventListener('keydown',e=>{
+  if(!snapOn()||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.target.closest('input,select,textarea,[contenteditable]'))return;
+  const k=e.key;let d=0;
+  if(k==='ArrowDown'||k==='ArrowRight'||k==='PageDown'||(k===' '&&!e.shiftKey))d=1;
+  else if(k==='ArrowUp'||k==='ArrowLeft'||k==='PageUp'||(k===' '&&e.shiftKey))d=-1;
+  else if(k==='Home'){e.preventDefault();goTo(0);return}else if(k==='End'){e.preventDefault();goTo(slides.length-1);return}
+  if(d){if(e.target.closest('.seg,.tl2,.evd,.seven')&&(k==='ArrowLeft'||k==='ArrowRight'))return;e.preventDefault();
+    const b=slides[active].getBoundingClientRect(),beh=reduce?'auto':'smooth';
+    if(d>0&&b.bottom>innerHeight+4){scrollBy({top:Math.min(b.bottom-innerHeight,innerHeight*.8),behavior:beh});return}
+    if(d<0&&b.top<-4){scrollBy({top:Math.max(b.top,-innerHeight*.8),behavior:beh});return}
+    goTo(active+d)}
+});
+
+/* two views in one figure */
+function twoState(id,captions,onSet){
+  const fig=$('#'+id),btns=[...fig.querySelectorAll('.seg button[data-state]')],cap=fig.querySelector('figcaption');let st='a';
+  const set=s=>{st=s;fig.dataset.state=s;btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.state===s)));if(cap&&captions){cap.innerHTML=captions[s];linkParas(cap)}onSet&&onSet(s)};
+  btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.state)));
+  set('a');return{set,get:()=>st,fig};
+}
+/* small marks shared by the figures */
+const sq=(g,x,y,s,cls,r=2)=>svgEl('rect',{x,y,width:s,height:s,rx:r,class:cls},g);
+const hbar=(x0,y,w,h,r=4)=>{r=Math.min(r,h/2,Math.max(0,w));return w<=0?'':`M${x0},${y}H${x0+w-r}A${r},${r} 0 0,1 ${x0+w},${y+r}V${y+h-r}A${r},${r} 0 0,1 ${x0+w-r},${y+h}H${x0}Z`};
+/* a hundred squares for a whole, filled from the bottom row up */
+function hundred(g,x0,y0,s,gap,cls,delay=0){const out=[];for(let i=0;i<100;i++){const c=i%10,row=9-Math.floor(i/10);const e=sq(g,x0+c*(s+gap),y0+row*(s+gap),s,cls(i)+' pop',Math.min(2.5,s*.16));e.style.transitionDelay=(delay+i*.005)+'s';out.push(e)}return out}
+const play=svg=>{let played=false;return()=>{if(played)return;played=true;requestAnimationFrame(()=>svg.classList.remove('pre'))}};
+const lines=(g,x,y,arr,attrs={},lh=16)=>arr.forEach((l,k)=>txt(g,x,y+k*lh,l,attrs));
+const arrowDefs=svg=>{const defs=svg.querySelector('defs')||svgEl('defs',{},svg);const mk=svgEl('marker',{id:svg.closest('figure').id+'-ah',viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);svgEl('path',{d:'M0,0L10,5L0,10Z',style:'fill:var(--fg)'},mk);return `url(#${mk.id})`};
+/* a crosshair and readout for a line chart: rows of [x, label html] */
+function hover(svg,X0,X1,Y0,Y1,pts,html){
+  const fig=svg.closest('figure'),tipEl=fig.querySelector('.ctip');
+  const xh=svgEl('line',{class:'xh',y1:Y0,y2:Y1},svg),dot=svgEl('circle',{r:4.5,style:'fill:var(--hi);stroke:var(--bg);stroke-width:2;opacity:0'},svg);
+  const ov=svgEl('rect',{class:'hov',x:X0,y:Y0,width:X1-X0,height:Y1-Y0},svg);
+  const hide=()=>{xh.style.opacity=0;dot.style.opacity=0;tipEl.style.opacity=0;fig.classList.remove('hovering')};
+  ov.addEventListener('pointermove',e=>{
+    const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const l=p.matrixTransform(svg.getScreenCTM().inverse());
+    let best=pts[0];pts.forEach(pt=>{if(Math.abs(pt.x-l.x)<Math.abs(best.x-l.x))best=pt});
+    xh.setAttribute('x1',best.x);xh.setAttribute('x2',best.x);xh.style.opacity=1;fig.classList.add('hovering');
+    if(best.y!=null){dot.setAttribute('cx',best.x);dot.setAttribute('cy',best.y);dot.style.opacity=1}
+    tipEl.innerHTML=html(best);
+    const sb=svg.getBoundingClientRect(),fb=fig.getBoundingClientRect(),sx=sb.width/svg.viewBox.baseVal.width;
+    const left=sb.left-fb.left+best.x*sx,tw=tipEl.offsetWidth;
+    tipEl.style.left=Math.max(0,Math.min(fb.width-tw,left+(left+tw+14>fb.width?-tw-14:14)))+'px';
+    tipEl.style.top=(sb.top-fb.top+(best.y!=null?best.y:Y0)*sx-12)+'px';tipEl.style.opacity=1});
+  ov.addEventListener('pointerleave',hide);
+  return hide;
+}
+
+/* ================= 2. the verdict: six problems ================= */
+hooks.verdict=(()=>{
+  const box=$('#seven'),cap=$('#seven-cap'),base=cap.innerHTML;
+  const set=b=>{box.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+    if(slides[active]&&slides[active].id==='verdict')setLit(b?new Set(b.dataset.lit.split(' ').map(Number)):litFor(slides[active]));
+    if(!b){cap.innerHTML=base;return}
+    const ns=b.dataset.lit.split(' ').map(Number),nr=ns.filter(n=>isRec(R[n-1])).length,nc=ns.length-nr;
+    cap.textContent=`Lit below: ${nr} recommendation${nr===1?'':'s'} and ${nc} conclusion${nc===1?'':'s'}, from paragraphs ${R[ns[0]-1].para} to ${R[ns[ns.length-1]-1].para} of the report.`};
+  box.addEventListener('pointerover',e=>{const b=e.target.closest('button');if(b)set(b)});
+  box.addEventListener('focusin',e=>{const b=e.target.closest('button');if(b)set(b)});
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b)});
+  box.addEventListener('pointerleave',()=>set(null));
+  box.addEventListener('focusout',e=>{if(!box.contains(e.relatedTarget))set(null)});
+  return{stop(){set(null)}};
+})();
+
+/* ================= 3. noise: the burden, and the decibel scale (Table 1) ================= */
+hooks.burden=(()=>{
+  const fig=$('#ill-burden'),[sa,sb]=fig.querySelectorAll('svg');
+  const g=svgEl('g',{},sa);
+  hundred(g,0,10,19,3,i=>i<40?'on':'offc');
+  const tx=258;
+  txt(g,tx,50,'40%',{class:'huge r'});lines(g,tx,74,['of the population exposed to','harmful road traffic noise'],{});
+  txt(g,tx,150,'130,000',{class:'huge'});lines(g,tx,174,['healthy life years lost to noise','in the UK in 2018'],{});
+  lines(g,0,262,['Europe: 48,000 new cases of heart disease and 12,000 premature deaths a year'],{class:'m'});
+  const gb=svgEl('g',{},sb),AX=58,Y=d=>270-(d-20)*2.05;
+  for(let d=20;d<=140;d+=10){svgEl('line',{x1:AX-5,x2:AX,y1:Y(d),y2:Y(d),style:'stroke:var(--mute);stroke-width:1'},gb);txt(gb,AX-9,Y(d)+4,String(d),{'text-anchor':'end',class:'m','font-size':11.5})}
+  txt(gb,AX-9,Y(140)-14,'dB',{'text-anchor':'end',class:'m b','font-size':11.5});
+  svgEl('line',{class:'base',x1:AX,x2:AX,y1:Y(20),y2:Y(140)},gb);
+  [[55,'Harm above 55 dB averaged over 24 hours',-7],[50,'or 50 dB averaged over the night (WHO)',15]].forEach(([d,l,dy])=>{
+    const w=svgEl('g',{class:'grow'},gb);svgEl('line',{x1:AX,x2:536,y1:Y(d),y2:Y(d),style:'stroke:var(--hi);stroke-width:1.6;stroke-dasharray:6 4'},w);
+    txt(gb,536,Y(d)+dy,l,{'text-anchor':'end',class:'r fade'})});
+  const SND=[[30,30,'Leaves rustling, a whisper'],[40,50,'Average room noise'],[60,60,'Background music'],[70,70,'Average office noise'],[80,80,'Inside an aeroplane or underground carriage'],[90,90,'Hairdryer'],[110,110,'Nightclub or rock concert'],[135,135,'Jet engines']];
+  SND.forEach(([a,b,l],i)=>{const y=(Y(a)+Y(b))/2,row=svgEl('g',{class:'pop'},gb);row.style.transitionDelay=(i*.06)+'s';
+    if(a===b)svgEl('rect',{x:AX-4,y:y-4,width:8,height:8,rx:1.5,style:'fill:var(--fg)'},row);
+    else svgEl('rect',{x:AX-4,y:Y(b),width:8,height:Y(a)-Y(b),rx:1.5,style:'fill:var(--fg)'},row);
+    svgEl('line',{class:'lead',x1:AX+7,x2:AX+15,y1:y,y2:y},row);
+    txt(row,AX+20,y+4.5,`${l}, ${a===b?a:a+'–'+b}`)});
+  lines(gb,536,38,['About 10 dB more sounds','twice as loud: ten times the power'],{'text-anchor':'end',class:'m'});
+  twoState('ill-burden',{a:'<b>The burden.</b> Estimates from the UK Health Security Agency for 2018 (<a data-para="8">paragraph 8</a>). Each square is 1% of the population. Across Europe, the WHO and the European Environment Agency estimated that more than 100 million people were exposed to harmful levels of noise.',
+    b:'<b>How loud is harmful?</b> Table 1 of the report. Decibels are logarithmic: a sound that seems twice as loud is about 10 dB higher, with ten times the power (<a data-para="6">paragraph 6</a>). The WHO’s 2018 review found harm above long-term averages of 55 dB over 24 hours, or 50 dB at night (footnote 6).'},s=>{if(s==='b')requestAnimationFrame(()=>sb.classList.remove('pre'))});
+  return{start:play(sa)};
+})();
+
+/* ================= 4. light: everyday light in lux (Table 2), and the guidelines for a healthy day ================= */
+hooks.lux=(()=>{
+  const fig=$('#ill-lux'),[sa,sb]=fig.querySelectorAll('svg');
+  const g=svgEl('g',{},sa),AX=88,Y=l=>282-(Math.log10(l)+4)*28.4;
+  const lbl=v=>v<1?String(v):fmt(v);
+  for(let e=-4;e<=5;e++){const v=Math.pow(10,e);svgEl('line',{x1:AX-5,x2:AX,y1:Y(v),y2:Y(v),style:'stroke:var(--mute);stroke-width:1'},g);txt(g,AX-9,Y(v)+4,lbl(+v.toFixed(4)),{'text-anchor':'end',class:'m','font-size':11.5})}
+  txt(g,AX-9,Y(1e5)-16,'lux',{'text-anchor':'end',class:'m b','font-size':11.5});
+  svgEl('line',{class:'base',x1:AX,x2:AX,y1:Y(1e-4),y2:Y(1e5)},g);
+  const PT=[[1e-4,1e-4,'Starlight'],[.25,1,'Full moon'],[80,80,'Typical indoor lighting'],[400,400,'Sunrise or sunset'],[500,500,'A well-lit office'],[1000,1000,'Overcast day outdoors'],[1e4,1e4,'Daylight'],[1e5,1e5,'Intense, direct sunlight']];
+  /* labels top to bottom, at least 17px apart, joined to their marks */
+  const want=PT.map(([a,b])=>(Y(a)+Y(b))/2);const order=PT.map((p,i)=>i).sort((i,j)=>want[i]-want[j]);const at=[];let last=-1e9;
+  order.forEach(i=>{at[i]=Math.max(want[i],last+17);last=at[i]});
+  PT.forEach(([a,b,l],i)=>{const y=want[i],ly=at[i],row=svgEl('g',{class:'pop'},g);row.style.transitionDelay=(i*.06)+'s';
+    if(a===b)svgEl('rect',{x:AX-4,y:y-4,width:8,height:8,rx:1.5,style:'fill:var(--hi)'},row);
+    else svgEl('rect',{x:AX-4,y:Y(b),width:8,height:Y(a)-Y(b),rx:1.5,style:'fill:var(--hi)'},row);
+    svgEl('path',{class:'lead',d:`M${AX+7},${q(y)}H${AX+16}L${AX+26},${q(ly)}H${AX+30}`},row);
+    txt(row,AX+34,ly+4.5,`${l}, ${a===b?lbl(a):lbl(a)+'–'+lbl(b)}`)});
+  lines(g,536,26,['Each step is ten','times brighter'],{'text-anchor':'end',class:'m'});
+  const gb=svgEl('g',{},sb),BX=64,YB=l=>262-(Math.log10(l)+1)*58;
+  [.1,1,10,100,1000].forEach(v=>{svgEl('line',{x1:BX-5,x2:536,y1:YB(v),y2:YB(v),style:'stroke:var(--line);stroke-width:1'},gb);txt(gb,BX-9,YB(v)+4,v<1?'0.1':fmt(v),{'text-anchor':'end',class:'m','font-size':11.5})});
+  txt(gb,BX-9,YB(1000)-14,'melanopic EDI',{'text-anchor':'start',class:'m b','font-size':11.5,x:0});
+  /* bars up to each guideline level, so the light steps down through the day */
+  const COL=[[180,'Daytime',250,'250 or more',1],[320,'Before sleep',10,'10 or less',.55],[460,'Asleep',1,'1 or less',.3]];
+  COL.forEach(([cx,n,v,l,o],i)=>{const w=104,x=cx-w/2,y=YB(v);
+    const r=svgEl('g',{class:'growy'},gb);r.style.transitionDelay=(i*.15)+'s';
+    svgEl('path',{d:`M${x},${YB(.1)}V${y+3}Q${x},${y} ${x+3},${y}H${x+w-3}Q${x+w},${y} ${x+w},${y+3}V${YB(.1)}Z`,style:`fill:var(--hi);opacity:${o}`},r);
+    txt(gb,cx,y-10,l,{'text-anchor':'middle',class:'big'});
+    txt(gb,cx,282,n,{'text-anchor':'middle',class:'b'})});
+  svgEl('line',{class:'base',x1:BX,x2:536,y1:YB(.1),y2:YB(.1)},gb);
+  twoState('ill-lux',{a:'<b>Everyday light</b>, from Table 2 of the report. Daylight is over a hundred times brighter than typical indoor lighting. Light boxes used to treat depression give more than 10,000 lux, early in the morning (<a data-para="49">paragraph 49</a>).',
+    b:'<b>A healthy day.</b> The 2022 Manchester guidelines for healthy adults use melanopic EDI, a measure weighted to the light the body clock responds to: more than 250 during the day, less than 10 before sleep and less than 1 while asleep (<a data-para="34">paragraph 34</a>). It is not the same as the ordinary lux of Table 2.'},s=>{if(s==='b')requestAnimationFrame(()=>sb.classList.remove('pre'))});
+  return{start:play(sa)};
+})();
+
+/* ================= 6. theme 1: not just the sound ================= */
+hooks.evidence=(()=>{
+  const fig=$('#ill-ev'),sb=fig.querySelector('svg'),g=svgEl('g',{},sb);
+  hundred(g,0,10,19,3,i=>i<30?'on':'offc');
+  const tx=258;
+  txt(g,tx,50,'30%',{class:'huge r'});lines(g,tx,74,['of noise annoyance may be','related to the sound itself'],{});
+  txt(g,tx,150,'up to 70%',{class:'huge'});lines(g,tx,174,['to other things, such as age,','sex and attitude to the source'],{});
+  twoState('ill-ev',{a:'<b>The evidence.</b> From paragraphs <a data-para="7">7</a>, <a data-para="13">13</a> and <a data-para="14">14</a>: the WHO’s 2018 guidelines found good evidence for annoyance, sleep disturbance and heart disease. Other effects have a “much lower weight of evidence”, Professor Hansell said.',
+    b:'<b>Not just the sound.</b> Perhaps as little as 30% of noise annoyance is related to the sound itself, Dr Antonio Torija Martínez said, citing a study of aircraft noise (<a data-para="20">paragraph 20</a>). Each square is 1% of annoyance.'},s=>{if(s==='b')requestAnimationFrame(()=>sb.classList.remove('pre'))});
+  return{};
+})();
+
+/* ================= 7. theme 2: how fast is light pollution growing? our calculation from the report's rates ================= */
+hooks.bodyclock=(()=>{
+  const svg=$('#ill-glow svg'),g=svgEl('g',{},svg);
+  const X0=46,X1=430,Y0=236,K=101,X=t=>X0+(X1-X0)*t/11,Y=v=>Y0-(v-1)*K;
+  const gg=svgEl('g',{class:'grid'},g);
+  [1,1.5,2,2.5,3].forEach(v=>{svgEl('line',{x1:X0,x2:X1,y1:Y(v),y2:Y(v)},gg);txt(g,X0-8,Y(v)+4,'×'+v,{'text-anchor':'end',class:'m','font-size':11.5})});
+  [0,3,6,9,11].forEach(t=>txt(g,X(t),Y0+20,String(2011+t),{'text-anchor':'middle',class:'m','font-size':11.5}));
+  const ts=[...Array(12).keys()],f=r=>t=>Math.pow(1+r,t);
+  const band=ts.map(t=>`${q(X(t))},${q(Y(f(.03)(t)))}`).join('L')+'L'+ts.slice().reverse().map(t=>`${q(X(t))},${q(Y(f(.02)(t)))}`).join('L');
+  svgEl('path',{d:'M'+band+'Z',class:'c2 fade',style:'opacity:.22'},g);
+  const path=fn=>'M'+ts.map(t=>`${q(X(t))},${q(Y(fn(t)))}`).join('L');
+  const p2=svgEl('path',{d:path(f(.025)),class:'l2 draw'},g),p1=svgEl('path',{d:path(f(.1)),class:'l1 draw'},g);
+  svgEl('line',{class:'base',x1:X0,x2:X1,y1:Y0,y2:Y0},g);
+  txt(g,X1+10,Y(f(.1)(11))+6,'×2.9',{class:'big'});txt(g,X1+10,Y(f(.1)(11))+22,'star counts',{class:'m'});
+  txt(g,X1+10,Y(f(.025)(11))+6,'×1.2–1.4',{class:'big'});txt(g,X1+10,Y(f(.025)(11))+22,'satellites',{class:'m'});
+  [p1,p2].forEach(p=>{const L=p.getTotalLength()||600;p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
+  hover(svg,X0,X1,Y(3.05),Y0,ts.map(t=>({x:X(t),y:Y(f(.1)(t)),t})),p=>`<b>${2011+p.t}</b><br>Star counts: ×${f(.1)(p.t).toFixed(2)}<br>Satellites: ×${f(.02)(p.t).toFixed(2)}–${f(.03)(p.t).toFixed(2)}`);
+  let played=false;
+  return{start(){if(played)return;played=true;requestAnimationFrame(()=>{svg.classList.remove('pre');[p1,p2].forEach(p=>{p.style.strokeDashoffset=0})})}};
+})();
+
+/* ================= 8. theme 3: the noise model (Box 1), and what averages hide ================= */
+hooks.measure=(()=>{
+  const fig=$('#ill-model'),[sa,sb]=fig.querySelectorAll('svg');
+  const ah=arrowDefs(sa),g=svgEl('g',{},sa);
+  const BOX=[[0,'1  Input data',['A noise level for each','stretch of road and','railway, from its slope,','traffic speeds and','vehicle types']],[190,'2  Propagation',['How much the sound','fades over the terrain','and weather between','source and home']],[380,'3  Receiver',['The sound at the','outside of every','home in England']]];
+  BOX.forEach(([x,h,ls],i)=>{const b=svgEl('g',{class:'pop'},g);b.style.transitionDelay=(i*.15)+'s';
+    svgEl('rect',{x:x+.75,y:12.75,width:158.5,height:132.5,rx:4,style:'fill:var(--glass);stroke:var(--fg);stroke-width:1.2'},b);
+    txt(b,x+12,36,h,{class:'b'});lines(b,x+12,58,ls,{class:'m'});
+    if(i<2)svgEl('line',{x1:x+164,x2:x+186,y1:79,y2:79,style:'stroke:var(--fg);stroke-width:1.5','marker-end':ah},g)});
+  svgEl('line',{x1:460,x2:460,y1:147,y2:170,style:'stroke:var(--fg);stroke-width:1.5','marker-end':ah},g);
+  const o=svgEl('g',{class:'pop'},g);o.style.transitionDelay='.45s';
+  svgEl('rect',{x:.75,y:174.75,width:538.5,height:50.5,rx:4,style:'fill:none;stroke:var(--hi);stroke-width:1.6'},o);
+  txt(o,12,196,'What comes out',{class:'r'});lines(o,12,214,['How many people are exposed above a threshold, and the burden of disease, for road and rail'],{});
+  lines(g,0,248,['Cost: £6 million. It maps averages over time, with no measure','of intermittency or pitch (footnote 96).'],{class:'m'});
+  /* an illustration: two nights with the same energy average */
+  const gb=svgEl('g',{},sb),rnd=rng(5),n=960,X0=44,X1=532,X=k=>X0+(X1-X0)*k/(n-1);
+  const leq=v=>10*Math.log10(v.reduce((s,d)=>s+Math.pow(10,d/10),0)/v.length);
+  let A1=[...Array(n)].map((_,k)=>55+1.6*Math.sin(k/37)+1.2*Math.sin(k/9.3)+(rnd()-.5)*2.4);const dA=55-leq(A1);A1=A1.map(v=>v+dA);
+  const B1=[...Array(n)].map(()=>40+(rnd()-.5)*3),EV=[90,250,410,570,730],idx=[];EV.forEach(e=>{idx.push(e,e+1)});
+  const base=B1.reduce((s,d,k)=>s+(idx.includes(k)?0:Math.pow(10,d/10)),0),Lp=10*Math.log10((n*Math.pow(10,5.5)-base)/idx.length);
+  idx.forEach(k=>{B1[k]=Lp});
+  [[A1,24,'A steady hum'],[B1,152,'Quiet, broken by loud events']].forEach(([v,top,l],j)=>{
+    const Y=d=>top+92-(d-30)*1.5;
+    [40,60,80].forEach(d=>{svgEl('line',{x1:X0,x2:X1,y1:Y(d),y2:Y(d),style:'stroke:var(--line);stroke-width:1'},gb);txt(gb,X0-6,Y(d)+4,String(d),{'text-anchor':'end',class:'m','font-size':11})});
+    const p=svgEl('path',{d:'M'+v.map((d,k)=>`${q(X(k))},${q(Y(d))}`).join('L'),style:'fill:none;stroke:var(--fg);stroke-width:1.1;stroke-linejoin:round',class:'fade'},gb);
+    const w=svgEl('g',{class:'grow'},gb);w.style.transitionDelay=(.4+j*.2)+'s';
+    svgEl('line',{x1:X0,x2:X1,y1:Y(leq(v)),y2:Y(leq(v)),style:'stroke:var(--hi);stroke-width:2;stroke-dasharray:6 4'},w);
+    txt(gb,X0,top-2,l,{class:'b'});txt(gb,X1,Y(55)-7,'Average: '+Math.round(leq(v))+' dB',{'text-anchor':'end',class:'r halo'})});
+  ['23:00','01:00','03:00','05:00','07:00'].forEach((t,k)=>txt(gb,X0+(X1-X0)*k/4,262,t,{'text-anchor':'middle',class:'m','font-size':11.5}));
+  txt(gb,X1,8,'An illustration, not measured data',{'text-anchor':'end',class:'m','font-size':11.5});
+  twoState('ill-model',{a:'<b>The noise model</b>, from Box 1 of the report (<a data-para="61">after paragraph 61</a>). It works out the sound outside every home in England from road and rail, so the number of people exposed, and the burden of disease, can be calculated. DEFRA said in 2023 that its data would be shared with other public bodies, including councils for planning.',
+    b:'<b>Averages and peaks.</b> An illustration, not measured data: two nights with the same average level. Averages cannot tell them apart, yet intermittent loud noise may affect annoyance and sleep differently from a steady sound (<a data-para="21">paragraph 21</a>).'},s=>{if(s==='b')requestAnimationFrame(()=>sb.classList.remove('pre'))});
+  return{start:play(sa)};
+})();
+
+/* ================= 10. theme 5: reduce, restrict, remodel ================= */
+hooks.reduce=(()=>{
+  const svg=$('#ill-hier svg'),g=svgEl('g',{},svg);
+  const arc=(cx,cy,r,o=1,a=48)=>{const t=a*Math.PI/180;svgEl('path',{d:`M${q(cx+r*Math.cos(-t))},${q(cy+r*Math.sin(-t))}A${r},${r} 0 0,1 ${q(cx+r*Math.cos(t))},${q(cy+r*Math.sin(t))}`,class:'fade',style:`fill:none;stroke:var(--hi);stroke-width:2.2;stroke-linecap:round;opacity:${o}`},g)};
+  const ground=y=>svgEl('line',{x1:0,x2:540,y1:y,y2:y,style:'stroke:var(--mute);stroke-width:1.2'},g);
+  ground(104);
+  /* source: a car on a road */
+  svgEl('rect',{x:16,y:100,width:150,height:4,style:'fill:var(--soft)'},g);
+  svgEl('path',{d:'M44,92V82Q44,78 48,78H58L66,68H92L102,78H112Q116,78 116,82V92Z',style:'fill:var(--fg)'},g);
+  [58,102].forEach(x=>svgEl('circle',{cx:x,cy:93,r:6,style:'fill:var(--bg);stroke:var(--fg);stroke-width:2.2'},g));
+  [12,22,32].forEach(r=>arc(122,80,r));
+  /* path: a barrier */
+  [12,22,32].forEach(r=>arc(214,80,r));
+  svgEl('rect',{x:252,y:38,width:12,height:66,rx:1.5,style:'fill:var(--fg)'},g);
+  arc(270,80,12,.35);
+  /* receiver: a house, its window lit */
+  svgEl('path',{d:'M410,104V70L450,44L490,70V104Z',style:'fill:none;stroke:var(--fg);stroke-width:2;stroke-linejoin:round'},g);
+  svgEl('rect',{x:438,y:72,width:24,height:18,rx:1.5,style:'fill:var(--hi)'},g);
+  arc(392,80,10,.35);
+  const COL=[[0,'1','Reduce',['At the source: quieter','road surfaces, tyres,','rails and wheels. To cut','3 dB, half the sound','energy has to go.']],[190,'2','Restrict',['On the way: a barrier','can halve railway noise,','10 dB or more; beside a','six-lane road it might','cut just 3 dB.']],[380,'3','Remodel',['At home: insulation,','the last resort, once','everything else has','been done.']]];
+  COL.forEach(([x,n,h,ls])=>{svgEl('line',{x1:x,x2:x+160,y1:128,y2:128,style:'stroke:var(--fg);stroke-width:2'},g);txt(g,x,156,n,{class:'big r'});txt(g,x+22,156,h,{class:'big'});lines(g,x,180,ls,{},16)});
+  return{start:play(svg)};
+})();
+
+/* ================= 11. theme 6: a loop with a gap ================= */
+hooks.who=(()=>{
+  const svg=$('#ill-loop svg'),ah=arrowDefs(svg),g=svgEl('g',{},svg);
+  const node=(x,y,w,h,t,ls,cls)=>{const b=svgEl('g',{class:'pop'},g);svgEl('rect',{x:x+.75,y:y+.75,width:w-1.5,height:h-1.5,rx:4,style:'fill:var(--glass);stroke:var(--fg);stroke-width:1.2'},b);txt(b,x+11,y+22,t,{class:'b'});lines(b,x+11,y+40,ls,{class:'m','font-size':12},15);return b};
+  node(170,0,200,64,'DEFRA',['Policy on noise and light;','maps noise']);
+  node(352,118,188,80,'Other departments',['Transport, Levelling Up,','Business and Energy,','Health: many levers']);
+  node(170,232,200,64,'Local authorities',['Enforce nuisance law,','decide planning applications']);
+  node(0,118,150,80,'Residents',['Live with the noise','and light, and','complain']);
+  const arrow=(d,l,lx,ly,anchor='start')=>{svgEl('path',{d,class:'fade',style:'fill:none;stroke:var(--fg);stroke-width:1.4','marker-end':ah},g);txt(g,lx,ly,l,{class:'m','text-anchor':anchor,'font-size':12})};
+  arrow('M372,34Q450,40 452,112','highlights',458,62);txt(g,458,76,'the issues',{class:'m','font-size':12});
+  arrow('M450,202Q446,262 374,264','planning',458,236);txt(g,458,250,'and funding',{class:'m','font-size':12});
+  arrow('M75,200Q82,262 166,264','complaints',12,244);
+  const k=svgEl('g',{class:'fade'},g);k.style.transitionDelay='.5s';
+  svgEl('line',{x1:270,x2:270,y1:228,y2:166,style:'stroke:var(--hi);stroke-width:2;stroke-dasharray:5 4'},k);
+  svgEl('line',{x1:270,x2:270,y1:134,y2:70,style:'stroke:var(--hi);stroke-width:2;stroke-dasharray:5 4'},k);
+  svgEl('path',{d:'M262,142L278,158M278,142L262,158',style:'stroke:var(--hi);stroke-width:2.4;stroke-linecap:round'},k);
+  txt(k,258,148,'Nothing comes',{class:'r','text-anchor':'end'});txt(k,258,163,'back to DEFRA',{class:'r','text-anchor':'end'});
+  return{start:play(svg)};
+})();
+
+/* ================= 12. what happened next: events by lane ================= */
+const EV=[
+ {d:'2023-12-01',l:'parl',t:'The Government responds',x:'It points to work under way on noise, including the new maps and a review of the health evidence by officials, but does not take up a target, an independent advisory panel or a Light Policy Statement: too little is yet known about light, it says.',u:['The response (PDF)','https://committees.parliament.uk/publications/42401/documents/210714/default/'],r:[2,6,18,24]},
+ {d:'2024-01-31',l:'parl',t:'The committee calls the response disappointing',x:'Baroness Brown, its chair, writes that “mapping a harmful pollutant with no clear commitment to reduce it is a wasted opportunity”, and asks Defra to reconsider a national target and to make sure councils have the resources and guidance they need.',u:['Institute of Acoustics','https://www.ioa.org.uk/news/house-lords-committee-urge-government-act-noise'],r:[18,20,33]},
+ {d:'2024-04-17',l:'parl',t:'The minister writes back',x:'Robbie Moore says round tables on noise and on light are being prepared, and that UKHSA has set up a working group on what a UK lighting strategy might look like, which is exploring guidance on light pollution for councils.',u:['The letter (PDF)','https://committees.parliament.uk/publications/44620/documents/221633/default/'],r:[13,24,26]},
+ {d:'2024-05-09',l:'parl',t:'Peers debate the report',x:'The minister, Lord Benyon, says the science cannot yet support “a meaningful target that does not have all sorts of perverse outcomes”, and that the Government cannot yet commit to a timeframe for mapping light.',u:['The debate','https://parallelparliament.co.uk/debate/2024-05-09/lords/grand-committee/artificial-light-and-noise-effects-on-human-health-science-and-technology-committee-report'],r:[12,18]},
+ {d:'2026-07-06',l:'parl',t:'Three years on',x:'At a meeting marking the anniversary, Lord Krebs, a member of the committee, says noise “remains a neglected pollutant”. The UK Noise Association says Defra’s noise team has two part-time staff.',u:['The IES','https://www.the-ies.org/node/8481'],r:[6,18,33]},
+ {d:'2024-07-26',l:'noise',t:'Valuing the harm from noise',x:'Defra’s analysts commission WSP, for about £90,000, on the valuation of noise’s effects on annoyance and sleep disturbance, as part of their review of the health evidence.',u:['Contracts Finder','https://www.contractsfinder.service.gov.uk/Notice/93dbd750-9055-436f-8469-779e5d69a798'],r:[2,4]},
+ {d:'2024-10-22',l:'noise',t:'Every road and railway mapped',x:'Defra publishes noise maps for 2022 that, for the first time, model all public roads and railways in England, not just the busiest.',u:['GOV.UK','https://gov.uk/government/publications/strategic-noise-mapping-2022/explaining-the-2022-noise-maps'],r:[19,20,21]},
+ {d:'2025-05-29',l:'noise',t:'New planning rules for heat pumps',x:'In England, air source heat pumps no longer have to stand a metre from a boundary to avoid needing planning permission, but must meet a noise standard. A 2023 review had found modern heat pumps generally quiet, with few complaints.',u:['legislation.gov.uk','https://www.legislation.gov.uk/uksi/2025/560/contents/made'],r:[29]},
+ {d:'2025-04-15',md:'April 2025',l:'light',t:'Advisers take up light and health',x:'The Committee on Medical Aspects of Radiation in the Environment (COMARE) sets up a Light and Health Subcommittee to review the evidence on artificial light and health, and what more is needed for guidelines. It is to report to the Department of Health and Social Care.',u:['COMARE (PDF)','https://assets.publishing.service.gov.uk/media/6890bc2325ba7325501b09cb/COMARE_Subcommittees_and_working_groups_-_July_2025.pdf'],r:[8,13]},
+ {d:'2025-11-06',md:'November 2025',l:'light',t:'Headlight glare measured',x:'A study by TRL for the Department for Transport finds brighter headlights more likely to cause glare. A third of the 1,850 drivers surveyed drive less at night, or have stopped, because of it. The department plans more research to inform international rules.',u:['TRL','https://www.trl.co.uk/publications/glare-from-road-vehicle-lighting-on-uk-roads'],r:[9,10]},
+ {d:'2023-11-01',l:'plan',t:'Environmental principles in force',x:'Ministers must now have due regard to five environmental principles when making policy, among them prevention and rectifying damage at source, which the committee wanted applied to light and noise.',u:['GOV.UK','https://www.gov.uk/government/news/environmental-principles-duty-comes-into-force'],r:[31]},
+ {d:'2025-12-01',l:'plan',t:'A new Environmental Improvement Plan',x:'CPRE, the countryside charity, says it leaves “critical gaps”, not least the monitoring and regulation of light pollution.',u:['CPRE','https://www.cpre.org.uk/news/cpre-responds-to-the-environmental-improvement-plan/'],r:[12,18]},
+ {d:'2026-08-17',l:'plan',t:'A new planning framework',x:'England’s revised National Planning Policy Framework asks that new development avoid exposing people to noise or artificial light that could have an unacceptable effect on their health, and limit artificial light’s effect on intrinsically dark landscapes.',u:['GOV.UK','https://www.gov.uk/guidance/national-planning-policy-framework-chapter-17-pollution-public-protection-and-security-p1-6'],r:[23,26]},
+];
+hooks.since=(()=>{
+  const LANES=[['parl','Parliament'],['noise','Noise'],['light','Light'],['plan','Planning and principles']];
+  const A=dt('2023-06-01'),B=dt('2026-12-31'),pct=d=>100*(dt(d)-A)/(B-A),YRS=['2024','2025','2026'];
+  const box=$('#tl2'),det=$('#evd');
+  let h='<div class="axis"><span></span><div class="ticks">'+YRS.map(y=>`<span style="left:${pct(y+'-01-01')}%">${y}</span>`).join('')+'</div></div>';
+  LANES.forEach(([id,nm])=>{h+=`<div class="lane"><div class="ln">${nm}</div><div class="track" data-l="${id}">`+YRS.map(y=>`<i class="yr" style="left:${pct(y+'-01-01')}%"></i>`).join('')+(id==='parl'?`<i class="rep" style="left:${pct('2023-07-19')}%"><span>Report</span></i>`:`<i class="rep" style="left:${pct('2023-07-19')}%"></i>`)+'</div></div>'});
+  box.innerHTML=h;
+  const order=EV.map((e,i)=>i).sort((a,b)=>dt(EV[a].d)-dt(EV[b].d));
+  const w0=box.querySelector('.track').getBoundingClientRect().width||900,row2={};
+  LANES.forEach(([id])=>{const es=order.filter(i=>EV[i].l===id);let run=[];
+    const flush=()=>{run.forEach((i,k)=>{row2[i]=run.length>1?(k%2?'d':'u'):'m'});run=[]};
+    es.forEach(i=>{if(run.length&&(pct(EV[i].d)-pct(EV[run[run.length-1]].d))/100*w0>=18)flush();run.push(i)});flush()});
+  order.forEach(i=>{const e=EV[i],tr=box.querySelector(`.track[data-l="${e.l}"]`);
+    const b=document.createElement('button');b.type='button';b.className='ev '+row2[i];b.style.left=pct(e.d)+'%';b.dataset.i=i;
+    b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',`${e.md||fmtD(e.d)}: ${e.t}`);tr.appendChild(b);e.b=b});
+  order.forEach((i,k)=>{EV[i].k=k});
+  let sel=order[0];
+  const recTxt=r=>{if(!r.length)return'';const ks=r.map(n=>isRec(R[n-1])?'recommendation':'conclusion');const same=ks.every(k=>k===ks[0]);
+    const parts=same?[`${ks[0]}${r.length>1?'s':''} ${r.slice(0,-1).join(', ')}${r.length>1?' and ':''}${r[r.length-1]}`]:r.map((n,i)=>`${ks[i]} ${n}`);
+    const list=same?parts[0]:parts.slice(0,-1).join(', ')+' and '+parts[parts.length-1];return `It relates to ${list}, lit in the street below. `};
+  function show(i,focus){sel=i;const e=EV[i];EV.forEach(x=>x.b.setAttribute('aria-pressed',String(x===e)));
+    const k=e.k;
+    det.innerHTML=`<div class="nav"><button type="button" data-step="-1" aria-label="Previous event"${k?'':' disabled'}>‹</button><button type="button" data-step="1" aria-label="Next event"${k<order.length-1?'':' disabled'}>›</button></div><div class="when">${e.md||fmtD(e.d)}</div><div class="what">${esc(e.t)}</div><div class="why">${esc(e.x)} ${recTxt(e.r)}Source: <a href="${e.u[1]}">${esc(e.u[0])}</a>.</div>`;
+    if(slides[active]&&slides[active].id==='since')setLit(e.r.length?new Set(e.r):null);
+    if(focus)e.b.focus()}
+  box.addEventListener('click',e=>{const b=e.target.closest('.ev');if(b)show(+b.dataset.i)});
+  det.addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;const k=EV[sel].k+ +b.dataset.step;if(k>=0&&k<order.length)show(order[k])});
+  box.addEventListener('keydown',e=>{const b=e.target.closest('.ev');if(!b)return;const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();const k=EV[+b.dataset.i].k+d;if(k>=0&&k<order.length)show(order[k],true)});
+  show(sel);
+  return{start(){show(sel)}};
+})();
+
+/* ================= 13. noise since: exposure to road noise on the 2022 maps (Defra's Environmental Indicator Framework, H5) ================= */
+const LDEN=[98.13,97.67,97.08,96.32,95.35,94.13,92.59,90.66,88.19,84.86,79.93,71.91,60.01,48.10,38.50,31.52,26.39,22.42,19.23,16.59,14.34,12.34,10.56,9.00,7.60,6.28,5.06,3.96,3.02,2.26,1.66,1.21,.88,.64,.45,.31];/* 40 to 75 dB */
+const LNIGHT=[91.12,87.76,82.57,74.37,64.08,53.88,45.27,38.40,32.88,28.35,24.58,21.46,18.87,16.71,14.98,13.56,12.32,11.15,10.00,8.84,7.69,6.52,5.38,4.32,3.38,2.57,1.92,1.42,1.04,.76,.55,.39,.27,.17,.11,.07,.04,.02,.02,.01,.01];/* 35 to 75 dB */
+hooks.mapped=(()=>{
+  const fig=$('#ill-expo'),[sa,sb]=fig.querySelectorAll('svg');
+  const X0=50,X1=524,Y0=250,Y1=22,X=d=>X0+(X1-X0)*(d-35)/40,Y=p=>Y0-(Y0-Y1)*p/100;
+  const hides=[];
+  const chart=(svg,data,d0,unit,refs)=>{
+    const g=svgEl('g',{},svg),gg=svgEl('g',{class:'grid'},g);
+    [25,50,75,100].forEach(p=>{svgEl('line',{x1:X0,x2:X1,y1:Y(p),y2:Y(p)},gg);txt(g,X0-8,Y(p)+4,p+'%',{'text-anchor':'end',class:'m','font-size':11.5})});
+    for(let d=35;d<=75;d+=5)txt(g,X(d),Y0+18,String(d),{'text-anchor':'middle',class:'m','font-size':11.5});
+    txt(g,X1,Y0+36,`decibels, ${unit}: at or above each level`,{'text-anchor':'end',class:'m','font-size':11.5});
+    const pts=data.map((p,k)=>({x:X(d0+k),y:Y(p),d:d0+k,p}));
+    const line='M'+pts.map(o=>`${q(o.x)},${q(o.y)}`).join('L');
+    svgEl('path',{d:line+`L${q(X1)},${Y0}L${q(pts[0].x)},${Y0}Z`,class:'fade',style:'fill:var(--hi);opacity:.09'},g);
+    const p=svgEl('path',{d:line,class:'lh draw'},g);
+    svgEl('line',{class:'base',x1:X0,x2:X1,y1:Y0,y2:Y0},g);
+    refs.forEach(([d,dx,dy],i)=>{const o=pts[d-d0],w=svgEl('g',{class:'pop'},g);w.style.transitionDelay=(.9+i*.2)+'s';
+      svgEl('line',{x1:o.x,x2:o.x,y1:o.y,y2:Y0,style:'stroke:var(--fg);stroke-width:1;stroke-dasharray:3 3'},w);
+      svgEl('circle',{cx:o.x,cy:o.y,r:5,style:'fill:var(--hi);stroke:var(--bg);stroke-width:2'},w);
+      txt(w,o.x+dx,o.y+dy,Math.round(o.p)+'%',{class:'big halo'});txt(w,o.x+dx,o.y+dy+16,`at ${d} dB or more`,{class:'halo'})});
+    const L=p.getTotalLength()||800;p.style.strokeDasharray=L;p.style.strokeDashoffset=L;
+    hides.push(hover(svg,X0,X1,Y1,Y0,pts,o=>`<b>${o.d} dB or more</b><br>${o.p<1?o.p.toFixed(1):Math.round(o.p)}% of people`));
+    return()=>requestAnimationFrame(()=>{svg.classList.remove('pre');p.style.strokeDashoffset=0});
+  };
+  const goA=chart(sa,LDEN,40,'Lden',[[50,12,-8],[55,12,-22]]);
+  const goB=chart(sb,LNIGHT,35,'Lnight',[[40,12,-8],[50,12,-30]]);
+  const ind='<a href="https://www.gov.uk/government/publications/environmental-indicator-framework-theme-h-biosecurity-chemical-and-noise/environmental-indicator-framework-theme-h-biosecurity-chemical-and-noise">Defra’s indicator</a>';
+  twoState('ill-expo',{a:`<b>Day, evening and night.</b> The share of people in England exposed to road traffic noise at or above each level, averaged over the day, evening and night, on the 2022 maps (${ind}). The median is 52 dB. Health effects are more likely above 50 dB, UKHSA says (<a href="https://ukhsa.blog.gov.uk/2023/06/29/noise-pollution-mapping-the-health-impacts-of-transportation-noise-in-england/">UKHSA</a>); the report cited harm above 55 dB.`,
+    b:`<b>At night.</b> The same for road traffic noise at night. The median is 40 dB; about 14% of people are exposed to 50 dB or more, the night-time level the report cited for harm (${ind}).`},s=>{hides.forEach(h=>h());if(s==='b')goB()});
+  let played=false;
+  return{start(){if(played)return;played=true;goA()}};
+})();
+
+/* ================= 14. light since: what drivers said about glare ================= */
+hooks.lightsince=(()=>{
+  const svg=$('#ill-glare svg'),g=svgEl('g',{},svg);
+  hundred(g,0,10,19,3,i=>i<33?'on':'offc');
+  const tx=258;
+  txt(g,tx,50,'96%',{class:'huge'});lines(g,tx,74,['think most or some headlights','are too bright'],{});
+  txt(g,tx,150,'33%',{class:'huge r'});lines(g,tx,174,['drive less at night, or have','stopped, because of glare'],{});
+  return{start:play(svg)};
+})();
+
+/* ================= 16. recommendation by recommendation ================= */
+hooks.tracker=(()=>{
+  const tabs=$('#rb-tabs'),list=$('#rbl');
+  $('#rb-lede').textContent=`Our reading of what followed each of the ${nRec} recommendations: ${statCount('full')} followed, ${statCount('part')} in part, and ${statCount('none')} where we found no sign. A change that echoes a recommendation was not necessarily caused by it.`;
+  const short={noise:'Noise and health',light:'Light',measure:'Measure and map',policy:'Policy and targets',reduce:'Reduce',who:'Responsibility'};
+  tabs.innerHTML=D.priorities.map((p,i)=>`<button type="button" data-p="${p.id}" aria-pressed="${!i}">${short[p.id]||p.title} (${R.filter(r=>isRec(r)&&r.pri===p.id).length})</button>`).join('');
+  let cur=D.priorities[0].id;
+  function show(id){cur=id;tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===id)));
+    const rs=R.filter(r=>isRec(r)&&r.pri===id);
+    list.innerHTML=rs.map(r=>{const im=IMPACT[r.n];return `<li><a class="no" href="explore/#r=${r.n}" aria-label="Recommendation ${r.n}: ${ST[im.s]}"><i class="gl ${im.s}"></i>${r.n}</a><div class="rt">${esc(SHORT[r.n])}</div><div class="rs"><b>${ST[im.s]}.</b> ${esc(im.w)}${im.src.length?` Source: ${srcLinks(im.src)}.`:''}</div></li>`}).join('');
+    if(slides[active]&&slides[active].id==='tracker')setLit(new Set(rs.map(r=>r.n)))}
+  const fade=()=>{const more=list.scrollHeight-list.scrollTop-list.clientHeight>4;list.classList.toggle('fadeb',more);if(list.scrollHeight>list.clientHeight+4)list.tabIndex=0;else list.removeAttribute('tabindex')};
+  list.addEventListener('scroll',fade);addEventListener('resize',fade);
+  tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(b.dataset.p);list.scrollTop=0;fade()}});
+  show(cur);
+  return{start(){show(cur);requestAnimationFrame(fade)}};
+})();
+
+/* ================= 5. six themes ================= */
+hooks.themes=(()=>{
+  const box=$('#cards');
+  box.innerHTML=D.priorities.map(p=>{const rs=R.filter(r=>r.pri===p.id),nr=rs.filter(isRec).length;
+    return `<button type="button" class="card" data-p="${p.id}"><span class="ct">${esc(p.title)}</span><span class="cs">${esc(clip(p.summary,170))}</span><span class="strip" aria-hidden="true">${rs.map(r=>`<i class="${isRec(r)?'on':''}"></i>`).join('')}</span><span class="cc">${rs.length} paragraphs, ${nr} of them recommendations</span></button>`}).join('');
+  box.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const i=slides.findIndex(s=>s.dataset.pri===c.dataset.p);if(i>=0)goTo(i)});
+  const peek=e=>{const c=e.target.closest('.card');if(slides[active]&&slides[active].id==='themes')setLit(c?priSet(c.dataset.p):null)};
+  box.addEventListener('pointerover',peek);box.addEventListener('focusin',peek);
+  box.addEventListener('pointerleave',()=>{if(slides[active].id==='themes')setLit(null)});
+  return{};
+})();
+
+/* ================= start: the street rises and its lights come on ================= */
+size();
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)activate(slides.indexOf(e.target))})},{rootMargin:'-50% 0px -50% 0px'});
+const startAt=slides.findIndex(s=>'#'+s.id===location.hash);
+if(startAt>0)slides[startAt].scrollIntoView({behavior:'auto'});
+const s0=slides[Math.max(0,startAt)];
+mix=s0.dataset.cut==='hero'?1:0;
+if(s0.dataset.status){stat=1;cur=R.map((r,i)=>status(i));legend()}
+paintWins(Infinity);
+if(startAt<=0&&!reduce&&G.H){
+  const rnd=rng(47),RISE=560,T=R.map((r,i)=>260+i*34+rnd()*60),last=Math.max(...T)+RISE;
+  B.forEach((x,i)=>x.wins.forEach((e,k)=>{ONAT[i][k]=last-380+rnd()*1150}));
+  const tot=last+900;
+  groundK=[0,0];rise.fill(0);paintWins(0);draw();
+  animate(tot,k=>{const t=k*tot;
+      groundK=ROWS.map((row,j)=>clamp((t-j*140)/460));
+      R.forEach((r,i)=>{const a=clamp((t-T[i])/RISE);rise[i]=a<=0?0:backOut(a)});
+      paintWins(t);draw()},
+    ()=>{groundK=[1,1];rise.fill(1);ONAT.forEach(a=>a.fill(0));paintWins(Infinity);draw()});
+}
+slides.forEach(s=>io.observe(s));
+draw();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{size();draw()});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();draw()},120)});
+})();
+</script>
+</body>
+</html>
