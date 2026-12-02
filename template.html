@@ -140,7 +140,7 @@ Object.entries(COM).sort((a,b)=>a[1][0].localeCompare(b[1][0])).forEach(([id,v])
 function chip(x){const s=stage(x);
   if(s==='open')return '<span class="chip open">Accepting evidence</span>';
   if(s==='rep')return '<span class="chip rep">Report '+esc(fmt(x.rd))+'</span>';
-  return '<span class="chip">'+(x.x?'Evidence closed '+esc(fmt(x.x)):'Under way')+'</span>';
+  return '<span class="chip">'+(x.x?'Written evidence closed '+esc(fmt(x.x)):'Under way')+'</span>';
 }
 function render(){
   const q=$('#q').value.trim().toLowerCase(),c=sel.value,st=$('#stage').value,so=$('#sort').value;

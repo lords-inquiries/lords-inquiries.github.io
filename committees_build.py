@@ -55,6 +55,11 @@ class Live:
         items = data.get("items") or []
         return items[0] if items else None
 
+    def last_transcript(self, bid):
+        data = build.get_json("OralEvidence", {"CommitteeBusinessId": bid, "Take": 1})  # newest first
+        items = data.get("items") or []
+        return items[0] if items else None
+
     def events(self, house, start, end):
         out, skip = [], 0
         while skip < 1000:
@@ -80,6 +85,9 @@ class Sample:
 
     def latest_report(self, cid):
         return self.d.get("reports", {}).get(str(cid))
+
+    def last_transcript(self, bid):
+        return self.d.get("transcripts", {}).get(str(bid))
 
     def events(self, house, start, end):
         return self.d.get("events", {}).get(house, [])
@@ -188,11 +196,61 @@ def build_page_data(src, items, now, groups_cfg):
                     next_session[cid] = {"s": build.iso(when), "t": " / ".join(topics) or None, "loc": ev.get("location")}
     log(f"{len(next_session)} committees have a public evidence session in the next {EVENT_DAYS} days")
 
+    recent_session = {}  # inquiry id -> latest public evidence session already held (last 45 days)
+    past_start = (today - dt.timedelta(days=45)).isoformat()
+    for house in ("Lords", "Joint"):
+        try:
+            evs = src.events(house, past_start, today.isoformat())
+        except Exception as e:
+            log(f"past events failed for {house}: {e}")
+            continue
+        for ev in evs:
+            if ev.get("cancelledDate"):
+                continue
+            s = public_session(ev)
+            when = build.parse_dt(s) if s else None
+            if not when or when > now:
+                continue
+            for b in ev.get("committeeBusinesses") or []:
+                bid = b.get("id")
+                if bid and (bid not in recent_session or when > recent_session[bid]):
+                    recent_session[bid] = when
+
     # current inquiries from the main page's data
     by_committee = {}
     for it in items:
         for cid in [it["c"], *it.get("a", [])]:
             by_committee.setdefault(int(cid), []).append({k: it[k] for k in ("i", "t", "o", "d", "x", "r", "rd") if k in it})
+
+    def needs_oral(x):
+        is_open = x.get("d") == "none" or (x.get("d") and build.from_utc(x["d"]) > now)
+        return x.get("x") and not x.get("r") and not is_open
+    wanted = sorted({x["i"] for xs in by_committee.values() for x in xs if needs_oral(x)})
+
+    def last_oral(bid):
+        best, url = None, None
+        try:
+            t = src.last_transcript(bid)
+        except Exception as e:
+            log(f"transcripts failed for {bid}: {e}")
+            t = None
+        if t:
+            best = build.parse_dt(t.get("activityStartDate") or t.get("meetingDate"))
+            url = t.get("legacyHtmlUrl") or f"https://committees.parliament.uk/oralevidence/{t['id']}/html/"
+        held = recent_session.get(bid)
+        if held and (not best or held > best):  # held, transcript not yet published
+            best, url = held, f"https://committees.parliament.uk/work/{bid}/"
+        return bid, (best, url)
+    oral = {}
+    with cf.ThreadPoolExecutor(max_workers=6) as pool:
+        for bid, (best, url) in pool.map(last_oral, wanted):
+            if best:
+                oral[bid] = {"lo": best.astimezone(build.LONDON).strftime("%Y-%m-%d"), "lou": url}
+    for xs in by_committee.values():
+        for x in xs:
+            if needs_oral(x) and x["i"] in oral:
+                x.update(oral[x["i"]])
+    log(f"last oral evidence found for {len(oral)} of {len(wanted)} inquiries whose written evidence has closed")
 
     placed = {}
     for g in groups_cfg["groups"]:

@@ -59,6 +59,8 @@ input,select{font:16px "Libre Franklin",sans-serif;color:var(--ink);background:v
 .chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--chip);white-space:nowrap;margin-top:4px}
 .chip.open{background:var(--red);color:#fff}
 .chip.rep{background:light-dark(#efe7cf,#3a321a)}
+a.chip.lo{background:transparent;border:1px solid light-dark(#cdbfc3,#5a4a50);color:var(--ink);font-weight:600;text-decoration:none;padding:1px 8px}
+a.chip.lo:hover{border-color:var(--red);color:var(--red)}
 details.more summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--mute);padding:8px 0;min-height:40px;list-style-position:inside}
 .none{font-size:14px;color:var(--mute);margin:0}
 .foot{font-size:14px;display:grid;gap:6px;margin-top:2px}
@@ -107,6 +109,7 @@ const tz={timeZone:'Europe/London'};
 const fmt=s=>s?new Date(s.length>10?s:s+'T12:00:00Z').toLocaleDateString('en-GB',{...tz,day:'numeric',month:'short',year:'numeric'}):'';
 const when=s=>{const d=new Date(s);const p=new Intl.DateTimeFormat('en-GB',{...tz,weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true}).formatToParts(d);const g=t=>(p.find(x=>x.type===t)||{}).value||'';const m=g('minute');return g('weekday')+' '+g('day')+' '+g('month')+', '+g('hour')+(m==='00'?'':':'+m)+g('dayPeriod').toLowerCase().replace(/[\s.]/g,'')};
 const now=Date.now();
+const short=d=>{const s=fmt(d);return d.slice(0,4)===new Date().toISOString().slice(0,4)?s.replace(/ \d{4}$/,''):s};
 const isOpen=x=>x.d==='none'||(x.d&&new Date(x.d).getTime()>now);
 const soon=c=>c.next&&new Date(c.next.s).getTime()-now<14*864e5;
 const work=i=>'https://committees.parliament.uk/work/'+i+'/';
@@ -126,7 +129,8 @@ $('#meta').textContent='Updated '+when(DATA.generated);
 function chip(x){
   if(isOpen(x))return `<span class="chip open">Call open${x.d!=='none'?' · closes '+esc(fmt(x.d).replace(/ \d{4}$/,'')):''}</span>`;
   if(x.r)return `<span class="chip rep">Reported ${esc(fmt(x.rd))}</span>`;
-  return `<span class="chip">${x.x?'Evidence closed':'Under way'}</span>`;
+  if(!x.x)return '<span class="chip">Under way</span>';
+  return '<span class="chip">Written evidence closed</span>'+(x.lo?` <a class="chip lo" href="${esc(x.lou)}">Last oral evidence ${esc(short(x.lo))}</a>`:'');
 }
 function li(x){return `<li><a href="${work(x.i)}">${esc(x.t)}</a><br>${chip(x)}</li>`}
 function tray(c){
