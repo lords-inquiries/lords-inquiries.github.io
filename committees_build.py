@@ -40,7 +40,10 @@ class Live:
             info = m.get("memberInfo") or {}
             roles = m.get("roles") or []
             if info.get("isChair") or any(((r.get("role") or {}).get("isChair")) and not r.get("endDate") for r in roles):
-                return (info.get("displayAs") or m.get("name") or "").strip() or None
+                name = (info.get("displayAs") or m.get("name") or "").strip()
+                if name and (info.get("house") or "").lower() == "commons":
+                    name = re.sub(r"^(Mr|Mrs|Ms|Miss)\s+", "", name) + " MP"
+                return name or None
         return None
 
     def latest_report(self, cid):
@@ -108,7 +111,7 @@ def fallback_group(c, house):
 
 
 def report_title(s):
-    return re.sub(r"^\s*(\d+(st|nd|rd|th)\s+)?(special\s+)?report\s*[-–—:]\s*", "", s or "", flags=re.I).strip() or s
+    return re.sub(r"^\s*([\w-]+\s+)?(special\s+)?report\s*[-–—:]\s*", "", s or "", flags=re.I).strip() or s
 
 
 def public_session(ev):
@@ -219,7 +222,7 @@ def build_page_data(src, items, now, groups_cfg):
             "next": nxt,
             "leg": 1 if any("legislat" in t.lower() or "bill committee" in t.lower() for t in types_of(c)) else 0,
         }
-        if latest:
+        if latest and (build.day(latest.get("publicationStartDate")) or "") >= (today - dt.timedelta(days=3 * 365)).isoformat():
             rec["latest"] = {"t": report_title(latest.get("description")), "d": build.day(latest.get("publicationStartDate")),
                              "url": latest.get("additionalContentUrl") or rec["url"] + "publications/"}
         out_groups[key]["c"].append(rec)
@@ -261,8 +264,6 @@ def main():
         f.write(tpl.replace("/*__DATA__*/null", blob))
     with open(os.path.join(a.out, "data.json"), "w") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
-    if os.environ.get("LOG_COMMITTEES_DATA"):  # temporary, for checking the page against live data
-        log("CMDATA " + json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     print(f"Wrote {a.out}/index.html and data.json")
 
 

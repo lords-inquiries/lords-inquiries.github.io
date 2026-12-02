@@ -50,8 +50,6 @@ jobs:
       # committees_groups.json. Uses data.json from the step above.
       - name: Build the committees dashboard
         continue-on-error: true
-        env:
-          LOG_COMMITTEES_DATA: "1"
         run: |
           python committees_build.py --data /tmp/test-site/data.json --sample tests/committees_sample.json --now 2026-11-30T12:00:00Z --out /tmp/test-committees
           python committees_build.py --data site/data.json --out site/committees
