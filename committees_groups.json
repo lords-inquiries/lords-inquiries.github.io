@@ -5,34 +5,89 @@
       "key": "sessional",
       "title": "Sessional committees",
       "blurb": "Appointed every session to run inquiries in a set policy area.",
-      "ids": [518, 170, 172, 175, 230, 515, 697, 517, 519, 430, 193]
+      "ids": [
+        518,
+        170,
+        172,
+        175,
+        230,
+        515,
+        697,
+        430,
+        193
+      ]
     },
     {
       "key": "international",
       "title": "International committees",
-      "blurb": "Europe, international relations and defence, treaties, and the Windsor Framework.",
-      "ids": [516, 448, 360, 769]
+      "blurb": "Europe, international relations and defence, treaties, the Windsor Framework, justice and home affairs, and industry and regulators.",
+      "ids": [
+        516,
+        448,
+        360,
+        769,
+        517,
+        519
+      ]
     },
     {
       "key": "adhoc",
       "title": "Ad hoc committees",
       "blurb": "Special inquiry committees, appointed for about a year to investigate a single subject.",
-      "ids": [830, 831, 832, 833]
+      "ids": [
+        830,
+        831,
+        832,
+        833
+      ]
     },
     {
       "key": "joint",
       "title": "Joint and legislative committees",
       "blurb": "Committees shared with the Commons, and committees that scrutinise bills, delegated powers and secondary legislation.",
-      "ids": [93, 111, 148, 171, 851, 173, 255, 186, 198]
+      "ids": [
+        93,
+        111,
+        148,
+        171,
+        851,
+        173,
+        255,
+        186,
+        198
+      ]
     },
     {
       "key": "domestic",
       "title": "Domestic and other committees",
       "blurb": "Committees that run the House and its estate.",
       "collapsed": true,
-      "ids": [169, 197, 402, 364, 362, 187, 371, 369, 191, 821, 363, 262, 174, 97, 341, 495, 616, 652]
+      "ids": [
+        169,
+        197,
+        402,
+        364,
+        362,
+        187,
+        371,
+        369,
+        191,
+        821,
+        363,
+        262,
+        174,
+        97,
+        341,
+        495,
+        616,
+        652
+      ]
     }
   ],
   "_hide_when_idle_note": "Bill committees of these types only appear while they have current inquiries or upcoming public sessions.",
-  "hide_when_idle_types": ["Private/hybrid bill committee", "(HL) Unopposed bill committee", "(HL) Special public bill committee"]
+  "hide_when_idle_types": [
+    "Private/hybrid bill committee",
+    "(HL) Unopposed bill committee",
+    "(HL) Special public bill committee"
+  ]
 }
