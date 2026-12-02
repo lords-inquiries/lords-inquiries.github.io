@@ -127,10 +127,11 @@ $('#meta').textContent='Updated '+when(DATA.generated);
 }
 
 function chip(x){
-  if(isOpen(x))return `<span class="chip open">Call open${x.d!=='none'?' · closes '+esc(fmt(x.d).replace(/ \d{4}$/,'')):''}</span>`;
+  const lo=x.lo?` <a class="chip lo" href="${esc(x.lou)}">Last oral evidence ${esc(short(x.lo))}</a>`:'';
+  if(isOpen(x))return `<span class="chip open">Call open${x.d!=='none'?' · closes '+esc(fmt(x.d).replace(/ \d{4}$/,'')):''}</span>`+lo;
   if(x.r)return `<span class="chip rep">Reported ${esc(fmt(x.rd))}</span>`;
   if(!x.x)return '<span class="chip">Under way</span>';
-  return '<span class="chip">Written evidence closed</span>'+(x.lo?` <a class="chip lo" href="${esc(x.lou)}">Last oral evidence ${esc(short(x.lo))}</a>`:'');
+  return '<span class="chip">Written evidence closed</span>'+lo;
 }
 function li(x){return `<li><a href="${work(x.i)}">${esc(x.t)}</a><br>${chip(x)}</li>`}
 function tray(c){

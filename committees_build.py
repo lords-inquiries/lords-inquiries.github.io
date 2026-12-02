@@ -223,8 +223,10 @@ def build_page_data(src, items, now, groups_cfg):
             by_committee.setdefault(int(cid), []).append({k: it[k] for k in ("i", "t", "o", "d", "x", "r", "rd") if k in it})
 
     def needs_oral(x):
+        # inquiries accepting written evidence (oral evidence often runs in parallel),
+        # and those whose written evidence has closed but which have not yet reported
         is_open = x.get("d") == "none" or (x.get("d") and build.from_utc(x["d"]) > now)
-        return x.get("x") and not x.get("r") and not is_open
+        return bool(is_open or (x.get("x") and not x.get("r")))
     wanted = sorted({x["i"] for xs in by_committee.values() for x in xs if needs_oral(x)})
 
     def last_oral(bid):
@@ -250,7 +252,7 @@ def build_page_data(src, items, now, groups_cfg):
         for x in xs:
             if needs_oral(x) and x["i"] in oral:
                 x.update(oral[x["i"]])
-    log(f"last oral evidence found for {len(oral)} of {len(wanted)} inquiries whose written evidence has closed")
+    log(f"last oral evidence found for {len(oral)} of {len(wanted)} inquiries with an open call or closed written evidence")
 
     placed = {}
     for g in groups_cfg["groups"]:
