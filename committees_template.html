@@ -27,10 +27,8 @@ header a{color:#fff}
 h1{font:600 clamp(32px,5vw,50px)/1.05 "Source Serif 4",Georgia,serif;margin:0 0 10px;text-wrap:balance}
 header p{margin:0;max-width:68ch;color:#f6dfe3}
 .meta{margin-top:14px;font-size:14px;color:#f0c9d0}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
-.fig{border-top:4px solid var(--red);background:var(--card);border-radius:6px;padding:14px 18px}
-.fig b{display:block;font:600 clamp(32px,4vw,42px)/1 "Source Serif 4",Georgia,serif;color:var(--red)}
-.fig span{display:block;margin-top:6px;font-size:15px}
+header p.now{margin-top:12px;color:#fff}
+header p.now strong{font-weight:700}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .jump a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:99px;background:var(--chip);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
 .jump a span{color:var(--mute);font-weight:500}
@@ -65,7 +63,6 @@ details.more summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--m
 .foot a{color:var(--ink)}
 .soon{color:var(--red);font-weight:600}
 .empty{padding:20px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:6px}
-@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fig{padding:10px 12px}.fig b{font-size:30px}.fig span{font-size:13px}}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;margin-top:32px}
 footer p{max-width:84ch;margin:0 0 8px}footer a{color:var(--ink)}
 </style></head>
@@ -74,14 +71,11 @@ footer p{max-width:84ch;margin:0 0 8px}footer a{color:var(--ink)}
 <p class="crumb"><a href="../">← Open Lords inquiries</a></p>
 <h1>Lords committees at a glance</h1>
 <p>Every House of Lords select committee and joint committee, with what each is working on now: current inquiries, open calls for evidence, the next public evidence session and the latest report.</p>
+<p class="now" id="now"></p>
 <p class="meta" id="meta"></p>
 </div></header>
 
-<section class="band" style="padding-bottom:0"><div class="wrap">
-<div class="figs" id="figs"></div>
-</div></section>
-
-<main class="band" style="padding-top:28px"><div class="wrap">
+<main class="band"><div class="wrap">
 <nav class="jump" id="jump" aria-label="Committee groups"></nav>
 <div class="toolbar">
 <label class="q">Search<input id="q" type="search" placeholder="Committee, chair or inquiry" autocomplete="off"></label>
@@ -113,12 +107,15 @@ const soon=c=>c.next&&new Date(c.next.s).getTime()-now<14*864e5;
 const work=i=>'https://committees.parliament.uk/work/'+i+'/';
 const ALL=DATA.groups.flatMap(g=>g.c);
 
-$('#meta').textContent='Updated '+when(DATA.generated)+' · '+ALL.length+' committees';
+$('#meta').textContent='Updated '+when(DATA.generated);
 {
-  const inq=new Set(ALL.flatMap(c=>c.items.map(x=>x.i)));
-  const open=new Set(ALL.flatMap(c=>c.items.filter(isOpen).map(x=>x.i)));
-  const tiles=[[ALL.length,'committees'],[inq.size,'current inquiries'],[open.size,open.size===1?'open call for evidence':'open calls for evidence'],[ALL.filter(soon).length,'committees with a public session in the next 14 days']];
-  $('#figs').innerHTML=tiles.map(t=>`<div class="fig"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+  const n=(k,one,many)=>`<strong>${k}</strong> ${k===1?one:many}`;
+  const inq=new Set(ALL.flatMap(c=>c.items.map(x=>x.i))).size;
+  const open=new Set(ALL.flatMap(c=>c.items.filter(isOpen).map(x=>x.i))).size;
+  const busy=ALL.filter(soon).length;
+  $('#now').innerHTML='Right now there are '+n(ALL.length,'committee','committees')+' with '+n(inq,'current inquiry','current inquiries')+' between them. '
+    +(open?n(open,'call for evidence is','calls for evidence are')+' open':'No calls for evidence are open')+', and '
+    +(busy?n(busy,'committee has','committees have')+' a public evidence session':'no committee has a public evidence session')+' in the next 14 days.';
 }
 
 function chip(x){
