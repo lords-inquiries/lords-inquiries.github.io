@@ -77,6 +77,7 @@
       "show": true,
       "topic": "People and skills in UK STEM",
       "about": "Baroness Brown of Cambridge, the Chair, to George Freeman MP, science minister, concluding the committee's inquiry.",
+      "viz": "../letters/people-and-skills/",
       "evidence": {"v": "Inquiry", "n": "Ten transcripts, 2022", "url": "https://committees.parliament.uk/work/6838/default/publications/oral-evidence/"},
       "letters": [
         {"d": "2022-12-15", "url": "https://committees.parliament.uk/publications/33254/documents/179987/default/"}

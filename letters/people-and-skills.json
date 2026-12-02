@@ -1,0 +1,1561 @@
+{
+  "_about": "Content for the people and skills letter's slides, built by letters_build.py into /letters/people-and-skills/. Quotes are verbatim: from the letter of 15 December 2022 (witnesses' words as its evidence summary gives them, with its question numbers) and from the Government's reply, published 6 March 2023. The reply numbers the letter's recommendations 1 to 13; 'recs' gives each as the letter prints it, conclusions in roman and asks in italics, and 'questions' are the 33 asks, lettered within each recommendation. 'page' on a question is the reply's page that answers it. Statuses are our reading of the reply. 'since' lists announcements after the reply, to December 2026, from the sources linked; 'r' names the recommendations or asks each bears on, and 'dir' says whether it is aimed at an issue the letter raised ('for'), runs against one of its asks ('against'), or is the committee's own follow-up ('committee').",
+  "slug": "people-and-skills",
+  "title": "People and skills in UK STEM",
+  "sub": "The committee’s letter on the UK’s STEM skills gap, and the Government’s reply, in {slides} slides: what the committee heard, what it recommended, how the reply answered, and what the Government has announced since.",
+  "description": "The House of Lords Science and Technology Committee’s December 2022 letter on people and skills in UK STEM: visas for scientists, the domestic skills gap, science teachers and research careers. With the Government’s reply of March 2023, and what it has announced since.",
+  "letter": {
+    "from": "Baroness Brown of Cambridge",
+    "from_role": "Chair",
+    "to": "George Freeman MP",
+    "to_role": "Minister for Science, Research and Innovation",
+    "dated": "2022-12-15",
+    "url": "https://committees.parliament.uk/publications/33254/documents/179987/default/"
+  },
+  "letter_note": "Its appendix summarises the evidence.",
+  "reply": {
+    "from": "the Department for Science, Innovation and Technology",
+    "department": true,
+    "undated": true,
+    "dated": "2023-03-06",
+    "published": "2023-03-06",
+    "url": "https://committees.parliament.uk/publications/34237/documents/188474/default/"
+  },
+  "session": {
+    "about": "an inquiry into people and skills in UK STEM",
+    "transcripts": []
+  },
+  "close_links": [
+    {
+      "url": "https://committees.parliament.uk/work/6838/default/publications/oral-evidence/",
+      "label": "The inquiry’s oral evidence",
+      "note": "Transcripts of the 2022 evidence sessions the letter quotes."
+    }
+  ],
+  "why_lede": "The letter ended the committee’s inquiry in December 2022. The shortage of people with STEM skills, it says, “impedes improvements to productivity, economic growth and the fulfilment of wider policy goals”. From its evidence:",
+  "concerns": [
+    {
+      "big": "£12,880",
+      "quote": "for an adult with three family members, this would amount to £12,880 in upfront application costs",
+      "after": "on a five-year Global Talent visa"
+    },
+    {
+      "big": "4%",
+      "quote": "only 4 per cent of 25-year-olds in England hold a Level 4 or Level 5 qualification as their highest level",
+      "after": "against nearly 30% at Level 3 and at Level 6"
+    },
+    {
+      "big": "22%",
+      "quote": "the figure was only 22% for physics",
+      "after": "against 73% of the 2021/22 teacher training target across STEM subjects"
+    },
+    {
+      "big": "89%",
+      "quote": "89% of researchers are employed on a fixed-term contract",
+      "after": "and 20% on contracts of a year or less"
+    }
+  ],
+  "headline": {
+    "label": "The letter’s general conclusion",
+    "quote": "There is a mismatch between the scale of the UK’s skills gap and the solutions proposed by the Government, especially given the UK’s ambition to be a science and technology superpower. The Government’s policies are inadequate and piecemeal."
+  },
+  "areas": [
+    "immigration policy for STEM talent",
+    "quantifying and addressing the domestic skills gap",
+    "recruiting and retaining science teachers and educators",
+    "the precarity and attractiveness of STEM academic careers"
+  ],
+  "heard_lede": "In 2022 the committee heard from universities, funders, employers, immigration lawyers, teacher-supply experts and ministers. Some of what they said, as the letter’s evidence summary quotes it, with question numbers from the transcripts:",
+  "heard_cols": [
+    {
+      "heading": "Visas"
+    },
+    {
+      "heading": "The skills gap"
+    },
+    {
+      "heading": "Science teachers"
+    },
+    {
+      "heading": "Research careers"
+    }
+  ],
+  "witnesses": [
+    {
+      "col": 1,
+      "name": "Professor Maggie Dallman",
+      "role": "Vice President and Associate Provost, Imperial College London",
+      "quote": "the messaging on welcoming highly skilled scientists to the UK is increasingly drowned out by post-Brexit rhetoric and policy to reduce overall immigration to the UK.",
+      "ref": "Q 1"
+    },
+    {
+      "col": 1,
+      "name": "Joanna Hunt",
+      "role": "Director and Head of Immigration, Fieldfisher",
+      "quote": "There is still this remaining residual sense that the UK is not as hospitable as it once was and is not a place for a long-term future",
+      "ref": "Q 11"
+    },
+    {
+      "col": 2,
+      "name": "Rt Hon Robert Halfon MP",
+      "role": "then the Skills Minister",
+      "quote": "we lag behind international peers in adult technical skills. Just 19% of 26 to 64 year-olds hold vocational qualifications, a third lower than the OECD average.",
+      "ref": "Q 78"
+    },
+    {
+      "col": 2,
+      "name": "Professor Paul Lewis",
+      "role": "Professor of Political Economy, King’s College London",
+      "quote": "The UK has a smaller share of technicians in its workforce than other countries with which we like to compare ourselves.",
+      "ref": "Q 47"
+    },
+    {
+      "col": 3,
+      "name": "Professor Carole Mundell",
+      "role": "President, Science Council",
+      "quote": "It appears that the only way to really be promoted within the teaching profession is to go into management, which takes you out of the classroom, again compounding the problem.",
+      "ref": "Q 55"
+    },
+    {
+      "col": 3,
+      "name": "Jenni French",
+      "role": "Head of Teacher Supply Programmes, Gatsby Foundation",
+      "quote": "career changers tend to drop out of programmes at greater rates than graduates",
+      "ref": "Q 59"
+    },
+    {
+      "col": 4,
+      "name": "Professor Cláudia Sarrico",
+      "role": "University of Minho, Portugal",
+      "quote": "In many countries, they cannot possibly stay in academia. This is one of the issues that leads to precarity, because there are so many of them and they cannot all possibly get a permanent position.",
+      "ref": "Q 39"
+    },
+    {
+      "col": 4,
+      "name": "Professor Julia Buckingham",
+      "role": "Chair, Institute of Cancer Research",
+      "quote": "the biggest problem—probably everything else stems from this—is the insecurity posed by short fixed-term contracts",
+      "ref": "Q 39"
+    }
+  ],
+  "themes": [
+    {
+      "id": "visas",
+      "title": "Immigration policy for STEM talent",
+      "short": "Visas",
+      "kick": "The letter, area 1 of 4",
+      "letter": [
+        "Overseas STEM talent will play a key role in ensuring the UK achieves its science superpower ambitions. Skilled individuals should feel valued and welcome."
+      ],
+      "questions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "evidence": [
+        {
+          "type": "bars",
+          "title": "Cost of a skilled worker visa to the worker and their sponsor",
+          "rows": [
+            {
+              "label": "UK",
+              "value": 8419,
+              "v": "£8,419",
+              "hi": true
+            },
+            {
+              "label": "Average of other leading science nations",
+              "value": 1316,
+              "v": "£1,316"
+            }
+          ],
+          "source": "The Royal Society’s figures, as the letter gives them.",
+          "quote": "the UK still has that association with being expensive and rather bureaucratic",
+          "who": "Joanna Hunt",
+          "ref": "Q 11"
+        },
+        {
+          "type": "stat",
+          "big": "59%",
+          "label": "of Global Talent visa holders in the Home Office’s own survey called the health surcharge “unfair”"
+        },
+        {
+          "type": "stat",
+          "big": "1",
+          "label": "successful applicant in the first year of the Global Talent fast track for winners of prestigious prizes",
+          "source": "Workpermit.com, as the letter cites it."
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "title": "The ‘missing middle’",
+      "short": "The skills gap",
+      "kick": "The letter, area 2 of 4: the domestic skills gap",
+      "cover_title": "Quantifying and addressing the domestic skills gap",
+      "questions": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "evidence": [
+        {
+          "type": "stat",
+          "big": "500,000",
+          "label": "learners at levels 4 and 5 a decade earlier; now fewer than half that",
+          "quote": "we used to have about 500,000 learners studying at levels 4 and 5, but that has collapsed to less than half of that in 10 years.",
+          "who": "Paul Kett, Department for Education",
+          "ref": "Q 71"
+        },
+        {
+          "type": "quote",
+          "context": "On the data",
+          "quote": "what we do not have is the granularity beneath [the existing] data to tell us what we are really short of and what we need.",
+          "who": "Dame Judith Hackitt, former Chair of Make UK",
+          "ref": "QQ 50, 53"
+        },
+        {
+          "type": "quote",
+          "context": "On the Catapults",
+          "quote": "they already have a lot of the relevant equipment and kit that is needed to train people.",
+          "who": "Professor Paul Lewis",
+          "ref": "Q 49"
+        }
+      ]
+    },
+    {
+      "id": "apprenticeships",
+      "title": "Apprenticeships and lifelong learning",
+      "short": "Apprenticeships and lifelong learning",
+      "kick": "The letter, area 2 of 4: the domestic skills gap",
+      "cover_title": false,
+      "questions": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "evidence": [
+        {
+          "type": "stat",
+          "big": "38%",
+          "label": "fall in spending on adult education and apprenticeships over a decade, in an IFS report",
+          "quote": "Those are horrifying numbers. It is impacting people with the lowest-level qualifications most.",
+          "who": "Professor Dame Athene Donald, University of Cambridge",
+          "ref": "Q 31"
+        },
+        {
+          "type": "quote",
+          "context": "On the levy",
+          "quote": "forces people to look at one particular answer",
+          "who": "Robert West, CBI",
+          "ref": "Q 33"
+        },
+        {
+          "type": "quote",
+          "context": "On moving for an apprenticeship",
+          "quote": "We do not tend to get apprentices who travel across the country to take an apprenticeship in the way that an undergraduate would move … to take a degree.",
+          "who": "Dr Clive Hickman, Manufacturing Technology Centre",
+          "ref": "Q 30"
+        }
+      ]
+    },
+    {
+      "id": "teachers",
+      "title": "Recruiting and retaining science teachers and educators",
+      "short": "Science teachers",
+      "kick": "The letter, area 3 of 4",
+      "questions": [
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "evidence": [
+        {
+          "type": "bars",
+          "title": "Share of the 2021/22 teacher training target recruited",
+          "unit": "%",
+          "rows": [
+            {
+              "label": "STEM subjects",
+              "value": 73
+            },
+            {
+              "label": "Physics",
+              "value": 22,
+              "hi": true
+            }
+          ],
+          "source": "STEM Learning’s written evidence, as the letter quotes it.",
+          "quote": "it would take every physics graduate for the next 10 years going into physics teaching to fill the need.",
+          "who": "Professor Dame Athene Donald",
+          "ref": "Q 36"
+        },
+        {
+          "type": "stat",
+          "big": "27%",
+          "label": "lower starting pay for a physics teacher than for other physics graduates",
+          "source": "Research by the National Foundation for Educational Research and the Education Policy Institute, as the letter cites it."
+        },
+        {
+          "type": "quote",
+          "context": "On disadvantaged schools",
+          "quote": "for physics, about half of teachers in affluent schools have a relevant degree, but if you look at disadvantaged schools it is only about 16%.",
+          "who": "James Zuccollo, Education Policy Institute",
+          "ref": "Q 56"
+        }
+      ]
+    },
+    {
+      "id": "careers",
+      "title": "The precarity and attractiveness of STEM academic careers",
+      "short": "Research careers",
+      "kick": "The letter, area 4 of 4",
+      "questions": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "evidence": [
+        {
+          "type": "stat",
+          "big": "~70%",
+          "label": "of PhD graduates leave academia around three years after their doctorate",
+          "quote": "the vast majority of PhD graduates (~70%) leave academia around three years after completing their doctorate.",
+          "who": "Dr Sally Hancock, University of York",
+          "ref": "written evidence"
+        },
+        {
+          "type": "quote",
+          "context": "On careers advice",
+          "quote": "Universities are extraordinarily bad at supporting early career researchers in getting that difficult [career] advice",
+          "who": "Professor Julia Buckingham",
+          "ref": "Q 42"
+        },
+        {
+          "type": "quote",
+          "context": "On PhDs and postdocs in Norway",
+          "quote": "20% of their time is spent doing something else. Some people teach; some do consultancy outside the university; they do work-based learning outside the university.",
+          "who": "Professor Cláudia Sarrico",
+          "ref": "Q 42"
+        }
+      ]
+    }
+  ],
+  "recs": [
+    {
+      "n": 1,
+      "theme": "visas",
+      "short": "Visa costs",
+      "parts": [
+        {
+          "t": "Visa costs for skilled workers and scientists seeking to work in the UK are unjustifiably high compared with the UK’s competitors."
+        },
+        {
+          "q": 1
+        },
+        {
+          "q": 2
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "theme": "visas",
+      "short": "Global Talent and the shortage lists",
+      "parts": [
+        {
+          "t": "The Global Talent visa is welcome, but the criteria for it are too narrow. It is too onerous for SMEs and other smaller organisations to become recognised visa sponsors for the Skilled Worker visa."
+        },
+        {
+          "q": 3
+        },
+        {
+          "q": 4
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "theme": "visas",
+      "short": "Competing for top talent",
+      "parts": [
+        {
+          "t": "The UK should take a proactive, competitive approach to becoming a destination for top talent."
+        },
+        {
+          "q": 5
+        },
+        {
+          "q": 6
+        },
+        {
+          "q": 7
+        },
+        {
+          "q": 8
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "theme": "skills",
+      "short": "The ‘missing middle’",
+      "parts": [
+        {
+          "t": "There is a ‘missing middle’ of people with technical skills at Levels 3–5. This was highlighted a quarter of a century ago in the Dearing Report and the problem is worsening. People need to be able to gain mathematics, coding, IT and other STEM skills later in life."
+        },
+        {
+          "q": 9
+        },
+        {
+          "q": 10
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "theme": "skills",
+      "short": "Measuring the gap",
+      "parts": [
+        {
+          "t": "The UK needs a better understanding of precisely which skills are in deficit, such as the US Bureau of Labor Statistics provides with its occupational shortage lists."
+        },
+        {
+          "q": 11
+        },
+        {
+          "q": 12
+        },
+        {
+          "q": 13
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "theme": "apprenticeships",
+      "short": "Apprenticeships",
+      "parts": [
+        {
+          "t": "Apprenticeships remain a vital component of training a skilled workforce, but enrolment has declined in recent years. University courses are easier to apply to, with UCAS providing a “one-stop shop” for applications. …"
+        },
+        {
+          "q": 14
+        },
+        {
+          "q": 15
+        },
+        {
+          "q": 16
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "theme": "apprenticeships",
+      "short": "Moving for an apprenticeship",
+      "parts": [
+        {
+          "t": "There is an assumption that apprenticeships are inherently local, but the local talent pool may not always match up to demand, especially where large infrastructure projects are concerned."
+        },
+        {
+          "q": 17
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "theme": "apprenticeships",
+      "short": "The Apprenticeship Levy",
+      "parts": [
+        {
+          "t": "Much of the income from the Apprenticeship Levy goes unspent and many industry witnesses expressed a desire to loosen the restrictions on how the money can be spent to include shorter or more modular courses."
+        },
+        {
+          "q": 18
+        },
+        {
+          "q": 19
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "theme": "apprenticeships",
+      "short": "Lifelong learning",
+      "parts": [
+        {
+          "t": "We endorse the Skills Minister’s vision of the Lifelong Learning Entitlement being used for modular courses … However, there was concern that in hard economic times people in work may not feel able to take on a loan and take time out from employment to retrain without further support."
+        },
+        {
+          "q": 20
+        },
+        {
+          "q": 21
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "theme": "teachers",
+      "short": "Specialist teachers",
+      "parts": [
+        {
+          "t": "There is a severe, long-standing shortage of specialist science teachers, especially in high-demand subjects like physics and computing. Encouraging student enthusiasm for scientific subjects must begin early. Generous bursary schemes have failed to address this problem. The result is poorer educational outcomes, worsening educational inequality and students being deterred from taking these subjects at A Level and beyond."
+        },
+        {
+          "q": 22
+        },
+        {
+          "q": 23
+        },
+        {
+          "q": 24
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "theme": "teachers",
+      "short": "Keeping teachers",
+      "parts": [
+        {
+          "t": "Recruitment and retention of teachers and educators across many subjects falls short of Government targets. This is especially true in shortage subjects."
+        },
+        {
+          "q": 25
+        },
+        {
+          "q": 26
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "theme": "careers",
+      "short": "PhD students and their careers",
+      "parts": [
+        {
+          "t": "The Committee welcomes UKRI’s commitment to increase PhD stipends to reflect cost of living increases."
+        },
+        {
+          "q": 27
+        },
+        {
+          "q": 28
+        },
+        {
+          "t": "The majority of PhD students, and many postdoctoral researchers, will not end up in permanent academic positions, but alternative careers can be hard to navigate."
+        },
+        {
+          "q": 29
+        },
+        {
+          "q": 30
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "theme": "careers",
+      "short": "Postdoc contracts",
+      "parts": [
+        {
+          "t": "A lack of standardisation in contracts, as well as the short fixed-term nature of most contracts, contributes to the precariousness of careers for postdoctoral researchers."
+        },
+        {
+          "q": 31
+        },
+        {
+          "q": 32
+        },
+        {
+          "q": 33
+        }
+      ]
+    }
+  ],
+  "asks": {
+    "noun": "recommendation",
+    "plural": "recommendations",
+    "heading": "Its conclusions and recommendations",
+    "score_title": "How the reply answered the letter’s 13 recommendations",
+    "note": "The reply numbers the letter’s recommendations 1 to 13; we letter the 33 things they ask for. Three asks are set in roman type, as the letter sets them.",
+    "cover": "The letter’s <b>13 recommendations</b>, as the reply numbers them, ask for <b>33 things</b>."
+  },
+  "statuses": [
+    {
+      "id": "answered",
+      "label": "Taken up",
+      "note": "The reply agrees, or describes it as done or under way."
+    },
+    {
+      "id": "partly",
+      "label": "Partly taken up",
+      "note": "The reply takes up part of it, or points to related measures."
+    },
+    {
+      "id": "later",
+      "label": "Left to later work",
+      "note": "The reply leaves it to work still to come."
+    },
+    {
+      "id": "none",
+      "label": "Not taken up",
+      "note": "The reply disagrees, has no plans, or does not address it."
+    }
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "label": "1a",
+      "rec": 1,
+      "theme": "visas",
+      "short": "Break down and benchmark visa costs",
+      "status": "partly",
+      "page": 2,
+      "q": "The Home Office should produce a breakdown of visa costs and benchmark like-for-like costs to those in comparable nations.",
+      "reply": "Says UK fees are “broadly competitive” and annexes an outline of other countries’ fees, but gives no breakdown of its costs. Its table leaves out the health surcharge."
+    },
+    {
+      "n": 2,
+      "label": "1b",
+      "rec": 1,
+      "theme": "visas",
+      "short": "Pay the health surcharge over time",
+      "status": "none",
+      "page": 2,
+      "q": "The Government should introduce a scheme that allows upfront costs like the immigration health surcharge to be paid over time.",
+      "reply": "The surcharge “must be paid up front”: instalments would be “overly complex” for the Home Office and the NHS to administer. Employers may pay it and recover it from staff, and the Government will keep it under review."
+    },
+    {
+      "n": 3,
+      "label": "2a",
+      "rec": 2,
+      "theme": "visas",
+      "short": "Widen the Global Talent fast track",
+      "status": "none",
+      "page": 4,
+      "q": "The Global Talent visa fast-track criteria should be expanded.",
+      "reply": "Makes no commitment to widen it. The route’s criteria were set with its endorsing bodies, and the Government will keep working with them “to continue to improve the route”. It does not agree that sponsorship is onerous for SMEs."
+    },
+    {
+      "n": 4,
+      "label": "2b",
+      "rec": 2,
+      "theme": "visas",
+      "short": "Update the shortage and sponsor lists more often",
+      "status": "answered",
+      "page": 4,
+      "q": "The list of shortage occupations, and the list of eligible employers for visa sponsorships, should be updated more often.",
+      "reply": "Agrees the shortage occupation list should be reviewed more regularly, as the Migration Advisory Committee recommended. The register of licensed sponsors “is, and always has been, updated every working day”."
+    },
+    {
+      "n": 5,
+      "label": "3a",
+      "rec": 3,
+      "theme": "visas",
+      "short": "Drop “user pays” for top talent",
+      "status": "none",
+      "page": 2,
+      "roman": true,
+      "q": "The Home Office policy that the “user should pay” for the immigration system is not appropriate for highly skilled immigrants who can contribute much to the UK economy and should be abandoned.",
+      "reply": "Restates the principle that the immigration system is “funded as much as possible by the user, and not the British taxpayer”."
+    },
+    {
+      "n": 6,
+      "label": "3b",
+      "rec": 3,
+      "theme": "visas",
+      "short": "A five-year graduate visa",
+      "status": "none",
+      "page": 4,
+      "q": "Reforms could include extending the post-graduation work visa from two to five years.",
+      "reply": "“No plans” to extend the Graduate route from up to three years to five: it would not be consistent with the route’s wider objectives."
+    },
+    {
+      "n": 7,
+      "label": "3c",
+      "rec": 3,
+      "theme": "visas",
+      "short": "Explore a remote working visa",
+      "status": "none",
+      "page": 5,
+      "q": "New types of visa, such as a remote working visa, should be explored.",
+      "reply": "Visitors can already work remotely for overseas employers, but the Government has no plans for a visa for remote workers or digital nomads."
+    },
+    {
+      "n": 8,
+      "label": "3d",
+      "rec": 3,
+      "theme": "visas",
+      "short": "Help top talent through the system",
+      "status": "none",
+      "page": 5,
+      "q": "The Government should introduce a support system to help the most talented individuals navigate the UK visa and settlement processes.",
+      "reply": "“It is not for the Government to take on such a function”, which might amount to legal advice. Points instead to the GREAT Talent campaign’s website and a new Global Talent Network in Boston, the Bay Area and Bengaluru."
+    },
+    {
+      "n": 9,
+      "label": "4a",
+      "rec": 4,
+      "theme": "skills",
+      "short": "Fund colleges for modular courses",
+      "status": "partly",
+      "page": 6,
+      "q": "Further education and technical colleges should be more extensively and sufficiently resourced to provide modular courses below degree level that enable workers to retrain or gain new STEM skills.",
+      "reply": "Points to measures planned or under way: the Lifelong Loan Entitlement from 2025, £300m for 21 Institutes of Technology, Higher Technical Qualifications, Free Courses for Jobs and up to £550m for Skills Bootcamps."
+    },
+    {
+      "n": 10,
+      "label": "4b",
+      "rec": 4,
+      "theme": "skills",
+      "short": "Catapults and public labs to train apprentices",
+      "status": "answered",
+      "page": 8,
+      "q": "Existing organisations, such as the Catapults and other Public Sector Research Establishments, often have unique facilities and expertise and should play a greater role in training apprentices.",
+      "reply": "Skills objectives, including support for apprenticeships, are being built into the Catapults’ next five-year plans. A £13m extension to the UK Atomic Energy Authority’s training centre at Culham will train 90 more apprentices a year."
+    },
+    {
+      "n": 11,
+      "label": "5a",
+      "rec": 5,
+      "theme": "skills",
+      "short": "Publish the skills gap assessment in 2023",
+      "status": "none",
+      "page": 9,
+      "q": "The Unit for Future Skills should publish details of its assessment of the skills gap in the first half of 2023, indicating precisely which skills are likely to be required and associated timelines.",
+      "reply": "Describes the Unit for Future Skills’ programme of data work, but commits to no published assessment or date; the recommendation “is broader than the remit of the UFS”."
+    },
+    {
+      "n": 12,
+      "label": "5b",
+      "rec": 5,
+      "theme": "skills",
+      "short": "Count how policies will close the gap",
+      "status": "none",
+      "page": 10,
+      "q": "It should set out a quantitative assessment of how its policies and initiatives will contribute to resolving this gap, including how many people will be trained, in which areas and by when, taking into account evidence from industry and the requirements for UK policies such as net zero.",
+      "reply": "Gives no such assessment. Lists teams across government working together “to understand skills gaps and how best to meet them”."
+    },
+    {
+      "n": 13,
+      "label": "5c",
+      "rec": 5,
+      "theme": "skills",
+      "short": "Turn the findings into courses and standards",
+      "status": "partly",
+      "page": 10,
+      "q": "These insights should be translated into training course provision and apprenticeship standards.",
+      "reply": "Points to Local Skills Improvement Plans, which will shape local training, and to employers working with the Institute for Apprenticeships on new standards, including for green jobs."
+    },
+    {
+      "n": 14,
+      "label": "6a",
+      "rec": 6,
+      "theme": "apprenticeships",
+      "short": "Grow and publicise degree apprenticeships",
+      "status": "answered",
+      "page": 11,
+      "q": "Degree apprenticeships could be expanded and more could be done to publicise this option.",
+      "reply": "Up to £8m in 2022-23 for universities to grow degree apprenticeships, and a regular listing of higher and degree apprenticeship vacancies, promoted in schools and colleges."
+    },
+    {
+      "n": 15,
+      "label": "6b",
+      "rec": 6,
+      "theme": "apprenticeships",
+      "short": "Update apprenticeship standards more often",
+      "status": "none",
+      "page": 11,
+      "q": "Apprenticeship standards must be updated more regularly.",
+      "reply": "Says the Institute for Apprenticeships already reviews standards “at regular intervals”, and employers can ask for revisions at any time."
+    },
+    {
+      "n": 16,
+      "label": "6c",
+      "rec": 6,
+      "theme": "apprenticeships",
+      "short": "Make apprenticeships easier to find",
+      "status": "answered",
+      "page": 11,
+      "q": "It should be easier for applicants to navigate the apprenticeship system to understand which opportunities are available to them.",
+      "reply": "From autumn 2023 UCAS will show young people apprenticeships alongside degrees, and from 2024 students will be able to apply for apprenticeships through UCAS."
+    },
+    {
+      "n": 17,
+      "label": "7",
+      "rec": 7,
+      "theme": "apprenticeships",
+      "short": "Grants or loans for apprentices to move",
+      "status": "none",
+      "page": 12,
+      "q": "The Government should explore providing grants or loans for apprentices to move around the country.",
+      "reply": "Notes the suggestion but offers no grants or loans. Points to £1,000 payments to employers and providers for young apprentices, which they may spend on helping them start, and a care leavers’ bursary rising to £3,000."
+    },
+    {
+      "n": 18,
+      "label": "8a",
+      "rec": 8,
+      "theme": "apprenticeships",
+      "short": "A more flexible levy",
+      "status": "none",
+      "page": 12,
+      "q": "The Government should make the Apprenticeship Levy more flexible to allow funds to be spent on other forms of training.",
+      "reply": "99.6% of the 2021-22 apprenticeships budget was spent, and the budget must remain “ring-fenced” for apprenticeship training."
+    },
+    {
+      "n": 19,
+      "label": "8b",
+      "rec": 8,
+      "theme": "apprenticeships",
+      "short": "Find out why employers don’t hire apprentices",
+      "status": "partly",
+      "page": 13,
+      "q": "The Government should take further steps to understand why industry is not hiring apprentices and encourage them to do so.",
+      "reply": "Will “continue to work with employers to improve and simplify the apprenticeships system”, pointing to flexi-job and accelerated apprenticeships and easier transfers of levy funds."
+    },
+    {
+      "n": 20,
+      "label": "9a",
+      "rec": 9,
+      "theme": "apprenticeships",
+      "short": "Short, modular courses, with uptake watched",
+      "status": "answered",
+      "page": 13,
+      "q": "The Lifelong Learning Entitlement should be geared towards shorter, modular and part-time courses and levels of support should be carefully monitored to ensure there is sufficient uptake.",
+      "reply": "Agrees this is one of the entitlement’s objectives, and says monitoring uptake when it launches “will be key”."
+    },
+    {
+      "n": 21,
+      "label": "9b",
+      "rec": 9,
+      "theme": "apprenticeships",
+      "short": "The entitlement for master’s-level courses",
+      "status": "none",
+      "page": 13,
+      "q": "The Government should consider allowing the Lifelong Learning Entitlement to be used for Level 7 courses.",
+      "reply": "“We have not planned to include Level 7 at the moment but will keep the policy under review as it is implemented.”"
+    },
+    {
+      "n": 22,
+      "label": "10a",
+      "rec": 10,
+      "theme": "teachers",
+      "short": "Pay shortage-subject teachers more",
+      "status": "answered",
+      "page": 14,
+      "q": "Differential pay, through bursaries and payments like the Levelling Up Premium, should be pursued – it is substantially cheaper to pay teachers more and retain them than to train new teachers.",
+      "reply": "A £181m package of incentives for 2023/24, with tax-free bursaries of £27,000 and scholarships of £29,000 in subjects such as physics, and a Levelling Up Premium of up to £3,000. It “will explore future options for expanding” both."
+    },
+    {
+      "n": 23,
+      "label": "10b",
+      "rec": 10,
+      "theme": "teachers",
+      "short": "Train other STEM teachers to teach physics",
+      "status": "answered",
+      "page": 15,
+      "q": "Specialist training should be provided so that teachers from other STEM subjects, such as engineering, can fill the shortfall in physicists.",
+      "reply": "‘Engineers Teach Physics’, piloted in 2022, is in its second year with twelve providers, and funded subject knowledge enhancement courses let graduates of other subjects train to teach physics."
+    },
+    {
+      "n": 24,
+      "label": "10c",
+      "rec": 10,
+      "theme": "teachers",
+      "short": "Retrain career changers as teachers",
+      "status": "partly",
+      "page": 15,
+      "q": "There is scope to explore projects like Teach Next, which would retrain skilled individuals to become teachers later in their career.",
+      "reply": "Points to existing programmes: Career Changers, run by NowTeach with a focus on STEM, and Teach First’s High Potential programme."
+    },
+    {
+      "n": 25,
+      "label": "11a",
+      "rec": 11,
+      "theme": "teachers",
+      "short": "Understand why teachers leave",
+      "status": "partly",
+      "page": 15,
+      "q": "The factors behind the failure to retain teachers must be understood and addressed.",
+      "reply": "Points to resources on workload, wellbeing and flexible working, and to at least three years of structured training and support for new teachers."
+    },
+    {
+      "n": 26,
+      "label": "11b",
+      "rec": 11,
+      "theme": "teachers",
+      "short": "Subject training to keep teachers",
+      "status": "answered",
+      "page": 17,
+      "q": "Continuing professional development opportunities should be made available to teachers in specialist subjects to improve retention rates.",
+      "reply": "Lists funded subject training, from Science Learning Partnerships and the Stimulating Physics Network to a new Subject Knowledge for Physics Teachers programme, and National Professional Qualifications."
+    },
+    {
+      "n": 27,
+      "label": "12a",
+      "rec": 12,
+      "theme": "careers",
+      "short": "Stipends no bar to a PhD",
+      "status": "partly",
+      "page": 18,
+      "roman": true,
+      "q": "The Government must ensure low stipend levels do not mean that PhD research is an option only for those with external means.",
+      "reply": "UKRI added 10% to the minimum stipend for 2022/23 and will set the 2023/24 rate in spring 2023. The stipend “should remain internationally competitive”."
+    },
+    {
+      "n": 28,
+      "label": "12b",
+      "rec": 12,
+      "theme": "careers",
+      "short": "Data on researchers’ careers",
+      "status": "later",
+      "page": 19,
+      "roman": true,
+      "q": "More data are needed to understand the career outcomes of PhD students and postdoctoral researchers and to provide them with careers advice and appropriate experience.",
+      "reply": "UKRI is developing a framework to evaluate its studentships, with work to start in spring 2023 and finish by the end of the year."
+    },
+    {
+      "n": 29,
+      "label": "12c",
+      "rec": 12,
+      "theme": "careers",
+      "short": "Better careers advice",
+      "status": "later",
+      "page": 18,
+      "q": "Careers advice needs to be improved for PhDs and postdoctoral researchers.",
+      "reply": "Better careers advice, including for careers outside academia, is a priority that UKRI’s New Deal for Postgraduate Research will address as it develops."
+    },
+    {
+      "n": 30,
+      "label": "12d",
+      "rec": 12,
+      "theme": "careers",
+      "short": "More time in industry",
+      "status": "partly",
+      "page": 18,
+      "q": "Initiatives that allow PhD students and postdocs to spend time in industry, as part of their training, should be expanded.",
+      "reply": "Describes existing schemes, such as collaborative studentships and short placements in industry, but sets out no expansion."
+    },
+    {
+      "n": 31,
+      "label": "13a",
+      "rec": 13,
+      "theme": "careers",
+      "short": "Funders to tackle precarity",
+      "status": "partly",
+      "page": 20,
+      "q": "Consideration should be given to addressing this with Government and charitable funders taking career precarity into account. Funding can have “strings attached”– such as creating, where possible, more longer-term research fellowships with funding, rather than short-term postdocs, or awarding funding on the expectation that a permanent position will be created.",
+      "reply": "Points to Future Leaders Fellowships, which last seven years with an expectation of an open-ended contract by the end, and to UKRI using grant assessment to encourage the career development of staff."
+    },
+    {
+      "n": 32,
+      "label": "13b",
+      "rec": 13,
+      "theme": "careers",
+      "short": "No more chains of short contracts",
+      "status": "none",
+      "page": 20,
+      "q": "Institutions need to be clearer with Principal Investigators that continuing to employ people on a succession of short-term contracts without a clear route to permanent employment is not acceptable.",
+      "reply": "Not addressed directly. The nearest point: UKRI will consider the career development of staff on a grant when assessing it."
+    },
+    {
+      "n": 33,
+      "label": "13c",
+      "rec": 13,
+      "theme": "careers",
+      "short": "Careers advice for postdocs",
+      "status": "partly",
+      "page": 20,
+      "q": "In addition, postdoctoral researchers should be offered careers advice, highlighting opportunities outside of academia.",
+      "reply": "Points to the Prosper programme, which works with over 100 employers on careers beyond academia for postdocs, and to UKRI’s narrative-style CV."
+    }
+  ],
+  "reply_lede": "The Department for Science, Innovation and Technology replied in March 2023, answering the recommendations in turn. On visas it took up one of the letter’s eight asks, and part of another. Some of what it set out:",
+  "reply_points": [
+    {
+      "theme": "visas",
+      "items": [
+        {
+          "type": "bars",
+          "title": "The reply’s fee table: Global Talent visa, or the nearest equivalent",
+          "rows": [
+            {
+              "label": "Australia",
+              "value": 2378,
+              "v": "£2,378"
+            },
+            {
+              "label": "UK",
+              "value": 623,
+              "v": "£623",
+              "hi": true
+            },
+            {
+              "label": "New Zealand",
+              "value": 391,
+              "v": "£391"
+            },
+            {
+              "label": "USA",
+              "value": 377,
+              "v": "£377"
+            },
+            {
+              "label": "France",
+              "value": 232,
+              "v": "£232"
+            },
+            {
+              "label": "Canada",
+              "value": 93,
+              "v": "£93"
+            },
+            {
+              "label": "Portugal",
+              "value": 78,
+              "v": "£78"
+            },
+            {
+              "label": "Germany",
+              "value": 65,
+              "v": "£65"
+            }
+          ],
+          "source": "Fees only, converted on 9 December 2022. The UK health surcharge, then £624 a year and paid up front, is left out."
+        }
+      ],
+      "quote": "We do not agree that it is onerous for an SME to become a recognised sponsor.",
+      "quote_note": "On sponsorship: around 90% of sponsors are SMEs, the reply says."
+    },
+    {
+      "theme": "skills",
+      "title": "The skills gap",
+      "items": [
+        {
+          "big": "£300m",
+          "text": "for industry-standard facilities at 21 Institutes of Technology"
+        },
+        {
+          "big": "2024",
+          "text": "when students should be able to apply for apprenticeships through UCAS"
+        },
+        {
+          "big": "99.6%",
+          "text": "of the 2021-22 apprenticeships budget was spent, so the levy stays ring-fenced"
+        }
+      ],
+      "quote": "We have not planned to include Level 7 at the moment",
+      "quote_note": "On the Lifelong Loan Entitlement, due from 2025."
+    },
+    {
+      "theme": "teachers",
+      "items": [
+        {
+          "big": "£181m",
+          "text": "for teacher training incentives in 2023/24, £52m more than the year before"
+        },
+        {
+          "big": "£27,000",
+          "text": "tax-free bursaries for trainees in subjects such as physics, chemistry and computing"
+        },
+        {
+          "big": "£3,000",
+          "text": "a year, at most, from the Levelling Up Premium, for early-career shortage-subject teachers in disadvantaged schools"
+        }
+      ],
+      "quote": "We know there is further to go to improve recruitment in some subjects.",
+      "quote_note": "On teacher recruitment."
+    },
+    {
+      "theme": "careers",
+      "items": [
+        {
+          "big": "+10%",
+          "text": "on the minimum PhD stipend for 2022/23, decided by UKRI"
+        },
+        {
+          "big": "487",
+          "text": "Future Leaders Fellowships, each seven years long, with an expectation of an open-ended contract by the end"
+        }
+      ],
+      "quote": "Careers in research and development are not as attractive as they should be.",
+      "quote_note": "The reply’s opening line on postdoctoral contracts."
+    }
+  ],
+  "since": {
+    "from": "2023-03-01",
+    "until": "2026-12-31",
+    "from_label": "The reply",
+    "title": "What the Government has announced since",
+    "lede": "Since the reply the Government has opened new routes and funds for top researchers, set up a new skills body and levy, and paid more for teachers in shortage subjects. Some moves ran the other way: visa costs rose, and the Graduate visa is being cut for most graduates. Pick an announcement to read about it.",
+    "lanes": [
+      {
+        "id": "visas",
+        "label": "Visas"
+      },
+      {
+        "id": "skills",
+        "label": "Skills"
+      },
+      {
+        "id": "teachers",
+        "label": "Teachers"
+      },
+      {
+        "id": "careers",
+        "label": "Research careers"
+      },
+      {
+        "id": "committee",
+        "label": "The committee"
+      }
+    ],
+    "events": [
+      {
+        "d": "2024-02-06",
+        "lane": "visas",
+        "dir": "against",
+        "title": "Health surcharge up 66%",
+        "text": "The immigration health surcharge rose from £624 to £1,035 a year, still paid up front for the whole of a visa.",
+        "url": "https://www.ein.org.uk/node/740098",
+        "src": "House of Commons Library briefing",
+        "r": [
+          "1b",
+          "3a"
+        ]
+      },
+      {
+        "d": "2025-05-12",
+        "lane": "visas",
+        "dir": "for",
+        "title": "Immigration White Paper: more top talent",
+        "text": "Promises to make it easier for top scientific and design talent to use the Global Talent visa, and to double the universities whose graduates can use the High Potential Individual visa. The same paper proposed cutting the Graduate visa to 18 months.",
+        "url": "https://www.gov.uk/government/news/immigration-white-paper-to-reduce-migration-and-strengthen-border",
+        "src": "GOV.UK",
+        "r": [
+          "2a",
+          "3"
+        ]
+      },
+      {
+        "d": "2025-06-22",
+        "lane": "visas",
+        "dir": "for",
+        "title": "A £54m Global Talent Fund and a Taskforce",
+        "text": "A Global Talent Taskforce, and a £54m fund to bring world-class researchers and their teams to the UK, covering relocation and research costs over five years.",
+        "url": "https://www.gov.uk/government/news/uk-launches-global-talent-drive-to-attract-world-leading-researchers-and-innovators",
+        "src": "GOV.UK",
+        "r": [
+          "3a",
+          "3d"
+        ]
+      },
+      {
+        "d": "2025-10-14",
+        "lane": "visas",
+        "dir": "against",
+        "title": "Graduate visa to be cut to 18 months",
+        "text": "Changes to the Immigration Rules confirm that, from January 2027, the Graduate visa will last 18 months rather than two years. PhD graduates keep three years.",
+        "url": "https://www.fragomen.com/insights/united-kingdom-updates-to-immigration-rules-in-october-2025-statement-of-changes-significant-immigration-skills-charge-increase-expected.html",
+        "src": "Fragomen",
+        "r": [
+          "3b"
+        ]
+      },
+      {
+        "d": "2025-11-04",
+        "lane": "visas",
+        "dir": "for",
+        "title": "High Potential Individual visa widened",
+        "text": "Graduates of the world’s top 100 universities can now apply, up from the top 50, within a cap of 8,000 applications a year.",
+        "url": "https://www.faegredrinker.com/en/insights/publications/2025/10/14-oct-2025-statement-of-changes-updates-to-the-uk-immigration-rules-and-implementing-white-paper-proposals",
+        "src": "Faegre Drinker",
+        "r": [
+          "3"
+        ]
+      },
+      {
+        "d": "2026-01-20",
+        "lane": "visas",
+        "dir": "for",
+        "title": "Visa fees refunded for some",
+        "text": "At Davos, the Chancellor announced that the Government would reimburse visa fees for select ‘trailblazers’ in deep tech and for people joining the most promising UK companies in priority sectors.",
+        "url": "https://www.gov.uk/government/news/reeves-tells-davos-britain-is-the-best-place-in-the-world-to-invest",
+        "src": "GOV.UK",
+        "r": [
+          "3a"
+        ]
+      },
+      {
+        "d": "2026-04",
+        "lane": "visas",
+        "dir": "for",
+        "title": "Global Talent fast track simplified",
+        "text": "The fast track for academic appointments now covers all academic, research and innovation leadership roles, and PhD-level research and innovation roles, at approved UK institutions.",
+        "url": "https://www.gov.uk/government/news/global-talent-visa-expanded-to-attract-worlds-brightest-researchers-to-power-british-innovation",
+        "src": "GOV.UK",
+        "r": [
+          "2a"
+        ]
+      },
+      {
+        "d": "2026-08-06",
+        "lane": "visas",
+        "dir": "for",
+        "title": "Global Talent fast track opened to businesses",
+        "text": "More than 100 research-intensive businesses, among them AstraZeneca and Jaguar Land Rover, can now support researchers on funded projects through the visa’s fast track.",
+        "url": "https://www.ukri.org/news/global-talent-visa-expanded-to-innovative-research-businesses/",
+        "src": "UKRI",
+        "r": [
+          "2a"
+        ]
+      },
+      {
+        "d": "2026-10-28",
+        "lane": "visas",
+        "dir": "for",
+        "title": "Budget: a two-year Graduate visa for some",
+        "text": "The Graduate visa will last two years, not 18 months, for graduates of ‘high-compliance’ universities with strong job outcomes. The High Potential Individual visa widens to the top 150 universities.",
+        "url": "https://timeshighereducation.com/news/budget-longer-graduate-visas-high-compliance-universities",
+        "src": "Times Higher Education",
+        "r": [
+          "3b"
+        ]
+      },
+      {
+        "d": "2023-06-13",
+        "lane": "committee",
+        "dir": "committee",
+        "title": "The committee presses the Home Secretary",
+        "text": "Replying to the Government’s response, the committee noted that its fee table left out the health surcharge, and regretted that paying the surcharge over time had been ruled out. The Home Secretary replied in August 2023.",
+        "url": "https://committees.parliament.uk/publications/40341/documents/196983/default/",
+        "src": "The letter (PDF)",
+        "r": [
+          "1a",
+          "1b"
+        ]
+      },
+      {
+        "d": "2025-02-04",
+        "lane": "committee",
+        "dir": "committee",
+        "title": "“An act of national self-harm”",
+        "text": "After a session on science visas, the committee told the Home Secretary, the Chancellor and the Science Minister that upfront visa costs had risen by up to 58%, and again asked for the surcharge to be payable in instalments.",
+        "url": "https://committees.parliament.uk/publications/46483/documents/236519/default/",
+        "src": "The letter (PDF)",
+        "r": [
+          "1b",
+          "3a"
+        ]
+      },
+      {
+        "d": "2025-05-07",
+        "lane": "committee",
+        "dir": "committee",
+        "title": "A follow-up to the Prime Minister",
+        "text": "As US science funding was cut, the committee urged the Prime Minister and ministers to use the coming White Paper to attract researchers to the UK, and to deal with high upfront visa costs.",
+        "url": "https://committees.parliament.uk/publications/47762/documents/249587/default/",
+        "src": "The letter (PDF)",
+        "r": [
+          "3"
+        ]
+      },
+      {
+        "d": "2023-10-18",
+        "lane": "skills",
+        "dir": "for",
+        "title": "Apprenticeships on UCAS",
+        "text": "UCAS launched an apprenticeships service, showing would-be apprentices vacancies alongside degree courses in one place.",
+        "url": "https://www.ucas.com/corporate/news-and-key-documents/news/ucas-launches-new-apprenticeships-service-demand-hits-all-time-high",
+        "src": "UCAS",
+        "r": [
+          "6c"
+        ]
+      },
+      {
+        "d": "2025-06-02",
+        "lane": "skills",
+        "dir": "for",
+        "title": "Skills England takes over",
+        "text": "Skills England, set up in 2024 to assess the economy’s skills needs, took over the Institute for Apprenticeships’ work on apprenticeship standards and technical qualifications.",
+        "url": "https://skillsengland.education.gov.uk/",
+        "src": "Skills England",
+        "r": [
+          "5c"
+        ]
+      },
+      {
+        "d": "2025-08-12",
+        "lane": "skills",
+        "dir": "for",
+        "title": "A first count of skills needs",
+        "text": "Skills England’s Assessment of priority skills to 2030, the first quantitative assessment across ten priority sectors, expects demand in priority occupations to grow by 0.9 million, or 15%, by 2030.",
+        "url": "https://www.gov.uk/government/publications/assessment-of-priority-skills-to-2030/assessment-of-priority-skills-to-2030",
+        "src": "GOV.UK",
+        "r": [
+          "5a",
+          "5b"
+        ]
+      },
+      {
+        "d": "2026-01",
+        "lane": "skills",
+        "dir": "against",
+        "title": "Master’s-level apprenticeships defunded for most adults",
+        "text": "From January 2026, levy funding for Level 7 apprenticeships goes only to people who start them aged 16 to 21, shifting money to younger learners.",
+        "url": "https://dera.ioe.ac.uk/id/eprint/41570/2/CBP-10365_Redacted.pdf",
+        "src": "House of Commons Library",
+        "r": [
+          "9b"
+        ]
+      },
+      {
+        "d": "2026-04-28",
+        "lane": "skills",
+        "dir": "for",
+        "title": "The levy pays for short courses",
+        "text": "The Apprenticeship Levy became the Growth and Skills Levy, which can now fund short courses called apprenticeship units, the first of them from April 2026.",
+        "url": "https://www.gov.uk/government/publications/apprenticeship-units-technical-funding/apprenticeship-unit-technical-funding-guide",
+        "src": "GOV.UK",
+        "r": [
+          "8a"
+        ]
+      },
+      {
+        "d": "2026-05-15",
+        "lane": "skills",
+        "dir": "for",
+        "title": "Lifelong Learning Entitlement: the first providers",
+        "text": "The first 130 universities and colleges were approved to offer short modules through student finance, for study starting from January 2027. The reply had expected the entitlement from 2025.",
+        "url": "https://www.gov.uk/government/news/adults-locked-out-of-learning-to-access-education-with-new-reform",
+        "src": "GOV.UK",
+        "r": [
+          "9a"
+        ]
+      },
+      {
+        "d": "2024-04-23",
+        "lane": "teachers",
+        "dir": "for",
+        "title": "Retention payments doubled",
+        "text": "The Levelling Up Premium for maths, physics, chemistry and computing teachers in disadvantaged schools doubled to up to £6,000 a year from September 2024, and was extended to further education. It is now called the targeted retention incentive.",
+        "url": "https://www.gov.uk/government/news/teachers-to-get-up-to-6000-extra-to-teach-vital-subjects",
+        "src": "GOV.UK",
+        "r": [
+          "10a"
+        ]
+      },
+      {
+        "d": "2025-10-06",
+        "lane": "teachers",
+        "dir": "for",
+        "title": "Bursaries of £29,000 again",
+        "text": "For 2026/27, trainees in chemistry, computing, maths and physics are offered tax-free bursaries of £29,000, or scholarships of up to £31,000. The reply’s figures for 2023/24 were £27,000 and £29,000.",
+        "url": "https://www.gov.uk/government/news/pupils-to-benefit-from-more-specialist-teachers-in-classrooms",
+        "src": "GOV.UK",
+        "r": [
+          "10a"
+        ]
+      },
+      {
+        "d": "2025-11-05",
+        "lane": "teachers",
+        "dir": "for",
+        "title": "A right to triple science",
+        "text": "Responding to the Curriculum and Assessment Review, the Government committed to an entitlement for GCSE pupils to study the three sciences separately, and expects schools to work towards offering triple science as standard.",
+        "url": "https://www.gov.uk/government/news/new-curriculum-to-give-young-people-the-skills-for-life-and-work",
+        "src": "GOV.UK",
+        "r": [
+          "10"
+        ]
+      },
+      {
+        "d": "2023-09-26",
+        "lane": "careers",
+        "dir": "for",
+        "title": "UKRI’s New Deal for PhD students",
+        "text": "UKRI set out its actions on postgraduate research, from stipends and conditions to careers, but kept PhD students as students rather than employees.",
+        "url": "https://www.ukri.org/publications/new-deal-for-postgraduate-research-response-to-the-call-for-input/",
+        "src": "UKRI",
+        "r": [
+          "12a",
+          "12c"
+        ]
+      },
+      {
+        "d": "2025-01-30",
+        "lane": "careers",
+        "dir": "for",
+        "title": "A record rise in the PhD stipend",
+        "text": "UKRI raised its minimum stipend by 8%, to £20,780 from October 2025, to match take-home pay on the national living wage. It rose again to £21,805 in October 2026.",
+        "url": "https://www.ukri.org/news/ukri-is-increasing-phd-stipends-and-improving-student-support/",
+        "src": "UKRI",
+        "r": [
+          "12a"
+        ]
+      },
+      {
+        "d": "2025-12-10",
+        "lane": "careers",
+        "dir": "for",
+        "title": "Research assessment and research culture",
+        "text": "The 2029 Research Excellence Framework will weight ‘strategy, people and research environment’ at 20%, up from 15% for the environment in 2021 but down from a planned 25% for ‘people, culture and environment’.",
+        "url": "https://2029.ref.ac.uk/guidance/change-log-section-1-overview/",
+        "src": "REF 2029",
+        "r": [
+          "13"
+        ]
+      }
+    ],
+    "areas": [
+      {
+        "lane": "visas",
+        "title": "Visas: wider routes, higher costs",
+        "lede": "Since the reply the Government has widened the fast track for researchers, opened it to businesses and begun refunding some visa fees. But the costs the letter called unjustifiably high have risen, the health surcharge is still paid up front, and the Graduate visa is being cut for most graduates, not lengthened.",
+        "figure": {
+          "type": "bars",
+          "title": "Upfront cost for one researcher on a five-year Global Talent visa: the visa fee plus the health surcharge",
+          "rows": [
+            {
+              "label": "December 2022, when the letter was sent",
+              "value": 3743,
+              "v": "£3,743"
+            },
+            {
+              "label": "2024",
+              "value": 5891,
+              "v": "£5,891"
+            },
+            {
+              "label": "2025 and 2026",
+              "value": 5941,
+              "v": "£5,941",
+              "hi": true
+            },
+            {
+              "label": "Average of 14 researcher visas elsewhere, 2025",
+              "value": 275,
+              "v": "£275",
+              "mute": true
+            }
+          ],
+          "source": "The fee from the reply’s table (£623), later the Home Office’s fee tables (£716, then £766), plus five years of the surcharge (£624, then £1,035 a year). The 2024 and 2025 totals and the comparison are the Royal Society’s."
+        }
+      },
+      {
+        "lane": "skills",
+        "title": "Skills: a new body, a new levy",
+        "lede": "Skills England now counts the skills the economy needs, much as the letter asked the Unit for Future Skills to do, and the levy can pay for short courses. The Lifelong Learning Entitlement arrives about two years later than the reply expected, and public funding for master’s-level apprenticeships is now limited to under-22s.",
+        "figure": {
+          "type": "stats",
+          "items": [
+            {
+              "big": "+0.9m",
+              "label": "jobs in priority occupations by 2030, in Skills England’s first count across ten sectors"
+            },
+            {
+              "big": "2027",
+              "label": "when the first modules funded by the Lifelong Learning Entitlement start; the reply expected the entitlement from 2025"
+            }
+          ],
+          "source": "Skills England, Assessment of priority skills to 2030 (August 2025); Department for Education (May 2026)."
+        }
+      },
+      {
+        "lane": "teachers",
+        "title": "Teachers: more money, more physics trainees",
+        "lede": "The Government has kept paying more to recruit and keep teachers in shortage subjects, as the letter urged. Physics teacher training still falls short of its target, but the number of trainees has risen sharply, and the target itself was cut.",
+        "figure": {
+          "type": "bars",
+          "title": "People starting physics teacher training, as a share of the Government’s target",
+          "unit": "%",
+          "rows": [
+            {
+              "label": "2021/22",
+              "value": 22
+            },
+            {
+              "label": "2022/23",
+              "value": 17
+            },
+            {
+              "label": "2023/24",
+              "value": 17
+            },
+            {
+              "label": "2024/25",
+              "value": 31
+            },
+            {
+              "label": "2025/26",
+              "value": 78,
+              "hi": true
+            }
+          ],
+          "source": "Department for Education teacher training census; 2021/22 as the letter gives it. In 2025/26 the target fell to 1,410, and 1,095 trainees started, the most since 2014/15."
+        }
+      },
+      {
+        "lane": "careers",
+        "title": "Research careers: higher stipends, little on contracts",
+        "lede": "UKRI’s minimum PhD stipend has risen by almost a quarter since the reply, and UKRI has set out a New Deal for postgraduate research. We found no Government announcement aimed at the run of short-term postdoc contracts the letter criticised.",
+        "figure": {
+          "type": "bars",
+          "title": "UKRI’s minimum PhD stipend, by academic year",
+          "rows": [
+            {
+              "label": "2022/23",
+              "value": 17668,
+              "v": "£17,668"
+            },
+            {
+              "label": "2023/24",
+              "value": 18622,
+              "v": "£18,622"
+            },
+            {
+              "label": "2024/25",
+              "value": 19237,
+              "v": "£19,237"
+            },
+            {
+              "label": "2025/26",
+              "value": 20780,
+              "v": "£20,780"
+            },
+            {
+              "label": "2026/27",
+              "value": 21805,
+              "v": "£21,805",
+              "hi": true
+            }
+          ],
+          "source": "UKRI. The 2022/23 rate includes the extra 10% the reply described."
+        }
+      }
+    ],
+    "small": "What has happened since draws on GOV.UK, UKRI, the Royal Society and other public sources, to December 2026; which recommendations each announcement bears on is our reading."
+  },
+  "close_letters_note": "On the Science and Technology Committee reports tracker, with the Government’s replies, among them the committee’s follow-up letters on visas in 2023 and 2025."
+}

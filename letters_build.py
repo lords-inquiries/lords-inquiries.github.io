@@ -3,6 +3,10 @@
 
 Each letters/<slug>.json holds one letter: what the committee heard, what its
 letter asked, and how the Government's reply answered (see the file's _about).
+A letter closer to a report (letters/people-and-skills.json) can also set
+"heard_cols" (witnesses grouped by theme), "recs" (the numbered recommendations,
+printed as the letter prints them, each ask lettered), and "since" (closing
+slides on what the Government has announced since the reply).
 For each letter this writes, using letter_template.html:
 
     <out>/<slug>/index.html   the slides
@@ -60,7 +64,9 @@ def validate(d):
     if errs:
         return errs
     for side in ("letter", "reply"):
-        for k in ("from", "to" if side == "letter" else "from_role", "dated", "url"):
+        # a reply from a department rather than a named minister may leave out from_role
+        need = ("from", "to", "dated", "url") if side == "letter" else ("from", "dated", "url") + (() if d["reply"].get("department") else ("from_role",))
+        for k in need:
             if not d[side].get(k):
                 errs.append(f"{side} needs {k}")
         for k in ("dated", "published"):
@@ -85,9 +91,72 @@ def validate(d):
     listed = sorted(n for t in d["themes"] for n in t["questions"])
     if listed != nums:
         errs.append("every question must belong to exactly one theme")
+    errs += validate_recs(d) + validate_since(d)
+    if d.get("heard_cols"):
+        for w in d["witnesses"]:
+            if not 1 <= w.get("col", 0) <= len(d["heard_cols"]):
+                errs.append(f"witness {w.get('name')!r}: col must pick one of the {len(d['heard_cols'])} heard_cols")
     for u in re.findall(r'"url": "([^"]*)"', json.dumps(d)):
         if not u.startswith("https://"):
             errs.append(f"link is not https: {u}")
+    return errs
+
+
+MONTH = re.compile(r"^\d{4}-\d{2}(-\d{2})?$")
+DIRS = ("for", "against", "committee")
+
+
+def validate_recs(d):
+    """A letter of recommendations can group its questions ("asks") into the numbered recommendations the
+    reply answers, each read as the letter reads: its own words, with the asks lettered in place."""
+    if not d.get("recs"):
+        return []
+    errs, Q, seen = [], {q["n"]: q for q in d["questions"]}, []
+    if [r["n"] for r in d["recs"]] != list(range(1, len(d["recs"]) + 1)):
+        errs.append("recs must be numbered 1, 2, 3 … in order")
+    for r in d["recs"]:
+        if not (r.get("short") and r.get("parts")):
+            errs.append(f"rec {r['n']} needs short and parts")
+            continue
+        for p in r["parts"]:
+            if "q" in p:
+                q = Q.get(p["q"])
+                if not q or q.get("rec") != r["n"] or q.get("theme") != r.get("theme"):
+                    errs.append(f"rec {r['n']}: question {p['q']} must exist and give rec {r['n']} and theme {r.get('theme')!r}")
+                seen.append(p["q"])
+            elif not p.get("t"):
+                errs.append(f"rec {r['n']}: each part needs t (the letter's words) or q (a question number)")
+    if sorted(seen) != sorted(Q):
+        errs.append("every question must appear exactly once in the recs' parts")
+    return errs
+
+
+def validate_since(d):
+    """Optional closing slides on what the Government has announced since the reply."""
+    S = d.get("since")
+    if not S:
+        return []
+    errs = []
+    lanes = {l["id"] for l in S.get("lanes") or []}
+    known = {label(q) for q in d["questions"]} | {str(r["n"]) for r in d.get("recs") or []}
+    for i, ev in enumerate(S.get("events") or [], 1):
+        where = f"since event {i} ({ev.get('title')!r})"
+        if not MONTH.match(ev.get("d", "")):
+            errs.append(f"{where}: d is not YYYY-MM-DD or YYYY-MM")
+        if ev.get("lane") not in lanes:
+            errs.append(f"{where}: lane {ev.get('lane')!r} is not one of the lanes")
+        if ev.get("dir") not in DIRS:
+            errs.append(f"{where}: dir must be one of {DIRS}")
+        if not (ev.get("title") and ev.get("text") and ev.get("url") and ev.get("src")):
+            errs.append(f"{where}: needs title, text, url and src")
+        for x in ev.get("r") or []:
+            if x not in known:
+                errs.append(f"{where}: {x!r} is not a question label or recommendation number")
+    for a in S.get("areas") or []:
+        if a.get("lane") not in lanes or not (a.get("title") and a.get("lede")):
+            errs.append(f"since area {a.get('title')!r}: needs a known lane, a title and a lede")
+    if not S.get("events"):
+        errs.append("since needs events")
     return errs
 
 
@@ -117,14 +186,19 @@ def page(d):
     rnd = [0.62, 0.9, 0.74, 0.83, 0.68, 0.95, 0.78, 0.71, 0.88, 0.66, 0.92, 0.75, 0.84, 0.7, 0.8, 0.86]
     Q = {q["n"]: q for q in d["questions"]}
     rows, k, line = [], 0, 0
+    R = d.get("recs")
     for t in d["themes"]:
-        rows.append(f'<p class="ar">{e(t["title"])}</p><i style="width:94%"></i><i style="width:{int(60 + 30 * rnd[k % 16])}%"></i>')
+        if t.get("cover_title", True) is not False:
+            rows.append(f'<p class="ar">{e(t.get("cover_title") or t["title"])}</p><i style="width:94%"></i><i style="width:{int(60 + 30 * rnd[k % 16])}%"></i>')
         k += 1
-        for n in t["questions"]:
-            lines = max(1, -(-len(Q[n]["q"].replace("**", "")) // 150))
+        # one block of lines per numbered recommendation if the letter has them, else one per question
+        items = ([(str(r["n"]), r["n"], " ".join(p.get("t") or Q[p["q"]]["q"] for p in r["parts"]), 420) for r in R if r["theme"] == t["id"]] if R
+                 else [(label(Q[n]), n, Q[n]["q"], 150) for n in t["questions"]])
+        for lab, seed, text, per in items:
+            lines = max(1, -(-len(text.replace("**", "")) // per))
             for j in range(lines):
-                w = 90 if j < lines - 1 else int(40 + 50 * rnd[(n * 3 + j) % 16])
-                rows.append(f'<span class="qb"><em>{label(Q[n]) if j == 0 else ""}</em><i style="width:{w}%;--d:{line}"></i></span>')
+                w = 90 if j < lines - 1 else int(40 + 50 * rnd[(seed * 3 + j) % 16])
+                rows.append(f'<span class="qb"><em>{lab if j == 0 else ""}</em><i style="width:{w}%;--d:{line}"></i></span>')
                 line += 1
     L = d["letter"]
     return (f'<figure class="page-wrap"><div class="page" aria-hidden="true">'
@@ -132,6 +206,16 @@ def page(d):
             f'<p class="to">{e(L["to"])}</p><p class="dt">{fmt(L["dated"])}</p>'
             f'{"".join(rows)}<p class="sig">{e(L["from"])}, {e(L["from_role"])}</p><p class="ar">Annex: evidence summary</p><i style="width:94%"></i><i style="width:72%"></i></div>'
             f'<figcaption class="qcount">{asks(d)["cover"]}</figcaption></figure>')
+
+
+def reply_by(R):
+    """Who replied: a named minister and their role, or a department (set "department": true)."""
+    return e(R["from"]) if R.get("department") or not R.get("from_role") else f'{e(R["from"])}, {e(R["from_role"])}'
+
+
+def reply_when(R):
+    """'dated 4 March 2025', or for an undated reply 'published 6 March 2023' (set "undated": true)."""
+    return f'published {fmt(R.get("published") or R["dated"])}' if R.get("undated") else f'dated {fmt(R["dated"])}'
 
 
 def s_cover(d, n_slides):
@@ -142,7 +226,7 @@ def s_cover(d, n_slides):
 <p class="kick">A letter from the House of Lords Science and Technology Committee</p>
 <h1 id="h-start"{' class="long"' if len(d["title"]) > 22 else ""}><span>{e(d["title"])}</span><span class="rule" aria-hidden="true"></span></h1>
 <p class="sub">{e(d["sub"].replace("{slides}", num(n_slides)))}</p>
-<p class="meta">Letter from {e(L["from"])}, {e(L["from_role"])}, to {e(L["to"])}, {e(L["to_role"])}, dated {fmt(L["dated"])}. Reply from {e(R["from"])}, {e(R["from_role"])}, dated {fmt(R["dated"])}. An unofficial guide, not a Parliament publication.</p>
+<p class="meta">Letter from {e(L["from"])}, {e(L["from_role"])}, to {e(L["to"])}, {e(L["to_role"])}, dated {fmt(L["dated"])}. Reply from {reply_by(R)}, {reply_when(R)}. An unofficial guide, not a Parliament publication.</p>
 <div class="acts"><button type="button" class="btn primary" data-next>Start</button><a class="btn" href="{e(L["url"])}">Read the letter (PDF)</a></div>
 <p class="hint">Scroll, swipe or use the arrow keys.</p>
 </div>
@@ -187,10 +271,13 @@ def heard_when(S):
 def s_heard(d):
     S = d["session"]
     cols = []
-    for i, t in enumerate(S["transcripts"], 1):
+    # columns are the transcripts by default; a letter from a long inquiry can group its witnesses by theme instead
+    groups = d.get("heard_cols") or S["transcripts"]
+    key = "col" if d.get("heard_cols") else "panel"
+    for i, t in enumerate(groups, 1):
         items, prev = [], None
         for w in d["witnesses"]:
-            if w["panel"] != i:
+            if w[key] != i:
                 continue
             if w["name"] == prev:  # the same witness again: just the question number
                 cite = f'<span class="q-cite"><span>{e(w["ref"])}</span></span>' if w.get("ref") else ""
@@ -199,26 +286,38 @@ def s_heard(d):
             prev = w["name"]
             items.append(f'<li><blockquote>“{e(w["quote"])}”</blockquote>{cite}</li>')
         ws = "".join(items)
-        cols.append(f'<section class="panel"><h3>{e(t.get("heading") or t["panel"] + ": " + t["topic"])} <a href="{e(t["url"])}">Transcript</a></h3><ul class="wit">{ws}</ul></section>')
+        link = f' <a href="{e(t["url"])}">Transcript</a>' if t.get("url") else ""
+        cols.append(f'<section class="panel"><h3>{e(t.get("heading") or t["panel"] + ": " + t["topic"])}{link}</h3><ul class="wit">{ws}</ul></section>')
     return f'''<section class="slide" id="heard" data-tone="dark" data-name="What the committee heard" aria-labelledby="h-heard">
 <div class="frame">
 <h2 id="h-heard">What the committee heard</h2>
 <p class="lede">{e(d["heard_lede"]) if d.get("heard_lede") else f'{num(len({w["name"] for w in d["witnesses"]}), True)} witnesses gave evidence {heard_when(S)}. Their words are quoted as the letter’s evidence summary gives them, with question numbers from the transcripts.'}</p>
-<div class="panels">{"".join(cols)}</div>
+<div class="panels{" c" + str(len(groups)) if d.get("heard_cols") else ""}">{"".join(cols)}</div>
 </div>
 </section>'''
 
 
+def bar_v(x, r):
+    """A bar's value as printed: its own text if it has one (like £8,419), else the number and the unit."""
+    return r.get("v") or f'{r["value"]:g}{x.get("unit", "")}'
+
+
+def bars_html(x, cls="bars"):
+    top = max(r["value"] for r in x["rows"])
+    wide = " wide" if any(r.get("v") for r in x["rows"]) else ""
+    rows = "".join(f'<div class="r{" hi" if r.get("hi") else ""}{" mute" if r.get("mute") else ""}"><span>{e(r["label"])}</span><span class="track"><span class="fill" style="display:block;width:{100 * r["value"] / max(top, 1):.1f}%"></span></span><span class="v">{e(bar_v(x, r))}</span></div>' for r in x["rows"])
+    return f'<div class="{cls}{wide}" role="img" aria-label="{e(x["title"])}: ' + "; ".join(f'{e(r["label"])} {e(bar_v(x, r))}' for r in x["rows"]) + f'">{rows}</div>'
+
+
 def ev_item(x):
-    cite = f'<span class="q-cite"><b>{e(x["who"])}</b>{", " + e(x["ref"]) if x.get("ref") else ""}</span>'
-    quote = f'<blockquote>“{e(x["quote"])}”{cite}</blockquote>'
+    cite = f'<span class="q-cite"><b>{e(x["who"])}</b>{", " + e(x["ref"]) if x.get("ref") else ""}</span>' if x.get("who") else ""
+    quote = f'<blockquote>“{e(x["quote"])}”{cite}</blockquote>' if x.get("quote") else ""
     if x["type"] == "stat":
-        return f'<div class="item"><div class="bignum">{e(x["big"])}</div><p>{e(x["label"])}</p>{quote}</div>'
-    if x["type"] == "bars":
-        top = max(r["value"] for r in x["rows"])
-        rows = "".join(f'<div class="r{" hi" if r.get("hi") else ""}"><span>{e(r["label"])}</span><span class="track"><span class="fill" style="display:block;width:{100 * r["value"] / max(top, 1):.1f}%"></span></span><span class="v">{r["value"]:g}{e(x.get("unit", ""))}</span></div>' for r in x["rows"])
         src = f'<p class="src">{e(x["source"])}</p>' if x.get("source") else ""
-        return f'<div class="item"><p class="t">{e(x["title"])}</p><div class="bars" role="img" aria-label="{e(x["title"])}: ' + "; ".join(f'{e(r["label"])} {r["value"]:g}{e(x.get("unit", ""))}' for r in x["rows"]) + f'">{rows}</div>{src}{quote}</div>'
+        return f'<div class="item"><div class="bignum">{e(x["big"])}</div><p>{e(x["label"])}</p>{src}{quote}</div>'
+    if x["type"] == "bars":
+        src = f'<p class="src">{e(x["source"])}</p>' if x.get("source") else ""
+        return f'<div class="item"><p class="t">{e(x["title"])}</p>{bars_html(x)}{src}{quote}</div>'
     if x["type"] == "matrix":
         # which options each arrangement covers: a filled square for yes, an empty one for no
         head = "".join(f'<th scope="col">{e(c)}</th>' for c in x["cols"])
@@ -234,21 +333,45 @@ def ev_item(x):
     return f'<div class="item">{ctx}{quote}</div>'
 
 
+def rec_html(d, r):
+    """One numbered recommendation as the letter prints it: its conclusions in roman, the things it asks for in
+    italics, each with its letter (a, b, c …) in the margin of the line so the scorecard can point back to it."""
+    Q = {q["n"]: q for q in d["questions"]}
+    A = asks(d)
+    out = []
+    for p in r["parts"]:
+        if "t" in p:
+            out.append(f'<span class="cc">{md(p["t"])}</span>')
+        else:
+            q = Q[p["q"]]
+            sub = label(q)[len(str(r["n"])):]  # "a" for 1a; empty when the recommendation asks one thing
+            cls = "ak rm" if q.get("roman") else "ak"
+            mark = f'<span class="al" aria-hidden="true">{e(sub)}</span><span class="vh">({label(q)}) </span>' if sub else ""
+            first, _, rest = md(q["q"]).partition(" ")
+            out.append(f'<span class="{cls}" data-q="{q["n"]}"><span class="nw">{mark}{first}</span> {rest}</span>')
+    return f'<li value="{r["n"]}"><span class="qn" aria-hidden="true">{r["n"]}</span><span class="rtext"><span class="vh">{A["noun"].capitalize()} {r["n"]}: </span>{" ".join(out)}</span></li>'
+
+
 def s_theme(d, t, i):
     Q = {q["n"]: q for q in d["questions"]}
-    paras = "".join(f"<p>{md(p)}</p>" for p in t["letter"])
+    paras = "".join(f"<p>{md(p)}</p>" for p in t.get("letter") or [])
     ask = f'<p class="ask">{md(t["ask"])}</p>' if t.get("ask") else ""
     A = asks(d)
-    qs = "".join(f'<li value="{n}"><span class="qn" aria-hidden="true">{label(Q[n])}</span><span><span class="vh">{A["noun"].capitalize()} {label(Q[n])}: </span>{ask_html(Q[n])}</span></li>' for n in t["questions"])
+    if d.get("recs"):
+        qs = "".join(rec_html(d, r) for r in d["recs"] if r["theme"] == t["id"])
+        qcls = "qs recs"
+    else:
+        qs = "".join(f'<li value="{n}"><span class="qn" aria-hidden="true">{label(Q[n])}</span><span><span class="vh">{A["noun"].capitalize()} {label(Q[n])}: </span>{ask_html(Q[n])}</span></li>' for n in t["questions"])
+        qcls = "qs"
     ev = "".join(ev_item(x) for x in t["evidence"])
     return f'''<section class="slide" id="{e(t["id"])}" data-tone="light" data-name="{e(t["short"])}" aria-labelledby="h-{e(t["id"])}">
-<div class="frame theme">
+<div class="frame theme{" byrec" if d.get("recs") else ""}">
 <article class="sheet">
-<p class="kick">The letter, area {i} of {len(d["themes"])}</p>
+<p class="kick">{e(t["kick"]) if t.get("kick") else f"The letter, area {i} of {len(d['themes'])}"}</p>
 <h2 id="h-{e(t["id"])}">{e(t["title"])}</h2>
-<div class="ltext">{paras}</div>
+{f'<div class="ltext">{paras}</div>' if paras or not d.get("recs") else ""}
 {ask}
-<div class="qs"><p class="qh">{e(A["heading"])}</p><ol>{qs}</ol></div>
+<div class="{qcls}"><p class="qh">{e(t.get("heading") or A["heading"])}</p><ol>{qs}</ol></div>
 </article>
 <aside class="ev" aria-label="From the evidence">
 <p class="kick">From the evidence</p>
@@ -263,14 +386,22 @@ def s_reply(d):
     T = {t["id"]: t for t in d["themes"]}
     cols = []
     for rp in d.get("reply_points") or []:
-        items = "".join(f'<p class="rp"><b>{e(x["big"])}</b>{e(x["text"])}</p>' for x in rp.get("items") or [])
+        items = ""
+        for x in rp.get("items") or []:
+            if x.get("type") == "bars":  # a small chart from the reply's own figures
+                src = f'<p class="qnote">{e(x["source"])}</p>' if x.get("source") else ""
+                items += f'<div class="rbars"><p class="t">{e(x["title"])}</p>{bars_html(x)}{src}</div>'
+            else:
+                items += f'<p class="rp"><b>{e(x["big"])}</b>{e(x["text"])}</p>'
         quote = f'<blockquote>“{e(rp["quote"])}”</blockquote><p class="qnote">{e(rp.get("quote_note", ""))}</p>' if rp.get("quote") else ""
-        cols.append(f'<section class="rcol"><h3>{e(T[rp["theme"]]["short"])}</h3>{items}{quote}</section>')
+        cols.append(f'<section class="rcol"><h3>{e(rp.get("title") or T[rp["theme"]]["short"])}</h3>{items}{quote}</section>')
+    who = reply_by(R) + ("" if R.get("department") or not R.get("from_role") else ",")
+    lede = d.get("reply_lede") or f'{who} replied on {fmt(R["dated"])}, taking the committee’s areas in turn. Some of what the reply set out:'
     return f'''<section class="slide" id="reply" data-tone="dark" data-name="What the Government said" aria-labelledby="h-reply">
 <div class="frame">
 <p class="kick" style="color:var(--teal)">The reply</p>
 <h2 id="h-reply">What the Government said</h2>
-<p class="lede">{e(R["from"])}, {e(R["from_role"])}, replied on {fmt(R["dated"])}, taking the committee’s areas in turn. Some of what the reply set out:</p>
+<p class="lede">{e(lede) if d.get("reply_lede") else lede}</p>
 <div class="rgrid">{"".join(cols)}</div>
 </div>
 </section>'''
@@ -288,15 +419,30 @@ def s_score(d):
                         for q in d["questions"] if q["theme"] == t["id"])
         groups.append(f'<div class="grp"><h3>{e(t["short"])}</h3>{tiles}</div>')
     summary = ", ".join(f'{counts[s]} {ST[s]["label"].lower()}' for s in STATUSES)
+    if d.get("recs"):
+        # a letter with many asks: one row per numbered recommendation, one mark per thing it asks for
+        Q = {q["n"]: q for q in d["questions"]}
+        rows = []
+        for t in d["themes"]:
+            rr = []
+            for r in d["recs"]:
+                if r["theme"] != t["id"]:
+                    continue
+                btns = "".join(
+                    f'<button type="button" class="tile mkb" data-n="{q["n"]}" aria-pressed="false"><span class="mk {q["status"]}" data-mk="{q["n"]}" aria-hidden="true"></span><span class="ml" aria-hidden="true">{e(label(q)[len(str(r["n"])):] or label(q))}</span><span class="vh">{A["noun"].capitalize()} {label(q)}, {e(q["short"])}: {e(ST[q["status"]]["label"])}</span></button>'
+                    for q in (Q[p["q"]] for p in r["parts"] if "q" in p))
+                rr.append(f'<div class="rrow"><span class="rn" aria-hidden="true">{r["n"]}</span><span class="rt">{e(r["short"])}</span><span class="rmk">{btns}</span></div>')
+            rows.append(f'<div class="rgp"><h3>{e(t["short"])}</h3>{"".join(rr)}</div>')
+        body = f'<ul class="legend">{legend}</ul>\n<div class="rrows">{"".join(rows)}</div>'
+    else:
+        body = f'<div class="sumline" role="img" aria-label="{e(summary)}">{marks}</div>\n<ul class="legend">{legend}</ul>\n<div class="groups">{"".join(groups)}</div>'
     return f'''<section class="slide" id="scorecard" data-tone="light" data-name="How the reply answered" aria-labelledby="h-score">
 <div class="frame">
 <p class="kick" style="color:var(--teal)">The reply</p>
 <h2 id="h-score" class="wide">{e(A["score_title"])}</h2>
-<div class="tk">
+<div class="tk{" byrec" if d.get("recs") else ""}">
 <div>
-<div class="sumline" role="img" aria-label="{e(summary)}">{marks}</div>
-<ul class="legend">{legend}</ul>
-<div class="groups">{"".join(groups)}</div>
+{body}
 </div>
 <div><div class="detail" id="detail" aria-live="polite"></div>
 <p class="small">Our reading of the reply, not an official assessment. Pick a {A["noun"]} to see what it asked and what the reply said. {e(A["note"])}</p></div>
@@ -305,33 +451,166 @@ def s_score(d):
 </section>'''
 
 
+# ---------- since the reply (optional) ----------
+
+def ev_date(s):
+    """'2025-05-12' → '12 May 2025'; '2026-04' → 'April 2026'."""
+    if len(s) == 7:
+        return f"{dt.date(int(s[:4]), int(s[5:7]), 1).strftime('%B')} {s[:4]}"
+    return fmt(s)
+
+
+def ev_day(s):
+    return dt.date.fromisoformat(s if len(s) == 10 else s + "-15")
+
+
+def chips(d, labels):
+    """Small numbered marks for the recommendations an event bears on, each titled with what it asked."""
+    Q = {label(q): q for q in d["questions"]}
+    R = {str(r["n"]): r for r in d.get("recs") or []}
+    A = asks(d)
+    out = []
+    for x in labels or []:
+        what = Q[x]["short"] if x in Q else R[x]["short"]
+        out.append(f'<span class="chip" title="{A["noun"].capitalize()} {e(x)}: {e(what)}"><span aria-hidden="true">{e(x)}</span><span class="vh">{A["noun"]} {e(x)}, {e(what)}</span></span>')
+    return "".join(out)
+
+
+DIR_TAG = {"against": "Runs against the letter’s asks"}
+
+
+def s_since_tl(d):
+    """An overview: every announcement since the reply on one time axis, a lane per area, picked to read."""
+    S = d["since"]
+    start, end = dt.date.fromisoformat(S["from"]), dt.date.fromisoformat(S["until"])
+    span = (end - start).days
+    pos = lambda day: max(0.0, min(100.0, 100 * (day - start).days / span))
+    ticks = "".join(f'<span class="tlt" style="left:{pos(dt.date(y, 1, 1)):.2f}%">{y}</span>' for y in range(start.year + 1, end.year + 1))
+    order = sorted(range(len(S["events"])), key=lambda i: ev_day(S["events"][i]["d"]))
+    rows = []
+    for ln in S["lanes"]:
+        btns, last, k = [], None, 0
+        for i in order:
+            ev = S["events"][i]
+            if ev["lane"] != ln["id"]:
+                continue
+            x = pos(ev_day(ev["d"]))
+            k = (k + 1) if last is not None and x - last < 2.2 else 0  # nudge markers that would touch
+            last = x
+            off = (0, -1, 1, -2)[k % 4]
+            btns.append(f'<button type="button" class="evm {ev["dir"]}" data-e="{i}" aria-pressed="false" style="left:{x:.2f}%;--o:{off}" aria-label="{e(ev_date(ev["d"]))}, {e(ln["label"])}: {e(ev["title"])}"></button>')
+        rows.append(f'<div class="tlr"><span class="tll">{e(ln["label"])}</span><div class="tltr">{"".join(btns)}</div></div>')
+    key = (f'<li><span class="evm for" aria-hidden="true"></span>{e(S.get("key_for") or "Aimed at an issue the letter raised")}</li>'
+           f'<li><span class="evm against" aria-hidden="true"></span>{e(S.get("key_against") or "Runs against one of its asks")}</li>'
+           + (f'<li><span class="evm committee" aria-hidden="true"></span>{e(S.get("key_committee") or "The committee’s own follow-up letters")}</li>' if any(ev["dir"] == "committee" for ev in S["events"]) else ""))
+    vlines = "".join(f'<span class="tlv" style="--x:{pos(dt.date(y, 1, 1)) / 100:.4f}" aria-hidden="true"></span>' for y in range(start.year + 1, end.year + 1))
+    # on a phone the axis is too short to pick from: the same announcements as a list, by date
+    L = {l["id"]: l["label"] for l in S["lanes"]}
+    tlist = "".join(f'<li><span class="evm {S["events"][i]["dir"]}" aria-hidden="true"></span><span><b>{e(ev_date(S["events"][i]["d"]))}, {e(L[S["events"][i]["lane"]].lower())}</b>{e(S["events"][i]["title"])}</span></li>' for i in order)
+    return f'''<section class="slide" id="since" data-tone="dark" data-name="{e(S.get("name") or "Since the reply")}" aria-labelledby="h-since">
+<div class="frame">
+<p class="kick gold">{e(S.get("kick") or "Since the reply")}</p>
+<h2 id="h-since" class="wide">{e(S["title"])}</h2>
+<p class="lede">{e(S["lede"])}</p>
+<div class="tl" role="group" aria-label="Announcements since the reply, by area. Pick one to read about it.">
+<div class="tlr tlh"><span class="tll"></span><div class="tltr"><span class="tlt tl0" style="left:0">{e(S.get("from_label") or "The reply")}</span>{ticks}</div></div>
+{"".join(rows)}{vlines}
+</div>
+<ul class="tlkey">{key}</ul>
+<div class="tld" id="tl-detail" aria-live="polite"></div>
+<ol class="tlist">{tlist}</ol>
+</div>
+</section>'''
+
+
+def s_since_area(d, a, tone):
+    S = d["since"]
+    lane = {l["id"]: l for l in S["lanes"]}[a["lane"]]
+    evs = sorted((ev for ev in S["events"] if ev["lane"] == a["lane"]), key=lambda ev: ev_day(ev["d"]))
+    items = []
+    for ev in evs:
+        tag = f'<span class="evtag">{e(DIR_TAG[ev["dir"]])}</span>' if ev["dir"] in DIR_TAG else ""
+        items.append(f'<li class="evi {ev["dir"]}"><span class="evm {ev["dir"]}" aria-hidden="true"></span><details>'
+                     f'<summary><span class="evd"><time datetime="{e(ev["d"])}">{e(ev_date(ev["d"]))}</time>{tag}<span class="evcs">{chips(d, ev.get("r"))}</span></span>'
+                     f'<span class="evt">{e(ev["title"])}</span></summary>'
+                     f'<p class="evx">{e(ev["text"])} <a href="{e(ev["url"])}">{e(ev["src"])}</a></p></details></li>')
+    fig = ""
+    F = a.get("figure")
+    if F and F["type"] == "bars":
+        fig = f'<figure class="sfig"><figcaption class="t">{e(F["title"])}</figcaption>{bars_html(F, "bars sb")}<p class="src">{e(F["source"])}</p></figure>'
+    elif F and F["type"] == "stats":
+        st = "".join(f'<div class="sst"><b>{e(x["big"])}</b><span>{e(x["label"])}</span></div>' for x in F["items"])
+        fig = f'<figure class="sfig sstats">{st}<p class="src">{e(F["source"])}</p></figure>'
+    sid = f'since-{a["lane"]}'
+    return f'''<section class="slide" id="{sid}" data-tone="{tone}" data-name="{e(a.get("name") or lane["label"] + " since")}" aria-labelledby="h-{sid}">
+<div class="frame sarea">
+<div>
+<p class="kick gold">{e(a.get("kick") or "Since the reply: " + lane["label"].lower())}</p>
+<h2 id="h-{sid}">{e(a["title"])}</h2>
+<p class="lede">{e(a["lede"])}</p>
+{fig}
+</div>
+<div>
+<p class="evh">{e(a.get("list_title") or "What the Government announced")}<span>Open one to read more</span></p>
+<ol class="evl">{"".join(items)}</ol>
+</div>
+</div>
+</section>'''
+
+
+def since_data(d):
+    S = d.get("since")
+    if not S:
+        return None
+    L = {l["id"]: l["label"] for l in S["lanes"]}
+    return {"events": [{"d": ev_date(ev["d"]), "lane": L[ev["lane"]], "dir": ev["dir"], "tag": DIR_TAG.get(ev["dir"], ""),
+                        "title": e(ev["title"]), "text": e(ev["text"]), "url": e(ev["url"]), "src": e(ev["src"]),
+                        "chips": chips(d, ev.get("r")), "t": ev_day(ev["d"]).isoformat()} for ev in S["events"]]}
+
+
 def s_close(d):
     L, R, S = d["letter"], d["reply"], d["session"]
     pub = lambda x: f", published {fmt(x['published'])}" if x.get("published") else ""
     trs = "".join(f'<li><a href="{e(t["url"])}">{e(t.get("link") or "Transcript of the " + t["panel"].lower())}</a><span>{fmt(t.get("date") or S["date"])}, on {e(t["topic"])}: {e(t["who"])}.</span></li>' for t in S["transcripts"])
+    # links of the letter's own choosing (the inquiry's evidence, follow-up letters) after the letter and the reply
+    trs += "".join(f'<li><a href="{e(x["url"])}">{e(x["label"])}</a><span>{e(x["note"])}</span></li>' for x in d.get("close_links") or [])
+    reply_line = (f'From {reply_by(R)}, {reply_when(R)}.' if R.get("undated")
+                  else f'From {e(R["from"])}, dated {fmt(R["dated"])}{pub(R)}.')
     return f'''<section class="slide" id="close" data-tone="dark" data-name="Read more" aria-labelledby="h-close">
 <div class="frame">
 <h2 id="h-close">Read more</h2>
 <ul class="links">
 <li><a href="{e(L["url"])}">The letter (PDF)</a><span>From {e(L["from"])} to {e(L["to"])}, dated {fmt(L["dated"])}{pub(L)}. {e(d.get("letter_note") or "It ends with a summary of the evidence.")}</span></li>
-<li><a href="{e(R["url"])}">The Government’s reply (PDF)</a><span>From {e(R["from"])}, dated {fmt(R["dated"])}{pub(R)}.</span></li>
+<li><a href="{e(R["url"])}">The Government’s reply (PDF)</a><span>{reply_line}</span></li>
 {trs}
-<li><a href="../../science-and-technology/#policy-letters">The committee’s other policy letters</a><span>On the Science and Technology Committee reports tracker, with the Government’s replies.</span></li>
+<li><a href="../../science-and-technology/#policy-letters">The committee’s other policy letters</a><span>{e(d.get("close_letters_note") or "On the Science and Technology Committee reports tracker, with the Government’s replies.")}</span></li>
 </ul>
 <div class="acts"><button type="button" class="btn" data-go="0">Back to the start</button></div>
-<p class="small">An unofficial guide, not a Parliament service. Quotes come from the letter and the reply; the witnesses’ words are quoted as the letter gives them. How the reply answered each {asks(d)["noun"]} is our reading.</p>
+<p class="small">An unofficial guide, not a Parliament service. Quotes come from the letter and the reply; the witnesses’ words are quoted as the letter gives them. How the reply answered each {asks(d)["noun"]} is our reading.{(" " + e(d["since"]["small"])) if (d.get("since") or {}).get("small") else ""}</p>
 <p class="small" style="margin-top:6px">A personal project maintained by Thomas Hornigold, Lords Science &amp; Technology Committee Policy Analyst. Built with generative AI, which may introduce mistakes: always check the underlying letter or website for complete accuracy. Contact: <a href="mailto:hornigoldt@parliament.uk">hornigoldt@parliament.uk</a></p>
 </div>
 </section>'''
 
 
 def render(d, tpl):
-    n_slides = 6 + len(d["themes"])
+    S = d.get("since")
+    areas = (S or {}).get("areas") or []
+    n_slides = 6 + len(d["themes"]) + ((1 + len(areas)) if S else 0)
     slides = [s_cover(d, n_slides), s_why(d), s_heard(d)]
     slides += [s_theme(d, t, i) for i, t in enumerate(d["themes"], 1)]
-    slides += [s_reply(d), s_score(d), s_close(d)]
-    data = {"statuses": d["statuses"], "noun": asks(d)["noun"].capitalize(),
-            "questions": [{"n": q["n"], "label": label(q), "status": q["status"], "qh": ask_html(q), "rh": e(q["reply"])} for q in d["questions"]]}
+    slides += [s_reply(d), s_score(d)]
+    if S:  # what the Government has announced since: an overview, then an area at a time, light and dark in turn
+        slides += [s_since_tl(d)] + [s_since_area(d, a, "light" if i % 2 == 0 else "dark") for i, a in enumerate(areas)]
+    slides += [s_close(d)]
+
+    def qdata(q):
+        x = {"n": q["n"], "label": label(q), "status": q["status"], "qh": ask_html(q), "rh": e(q["reply"])}
+        if q.get("page"):  # where the reply answers it, for a link under the reply's words
+            x["rp"] = f'{d["reply"]["url"]}#page={q["page"]}'
+        return x
+    data = {"statuses": d["statuses"], "noun": asks(d)["noun"].capitalize(), "questions": [qdata(q) for q in d["questions"]]}
+    if S:
+        data["since"] = since_data(d)
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     url = f"{SITE_URL}letters/{d['slug']}/"
     title = f"{d['title']}: the Lords Science and Technology Committee’s letter, and the Government’s reply"

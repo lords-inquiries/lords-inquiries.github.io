@@ -29,13 +29,18 @@ TYPE: shared with the report presentations: Newsreader for the letter's words, t
   for titles, figures and labels.
 MOTION: one moment each. On the opening slide the letter's questions are written in, line by line. On the reply's scorecard the
   fourteen question marks fill in turn to show what the reply did. Nothing else moves unless the reader asks.
+LONGER LETTERS (all optional, from the JSON): witnesses grouped by theme ("heard_cols"); the numbered recommendations printed as
+  the letter prints them, conclusions in roman and asks in italics, each ask lettered a, b, c ("recs"); a scorecard row per
+  recommendation with a mark per ask; and closing slides on what the Government has announced since ("since"): one time axis
+  with a lane per area, then an area a slide, with a chart and the announcements. What happened since is gold, a third voice after
+  the committee's red and the reply's teal; a filled mark is a step towards the letter's asks, a hollow one a step away.
 */
 @font-face{font-family:"Archivo";src:url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2-variations"),url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
 @font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
 :root{--sans:"Archivo",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;--padX:max(5vw,24px)}
-[data-tone=dark]{--bg:#121B2E;--fg:#EDF1F7;--mute:#A8B2C4;--line:#2A3752;--panel:#1A2640;--red:#E5677A;--teal:#45C29E;--onteal:#0D1C17;color-scheme:dark}
-[data-tone=light]{--bg:#F1F3F6;--fg:#121B2E;--mute:#556074;--line:#D2D8E1;--panel:#FFFFFF;--red:#A3172B;--teal:#147A64;--onteal:#fff;color-scheme:light}
+[data-tone=dark]{--bg:#121B2E;--fg:#EDF1F7;--mute:#A8B2C4;--line:#2A3752;--panel:#1A2640;--red:#E5677A;--teal:#45C29E;--onteal:#0D1C17;--gold:#E2B84E;color-scheme:dark}
+[data-tone=light]{--bg:#F1F3F6;--fg:#121B2E;--mute:#556074;--line:#D2D8E1;--panel:#FFFFFF;--red:#A3172B;--teal:#147A64;--onteal:#fff;--gold:#8A6100;color-scheme:light}
 /* the letter's sheets stay white on every slide */
 .sheet,.page{--fg:#121B2E;--mute:#556074;--line:#DCE1E8;--red:#A3172B;color:var(--fg)}
 *{box-sizing:border-box;min-width:0}
@@ -208,6 +213,108 @@ h2.wide{max-width:none}
 .links a{font:650 18px var(--sans)}
 .links span{display:block;color:var(--mute);font-size:14.5px}
 
+/* letters close to a report (all optional, set in the JSON) */
+/* witnesses grouped by theme, four columns */
+.panels.c4,.panels.c3{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.panels.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.panels.c4 .wit blockquote{font-size:17px}
+/* numbered recommendations, read as the letter prints them: conclusions roman, asks italic, each ask lettered */
+.qs.recs li{font:400 16px/1.5 var(--serif);margin-bottom:9px}
+.qs.recs .ak{font-style:italic}
+.qs.recs .ak.rm{font-style:normal}
+.nw{white-space:nowrap}
+.theme.byrec{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:36px}
+.al{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--red);color:#fff;font:700 11px/1 var(--sans);font-style:normal;vertical-align:1px;margin:0 4px 0 2px}
+.bars.wide .r{grid-template-columns:minmax(0,150px) minmax(0,1fr) 66px}
+.bars .r.mute .fill{opacity:.45}
+.ev .src,.sfig .src{font-size:13px;line-height:1.4;color:var(--mute)}
+/* the reply's own figures as a small chart */
+.rbars{margin:0 0 14px}
+.rbars .t{font:600 14px/1.35 var(--sans);margin:0 0 6px}
+.rbars .bars{gap:4px;margin:0 0 6px}
+.rbars .bars .r{grid-template-columns:minmax(0,86px) minmax(0,1fr) 46px;font-size:13px;gap:8px}
+.rbars .bars .track{height:11px;background:transparent}
+.rbars .bars .fill{background:var(--mute)}
+.rbars .bars .r.hi .fill{background:var(--teal)}
+.rbars .bars .r.hi span:first-child,.rbars .bars .r.hi .v{color:var(--fg);font-weight:700}
+/* the scorecard by recommendation: a row each, a mark for each thing it asks */
+.tk.byrec .legend{margin-bottom:12px}
+.rrows{display:grid;gap:10px}
+.rgp h3{font-size:14px;margin:0 0 2px;color:var(--mute);font-weight:650}
+.rrow{display:grid;grid-template-columns:22px minmax(0,250px) minmax(0,1fr);gap:8px;align-items:center;border-top:1px solid var(--line);min-height:31px}
+.rn{font:700 13px var(--sans);color:var(--mute);text-align:right}
+.rt{font:500 14.5px/1.25 var(--sans)}
+.rmk{display:flex;gap:2px;flex-wrap:wrap}
+.tile.mkb{display:inline-flex;width:auto;gap:5px;align-items:center;padding:3px 6px;margin:0;border-radius:5px}
+.mkb .ml{font:650 13px var(--sans);color:var(--mute);min-width:8px}
+.mkb[aria-pressed=true] .ml{color:var(--fg)}
+.detail .dr a{color:var(--mute);white-space:nowrap}
+/* since the reply: a lane per area on one time axis */
+.kick.gold{color:var(--gold)}
+.tl{position:relative;margin:6px 0 0}
+.tlr{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;border-top:1px solid var(--line)}
+.tlh{border-top:0}
+.tll{font:600 14px/1.2 var(--sans);color:var(--mute);padding-right:12px}
+.tltr{position:relative;height:40px}
+.tlh .tltr{height:24px}
+.tlt{position:absolute;top:3px;font:600 12.5px var(--sans);color:var(--mute);transform:translateX(-50%);white-space:nowrap}
+.tlt.tl0{transform:none}
+.tlv{position:absolute;top:24px;bottom:0;left:calc(150px + (100% - 150px) * var(--x));border-left:1px dashed var(--line);pointer-events:none}
+.evm{position:absolute;top:50%;width:16px;height:16px;padding:0;border-radius:50%;border:2px solid var(--gold);background:var(--gold);transform:translate(-50%,calc(-50% + var(--o,0) * 9px));cursor:pointer;transition:box-shadow .2s}
+.evm::before{content:"";position:absolute;inset:-7px}
+.evm.against{background:var(--bg)}
+.evm.committee{border-radius:3px;border-color:var(--red);background:var(--red)}
+.evm:hover,.evm[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--fg)}
+.tlkey{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 0;padding:0;font-size:13.5px;color:var(--mute)}
+.tlkey li{display:flex;align-items:center;gap:7px}
+.tlkey .evm,.evi>.evm{position:static;transform:none;flex:none;width:13px;height:13px;cursor:default}
+.tlkey .evm::before,.evi>.evm::before{display:none}
+.tld{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;margin-top:14px;padding-top:12px;border-top:3px solid var(--gold);max-width:900px}
+.tld h3{font-size:20px;margin:2px 0 6px}
+.tldn{display:flex;gap:8px;padding-top:4px}
+.tlb{width:38px;height:38px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:var(--fg);font:400 18px/1 var(--sans);cursor:pointer}
+.tlb:hover:not(:disabled){background:var(--fg);color:var(--bg)}
+.tlb:disabled{opacity:.3;cursor:default}
+.tlist{display:none;list-style:none;margin:10px 0 0;padding:0}
+.tlist li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}
+.tlist li>.evm{position:static;transform:none;width:13px;height:13px;margin-top:3px;cursor:default}
+.tlist li>.evm::before{display:none}
+.tlist b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+/* since the reply, an area at a time */
+.sarea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:52px;align-items:start}
+.sarea h2{max-width:18ch}
+.sfig{margin:18px 0 0}
+.sfig .t{font:600 15px/1.35 var(--sans);margin:0 0 10px;max-width:46ch}
+.bars.sb{gap:8px;margin:0 0 10px}
+.bars.sb .r{grid-template-columns:minmax(0,170px) minmax(0,1fr) 72px;font-size:14.5px}
+.bars.sb .track{height:20px;background:transparent}
+.bars.sb .fill{background:var(--mute)}
+.bars.sb .r.hi .fill{background:var(--gold)}
+.bars.sb .r.mute .fill{opacity:.5}
+.sstats{display:grid;gap:16px}
+.sst{border-top:1px solid var(--line);padding-top:10px}
+.sst b{display:block;font:800 clamp(40px,3.8vw,58px)/.95 var(--sans);font-stretch:66%;color:var(--gold);margin-bottom:4px}
+.sst span{font:500 15px/1.4 var(--sans)}
+.evh{display:flex;justify-content:space-between;gap:12px;font:600 14px var(--sans);color:var(--mute);margin:6px 0 8px}
+.evh span{font-weight:500}
+.evl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.evi{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.evi>.evm{margin-top:3px}
+.evi summary{display:block;cursor:pointer;list-style:none;position:relative;padding-right:26px}
+.evi summary::-webkit-details-marker{display:none}
+.evi summary::after{content:"+";position:absolute;right:2px;top:0;font:400 20px/1 var(--sans);color:var(--mute)}
+.evi details[open] summary::after{content:"\2212"}
+.evi summary:hover .evt{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.evd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font:600 13px/1.3 var(--sans);color:var(--mute);margin:0}
+.evcs{display:inline-flex;gap:4px}
+.evtag{display:inline-block;padding:0 7px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:12px;color:var(--fg)}
+.evt{display:block;font:700 16px/1.28 var(--sans);font-stretch:92%;margin:3px 0 0}
+.evx{font:400 14.5px/1.45 var(--sans);margin:6px 0 2px;max-width:62ch}
+.evx a{color:var(--mute)}
+.evc{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:13px;margin:0}
+.evc a{color:var(--mute);margin-left:4px}
+.chip{display:inline-grid;place-items:center;min-width:26px;height:20px;padding:0 6px;border-radius:10px;border:1.5px solid var(--red);color:var(--red);font:700 11.5px/1 var(--sans);cursor:help}
+
 @media (max-width:1060px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){
   .cover,.two,.theme,.tk,.panels{grid-template-columns:1fr;gap:28px}
@@ -225,7 +332,11 @@ h2.wide{max-width:none}
   .rgrid{grid-template-columns:1fr}
   .sumline{gap:5px}.sumline .mk{width:16px;height:21px}
 }
-@media (max-width:560px){.chrome .pill{display:none}.chrome .home{max-width:none}}
+@media (max-width:560px){.chrome .pill{display:none}.chrome .home{max-width:none}.evh{flex-direction:column;gap:2px}}
+@media (max-width:1180px){.panels.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.sarea{grid-template-columns:1fr;gap:26px}.panels.c3{grid-template-columns:1fr}.theme.byrec{grid-template-columns:1fr}}
+@media (max-width:820px){.panels.c4{grid-template-columns:1fr}.rrow{grid-template-columns:22px minmax(0,1fr);padding:3px 0}.rmk{grid-column:2}}
+@media (max-width:760px){.tl,.tlkey,.tld{display:none}.tlist{display:block}}
 @media (min-width:821px) and (max-height:820px){
   .slide{padding-top:64px;padding-bottom:64px}
   h1{font-size:min(8.4vw,13.5vh)}
@@ -255,6 +366,15 @@ h2.wide{max-width:none}
   .tile{padding:3px 8px;font-size:14px}
   .groups{gap:8px 24px}
   .detail{min-height:0}
+  .qs.recs li{font-size:14.5px;line-height:1.42;margin-bottom:5px}
+  .panels.c4 .wit blockquote{font-size:15.5px}
+  .rrows{gap:6px}.rrow{min-height:26px}.tile.mkb{padding:2px 5px}.rt{font-size:14px}
+  .tltr{height:34px}.tld{margin-top:10px;padding-top:10px}.tld h3{font-size:18px}
+  .evi{padding:6px 0}.evx{font-size:13.5px}.evt{font-size:15px}
+  .sst b{font-size:44px}.sstats{gap:10px}.bars.sb .track{height:16px}.sfig{margin-top:12px}
+  .rbars .bars{gap:1px}.rbars .bars .r{font-size:12.5px}.rbars .bars .track{height:9px}.rbars .t{font-size:13.5px;margin-bottom:4px}
+  .rcol .qnote{font-size:12.5px;margin-bottom:8px}.rbars{margin-bottom:8px}
+  .links{gap:9px}.links a{font-size:16.5px}.links span{font-size:13.5px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.page .qb i{animation:none}}
 </style>
@@ -285,7 +405,7 @@ function pick(n){
   $$('.tile').forEach(t=>t.setAttribute('aria-pressed',String(+t.dataset.n===n)));
   detail.innerHTML=`<p class="st"><span class="mk ${q.status}" aria-hidden="true"></span>${s.label}</p>
 <p class="dq"><span class="qn" aria-hidden="true">${q.label}</span><span class="vh">${DATA.noun} ${q.label}: </span>${q.qh}</p>
-<p class="dr"><b>The reply:</b> ${q.rh}</p>`;
+<p class="dr"><b>The reply:</b> ${q.rh}${q.rp?` <a href="${q.rp}">Read it in the reply</a>`:''}</p>`;
 }
 document.addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;pick(+t.dataset.n);
   if(matchMedia('(max-width:900px)').matches)detail.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})});
@@ -297,6 +417,26 @@ hooks['scorecard']=()=>{
   marks.forEach(m=>m.classList.add('blank'));
   order.forEach((n,i)=>setTimeout(()=>$$(`#scorecard [data-mk="${n}"]`).forEach(m=>m.classList.remove('blank')),300+i*90));
 };
+
+/* since the reply: pick an announcement on the time axis, or step through them in date order */
+const SI=DATA.since,tld=$('#tl-detail');
+if(SI&&tld){
+  const ord=SI.events.map((x,i)=>i).sort((a,b)=>SI.events[a].t<SI.events[b].t?-1:SI.events[a].t>SI.events[b].t?1:a-b);
+  let cur=-1;
+  const show=i=>{
+    cur=i;const E=SI.events[i],k=ord.indexOf(i);
+    $$('#since .tltr .evm').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.e===i)));
+    tld.innerHTML=`<div class="tldn"><button type="button" class="tlb" data-step="-1" aria-label="Earlier announcement"${k?'':' disabled'}>‹</button><button type="button" class="tlb" data-step="1" aria-label="Later announcement"${k<ord.length-1?'':' disabled'}>›</button></div>
+<div><p class="evd">${E.d}, ${E.lane.toLowerCase()}${E.tag?`<span class="evtag">${E.tag}</span>`:''}</p><h3>${E.title}</h3><p class="evx">${E.text}</p><p class="evc">${E.chips}<a href="${E.url}">${E.src}</a></p></div>`;
+  };
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('#since .tltr .evm');if(b){show(+b.dataset.e);return}
+    const s=e.target.closest('#tl-detail [data-step]');if(!s)return;
+    const k=ord.indexOf(cur)+(+s.dataset.step);if(k<0||k>=ord.length)return;
+    show(ord[k]);const nb=$(`#tl-detail [data-step="${s.dataset.step}"]`);(nb&&!nb.disabled?nb:$('#tl-detail [data-step]:not(:disabled)'))?.focus();
+  });
+  show(ord.find(i=>SI.events[i].dir!=='committee')??ord[0]);  /* open on the Government's first announcement */
+}
 
 /* slides */
 function activate(i){
