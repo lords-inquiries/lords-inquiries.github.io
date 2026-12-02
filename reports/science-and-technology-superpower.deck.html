@@ -256,7 +256,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 .rbl li{display:grid;grid-template-columns:3.6rem minmax(0,1fr) minmax(0,1.3fr);gap:6px 18px;padding:9px 0;border-bottom:1px solid var(--line);align-items:start}
 .rbl .no{display:flex;align-items:center;gap:7px;text-decoration:none;color:inherit;font:800 26px/1 var(--sans);font-stretch:62%}
 .rbl .no:hover{color:var(--hi)}
-@media (min-width:821px) and (min-height:640px){.rbl{max-height:calc(100vh - 318px);overflow-y:auto;scrollbar-width:thin}.rbl.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 40px),transparent);mask-image:linear-gradient(#000 calc(100% - 40px),transparent)}}
+@media (min-width:821px) and (min-height:640px){.rbl{max-height:calc(100vh - 318px);overflow-y:auto;scrollbar-width:thin}.rbl.fadeb{-webkit-mask-image:linear-gradient(#000 calc(100% - 40px),transparent);mask-image:linear-gradient(#000 calc(100% - 40px),transparent)}}
 .rbl .rt{font-size:14.5px;line-height:1.38}
 .rbl .rs{font-size:13.5px;line-height:1.42;color:var(--mute)}
 .rbl .rs b{color:var(--fg);font-weight:700}
@@ -1310,7 +1310,7 @@ hooks.tracker=(()=>{
     const rs=R.filter(r=>isRec(r)&&r.pri===id);
     list.innerHTML=rs.map(r=>{const im=IMPACT[r.n];return `<li><a class="no" href="explore/#r=${r.n}" aria-label="Recommendation ${r.n}: ${ST[im.s]}"><i class="gl ${im.s}"></i>${r.n}</a><div class="rt">${esc(SHORT[r.n])}</div><div class="rs"><b>${ST[im.s]}.</b> ${esc(im.w)}${im.src.length?` Source: ${srcLinks(im.src)}.`:''}</div></li>`}).join('');
     if(slides[active]&&slides[active].id==='tracker')setLit(new Set(rs.map(r=>r.n)))}
-  const fade=()=>{const more=list.scrollHeight-list.scrollTop-list.clientHeight>4;list.classList.toggle('more',more);if(list.scrollHeight>list.clientHeight+4)list.tabIndex=0;else list.removeAttribute('tabindex')};
+  const fade=()=>{const more=list.scrollHeight-list.scrollTop-list.clientHeight>4;list.classList.toggle('fadeb',more);if(list.scrollHeight>list.clientHeight+4)list.tabIndex=0;else list.removeAttribute('tabindex')};
   list.addEventListener('scroll',fade);addEventListener('resize',fade);
   tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(b.dataset.p);list.scrollTop=0;fade()}});
   show(cur);
