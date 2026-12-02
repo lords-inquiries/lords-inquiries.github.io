@@ -1,0 +1,1051 @@
+{
+ "title": "Nature-based solutions: rhetoric or reality?",
+ "committee": "House of Lords Science and Technology Committee",
+ "number": "2nd Report of Session 2021–22",
+ "paper": "HL Paper 147",
+ "session": "2021-22",
+ "published": "2022-01-27",
+ "gr_due": "2022-03-27",
+ "gr": {
+  "label": "on 21 April 2022",
+  "url": "https://committees.parliament.uk/publications/21945/documents/163133/default/"
+ },
+ "pdf": "https://committees.parliament.uk/publications/8646/documents/87644/default/",
+ "page_offset": 2,
+ "work": "https://committees.parliament.uk/work/1294/naturebased-solutions-for-climate-change/",
+ "card": false,
+ "finding": "while the Government’s ambitions for nature-based solutions are admirable, there is a clear and present danger that they will not be achieved",
+ "finding_note": "From the committee’s summary. It found big uncertainties in the science, too few skills, unclear farm policy, too little funding, farmers not yet engaged, markets in need of regulation and no plan for the competing demands on land.",
+ "priorities_label": "Six themes",
+ "priorities_short": "the six themes",
+ "priority_phrase": "one of six themes that group the report’s headings",
+ "priorities_note": "The six themes are ours. They group the report’s headings: its sections on habitats and research form the first two, the pledges and the land-use strategy the third, the farming schemes, advice and tenancies the fourth, the delivery bodies, skills and supply chains the fifth, and private finance the sixth. Which paragraph sits under which theme is our reading.",
+ "chapters": [
+  {
+   "n": 2,
+   "title": "Nature-based solutions in the UK"
+  },
+  {
+   "n": 3,
+   "title": "Supporting nature-based solutions at scale in the UK"
+  }
+ ],
+ "sections": [
+  {
+   "id": 1,
+   "ch": 2,
+   "h1": "Key environments in the UK",
+   "h2": "Forests"
+  },
+  {
+   "id": 2,
+   "ch": 2,
+   "h1": "Key environments in the UK",
+   "h2": "Soil"
+  },
+  {
+   "id": 3,
+   "ch": 2,
+   "h1": "Key environments in the UK",
+   "h2": "Marine environments"
+  },
+  {
+   "id": 4,
+   "ch": 2,
+   "h1": "Need for further research",
+   "h2": ""
+  },
+  {
+   "id": 5,
+   "ch": 2,
+   "h1": "Other conclusions and recommendations",
+   "h2": ""
+  },
+  {
+   "id": 6,
+   "ch": 3,
+   "h1": "Turning pledges for nature into plans",
+   "h2": ""
+  },
+  {
+   "id": 7,
+   "ch": 3,
+   "h1": "Public delivery bodies",
+   "h2": ""
+  },
+  {
+   "id": 8,
+   "ch": 3,
+   "h1": "Barriers to adoption of nature-based solutions",
+   "h2": "Transition to Environmental Land Management schemes"
+  },
+  {
+   "id": 9,
+   "ch": 3,
+   "h1": "Barriers to adoption of nature-based solutions",
+   "h2": "Knowledge and skills"
+  },
+  {
+   "id": 10,
+   "ch": 3,
+   "h1": "Barriers to adoption of nature-based solutions",
+   "h2": "Tenancies"
+  },
+  {
+   "id": 11,
+   "ch": 3,
+   "h1": "Barriers to adoption of nature-based solutions",
+   "h2": "Supply chains"
+  },
+  {
+   "id": 12,
+   "ch": 3,
+   "h1": "Private finance for nature-based solutions",
+   "h2": "Co-benefits and the codes"
+  },
+  {
+   "id": 13,
+   "ch": 3,
+   "h1": "Private finance for nature-based solutions",
+   "h2": "Practices funded by the codes"
+  },
+  {
+   "id": 14,
+   "ch": 3,
+   "h1": "Private finance for nature-based solutions",
+   "h2": "Net zero and private finance"
+  },
+  {
+   "id": 15,
+   "ch": 3,
+   "h1": "Private finance for nature-based solutions",
+   "h2": "The need for well-regulated environmental markets"
+  },
+  {
+   "id": 16,
+   "ch": 3,
+   "h1": "Conclusions",
+   "h2": "An overall land-use strategy?"
+  },
+  {
+   "id": 17,
+   "ch": 3,
+   "h1": "Conclusions",
+   "h2": "Risk of failed transition"
+  }
+ ],
+ "priorities": [
+  {
+   "id": "science",
+   "title": "How much carbon, for how long?",
+   "summary": "Fill the gaps in the evidence on how much carbon each habitat stores and for how long: life-cycle analysis of tree planting, research on farms and at sea, a blue carbon map, and long-term monitoring on the ground."
+  },
+  {
+   "id": "protect",
+   "title": "Protect what is left",
+   "summary": "Protecting nature is easier than restoring it. Where evidence is missing, take a precautionary approach weighted in favour of nature, protect the ecosystems that remain, and keep trees off peaty soils if the carbon balance is negative."
+  },
+  {
+   "id": "targets",
+   "title": "Targets that add up",
+   "summary": "Follow the Climate Change Committee’s advice when setting targets, define terms such as ‘protected’, set a target for agriculture and land use, and develop an overall land use strategy."
+  },
+  {
+   "id": "farming",
+   "title": "Public money for public goods",
+   "summary": "Give farmers urgent clarity on the new Environmental Land Management schemes and long-term funding, include land sharing, set up a dedicated advisory service, and remove the barriers tenant farmers face."
+  },
+  {
+   "id": "capacity",
+   "title": "Who will do the work?",
+   "summary": "Fund the delivery bodies properly, set up ambitious skills and training programmes, and support a domestic supply of biosecure seeds and saplings."
+  },
+  {
+   "id": "finance",
+   "title": "Markets that deliver",
+   "summary": "Value the co-benefits of projects under the carbon codes, reward restoration that prevents emissions, clarify what a net zero claim requires, and regulate carbon markets so that offsets are genuine."
+  }
+ ],
+ "actors": [
+  {
+   "id": "gov",
+   "name": "The Government",
+   "full": "The Government"
+  },
+  {
+   "id": "defra",
+   "name": "Defra",
+   "full": "The Department for Environment, Food and Rural Affairs"
+  },
+  {
+   "id": "fc",
+   "name": "Forestry Commission",
+   "full": "The Forestry Commission"
+  },
+  {
+   "id": "ne",
+   "name": "Natural England",
+   "full": "Natural England"
+  },
+  {
+   "id": "mmo",
+   "name": "MMO",
+   "full": "The Marine Management Organisation"
+  },
+  {
+   "id": "crown",
+   "name": "The Crown Estate",
+   "full": "The Crown Estate"
+  },
+  {
+   "id": "ukri",
+   "name": "UKRI",
+   "full": "UK Research and Innovation"
+  },
+  {
+   "id": "depts",
+   "name": "Departments",
+   "full": "The relevant government departments and their public bodies"
+  },
+  {
+   "id": "bodies",
+   "name": "Delivery bodies",
+   "full": "The public delivery bodies: Natural England, the Environment Agency, the Forestry Commission and the Marine Management Organisation"
+  },
+  {
+   "id": "dfe",
+   "name": "DfE",
+   "full": "The Department for Education"
+  },
+  {
+   "id": "beis",
+   "name": "BEIS",
+   "full": "The Department for Business, Energy and Industrial Strategy"
+  },
+  {
+   "id": "codes",
+   "name": "Carbon codes",
+   "full": "The Woodland Carbon Code and the Peatland Code, and the bodies that manage them"
+  }
+ ],
+ "topics": [
+  {
+   "id": "trees",
+   "name": "Trees and woodland",
+   "re": "tree|woodland|forest",
+   "flags": "i",
+   "words": "trees, woodland, forests"
+  },
+  {
+   "id": "peat",
+   "name": "Peatland",
+   "re": "peat",
+   "flags": "i",
+   "words": "peat, peatland"
+  },
+  {
+   "id": "marine",
+   "name": "The sea and coast",
+   "re": "marine|blue carbon|seagrass|saltmarsh|kelp|trawl|shelf sediment|\\bseas?\\b|seabed|coast",
+   "flags": "i",
+   "words": "marine, blue carbon, seagrass, saltmarsh, trawling"
+  },
+  {
+   "id": "soil",
+   "name": "Soil and farmland",
+   "re": "soil|farm|agricultur|hedgerow|silvopasture|agroforestry|land sharing|land-sharing",
+   "flags": "i",
+   "words": "soil, farms, agriculture, hedgerows, agroforestry"
+  },
+  {
+   "id": "elms",
+   "name": "Farming schemes",
+   "re": "Environmental Land Management|public money for public goods|Common Agricultural Policy|tenan",
+   "flags": "i",
+   "words": "Environmental Land Management schemes, the CAP, tenants"
+  },
+  {
+   "id": "evidence",
+   "name": "Evidence and monitoring",
+   "re": "research|monitor|evidence|uncertain|measure|Earth Observation|life-cycle",
+   "flags": "i",
+   "words": "research, monitoring, evidence, uncertainty"
+  },
+  {
+   "id": "skills",
+   "name": "Skills and advice",
+   "re": "skill|training|advis|knowledge",
+   "flags": "i",
+   "words": "skills, training, advice"
+  },
+  {
+   "id": "markets",
+   "name": "Carbon markets",
+   "re": "Carbon Code|Peatland Code|carbon codes|offset|\\bmarkets?\\b|market-driven|carbon credit|private finance|broker|Science.Based Targets",
+   "flags": "i",
+   "words": "carbon codes, offsets, markets, carbon credits"
+  },
+  {
+   "id": "targets",
+   "name": "Targets and strategy",
+   "re": "target|pledge|land use strategy|trade-offs|Committee on Climate Change",
+   "flags": "i",
+   "words": "targets, pledges, land use strategy, the Climate Change Committee"
+  }
+ ],
+ "recs": [
+  {
+   "n": 1,
+   "ch": 2,
+   "sec": 1,
+   "pri": "science",
+   "kind": "con",
+   "text": "Faster growing trees sequester carbon more quickly, but surviving, old growth, mixed woodlands are large stores of carbon. The scale of the contribution that fast growing, commercial, forestry can make to net zero by 2050 is significant, but it depends on how harvested wood is used.",
+   "para": 26,
+   "page": 18,
+   "to": [],
+   "words": 46
+  },
+  {
+   "n": 2,
+   "ch": 2,
+   "sec": 1,
+   "pri": "science",
+   "kind": "rec",
+   "text": "We recommend that a life-cycle analysis be undertaken to calculate the carbon benefits of tree-planting. The fate of the carbon must be monitored beyond harvesting: it is not enough to plant a tree and consider that carbon “sequestered”. When deciding which trees to plant, the Forestry Commission must consider factors including resilience to climate change, disease, the risk of fire and potential release of carbon, carbon storage potential, including in the soils, and biodiversity benefits.",
+   "para": 27,
+   "page": 19,
+   "to": [
+    "fc"
+   ],
+   "words": 75
+  },
+  {
+   "n": 3,
+   "ch": 2,
+   "sec": 2,
+   "pri": "targets",
+   "kind": "rec",
+   "text": "We recommend that the Government sets a target for emissions reductions from the agriculture, forestry and other land use sector in line with the Committee on Climate Change’s recommendations and interim targets.",
+   "para": 61,
+   "page": 28,
+   "to": [
+    "gov"
+   ],
+   "words": 32
+  },
+  {
+   "n": 4,
+   "ch": 2,
+   "sec": 2,
+   "pri": "science",
+   "kind": "rec",
+   "text": "We recommend that, as part of the agricultural transition, research and development is conducted on farms to better understand carbon emissions from farms and the practices that can reduce them. The Department for Environment, Food, and Rural Affairs should fund on-farm research projects and it should monitor them to ensure research is conducted to an appropriate standard. This could be funded through tax credits and grants. The Department should investigate and address any regulatory barriers to conducting this research and development.",
+   "para": 62,
+   "page": 28,
+   "to": [
+    "defra"
+   ],
+   "words": 81
+  },
+  {
+   "n": 5,
+   "ch": 2,
+   "sec": 2,
+   "pri": "protect",
+   "kind": "rec",
+   "text": "We recommend that the Forestry Commission should keep its policy on tree-planting on peaty soils under review. The policy may need to be strengthened if evidence about the net carbon balance of planting shows that it is negative.",
+   "para": 63,
+   "page": 29,
+   "to": [
+    "fc"
+   ],
+   "words": 38
+  },
+  {
+   "n": 6,
+   "ch": 2,
+   "sec": 3,
+   "pri": "science",
+   "kind": "con",
+   "text": "There are large gaps in the evidence pertaining to carbon sequestration and storage in marine habitats. Saltmarshes and seagrasses are better understood, but uncertainties remain. The understanding of other habitats for nature-based solutions, such as, kelp forests, shelf sediments and algae, is less mature.",
+   "para": 72,
+   "page": 31,
+   "to": [],
+   "words": 44
+  },
+  {
+   "n": 7,
+   "ch": 2,
+   "sec": 3,
+   "pri": "science",
+   "kind": "rec",
+   "text": "We recommend that the Department for Environment, Food and Rural Affairs supports research that focuses on establishing the current and historical extent of marine habitats, their carbon sequestration rates, and their long-term potential for carbon storage.",
+   "para": 73,
+   "page": 31,
+   "to": [
+    "defra"
+   ],
+   "words": 36
+  },
+  {
+   "n": 8,
+   "ch": 2,
+   "sec": 3,
+   "pri": "science",
+   "kind": "rec",
+   "text": "We recommend that a blue carbon mapping exercise for the UK exclusive economic zone be undertaken, learning from the Scottish Blue Carbon Forum. This should involve collaboration between Natural England, the Crown Estate, the Marine Management Organisation, academics, and other relevant public bodies.",
+   "para": 74,
+   "page": 32,
+   "to": [
+    "ne",
+    "crown",
+    "mmo"
+   ],
+   "words": 43
+  },
+  {
+   "n": 9,
+   "ch": 2,
+   "sec": 3,
+   "pri": "science",
+   "kind": "rec",
+   "text": "We recommend that the Marine Management Organisation establishes research programmes to investigate the cause of the decline of marine habitats, such as seagrasses, and the potential effects of eliminating bottom trawling on carbon sequestration in the marine environment.",
+   "para": 75,
+   "page": 32,
+   "to": [
+    "mmo"
+   ],
+   "words": 38
+  },
+  {
+   "n": 10,
+   "ch": 2,
+   "sec": 4,
+   "pri": "protect",
+   "kind": "con",
+   "text": "While it is important that gaps in the evidence base are filled, the gaps should not act as a barrier to the large-scale adoption of nature-based solutions. The exact impact of nature-based solutions will be known only after they have been tried and monitored in the long-term, but evidence already indicates a positive impact. Given the urgency of the climate and biodiversity crises, there is no time to waste. The fact that it is not possible to quantify exactly the carbon loss due to marine shelf sediment disturbance, or to other activities, should not prevent the protection of these habitats.",
+   "para": 80,
+   "page": 33,
+   "to": [],
+   "words": 100
+  },
+  {
+   "n": 11,
+   "ch": 2,
+   "sec": 4,
+   "pri": "protect",
+   "kind": "rec",
+   "text": "We recommend that, where there are gaps in the evidence, policy should adopt a precautionary approach, weighted in favour of nature.",
+   "para": 81,
+   "page": 33,
+   "to": [
+    "gov"
+   ],
+   "words": 21
+  },
+  {
+   "n": 12,
+   "ch": 2,
+   "sec": 4,
+   "pri": "science",
+   "kind": "con",
+   "text": "There is uncertainty about the long-term sequestration potential of nature-based solutions across habitats. Nature-based solutions that are not resilient to adverse weather, human activity, a changing climate, or pests and disease risk being ineffective and releasing any carbon they sequester. Monitoring will allow lessons to be learned from schemes that succeed, and from those that fail.",
+   "para": 82,
+   "page": 33,
+   "to": [],
+   "words": 56
+  },
+  {
+   "n": 13,
+   "ch": 2,
+   "sec": 4,
+   "pri": "science",
+   "kind": "con",
+   "text": "Monitoring technologies such as Earth Observation are potentially important. However, they cannot substitute for direct measurements on the ground. Uncertainties have direct implications for policy. They are greater for ecosystems that are less well-understood than woodlands and peatlands. Emissions factors are useful for estimating the contribution of habitats to greenhouse gas emissions across the UK. But nature-based solutions are inherently local and must be understood on a local level.",
+   "para": 83,
+   "page": 33,
+   "to": [],
+   "words": 69
+  },
+  {
+   "n": 14,
+   "ch": 2,
+   "sec": 4,
+   "pri": "science",
+   "kind": "rec",
+   "text": "We recommend that long-term research and monitoring be supported and overseen by the relevant departments and their public bodies, including Natural England and UK Research and Innovation, to ensure schemes are resilient and deliver as promised. The research and monitoring programmes should support direct and indirect measurements of greenhouse gas fluxes on a range of representative sites for key habitats in the UK to address uncertainties concerning the timescale and duration of carbon storage and sequestration for all habitats.",
+   "para": 84,
+   "page": 33,
+   "to": [
+    "depts",
+    "ne",
+    "ukri"
+   ],
+   "words": 79
+  },
+  {
+   "n": 15,
+   "ch": 2,
+   "sec": 5,
+   "pri": "science",
+   "kind": "con",
+   "text": "The Government’s focus has been mostly on large-scale land sparing approaches, such as large-scale tree planting and peatland restoration, for which the evidence base is strongest, rather than land sharing approaches and improved management of ecosystems. Land sparing is likely to sequester more carbon than land sharing, but it may entail more trade-offs.",
+   "para": 85,
+   "page": 34,
+   "to": [],
+   "words": 53
+  },
+  {
+   "n": 16,
+   "ch": 2,
+   "sec": 5,
+   "pri": "science",
+   "kind": "rec",
+   "text": "We recommend that research programmes be established to fill uncertainty gaps in the impact of land sharing techniques, including hedgerow planting, silvopasture and agroforestry and the effect of these practices on soil carbon storage and sequestration.",
+   "para": 86,
+   "page": 34,
+   "to": [
+    "gov"
+   ],
+   "words": 36
+  },
+  {
+   "n": 17,
+   "ch": 2,
+   "sec": 5,
+   "pri": "protect",
+   "kind": "con",
+   "text": "Restoring nature is often more complex and costly than protecting it. Restored ecosystems may take a long time to recover biodiversity and carbon stores, if they ever do. Policy should not assume that it is possible to ‘recreate’ in another place the natural systems that are destroyed.",
+   "para": 87,
+   "page": 34,
+   "to": [],
+   "words": 47
+  },
+  {
+   "n": 18,
+   "ch": 2,
+   "sec": 5,
+   "pri": "protect",
+   "kind": "rec",
+   "text": "We recommend that the Government makes it a priority to protect the natural ecosystems that remain wherever this is possible to ensure the significant stores of carbon in these habitats are not emitted.",
+   "para": 88,
+   "page": 34,
+   "to": [
+    "gov"
+   ],
+   "words": 33
+  },
+  {
+   "n": 19,
+   "ch": 3,
+   "sec": 6,
+   "pri": "targets",
+   "kind": "con",
+   "text": "The Government’s pledges for nature restoration are welcome and are largely consistent with the recommendations of the Committee on Climate Change (CCC). But some of its pledges are not aligned with those from the CCC. The pledges are undermined by a lack of clarity on the meaning of terms such as “protected areas” or “engagement with low-carbon farming practices.”",
+   "para": 92,
+   "page": 39,
+   "to": [],
+   "words": 59
+  },
+  {
+   "n": 20,
+   "ch": 3,
+   "sec": 6,
+   "pri": "targets",
+   "kind": "rec",
+   "text": "We recommend that the Government follows the recommendations from the Committee on Climate Change in setting targets for nature-based solutions. Where it does not do so, it should provide an evidence-based explanation as to why not, and how it can still reach net zero. It should define terms in its pledges where definitions are contested; this applies particularly to the term “protected”.",
+   "para": 93,
+   "page": 39,
+   "to": [
+    "gov"
+   ],
+   "words": 62
+  },
+  {
+   "n": 21,
+   "ch": 3,
+   "sec": 7,
+   "pri": "capacity",
+   "kind": "con",
+   "text": "Collaboration between the delivery bodies is welcome and should be encouraged. But the Government’s targets for nature restoration demand a great deal of these bodies and their budgets are not adequate to meet the challenge.",
+   "para": 101,
+   "page": 41,
+   "to": [],
+   "words": 35
+  },
+  {
+   "n": 22,
+   "ch": 3,
+   "sec": 7,
+   "pri": "capacity",
+   "kind": "rec",
+   "text": "We recommend that the budgets of the delivery bodies be increased to allow them to support the Government’s ambitious targets. The delivery bodies should be encouraged to collaborate so that the multiple benefits of nature-based solutions are realised. The Department for Environment, Food, and Rural Affairs should provide clarity over which responsibilities are delegated to each public delivery body for regulating and delivering nature-based solutions, especially for marine nature-based solutions.",
+   "para": 102,
+   "page": 41,
+   "to": [
+    "gov",
+    "bodies",
+    "defra"
+   ],
+   "words": 70
+  },
+  {
+   "n": 23,
+   "ch": 3,
+   "sec": 8,
+   "pri": "farming",
+   "kind": "con",
+   "text": "The transition from the Common Agricultural Policy to Environmental Land Management schemes will require long-term changes to land use, but funding is not yet guaranteed in the long term.",
+   "para": 110,
+   "page": 49,
+   "to": [],
+   "words": 29
+  },
+  {
+   "n": 24,
+   "ch": 3,
+   "sec": 8,
+   "pri": "farming",
+   "kind": "rec",
+   "text": "We recommend that the Department for Environment, Food and Rural Affairs provides urgent clarity about the nature of Environmental Land Management schemes and which activities they will subsidise. Funding should be assured in return for a long-term commitment to good practice. The new schemes that are introduced should be based on proper and transparent evidence. They must have defined metrics to evaluate success or failure so that they can be adapted to evolving evidence. It must be clear how these schemes will interact with wider agricultural and environmental policies.",
+   "para": 111,
+   "page": 49,
+   "to": [
+    "defra"
+   ],
+   "words": 89
+  },
+  {
+   "n": 25,
+   "ch": 3,
+   "sec": 8,
+   "pri": "farming",
+   "kind": "con",
+   "text": "The transition to Environmental Land Management schemes demands a lot from land managers and farmers. Some of them feel that they do not have sufficient support. Poor communication and a failure to convince land-managers of the benefits of the change will lead to a transition that fails. Maintaining flexibility in Environmental Land Management schemes to permit land sharing approaches could help to address the lack of engagement and reluctance from land managers.",
+   "para": 114,
+   "page": 50,
+   "to": [],
+   "words": 72
+  },
+  {
+   "n": 26,
+   "ch": 3,
+   "sec": 8,
+   "pri": "farming",
+   "kind": "rec",
+   "text": "We recommend that the Government improves communication with land managers. Land sparing approaches will have to play a significant role in reaching net zero targets, but land-sharing approaches should be included in Environmental Land Management schemes where possible, and where evidence suggests they deliver carbon benefits. This will make the transition to providing “public money for public goods” easier and more acceptable for land managers.",
+   "para": 115,
+   "page": 50,
+   "to": [
+    "gov"
+   ],
+   "words": 65
+  },
+  {
+   "n": 27,
+   "ch": 3,
+   "sec": 9,
+   "pri": "capacity",
+   "kind": "con",
+   "text": "We welcome that the Government recognises the existence of gaps in the skills and knowledge needed to carry out nature restoration, but we are concerned that plans to address the gaps lack urgency.",
+   "para": 121,
+   "page": 52,
+   "to": [],
+   "words": 33
+  },
+  {
+   "n": 28,
+   "ch": 3,
+   "sec": 9,
+   "pri": "capacity",
+   "kind": "rec",
+   "text": "We recommend that the Government establishes ambitious skills and training programmes for land managers, authorities developing Local Nature Recovery Strategies and public delivery bodies. Training in surveying, monitoring and verifying, carbon accountancy, forestry, ecology, and planning and carrying out nature-based solutions needs to be expanded urgently. The Department for Education and the Department for Business Energy and Industrial Strategy must allocate some of their funding to this effort to make schemes accessible to land managers and provide sufficient skilled personnel to meet targets.",
+   "para": 122,
+   "page": 52,
+   "to": [
+    "gov",
+    "dfe",
+    "beis"
+   ],
+   "words": 83
+  },
+  {
+   "n": 29,
+   "ch": 3,
+   "sec": 9,
+   "pri": "farming",
+   "kind": "con",
+   "text": "Land managers cannot assess the best actions to take without assistance. While the Committee welcomes the Government’s commitment to making its schemes easier to access, and providing support to third-party advisors through the Future Farming Resilience Fund, it is difficult to see how widespread engagement with schemes will be achieved without a significant expansion in advisory services and support.",
+   "para": 123,
+   "page": 52,
+   "to": [],
+   "words": 59
+  },
+  {
+   "n": 30,
+   "ch": 3,
+   "sec": 9,
+   "pri": "farming",
+   "kind": "rec",
+   "text": "We recommend that the Government provides additional support as a matter of urgency for land managers, in the form of a dedicated advisory service, to help them engage with Environmental Land Management Schemes. The advisory service should be delivered in collaboration with public delivery bodies and should help land managers through the application process. It should help farms to identify the most appropriate actions to take, the support they need and can expect, and the likely environmental impact of their actions.",
+   "para": 124,
+   "page": 52,
+   "to": [
+    "gov"
+   ],
+   "words": 81
+  },
+  {
+   "n": 31,
+   "ch": 3,
+   "sec": 10,
+   "pri": "farming",
+   "kind": "con",
+   "text": "Tenancy contracts impede the implementation of nature-based solutions. More flexibility in these contracts is needed for the Government’s schemes to be a success.",
+   "para": 127,
+   "page": 53,
+   "to": [],
+   "words": 23
+  },
+  {
+   "n": 32,
+   "ch": 3,
+   "sec": 10,
+   "pri": "farming",
+   "kind": "rec",
+   "text": "We recommend that the Government urgently addresses the barriers tenant farmers face to engage with the Environmental Land Management Schemes. This could include mechanisms for landlords and tenants to negotiate arrangements that allow them to share the costs and benefits of improvements.",
+   "para": 128,
+   "page": 53,
+   "to": [
+    "gov"
+   ],
+   "words": 42
+  },
+  {
+   "n": 33,
+   "ch": 3,
+   "sec": 11,
+   "pri": "capacity",
+   "kind": "rec",
+   "text": "We recommend that the Department for Environment, Food and Rural Affairs supports the domestic industry for seeds and saplings and only imports bio-secure seeds and saplings where necessary, and with stringent phytosanitary safeguards.",
+   "para": 130,
+   "page": 53,
+   "to": [
+    "defra"
+   ],
+   "words": 33
+  },
+  {
+   "n": 34,
+   "ch": 3,
+   "sec": 12,
+   "pri": "finance",
+   "kind": "con",
+   "text": "Monetising co-benefits would make nature-based solutions projects more financially attractive for landholders and investors. Some ecosystem restoration projects will not be viable unless their wider benefits for the environment and for society, including for biodiversity and flood risk mitigation, are valued. Financing projects based on multiple benefits will make more projects viable, but requires central coordination to match buyers and sellers.",
+   "para": 140,
+   "page": 57,
+   "to": [],
+   "words": 61
+  },
+  {
+   "n": 35,
+   "ch": 3,
+   "sec": 12,
+   "pri": "finance",
+   "kind": "rec",
+   "text": "We recommend, although it will be complex, that the co-benefits of projects under the Woodland Carbon Code and the Peatland Code should be quantified, and that payments for other ecosystem services should be included within current and future carbon codes. This should be facilitated by the Government bodies that manage each carbon code.",
+   "para": 141,
+   "page": 57,
+   "to": [
+    "codes"
+   ],
+   "words": 53
+  },
+  {
+   "n": 36,
+   "ch": 3,
+   "sec": 13,
+   "pri": "finance",
+   "kind": "con",
+   "text": "There is a lack of agreed standards for projects and ecosystems other than large-scale tree-planting and peatland restoration. Some beneficial land use practices, such as improved management of working forests or agricultural peatlands, that sequester carbon or prevent it from being emitted are excluded from the Woodland Carbon Code and the Peatland Code.",
+   "para": 144,
+   "page": 57,
+   "to": [],
+   "words": 53
+  },
+  {
+   "n": 37,
+   "ch": 3,
+   "sec": 13,
+   "pri": "finance",
+   "kind": "rec",
+   "text": "We recommend that the Woodland Carbon Code, the Peatland Code, and greenhouse gas regulations, incentivise means of actively restoring ecosystems. These practices would prevent additional emissions from ecosystems that would otherwise degrade, even if they did not sequester carbon.",
+   "para": 145,
+   "page": 58,
+   "to": [
+    "codes",
+    "gov"
+   ],
+   "words": 39
+  },
+  {
+   "n": 38,
+   "ch": 3,
+   "sec": 14,
+   "pri": "finance",
+   "kind": "con",
+   "text": "Offsets cannot be a substitute for reducing emissions. But the drive towards net zero emissions is an opportunity to direct significant private finance to nature recovery in the UK in the form of offsets. The role of carbon credits in net zero declarations remains unclear. Schemes like the Science-based Targets Initiative provide good standards but remain voluntary.",
+   "para": 149,
+   "page": 59,
+   "to": [],
+   "words": 57
+  },
+  {
+   "n": 39,
+   "ch": 3,
+   "sec": 14,
+   "pri": "finance",
+   "kind": "rec",
+   "text": "We recommend that the Department for Business, Energy and Industrial Strategy must provide clarity about what companies must do to claim net zero emissions. Regulations should include a limited, defined role for high-quality offsets, such as the 10% limit in the Science Based Targets Initiative, alongside incentives to ensure emissions are reduced to the full extent possible at the same time.",
+   "para": 150,
+   "page": 59,
+   "to": [
+    "beis"
+   ],
+   "words": 61
+  },
+  {
+   "n": 40,
+   "ch": 3,
+   "sec": 15,
+   "pri": "finance",
+   "kind": "con",
+   "text": "The market can incentivise investment in nature-based solutions. But the rush to develop new markets, with bottom-up initiatives, risks creating inconsistently regulated offsetting markets that do not deliver benefits to nature. Existing carbon markets are also complex.",
+   "para": 157,
+   "page": 61,
+   "to": [],
+   "words": 37
+  },
+  {
+   "n": 41,
+   "ch": 3,
+   "sec": 15,
+   "pri": "finance",
+   "kind": "rec",
+   "text": "We recommend that the Government provides clear regulatory standards for emerging carbon markets to ensure that any offsets that are claimed are genuine. The Government should make carbon codes easier to use by acting as, or sponsoring, a central broker. Buyers and sellers should be able to aggregate multiple projects and combine public and private funding.",
+   "para": 158,
+   "page": 61,
+   "to": [
+    "gov"
+   ],
+   "words": 56
+  },
+  {
+   "n": 42,
+   "ch": 3,
+   "sec": 16,
+   "pri": "targets",
+   "kind": "con",
+   "text": "Reaching the net zero emissions target will require managing trade-offs in land use. There is no guarantee that a voluntary or market-driven approach will create local schemes that will achieve the national climate and nature targets.",
+   "para": 164,
+   "page": 63,
+   "to": [],
+   "words": 36
+  },
+  {
+   "n": 43,
+   "ch": 3,
+   "sec": 16,
+   "pri": "targets",
+   "kind": "rec",
+   "text": "We recommend that the Government develops an overall land use strategy. This should outline how nature-based solutions will contribute to net zero emissions, how they will be integrated with other policies and how trade-offs in land use will be managed. The Government needs to describe how the UK’s land can deliver the multiple services demanded of it without offshoring emissions. The Government should work with large landowners, including land and marine managers such as the Ministry of Defence and the Crown Estate, to achieve its objectives.",
+   "para": 165,
+   "page": 63,
+   "to": [
+    "gov"
+   ],
+   "words": 86
+  },
+  {
+   "n": 44,
+   "ch": 3,
+   "sec": 17,
+   "pri": "targets",
+   "kind": "con",
+   "text": "The Government’s plans are ambitious and have much potential, but there is a clear and present danger that they will not be achieved. There are multiple risks of failure, including a lack of certainty about the science of carbon sequestration in nature-based solutions, a lack of skills and engagement, and a lack of policy coordination, which require urgent actions to address. Failure to deliver risks the livelihoods of farmers, damaging the agricultural sector, undermining the net zero agenda, and risks undermining the UK’s biodiversity-recovery.",
+   "para": 166,
+   "page": 63,
+   "to": [],
+   "words": 84
+  }
+ ],
+ "para_pages": {
+  "1": 7,
+  "2": 7,
+  "3": 7,
+  "4": 7,
+  "5": 8,
+  "6": 8,
+  "7": 9,
+  "8": 9,
+  "9": 10,
+  "10": 10,
+  "11": 10,
+  "12": 12,
+  "13": 13,
+  "14": 15,
+  "15": 15,
+  "16": 16,
+  "17": 16,
+  "18": 16,
+  "19": 17,
+  "20": 17,
+  "21": 17,
+  "22": 17,
+  "23": 18,
+  "24": 18,
+  "25": 18,
+  "26": 18,
+  "27": 19,
+  "28": 19,
+  "29": 19,
+  "30": 19,
+  "31": 20,
+  "32": 20,
+  "33": 20,
+  "34": 21,
+  "35": 21,
+  "36": 22,
+  "37": 22,
+  "38": 22,
+  "39": 23,
+  "40": 23,
+  "41": 23,
+  "42": 23,
+  "43": 24,
+  "44": 24,
+  "45": 24,
+  "46": 25,
+  "47": 25,
+  "48": 25,
+  "49": 25,
+  "50": 25,
+  "51": 26,
+  "52": 26,
+  "53": 26,
+  "54": 27,
+  "55": 27,
+  "56": 27,
+  "57": 27,
+  "58": 28,
+  "59": 28,
+  "60": 28,
+  "61": 28,
+  "62": 28,
+  "63": 29,
+  "64": 29,
+  "65": 29,
+  "66": 29,
+  "67": 29,
+  "68": 30,
+  "69": 31,
+  "70": 31,
+  "71": 31,
+  "72": 31,
+  "73": 31,
+  "74": 32,
+  "75": 32,
+  "76": 32,
+  "77": 32,
+  "78": 32,
+  "79": 33,
+  "80": 33,
+  "81": 33,
+  "82": 33,
+  "83": 33,
+  "84": 33,
+  "85": 34,
+  "86": 34,
+  "87": 34,
+  "88": 34,
+  "89": 35,
+  "90": 38,
+  "91": 38,
+  "92": 39,
+  "93": 39,
+  "94": 39,
+  "95": 39,
+  "96": 40,
+  "97": 40,
+  "98": 40,
+  "99": 41,
+  "100": 41,
+  "101": 41,
+  "102": 41,
+  "103": 42,
+  "104": 46,
+  "105": 47,
+  "106": 47,
+  "107": 48,
+  "108": 49,
+  "109": 49,
+  "110": 49,
+  "111": 49,
+  "112": 49,
+  "113": 50,
+  "114": 50,
+  "115": 50,
+  "116": 50,
+  "117": 50,
+  "118": 51,
+  "119": 51,
+  "120": 52,
+  "121": 52,
+  "122": 52,
+  "123": 52,
+  "124": 52,
+  "125": 53,
+  "126": 53,
+  "127": 53,
+  "128": 53,
+  "129": 53,
+  "130": 53,
+  "131": 54,
+  "132": 54,
+  "133": 54,
+  "134": 55,
+  "135": 55,
+  "136": 55,
+  "137": 56,
+  "138": 56,
+  "139": 57,
+  "140": 57,
+  "141": 57,
+  "142": 57,
+  "143": 57,
+  "144": 57,
+  "145": 58,
+  "146": 58,
+  "147": 58,
+  "148": 59,
+  "149": 59,
+  "150": 59,
+  "151": 59,
+  "152": 60,
+  "153": 60,
+  "154": 60,
+  "155": 60,
+  "156": 60,
+  "157": 61,
+  "158": 61,
+  "159": 61,
+  "160": 61,
+  "161": 62,
+  "162": 62,
+  "163": 63,
+  "164": 63,
+  "165": 63,
+  "166": 63
+ }
+}
