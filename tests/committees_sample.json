@@ -1,0 +1,1043 @@
+{
+ "committees": {
+  "Lords": [
+   {
+    "id": 169,
+    "name": "Audit and Risk Assurance Committee (Lords)",
+    "house": "Lords",
+    "category": {
+     "name": "Other"
+    },
+    "committeeTypes": [
+     {
+      "name": "Other"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl169@parliament.uk"
+    }
+   },
+   {
+    "id": 518,
+    "name": "Built Environment Committee",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HL) Investigative"
+     },
+     {
+      "name": "(HL) Committee Office"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl518@parliament.uk"
+    }
+   },
+   {
+    "id": 842,
+    "name": "Cheltenham Borough Council (Markets) Bill Committee (Lords)",
+    "house": "Lords",
+    "category": {
+     "name": "Other"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HL) Unopposed bill committee"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl842@parliament.uk"
+    }
+   },
+   {
+    "id": 830,
+    "name": "Childhood Vaccinations Committee",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HL) Investigative"
+     },
+     {
+      "name": "(HL) Committee Office"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2026-01-27T00:00:00",
+    "dateLordsAppointed": "2026-01-27T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl830@parliament.uk"
+    }
+   },
+   {
+    "id": 197,
+    "name": "Committee of Selection (Lords)",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "Domestic"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl197@parliament.uk"
+    }
+   },
+   {
+    "id": 170,
+    "name": "Communications and Digital Committee",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HL) Investigative"
+     },
+     {
+      "name": "(HL) Committee Office"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl170@parliament.uk"
+    }
+   },
+   {
+    "id": 402,
+    "name": "Conduct Committee",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "Domestic"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl402@parliament.uk"
+    }
+   },
+   {
+    "id": 172,
+    "name": "Constitution Committee",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HL) Investigative"
+     },
+     {
+      "name": "(HL) Committee Office"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl172@parliament.uk"
+    }
+   },
+   {
+    "id": 173,
+    "name": "Delegated Powers and Regulatory Reform Committee",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "Legislative"
+     },
+     {
+      "name": "(HL) Legislation Office"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl173@parliament.uk"
+    }
+   },
+   {
+    "id": 831,
+    "name": "Domestic Abuse Act 2021 Committee",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HL) Investigative"
+     },
+     {
+      "name": "(HL) Committee Office"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2026-01-27T00:00:00",
+    "dateLordsAppointed": "2026-01-27T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl831@parliament.uk"
+    }
+   },
+   {
+    "id": 175,
+    "name": "Economic Affairs Committee",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HL) Investigative"
+     },
+     {
+      "name": "(HL) Committee Office"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl175@parliament.uk"
+    }
+   },
+   {
+    "id": 515,
+    "name": "Environment and Climate Change Committee",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HL) Investigative"
+     },
+     {
+      "name": "(HL) Committee Office"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl515@parliament.uk"
+    }
+   },
+   {
+    "id": 516,
+    "name": "European Affairs Committee",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HL) Investigative"
+     },
+     {
+      "name": "(HL) Committee Office"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl516@parliament.uk"
+    }
+   },
+   {
+    "id": 230,
+    "name": "Finance Bill Sub-Committee",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HL) Investigative"
+     },
+     {
+      "name": "(HL) Committee Office"
+     }
+    ],
+    "parentCommittee": {
+     "id": 175,
+     "name": "Economic Affairs Committee"
+    },
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl230@parliament.uk"
+    }
+   },
+   {
+    "id": 364,
+    "name": "Finance Committee (Lords)",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "Domestic"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl364@parliament.uk"
+    }
+   },
+   {
+    "id": 697,
+    "name": "Financial Services Regulation Committee",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HL) Investigative"
+     },
+     {
+      "name": "(HL) Committee Office"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl697@parliament.uk"
+    }
+   },
+   {
+    "id": 763,
+    "name": "General Cemetery Bill [HL] Committee (Jan 2025)",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HL) Legislation Office"
+     },
+     {
+      "name": "Private/hybrid bill committee"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl763@parliament.uk"
+    }
+   },
+   {
+    "id": 735,
+    "name": "Holocaust Memorial Bill Select Committee (Lords)",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "Legislative"
+     },
+     {
+      "name": "(HL) Legislation Office"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl735@parliament.uk"
+    }
+   },
+   {
+    "id": 362,
+    "name": "House of Lords Commission",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "Domestic"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl362@parliament.uk"
+    }
+   },
+   {
+    "id": 186,
+    "name": "Hybrid Instruments Committee (Lords)",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "Legislative"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl186@parliament.uk"
+    }
+   },
+   {
+    "id": 517,
+    "name": "Industry and Regulators Committee",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HL) Investigative"
+     },
+     {
+      "name": "(HL) Committee Office"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl517@parliament.uk"
+    }
+   },
+   {
+    "id": 448,
+    "name": "International Agreements Committee",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HL) Committee Office"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl448@parliament.uk"
+    }
+   },
+   {
+    "id": 360,
+    "name": "International Relations and Defence Committee",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HL) Investigative"
+     },
+     {
+      "name": "(HL) Committee Office"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl360@parliament.uk"
+    }
+   },
+   {
+    "id": 519,
+    "name": "Justice and Home Affairs Committee",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HL) Investigative"
+     },
+     {
+      "name": "(HL) Committee Office"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl519@parliament.uk"
+    }
+   },
+   {
+    "id": 187,
+    "name": "Liaison Committee (Lords)",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "Domestic"
+     },
+     {
+      "name": "(HL) Committee Office"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl187@parliament.uk"
+    }
+   },
+   {
+    "id": 832,
+    "name": "National Resilience Committee",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HL) Investigative"
+     },
+     {
+      "name": "(HL) Committee Office"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2026-01-27T00:00:00",
+    "dateLordsAppointed": "2026-01-27T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl832@parliament.uk"
+    }
+   },
+   {
+    "id": 769,
+    "name": "Northern Ireland Scrutiny Committee",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HL) Investigative"
+     },
+     {
+      "name": "(HL) Committee Office"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl769@parliament.uk"
+    }
+   },
+   {
+    "id": 833,
+    "name": "Numeracy for Life Committee",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HL) Investigative"
+     },
+     {
+      "name": "(HL) Committee Office"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2026-01-27T00:00:00",
+    "dateLordsAppointed": "2026-01-27T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl833@parliament.uk"
+    }
+   },
+   {
+    "id": 430,
+    "name": "Public Services Committee",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HL) Investigative"
+     },
+     {
+      "name": "(HL) Committee Office"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl430@parliament.uk"
+    }
+   },
+   {
+    "id": 193,
+    "name": "Science and Technology Committee",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HL) Investigative"
+     },
+     {
+      "name": "(HL) Committee Office"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "1980-01-31T00:00:00",
+    "dateLordsAppointed": "1980-01-31T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hlscience@parliament.uk"
+    }
+   },
+   {
+    "id": 255,
+    "name": "Secondary Legislation Scrutiny Committee",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HL) Legislation Office"
+     },
+     {
+      "name": "Legislative"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl255@parliament.uk"
+    }
+   },
+   {
+    "id": 363,
+    "name": "Services Committee",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "Domestic"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl363@parliament.uk"
+    }
+   },
+   {
+    "id": 999,
+    "name": "Brand New Special Inquiry Committee",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HL) Investigative"
+     },
+     {
+      "name": "(HL) Committee Office"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2027-01-20T00:00:00",
+    "dateLordsAppointed": "2027-01-20T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl999@parliament.uk"
+    }
+   },
+   {
+    "id": 998,
+    "name": "Dissolved Committee",
+    "house": "Lords",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HL) Investigative"
+     },
+     {
+      "name": "(HL) Committee Office"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": "2020-01-01T00:00:00",
+    "contact": {
+     "email": "hl998@parliament.uk"
+    }
+   }
+  ],
+  "Joint": [
+   {
+    "id": 93,
+    "name": "Human Rights (Joint Committee)",
+    "house": "Joint",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HC) Public Standing Orders - Cross-cutting"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl93@parliament.uk"
+    }
+   },
+   {
+    "id": 111,
+    "name": "National Security Strategy (Joint Committee)",
+    "house": "Joint",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HC) Public Standing Orders - Cross-cutting"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl111@parliament.uk"
+    }
+   },
+   {
+    "id": 851,
+    "name": "Draft Conversion Practices Bill (Joint Committee)",
+    "house": "Joint",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HL) Committee Office"
+     },
+     {
+      "name": "Legislative"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl851@parliament.uk"
+    }
+   },
+   {
+    "id": 148,
+    "name": "Statutory Instruments (Joint Committee)",
+    "house": "Joint",
+    "category": {
+     "name": "Select"
+    },
+    "committeeTypes": [
+     {
+      "name": "(HL) Legislation Office"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl148@parliament.uk"
+    }
+   },
+   {
+    "id": 97,
+    "name": "Intelligence and Security Committee of Parliament",
+    "house": "Joint",
+    "category": {
+     "name": "Other"
+    },
+    "committeeTypes": [
+     {
+      "name": "Other"
+     }
+    ],
+    "parentCommittee": null,
+    "startDate": "2021-04-14T00:00:00",
+    "dateLordsAppointed": "2021-04-14T00:00:00",
+    "endDate": null,
+    "contact": {
+     "email": "hl97@parliament.uk"
+    }
+   }
+  ]
+ },
+ "chairs": {
+  "193": "Lord Mair",
+  "170": "Baroness Stowell of Beeston",
+  "519": "Lord Foster of Bath",
+  "93": "Lord Alton of Liverpool",
+  "360": "Lord Ricketts",
+  "830": "Baroness Example"
+ },
+ "reports": {
+  "193": {
+   "description": "1st Report - Innovation in the NHS: Personalised Medicine and AI\u2013lost opportunities?",
+   "publicationStartDate": "2026-11-26T00:01:00",
+   "additionalContentUrl": "https://publications.parliament.uk/pa/ld5901/ldselect/ldsctech/93/93.pdf"
+  },
+  "830": {
+   "description": "Report - No time to lose: reversing the decline in childhood vaccination rates",
+   "publicationStartDate": "2026-11-18T00:01:00"
+  },
+  "173": {
+   "description": "14th Report - Courts and Tribunals Bill",
+   "publicationStartDate": "2026-11-27T00:00:00"
+  }
+ },
+ "events": {
+  "Lords": [
+   {
+    "id": 1,
+    "startDate": "2026-12-01T10:15:00",
+    "eventType": {
+     "name": "Formal meeting (oral evidence session)"
+    },
+    "committees": [
+     {
+      "id": 193
+     }
+    ],
+    "committeeBusinesses": [
+     {
+      "title": "Future of UK compute in the age of AI"
+     }
+    ],
+    "activities": [
+     {
+      "startDate": "2026-12-01T10:15:00",
+      "isPrivate": false
+     }
+    ],
+    "location": "Room 3",
+    "cancelledDate": null
+   },
+   {
+    "id": 2,
+    "startDate": "2026-12-09T10:00:00",
+    "eventType": {
+     "name": "Formal meeting (oral evidence session)"
+    },
+    "committees": [
+     {
+      "id": 170
+     }
+    ],
+    "committeeBusinesses": [
+     {
+      "title": "The Online Safety Act: implementation and impact"
+     }
+    ],
+    "activities": [
+     {
+      "startDate": "2026-12-09T10:00:00",
+      "isPrivate": false
+     }
+    ],
+    "location": "Room 3",
+    "cancelledDate": null
+   },
+   {
+    "id": 3,
+    "startDate": "2026-12-09T10:30:00",
+    "eventType": {
+     "name": "Formal meeting (private meeting)"
+    },
+    "committees": [
+     {
+      "id": 173
+     }
+    ],
+    "committeeBusinesses": [],
+    "activities": [
+     {
+      "startDate": "2026-12-09T10:30:00",
+      "isPrivate": true
+     }
+    ],
+    "location": "Room 3",
+    "cancelledDate": null
+   },
+   {
+    "id": 4,
+    "startDate": "2027-01-06T10:30:00",
+    "eventType": {
+     "name": "Formal meeting (oral evidence session)"
+    },
+    "committees": [
+     {
+      "id": 360
+     }
+    ],
+    "committeeBusinesses": [
+     {
+      "title": "Multilateralism"
+     }
+    ],
+    "activities": [
+     {
+      "startDate": "2027-01-06T10:30:00",
+      "isPrivate": false
+     }
+    ],
+    "location": "Room 3",
+    "cancelledDate": null
+   },
+   {
+    "id": 5,
+    "startDate": "2026-12-16T11:00:00",
+    "eventType": {
+     "name": "Formal meeting (oral evidence session)"
+    },
+    "committees": [
+     {
+      "id": 430
+     }
+    ],
+    "committeeBusinesses": [
+     {
+      "title": "Children's social care"
+     }
+    ],
+    "activities": [
+     {
+      "startDate": "2026-12-16T11:00:00",
+      "isPrivate": false
+     }
+    ],
+    "location": "Room 3",
+    "cancelledDate": null
+   },
+   {
+    "id": 6,
+    "startDate": "2026-12-08T10:00:00",
+    "eventType": {
+     "name": "Formal meeting (oral evidence session)"
+    },
+    "committees": [
+     {
+      "id": 193
+     }
+    ],
+    "committeeBusinesses": [
+     {
+      "title": "Future of UK compute in the age of AI"
+     }
+    ],
+    "activities": [
+     {
+      "startDate": "2026-12-08T10:00:00",
+      "isPrivate": false
+     }
+    ],
+    "location": "Room 3",
+    "cancelledDate": null
+   }
+  ],
+  "Joint": []
+ }
+}

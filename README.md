@@ -59,3 +59,7 @@ To refresh the site straight away, open the **Actions** tab, choose **Update sit
 `letters_build.py` (**trial**) builds a short presentation for a policy letter from `letters/<slug>.json`, at `/letters/<slug>/`: why the committee wrote, what it heard, what the letter asked or recommended (in its own bold and italic wording) and how the Government's reply answered each point. All letters share `letter_template.html`; a letter in `st_letters_sessions.json` links to its presentation with `"viz"`. Letters are not on the shelf of reports in brief. There are two so far: maths education (a letter of questions) and vaccine resilience (a letter of recommendations, which sets `"asks"` to name them and labels each one, 1a to 4).
 
 `evidence_build.py` (**beta**) builds a full-text search of the committee's oral and written evidence since 2016. Document text is cached between runs with the Actions cache, and [Pagefind](https://pagefind.app) builds a static search index; only the index is published, and results link to the official documents.
+
+## Committees at a glance
+
+`committees_build.py` builds `/committees/`: every Lords and joint committee with its chair, current inquiries (from the main page's `data.json`), next public evidence session and latest report. Which group each committee sits in (sessional, international, ad hoc, joint and legislative, domestic) is set in `committees_groups.json`; committees not listed there are placed by type.

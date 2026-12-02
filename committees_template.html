@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lords committees at a glance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: the committee corridor's pigeonholes: one tray per committee, calm and exact.
+IDEA: the clerks' trays in the Committee Office, each showing what is on that committee's desk.
+PICTURE: the trays themselves, grouped as the House organises them, with open calls marked in red.
+COLOUR and TYPE: as the rest of the site: white, ink, Lords red band, gold rule; Source Serif 4 titles, Libre Franklin text.
+LAYOUT: red band, four figures, group links and filters, then a grid of trays per group; one column on phones.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141113);--ink:light-dark(#1b1517,#f1ecee);--mute:light-dark(#5e5458,#b3a8ac);--line:light-dark(#e6dfe1,#3a3034);--red:light-dark(#a3172b,#d4485b);--band:#8e1325;--gold:#c9a227;--card:light-dark(#fbf7f8,#1d181a);--chip:light-dark(#f3e6e8,#3a2228)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#fff;border-bottom:3px solid var(--gold)}
+header a{color:#fff}
+.crumb{font-size:14px;margin:0 0 12px;color:#f0c9d0}
+h1{font:600 clamp(32px,5vw,50px)/1.05 "Source Serif 4",Georgia,serif;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;max-width:68ch;color:#f6dfe3}
+.meta{margin-top:14px;font-size:14px;color:#f0c9d0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.fig{border-top:4px solid var(--red);background:var(--card);border-radius:6px;padding:14px 18px}
+.fig b{display:block;font:600 clamp(32px,4vw,42px)/1 "Source Serif 4",Georgia,serif;color:var(--red)}
+.fig span{display:block;margin-top:6px;font-size:15px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.jump a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:99px;background:var(--chip);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.jump a span{color:var(--mute);font-weight:500}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:0 0 6px}
+.toolbar label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px;flex:1 1 200px}
+.toolbar label.q{flex:2 1 280px}
+input,select{font:16px "Libre Franklin",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:8px 10px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.count{font-size:14px;color:var(--mute);margin:8px 0 0}
+.grp{padding-top:28px;scroll-margin-top:16px}
+.grp>h2,.grp summary h2{font:600 26px/1.15 "Source Serif 4",Georgia,serif;margin:0 0 4px;display:inline}
+.grp .sub{color:var(--mute);margin:6px 0 16px;font-size:15px}
+.grp summary{cursor:pointer;min-height:44px;list-style-position:outside}
+.trays{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+.tray{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.tray.hot{border-top-color:var(--red)}
+.tray h3{font:600 19px/1.25 "Source Serif 4",Georgia,serif;margin:0}
+.tray h3 a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px}
+.tag{display:inline-block;font:600 12px "Libre Franklin",sans-serif;color:var(--red);margin-left:6px;vertical-align:2px}
+.who{font-size:14px;color:var(--mute);margin:-4px 0 0}
+.who a{color:var(--mute)}
+.inq{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.inq li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.35}
+.inq a{color:var(--ink);font-weight:600;text-decoration-color:var(--red);text-underline-offset:3px}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--chip);white-space:nowrap;margin-top:4px}
+.chip.open{background:var(--red);color:#fff}
+.chip.rep{background:light-dark(#efe7cf,#3a321a)}
+details.more summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--mute);padding:8px 0;min-height:40px}
+.none{font-size:14px;color:var(--mute);margin:0}
+.foot{font-size:14px;display:grid;gap:6px;margin-top:2px}
+.foot .k{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+.foot a{color:var(--ink)}
+.soon{color:var(--red);font-weight:600}
+.empty{padding:20px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:6px}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fig{padding:10px 12px}.fig b{font-size:30px}.fig span{font-size:13px}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;margin-top:32px}
+footer p{max-width:84ch;margin:0 0 8px}footer a{color:var(--ink)}
+</style></head>
+<body>
+<header class="band"><div class="wrap">
+<p class="crumb"><a href="../">← Open Lords inquiries</a></p>
+<h1>Lords committees at a glance</h1>
+<p>Every House of Lords select committee and joint committee, with what each is working on now: current inquiries, open calls for evidence, the next public evidence session and the latest report.</p>
+<p class="meta" id="meta"></p>
+</div></header>
+
+<section class="band" style="padding-bottom:0"><div class="wrap">
+<div class="figs" id="figs"></div>
+</div></section>
+
+<main class="band" style="padding-top:28px"><div class="wrap">
+<nav class="jump" id="jump" aria-label="Committee groups"></nav>
+<div class="toolbar">
+<label class="q">Search<input id="q" type="search" placeholder="Committee, chair or inquiry" autocomplete="off"></label>
+<label>Show<select id="f"><option value="">All committees</option><option value="open">With an open call for evidence</option><option value="soon">With a public session in the next 14 days</option><option value="inq">With current inquiries</option></select></label>
+</div>
+<p class="count" id="count" aria-live="polite"></p>
+<div id="groups"></div>
+</div></main>
+
+<footer class="band"><div class="wrap">
+<p>Source: UK Parliament Committees API: committees, chairs, current inquiries (as on the <a href="../">open inquiries page</a>), public evidence sessions in the next six weeks and each committee's latest report. Refreshed every morning. Private meetings are not shown.</p>
+<p>An unofficial tool, not a Parliament service. A personal project maintained by Thomas Hornigold, Lords Science &amp; Technology Committee Policy Analyst.</p>
+<p>Built with generative AI, which may introduce mistakes: always check the underlying report or website for complete accuracy.</p>
+<p>Contact: <a href="mailto:hornigoldt@parliament.uk">hornigoldt@parliament.uk</a></p>
+<p><a href="data.json">Download the data (JSON)</a></p>
+</div></footer>
+
+<script>
+{
+const DATA=/*__DATA__*/null;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const tz={timeZone:'Europe/London'};
+const fmt=s=>s?new Date(s.length>10?s:s+'T12:00:00Z').toLocaleDateString('en-GB',{...tz,day:'numeric',month:'short',year:'numeric'}):'';
+const when=s=>{const d=new Date(s);const p=new Intl.DateTimeFormat('en-GB',{...tz,weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true}).formatToParts(d);const g=t=>(p.find(x=>x.type===t)||{}).value||'';const m=g('minute');return g('weekday')+' '+g('day')+' '+g('month')+', '+g('hour')+(m==='00'?'':':'+m)+g('dayPeriod').toLowerCase().replace(/[\s.]/g,'')};
+const now=Date.now();
+const isOpen=x=>x.d==='none'||(x.d&&new Date(x.d).getTime()>now);
+const soon=c=>c.next&&new Date(c.next.s).getTime()-now<14*864e5;
+const work=i=>'https://committees.parliament.uk/work/'+i+'/';
+const ALL=DATA.groups.flatMap(g=>g.c);
+
+$('#meta').textContent='Updated '+when(DATA.generated)+' · '+ALL.length+' committees';
+{
+  const inq=new Set(ALL.flatMap(c=>c.items.map(x=>x.i)));
+  const open=new Set(ALL.flatMap(c=>c.items.filter(isOpen).map(x=>x.i)));
+  const tiles=[[ALL.length,'committees'],[inq.size,'current inquiries'],[open.size,open.size===1?'open call for evidence':'open calls for evidence'],[ALL.filter(soon).length,'committees with a public session in the next 14 days']];
+  $('#figs').innerHTML=tiles.map(t=>`<div class="fig"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+}
+
+function chip(x){
+  if(isOpen(x))return `<span class="chip open">Call open${x.d!=='none'?' · closes '+esc(fmt(x.d).replace(/ \d{4}$/,'')):''}</span>`;
+  if(x.r)return `<span class="chip rep">Reported ${esc(fmt(x.rd))}</span>`;
+  return `<span class="chip">${x.x?'Evidence closed':'Under way'}</span>`;
+}
+function li(x){return `<li><a href="${work(x.i)}">${esc(x.t)}</a><br>${chip(x)}</li>`}
+function tray(c){
+  const items=[...c.items].sort((a,b)=>isOpen(b)-isOpen(a)||(b.o||'').localeCompare(a.o||''));
+  const head=items.slice(0,4),rest=items.slice(4);
+  const who=[c.chair?'Chair: '+esc(c.chair):'',c.sub?'Sub-committee of '+esc(c.sub):'',c.appt?'Appointed '+esc(fmt(c.appt)):'',c.email?`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:''].filter(Boolean).join(' · ');
+  const list=items.length?`<ul class="inq">${head.map(li).join('')}</ul>${rest.length?`<details class="more"><summary>${rest.length} more ${rest.length===1?'inquiry':'inquiries'}</summary><ul class="inq">${rest.map(li).join('')}</ul></details>`:''}`
+    :`<p class="none">${c.leg?'Scrutinises legislation as it arrives, so it runs no inquiries.':'No current inquiries.'}</p>`;
+  const nx=c.next?`<div><span class="k">Next public evidence session</span><span class="${soon(c)?'soon':''}">${esc(when(c.next.s))}</span>${c.next.t?' · '+esc(c.next.t):''}</div>`:'';
+  const lt=c.latest?`<div><span class="k">Latest report</span><a href="${esc(c.latest.url)}">${esc(c.latest.t)}</a>${c.latest.d?' · '+esc(fmt(c.latest.d)):''}</div>`:'';
+  return `<article class="tray${items.some(isOpen)?' hot':''}" id="c${c.id}"><h3><a href="${esc(c.url)}">${esc(c.n)}</a>${c.j?'<span class="tag">Joint</span>':''}</h3>${who?`<p class="who">${who}</p>`:''}${list}${nx||lt?`<div class="foot">${nx}${lt}</div>`:''}</article>`;
+}
+const text=c=>[c.n,c.chair,c.sub,...c.items.map(x=>x.t),c.next&&c.next.t].filter(Boolean).join(' ').toLowerCase();
+function render(){
+  const q=$('#q').value.trim().toLowerCase(),f=$('#f').value;
+  const keep=c=>(!q||text(c).includes(q))&&(!f||(f==='open'&&c.items.some(isOpen))||(f==='soon'&&soon(c))||(f==='inq'&&c.items.length));
+  let shown=0;
+  $('#groups').innerHTML=DATA.groups.map(g=>{
+    const cs=g.c.filter(keep);shown+=cs.length;
+    if(!cs.length&&(q||f))return '';
+    const body=`<p class="sub">${esc(g.blurb)}</p>${cs.length?`<div class="trays">${cs.map(tray).join('')}</div>`:'<div class="empty">None at the moment.</div>'}`;
+    const h=`<h2>${esc(g.title)}</h2>`;
+    return g.collapsed&&!q&&!f?`<section class="grp" id="${g.key}"><details><summary>${h} <span class="sub" style="display:inline">(${cs.length})</span></summary>${body}</details></section>`
+      :`<section class="grp" id="${g.key}">${h}${body}</section>`;
+  }).join('')||'<div class="empty" style="margin-top:24px">No committees match. Try a different word, or show all committees.</div>';
+  $('#count').textContent=(q||f)?shown+' of '+ALL.length+' committees':'';
+  $('#jump').innerHTML=DATA.groups.map(g=>{const n=g.c.filter(keep).length;return n?`<a href="#${g.key}">${esc(g.title.replace(/ committees$/,''))} <span>${n}</span></a>`:''}).join('');
+}
+['#q','#f'].forEach(s=>$(s).addEventListener('input',render));
+render();
+}
+</script>
+</body>
+</html>
