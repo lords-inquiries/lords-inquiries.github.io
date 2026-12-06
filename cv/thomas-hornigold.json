@@ -1,0 +1,565 @@
+{
+ "_about": "Data for Thomas Hornigold's unlisted career page, built by cv_build.py into /thomas-hornigold/. The words of the page are in cv_template.html. Conclusions and recommendations come from reports/<slug>.json, asks from letters/<deck>.json, and letters and one-off sessions from st_letters_sessions.json (anything dated before 'from' is left out). Quotes from Hansard are verbatim and short; check any new one against Hansard before adding it. 'followed' items are things that happened after the committee asked; the page does not claim the committee caused them.",
+ "from": "2021-06-01",
+ "now": "2026-12",
+ "until": "2027-02-01",
+ "domains": [
+  {
+   "id": "climate",
+   "name": "Climate and energy",
+   "color": "#00a888"
+  },
+  {
+   "id": "health",
+   "name": "Health and medicine",
+   "color": "#8a3ffc"
+  },
+  {
+   "id": "research",
+   "name": "Science, skills and growth",
+   "color": "#1b64be"
+  },
+  {
+   "id": "justice",
+   "name": "Justice",
+   "color": "#d28e05"
+  }
+ ],
+ "reports": [
+  {
+   "slug": "nature-based-solutions",
+   "short": "Nature-based solutions",
+   "domain": "climate",
+   "start": "2021-06-09",
+   "written": 49,
+   "oral": 12,
+   "debate": "2023-02-09",
+   "mentions": 1,
+   "debate_url": "https://parallelparliament.co.uk/debate/2023-02-09/lords",
+   "about": "How far peat, woodland, saltmarsh and farmland can carry the UK towards net zero, and whether the policies add up.",
+   "coverage": [],
+   "headline": "there is a clear and present danger that they will not be achieved",
+   "headline_lead": "The Government’s ambitions are admirable, the committee found, but"
+  },
+  {
+   "slug": "science-and-technology-superpower",
+   "short": "Science superpower",
+   "domain": "research",
+   "start": "2022-02-10",
+   "written": 85,
+   "oral": 17,
+   "debate": "2023-06-07",
+   "mentions": 1,
+   "debate_url": "https://hansard.parliament.uk/Lords/2023-06-07/debates/B8892237-BEA7-4509-99B6-F3009A9D859D/ScienceAndTechnologySuperpower(ScienceAndTechnologyCommitteeReport)",
+   "about": "What it would take to make the UK a “science and technology superpower”: priorities, leadership, money and business investment.",
+   "coverage": [
+    {
+     "name": "Bloomberg",
+     "url": "https://www.bloomberg.com/news/articles/2022-08-03/uk-not-on-course-to-become-science-and-technology-superpower-warn-peers"
+    },
+    {
+     "name": "The Guardian",
+     "url": "https://www.pressreader.com/usa/the-guardian-usa/20220805/282248079325360"
+    },
+    {
+     "name": "Times Higher Education",
+     "url": "https://www.timeshighereducation.com/node/723073"
+    },
+    {
+     "name": "Research Professional News",
+     "url": "https://www.researchprofessionalnews.com/?p=443867"
+    },
+    {
+     "name": "The Register",
+     "url": "https://www.theregister.com/2022/08/09/scitech_superpower/"
+    },
+    {
+     "name": "Science Media Centre",
+     "url": "https://www.sciencemediacentre.org/?p=49602"
+    }
+   ],
+   "headline": "will become an empty slogan",
+   "headline_lead": "Without a laser focus on implementation, the committee warned, ‘science and tech superpower’"
+  },
+  {
+   "slug": "neglected-pollutants",
+   "short": "Light and noise",
+   "domain": "health",
+   "start": "2023-01-30",
+   "written": 57,
+   "oral": 13,
+   "debate": "2024-05-09",
+   "mentions": 2,
+   "debate_url": "https://parallelparliament.co.uk/debate/2024-05-09/lords/grand-committee/artificial-light-and-noise-effects-on-human-health-science-and-technology-committee-report",
+   "about": "The evidence that artificial light and environmental noise harm health, and why neither is properly measured or regulated.",
+   "coverage": [
+    {
+     "name": "PA",
+     "url": "https://guernseypress.com/news/uk-news/2023/07/18/action-needed-to-tackle-noise-and-light-pollution-peers-say"
+    },
+    {
+     "name": "EcoWatch",
+     "url": "https://www.ecowatch.com/light-pollution-noise-pollution-health-hazards.html"
+    },
+    {
+     "name": "Institute of Acoustics",
+     "url": "https://www.ioa.org.uk/node/15694"
+    }
+   ],
+   "headline": "light and noise remain neglected pollutants, poorly understood and poorly regulated"
+  },
+  {
+   "slug": "long-duration-energy-storage",
+   "short": "Energy storage",
+   "domain": "climate",
+   "start": "2023-07-26",
+   "written": 45,
+   "oral": 14,
+   "debate": "2025-01-09",
+   "mentions": 4,
+   "debate_url": "https://hansard.parliament.uk/lords/2025-01-09/debates/153F76F7-801D-4E7C-929E-5490D37F83B7/Long-DurationEnergyStorage(ScienceAndTechnologyCommitteeReport)",
+   "about": "How a grid run on wind and sun gets through still, dark weeks: storing energy for days to seasons, and a strategic reserve.",
+   "coverage": [
+    {
+     "name": "Energy-Storage.news",
+     "url": "https://www.energy-storage.news/long-duration-energy-storage-uks-house-of-lords-tells-government-to-get-on-with-it-and-act-fast"
+    },
+    {
+     "name": "edie",
+     "url": "https://www.edie.net/urgent-action-needed-to-build-out-energy-storage-and-bolster-britains-energy-security-lords-warn/"
+    },
+    {
+     "name": "The Engineer",
+     "url": "https://www.theengineer.co.uk/articles/stc-urges-action-on-long-duration-energy-storage"
+    },
+    {
+     "name": "Solar Power Portal",
+     "url": "https://www.solarpowerportal.co.uk/battery-storage/ldes-uk-government-must-act-fast-to-support-energy-storage-and-decarbonise-electricity-system"
+    },
+    {
+     "name": "The Royal Society",
+     "url": "https://royalsociety.org/news/2024/03/hol-energy-storage-response/"
+    }
+   ],
+   "headline": "get on with it",
+   "headline_lead": "The report’s title told the Government to"
+  },
+  {
+   "slug": "engineering-biology",
+   "short": "Engineering biology",
+   "domain": "research",
+   "start": "2024-03-28",
+   "written": 53,
+   "oral": 11,
+   "debate": "2025-04-28",
+   "mentions": 2,
+   "debate_url": "https://hansard.parliament.uk/Lords/2025-04-28/debates/0F8D0DE8-25EF-4674-A429-20BBE42E5B26/EngineeringBiology(ScienceAndTechnologyCommitteeReport)",
+   "about": "Why the UK risks watching engineering biology, the industrial use of synthetic biology, scale up somewhere else.",
+   "coverage": [
+    {
+     "name": "Times Higher Education",
+     "url": "https://timeshighereducation.com/node/734703"
+    },
+    {
+     "name": "City AM",
+     "url": "https://cityam.com/?p=2297860"
+    },
+    {
+     "name": "PA",
+     "url": "https://lbc.co.uk/tech/f171dcf47b704806bbdd8dae1b3124d4"
+    },
+    {
+     "name": "IET",
+     "url": "https://engx.theiet.org/b/articles/posts/uk-risks-losing-economic-benefits-of-engineering-biology-boom-lords-committee-warns"
+    },
+    {
+     "name": "SCI",
+     "url": "https://www.soci.org/news/2025/1/engineering-biology-seven-ways-to-help-it-take-off"
+    }
+   ],
+   "headline": "Don’t fail to scale",
+   "headline_lead": "The title’s warning:"
+  },
+  {
+   "slug": "bleeding-to-death",
+   "short": "Bleeding to death",
+   "domain": "research",
+   "start": "2025-03-20",
+   "written": 109,
+   "oral": 24,
+   "debate": "2027-01-29",
+   "debate_scheduled": true,
+   "mentions": 0,
+   "about": "Why UK science and technology companies leave to scale abroad: capital, procurement, talent and leadership.",
+   "coverage": [
+    {
+     "name": "Science|Business",
+     "url": "https://sciencebusiness.net/news/eu-budget/failure-scale-innovation-causing-uk-economy-bleed-death-lords-warn"
+    },
+    {
+     "name": "SCI",
+     "url": "https://soci.org/news/2025/11/failure-to-scale-science-companies-has-reached-crisis-point"
+    },
+    {
+     "name": "BioPharm International",
+     "url": "https://www.biopharminternational.com/view/uk-report-says-persistent-failure-to-commercialize-r-d-threatens-life-sciences"
+    },
+    {
+     "name": "BMA",
+     "url": "https://www.bma.org.uk/bma-media-centre/lords-science-and-technology-committee-report-highlights-need-to-invest-in-medical-academics-says-bma"
+    }
+   ],
+   "headline": "The UK economy is bleeding out in a national crisis of growth"
+  },
+  {
+   "slug": "rebuilding-forensic-science",
+   "short": "Forensic science",
+   "domain": "justice",
+   "start": "2025-11-03",
+   "written": 13,
+   "oral": 10,
+   "debate": "2026-11-11",
+   "mentions": 4,
+   "debate_url": "https://hansard.parliament.uk/lords/2026-11-11/debates/8D5B9E43-DEA4-4575-BD1C-52BDF52FEE48/RebuildingForensicScienceForCriminalJustice(ScienceAndTechnologyCommitteeReport)",
+   "about": "A follow-up to the committee’s 2019 inquiry: who is responsible for forensic science, how its market and police laboratories work, and the backlog of digital evidence.",
+   "coverage": [
+    {
+     "name": "ITV News",
+     "url": "https://www.itv.com/news/2026-02-17/my-biggest-regret-how-forensic-science-is-failing-victims-of-crime"
+    },
+    {
+     "name": "The Justice Gap",
+     "url": "https://www.thejusticegap.com/peers-warn-miscarriages-of-justice-inevitable-after-shocking-abdication-of-responsibility-for-forensics/"
+    },
+    {
+     "name": "Mountford Chambers",
+     "url": "https://www.mountfordchambers.com/rebuilding-forensic-science-v-1/"
+    }
+   ],
+   "headline": "Forensic science is not working for anyone."
+  },
+  {
+   "slug": "innovation-in-the-nhs",
+   "short": "Innovation in the NHS",
+   "domain": "health",
+   "start": "2026-03-03",
+   "written": 125,
+   "oral": 21,
+   "mentions": 0,
+   "about": "Why the NHS struggles to adopt innovations that already work, seen through personalised medicine and AI.",
+   "coverage": [],
+   "headline": "The NHS does not have an innovation problem"
+  }
+ ],
+ "letters": {
+  "_note": "Keyed by the letter's id in st_letters_sessions.json. asks: the letter deck whose asks become dots, and which of its letters (for decks that cover several).",
+  "nature-based-solutions-at-cop26": {
+   "short": "Nature-based solutions at COP26",
+   "domain": "climate",
+   "to": [
+    "Alok Sharma MP, COP26 President"
+   ]
+  },
+  "digital-europe": {
+   "short": "Digital Europe programme",
+   "domain": "research",
+   "to": [
+    "Chris Philp MP, Department for Digital, Culture, Media and Sport"
+   ]
+  },
+  "appointment-of-a-science-minister": {
+   "short": "Appointing a science minister",
+   "domain": "research",
+   "to": [
+    "Liz Truss MP, Prime Minister"
+   ]
+  },
+  "eu-programmes-investment": {
+   "short": "Investment for UK R&D",
+   "domain": "research",
+   "to": [
+    "George Freeman MP, science minister"
+   ]
+  },
+  "people-and-skills-in-uk-stem": {
+   "short": "People and skills in STEM",
+   "domain": "research",
+   "asks": [
+    {
+     "deck": "people-and-skills"
+    }
+   ],
+   "to": [
+    "George Freeman MP, science minister"
+   ]
+  },
+  "clinical-academics-in-the-nhs": {
+   "short": "Clinical academics",
+   "domain": "health",
+   "asks": [
+    {
+     "deck": "clinical-academics"
+    }
+   ],
+   "to": [
+    "Steve Barclay MP, Secretary of State for Health and Social Care"
+   ]
+  },
+  "visa-policy-for-stem-talent": {
+   "short": "Visas for STEM talent",
+   "domain": "research",
+   "asks": [
+    {
+     "deck": "science-visas",
+     "letter": "l2"
+    }
+   ],
+   "to": [
+    "Suella Braverman MP, Home Secretary"
+   ]
+  },
+  "vaccine-resilience-for-the-next-pandemic": {
+   "short": "Vaccine resilience",
+   "domain": "health",
+   "asks": [
+    {
+     "deck": "vaccine-resilience"
+    }
+   ],
+   "to": [
+    "Pat McFadden MP, Chancellor of the Duchy of Lancaster"
+   ]
+  },
+  "science-visa-policy": {
+   "short": "Science visas",
+   "domain": "research",
+   "asks": [
+    {
+     "deck": "science-visas",
+     "letter": "l3"
+    },
+    {
+     "deck": "science-visas",
+     "letter": "l4"
+    }
+   ],
+   "to": [
+    "the Home Secretary, the Chancellor and the Science Minister",
+    "the Prime Minister, the Home Secretary, the Chancellor and the Science Minister"
+   ]
+  },
+  "maths-education": {
+   "short": "Maths education",
+   "domain": "research",
+   "asks": [
+    {
+     "deck": "maths-education"
+    }
+   ],
+   "to": [
+    "Bridget Phillipson MP, Secretary of State for Education"
+   ]
+  },
+  "machinery-of-government-changes": {
+   "short": "Machinery of government",
+   "domain": "research",
+   "to": [
+    "Jonathan Reynolds MP, Secretary of State for Business, Innovation, Science and Trade"
+   ]
+  }
+ },
+ "session_domains": {
+  "Ed Miliband MP": "climate",
+  "Independent review of UK clinical trials": "health",
+  "Lessons from the COVID-19 vaccine rollout": "health",
+  "The antimicrobial potential of bacteriophages": "health"
+ },
+ "followed": [
+  {
+   "from": "science-and-technology-superpower",
+   "asked": "Make the minister for science a Cabinet-level post",
+   "ref": "Recommendation 27, August 2022",
+   "when": "February 2023",
+   "what": "A new Department for Science, Innovation and Technology gave science a Secretary of State in the Cabinet.",
+   "src": "GOV.UK",
+   "url": "https://www.gov.uk/government/news/science-innovation-and-technology-takes-top-seat-at-cabinet-table"
+  },
+  {
+   "from": "science-and-technology-superpower",
+   "asked": "Repair international collaboration, damaged by aid cuts and the lack of association with Horizon Europe",
+   "ref": "Conclusion 12, August 2022",
+   "when": "September 2023",
+   "what": "The UK agreed to associate to Horizon Europe, from 1 January 2024.",
+   "src": "GOV.UK",
+   "url": "https://www.gov.uk/government/news/uk-joins-horizon-europe-under-a-new-bespoke-deal"
+  },
+  {
+   "from": "nature-based-solutions",
+   "asked": "Develop an overall land use strategy",
+   "ref": "Recommendation 43, January 2022",
+   "when": "March 2026",
+   "what": "The Government published a Land Use Framework for England.",
+   "src": "GOV.UK",
+   "url": "https://www.gov.uk/government/publications/land-use-framework"
+  },
+  {
+   "from": "neglected-pollutants",
+   "asked": "Research the risk from glare, for example in night-time driving",
+   "ref": "Recommendation 10, July 2023",
+   "when": "November 2025",
+   "what": "A study for the Department for Transport, surveying 1,850 drivers, confirmed that brighter headlights cause more glare.",
+   "src": "TRL",
+   "url": "https://www.trl.co.uk/publications/glare-from-road-vehicle-lighting-on-uk-roads"
+  },
+  {
+   "from": "long-duration-energy-storage",
+   "asked": "Finalise, as a matter of urgency, the business models that make long-duration storage investable",
+   "ref": "Recommendation 14, March 2024",
+   "when": "October 2024 to June 2026",
+   "what": "The Government confirmed a cap and floor scheme run by Ofgem; Ofgem is now minded to support 16 projects, about 7.6 GW.",
+   "src": "Ofgem",
+   "url": "https://www.ofgem.gov.uk/press-release/ofgem-boosts-long-duration-storage-secure-more-homegrown-energy-customers"
+  },
+  {
+   "from": "engineering-biology",
+   "asked": "Give engineering biology a clear plan in the industrial strategy",
+   "ref": "Recommendation 4, January 2025",
+   "when": "June 2025",
+   "what": "The Industrial Strategy named engineering biology one of six frontier technologies, with £380 million, including £184 million to help firms scale up.",
+   "src": "GOV.UK",
+   "url": "https://www.gov.uk/government/news/tech-innovators-backed-to-set-up-and-scale-up-in-britain-through-industrial-strategy"
+  },
+  {
+   "from": "clinical-academics",
+   "letter": true,
+   "asked": "Stop the decline in the number of clinical academics",
+   "ref": "Letter to the Health Secretary, January 2023",
+   "when": "July 2025",
+   "what": "The 10 Year Health Plan promised to reverse the decline in clinical academic roles, funding a year-on-year increase over five years with major charities.",
+   "src": "GOV.UK",
+   "url": "https://www.gov.uk/government/publications/10-year-health-plan-for-england-fit-for-the-future/fit-for-the-future-10-year-health-plan-for-england-accessible-version"
+  },
+  {
+   "from": "science-visas",
+   "letter": true,
+   "asked": "Widen the Global Talent route and help researchers with up-front visa costs",
+   "ref": "Letters of 2022, 2023 and 2025",
+   "when": "June 2025",
+   "what": "A £54 million Global Talent Fund, over five years, to cover top researchers’ relocation, research and visa costs.",
+   "src": "GOV.UK",
+   "url": "https://www.gov.uk/government/news/uk-launches-global-talent-drive-to-attract-world-leading-researchers-and-innovators"
+  }
+ ],
+ "quotes": [
+  {
+   "who": "Baroness Northover",
+   "party": "Liberal Democrat",
+   "date": "2025-04-28",
+   "debate": "Engineering biology",
+   "text": "Our brilliant policy analyst … seems to relish each new challenge that we give him.",
+   "url": "https://hansard.parliament.uk/Lords/2025-04-28/debates/0F8D0DE8-25EF-4674-A429-20BBE42E5B26/EngineeringBiology(ScienceAndTechnologyCommitteeReport)"
+  },
+  {
+   "who": "Baroness Neville-Jones",
+   "party": "Conservative",
+   "date": "2025-01-09",
+   "debate": "Long-duration energy storage",
+   "before": "Thanking “especially Thomas Hornigold and Matthew Manning” for",
+   "text": "their remarkable intellectual contributions to our work",
+   "url": "https://hansard.parliament.uk/lords/2025-01-09/debates/153F76F7-801D-4E7C-929E-5490D37F83B7/Long-DurationEnergyStorage(ScienceAndTechnologyCommitteeReport)"
+  },
+  {
+   "who": "Baroness Brown of Cambridge",
+   "party": "Crossbench",
+   "role": "Chair until 2025",
+   "date": "2025-04-28",
+   "debate": "Engineering biology",
+   "text": "much, if not the majority, of the preparation and the quality of this report",
+   "after": "is down to the committee staff, she said, naming Thomas as policy analyst.",
+   "url": "https://hansard.parliament.uk/Lords/2025-04-28/debates/0F8D0DE8-25EF-4674-A429-20BBE42E5B26/EngineeringBiology(ScienceAndTechnologyCommitteeReport)"
+  },
+  {
+   "who": "Lord Ranger of Northwood",
+   "party": "Conservative",
+   "date": "2026-11-11",
+   "debate": "Forensic science",
+   "text": "our committee staff for their excellent work, especially our policy analyst Thomas Hornigold",
+   "before": "Thanking",
+   "url": "https://hansard.parliament.uk/lords/2026-11-11/debates/8D5B9E43-DEA4-4575-BD1C-52BDF52FEE48/RebuildingForensicScienceForCriminalJustice(ScienceAndTechnologyCommitteeReport)"
+  },
+  {
+   "who": "Baroness Neville-Jones",
+   "party": "Conservative",
+   "date": "2026-11-11",
+   "debate": "Forensic science",
+   "before": "Of the committee staff:",
+   "text": "we had an exceptionally helpful and thorough job done for us",
+   "url": "https://hansard.parliament.uk/lords/2026-11-11/debates/8D5B9E43-DEA4-4575-BD1C-52BDF52FEE48/RebuildingForensicScienceForCriminalJustice(ScienceAndTechnologyCommitteeReport)"
+  },
+  {
+   "who": "Viscount Stansgate",
+   "party": "Labour",
+   "date": "2026-11-11",
+   "debate": "Forensic science",
+   "before": "Endorsing the thanks to Thomas:",
+   "text": "They have done an excellent job and continue to do so.",
+   "url": "https://hansard.parliament.uk/lords/2026-11-11/debates/8D5B9E43-DEA4-4575-BD1C-52BDF52FEE48/RebuildingForensicScienceForCriminalJustice(ScienceAndTechnologyCommitteeReport)"
+  },
+  {
+   "who": "Baroness Neuberger",
+   "party": "Crossbench",
+   "date": "2026-11-11",
+   "debate": "Forensic science",
+   "before": "Paying “a great tribute” to Thomas and Siddhant Gurung:",
+   "text": "We had fantastic help with all this.",
+   "url": "https://hansard.parliament.uk/lords/2026-11-11/debates/8D5B9E43-DEA4-4575-BD1C-52BDF52FEE48/RebuildingForensicScienceForCriminalJustice(ScienceAndTechnologyCommitteeReport)"
+  },
+  {
+   "who": "Baroness Brown of Cambridge",
+   "party": "Crossbench",
+   "role": "Chair until 2025",
+   "date": "2023-06-07",
+   "debate": "Science and technology superpower",
+   "before": "Of the staff, naming Thomas:",
+   "text": "who did so much of the hard work in managing the consultation and the witnesses",
+   "url": "https://hansard.parliament.uk/Lords/2023-06-07/debates/B8892237-BEA7-4509-99B6-F3009A9D859D/ScienceAndTechnologySuperpower(ScienceAndTechnologyCommitteeReport)"
+  }
+ ],
+ "mentions": {
+  "_note": "Every Lords speech naming Thomas, from a Hansard search for 'Hornigold' (15 results, one of them about someone else), checked December 2026.",
+  "total": 14,
+  "members": [
+   "Baroness Brown of Cambridge",
+   "Baroness Neuberger",
+   "Baroness Northover",
+   "Baroness Neville-Jones",
+   "Lord Mair",
+   "Lord Ranger of Northwood",
+   "Viscount Stansgate"
+  ],
+  "groups": [
+   "Conservative",
+   "Labour",
+   "Liberal Democrat",
+   "Crossbench"
+  ]
+ },
+ "inquiries_extra": [
+  {
+   "short": "People and skills in STEM",
+   "start": "2022-07-20",
+   "end": "2022-12-15",
+   "domain": "research",
+   "sessions": 10,
+   "letter": "people-and-skills-in-uk-stem"
+  },
+  {
+   "short": "Clinical academics",
+   "start": "2022-11-22",
+   "end": "2023-01-26",
+   "domain": "health",
+   "sessions": 4,
+   "letter": "clinical-academics-in-the-nhs"
+  }
+ ]
+}

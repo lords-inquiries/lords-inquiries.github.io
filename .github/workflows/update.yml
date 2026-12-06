@@ -72,6 +72,13 @@ jobs:
         continue-on-error: true
         run: python letters_build.py --out site/letters
 
+      # An unlisted career page for the committee's policy analyst, at
+      # /thomas-hornigold/ (words in cv_template.html, data in cv/ and the
+      # site's own data; fonts from the recommendations step). No page links to it.
+      - name: Build the unlisted career page
+        continue-on-error: true
+        run: python cv_build.py --out site/thomas-hornigold
+
       # Unlisted working tools for exploring an inquiry's evidence (data in
       # evidence_explorers/; fonts from the step above). No page links to them.
       - name: Build the evidence explorers
