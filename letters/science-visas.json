@@ -1,0 +1,1047 @@
+{
+  "_about": "Content for the science visas slides, built by letters_build.py into /letters/science-visas/. A correspondence: 'docs' lists the committee's four letters on visas (December 2022, the visa section of the people and skills letter; June 2023; January 2025; May 2025) and the Government's three replies (March 2023; August 2023; June 2025, which answered both 2025 letters). Quotes are verbatim, from the letters (witnesses' words as the letters give them, with question numbers) and the replies. 'questions' are the 26 things the letters asked for on visas, numbered in the order of the slides; each names its letter, and the reply that names that letter answers it. 'recs' are each letter's passage on a theme, its conclusions in roman and its asks as the letter sets them. 'page' is the reply's page that answers the ask. Statuses are our reading of the replies. 'since' runs from the first letter to December 2026: the letters and replies are on it too, with announcements from the sources linked; 'r' names the asks each bears on, and 'dir' says whether it is aimed at an issue the letters raised ('for'), runs against one of their asks ('against'), is the committee's own ('committee') or a Government reply ('reply').",
+  "slug": "science-visas",
+  "title": "Science visas",
+  "sub": "Four letters from the committee on visas for science and technology talent, and the Government’s three replies, in {slides} slides: what the committee asked for, how the replies answered, and what has happened since.",
+  "description": "The House of Lords Science and Technology Committee’s letters on visas for STEM talent, December 2022 to May 2025, with the Government’s replies of March 2023, August 2023 and June 2025, and what has happened since: visa costs and the health surcharge, the Global Talent visa, international students and universities.",
+  "docs": [
+    {
+      "id": "l1",
+      "kind": "letter",
+      "d": "2022-12-15",
+      "label": "December 2022",
+      "tag": "Dec 2022",
+      "from": "Baroness Brown of Cambridge",
+      "from_role": "Chair",
+      "to": "George Freeman MP, science minister",
+      "cover": "To George Freeman MP, science minister",
+      "asks_note": " on visas",
+      "url": "https://committees.parliament.uk/publications/33254/documents/179987/default/"
+    },
+    {
+      "id": "r1",
+      "kind": "reply",
+      "d": "2023-03-06",
+      "label": "March 2023",
+      "tag": "Mar 2023",
+      "from": "the Department for Science, Innovation and Technology",
+      "answers": ["l1"],
+      "url": "https://committees.parliament.uk/publications/34237/documents/188474/default/"
+    },
+    {
+      "id": "l2",
+      "kind": "letter",
+      "d": "2023-06-13",
+      "label": "June 2023",
+      "tag": "Jun 2023",
+      "from": "Baroness Brown of Cambridge",
+      "from_role": "Chair",
+      "to": "Suella Braverman MP, Home Secretary",
+      "url": "https://committees.parliament.uk/publications/40341/documents/196983/default/"
+    },
+    {
+      "id": "r2",
+      "kind": "reply",
+      "d": "2023-08-03",
+      "published": "2023-09-08",
+      "label": "August 2023",
+      "tag": "Aug 2023",
+      "from": "Suella Braverman MP, Home Secretary",
+      "answers": ["l2"],
+      "url": "https://committees.parliament.uk/publications/41353/documents/203230/default/"
+    },
+    {
+      "id": "l3",
+      "kind": "letter",
+      "d": "2025-01-30",
+      "published": "2025-02-04",
+      "label": "January 2025",
+      "tag": "Jan 2025",
+      "from": "Baroness Brown of Cambridge",
+      "from_role": "Chair",
+      "to": "the Home Secretary, the Chancellor and the Science Minister",
+      "cover": "To the Home Secretary, the Chancellor and the Science Minister",
+      "url": "https://committees.parliament.uk/publications/46483/documents/236519/default/"
+    },
+    {
+      "id": "l4",
+      "kind": "letter",
+      "d": "2025-05-06",
+      "published": "2025-05-07",
+      "label": "May 2025",
+      "tag": "May 2025",
+      "from": "Lord Mair",
+      "from_role": "Chair",
+      "to": "the Prime Minister, the Home Secretary, the Chancellor and the Science Minister",
+      "cover": "To the Prime Minister and the same three ministers",
+      "url": "https://committees.parliament.uk/publications/47762/documents/249587/default/"
+    },
+    {
+      "id": "r3",
+      "kind": "reply",
+      "d": "2025-06-19",
+      "published": "2025-06-24",
+      "label": "June 2025",
+      "tag": "Jun 2025",
+      "from": "Seema Malhotra MP, Minister for Migration and Citizenship",
+      "answers": ["l3", "l4"],
+      "note": "It answers both 2025 letters.",
+      "url": "https://committees.parliament.uk/publications/48484/documents/253964/default/"
+    }
+  ],
+  "session": {
+    "about": "its inquiry and sessions on science visas",
+    "transcripts": []
+  },
+  "close_links": [
+    {
+      "url": "https://committees.parliament.uk/oralevidence/15206/html/",
+      "label": "The session on science visas, 7 January 2025",
+      "note": "The transcript of the evidence the January 2025 letter draws on."
+    },
+    {
+      "url": "https://lords-inquiries.github.io/letters/people-and-skills/",
+      "label": "The people and skills letter, as slides",
+      "note": "All four areas of the December 2022 letter, with its reply."
+    }
+  ],
+  "why_lede": "The committee raised visas in December 2022, and wrote three more letters about them. From the letters:",
+  "concerns": [
+    {
+      "big": "£20,974",
+      "quote": "a family of four coming to the UK on a 5-year Global Talent visa will be required to pay £20,974 in advance",
+      "after": "up 57% since 2021, in the Royal Society’s analysis"
+    },
+    {
+      "big": "<1%",
+      "quote": "the Global Talent visa accounts for only around 4,000 people a year, less than 1% of the overall figures in 2024",
+      "after": "so easing its costs would barely affect overall numbers, the committee argued"
+    },
+    {
+      "big": "47%",
+      "quote": "we have seen a consecutive drop-off each year of 26%, so 47% overall",
+      "after": "Cranfield University’s Vice-Chancellor said of its taught postgraduate students"
+    },
+    {
+      "big": "A third",
+      "quote": "visas granted for science, research and engineering roles fell by a third in the second half of 2024 from the same period a year earlier"
+    }
+  ],
+  "headline": {
+    "label": "The committee’s verdict, January 2025",
+    "quote": "It is the Committee’s view that the current policy, which throws up barriers to coming to the UK to work and study for Master’s and PhD students, young researchers, scientists and technology experts early in their careers, is an act of national self-harm."
+  },
+  "areas": [
+    "visa costs and the health surcharge",
+    "the Global Talent visa",
+    "competing for talent",
+    "universities, students and data",
+    "the US science cuts"
+  ],
+  "heard_lede": "The committee heard about visas in its 2022 inquiry on people and skills, in a session on science visas on 7 January 2025, and from Sir John Bell and Sir Paul Nurse in April 2025. Some of what they said, as the letters quote it, with question numbers from the transcripts:",
+  "heard_cols": [
+    {"heading": "The 2022 inquiry"},
+    {"heading": "Visa costs, January 2025"},
+    {"heading": "Talent and universities, January 2025"},
+    {"heading": "The US cuts, April 2025"}
+  ],
+  "witnesses": [
+    {
+      "col": 1,
+      "name": "Professor Maggie Dallman",
+      "role": "Vice President and Associate Provost, Imperial College London",
+      "quote": "the messaging on welcoming highly skilled scientists to the UK is increasingly drowned out by post-Brexit rhetoric and policy to reduce overall immigration to the UK.",
+      "ref": "Q 1"
+    },
+    {
+      "col": 1,
+      "name": "Joanna Hunt",
+      "role": "Director and Head of Immigration, Fieldfisher",
+      "quote": "There is still this remaining residual sense that the UK is not as hospitable as it once was and is not a place for a long-term future",
+      "ref": "Q 11"
+    },
+    {
+      "col": 2,
+      "name": "Shuyeb Muquit",
+      "role": "UK Government Affairs Strategy Director, Fragomen LLP",
+      "quote": "The big Achilles heel of the system relative to other countries is the cost.",
+      "ref": "Q 3"
+    },
+    {
+      "col": 2,
+      "name": "Harry Anderson",
+      "role": "Deputy Director, Universities UK International",
+      "quote": "When you talk to university HR departments, a lot of academics feel that this is double taxation",
+      "ref": "Q 30"
+    },
+    {
+      "col": 3,
+      "name": "Professor Alison Noble",
+      "role": "Foreign Secretary, Royal Society",
+      "quote": "The best scientists have a choice of where they go … there are not enough STEM scientists in the world, and hence you are competing.",
+      "ref": "Q 1"
+    },
+    {
+      "col": 3,
+      "name": "Professor Dame Karen Holford",
+      "role": "Vice-Chancellor, Cranfield University",
+      "quote": "We are cutting off our pipeline. We are cutting off our recruitment",
+      "ref": "Q 8"
+    },
+    {
+      "col": 4,
+      "name": "Sir John Bell",
+      "role": "President, Ellison Institute of Technology",
+      "quote": "Almost everyone I know who are leaders in the biomedical research space … are the best people in the best universities in America and they are all saying, ‘When can we move?’",
+      "ref": "Q 49"
+    },
+    {
+      "col": 4,
+      "name": "Sir Paul Nurse",
+      "role": "Chief Executive and Director, Francis Crick Institute",
+      "quote": "put science at the centre of [the] agenda and shout about it from the rooftops … We will be enormously attractive.",
+      "ref": "Q 38"
+    }
+  ],
+  "themes": [
+    {
+      "id": "costs",
+      "title": "Up-front costs and the health surcharge",
+      "short": "Costs",
+      "kick": "Asked in 2022, 2023 and 2025",
+      "questions": [1, 2, 3, 4, 5, 6],
+      "evidence": [
+        {
+          "type": "bars",
+          "title": "Rise in visa costs since 2022, as Cancer Research UK counted them",
+          "unit": "%",
+          "rows": [
+            {"label": "Five-year Skilled Worker visa, to £11,933", "value": 22, "v": "+22%"},
+            {"label": "Five-year Global Talent visa, to £5,891", "value": 58, "v": "+58%", "hi": true},
+            {"label": "Health surcharge, to £1,035 a year", "value": 66, "v": "+66%"}
+          ],
+          "source": "Cancer Research UK, as the January 2025 letter cites it."
+        },
+        {
+          "type": "stat",
+          "big": "3%",
+          "label": "Germany’s researcher visa, at £172, as a share of the UK’s cost, Professor Noble told the committee",
+          "quote": "The bulk of the cost is the health surcharge",
+          "who": "Professor Alison Noble, Royal Society",
+          "ref": "Q 3"
+        },
+        {
+          "type": "quote",
+          "context": "On paying up front",
+          "quote": "The aggravation is not per se the actual figure. It is the point at which the demand is made for that figure",
+          "who": "Shuyeb Muquit, Fragomen",
+          "ref": "Q 30"
+        }
+      ]
+    },
+    {
+      "id": "talent",
+      "title": "The Global Talent visa and early-career researchers",
+      "short": "Global Talent",
+      "kick": "Asked in 2022 and 2025",
+      "questions": [7, 8, 9, 10],
+      "evidence": [
+        {
+          "type": "stat",
+          "big": "<8,000",
+          "label": "Global Talent visas a year, against 85,000 H-1B visas a year in a US five times the UK’s size",
+          "source": "The January 2025 letter, from Home Office statistics."
+        },
+        {
+          "type": "quote",
+          "context": "On early-career researchers",
+          "quote": "By that definition, it is not an early-career researcher. The HR departments would not think that this is for an early-career researcher, nor would an early-career researcher looking at the website think that is for them.",
+          "who": "Professor Dame Karen Holford, Cranfield University",
+          "ref": "Q 25"
+        },
+        {
+          "type": "quote",
+          "context": "On its strengths",
+          "quote": "One of the strengths … of the global talent visa … is that it has a flexible definition as to the category of individuals that it can absorb",
+          "who": "Shuyeb Muquit",
+          "ref": "Q 19"
+        }
+      ]
+    },
+    {
+      "id": "compete",
+      "title": "Competing for talent",
+      "short": "Competing for talent",
+      "kick": "Asked in 2022, 2023 and 2025",
+      "questions": [11, 12, 13, 14, 15, 16],
+      "evidence": [
+        {
+          "type": "stat",
+          "big": "£32–40k",
+          "label": "typical UK postdoctoral salary, against £43,000–60,000 in Germany and £49,000–57,000 in the US",
+          "source": "The January 2025 letter’s appendix."
+        },
+        {
+          "type": "quote",
+          "context": "On the race for talent",
+          "quote": "The UK Government should be constantly checking and adjusting how we are positioned in that global talent race, particularly in relation to the United States.",
+          "who": "Professor Dame Karen Holford",
+          "ref": "Q 14"
+        },
+        {
+          "type": "quote",
+          "context": "On uncertainty",
+          "quote": "It does require a reset, because we have had a number of years where it has been very uncertain, and that is the message that is still out there.",
+          "who": "Professor Alison Noble",
+          "ref": "Q 18"
+        }
+      ]
+    },
+    {
+      "id": "students",
+      "title": "Universities, students and data",
+      "short": "Universities and data",
+      "kick": "Asked in January 2025",
+      "questions": [17, 18, 19, 20, 21],
+      "evidence": [
+        {
+          "type": "stat",
+          "big": "£1bn",
+          "label": "of tuition fee income lost with the fall in international applications, Harry Anderson estimated",
+          "quote": "If you are losing £1 billion of that £5 billion, that is placing a very significant strain on the ability of universities to do the world-class research",
+          "who": "Harry Anderson, Universities UK International",
+          "ref": "Q 20"
+        },
+        {
+          "type": "quote",
+          "context": "On science departments",
+          "quote": "[a] number of undergraduate universities … are considering closing chemistry and physics departments because those are the expensive courses to run.",
+          "who": "Professor Dame Karen Holford",
+          "ref": "Q 20"
+        },
+        {
+          "type": "quote",
+          "context": "On the statistics",
+          "quote": "Other countries are much clearer in separating out what is a permanent visa and what is a temporary visa in the presentation of their statistics.",
+          "who": "Harry Anderson",
+          "ref": "Q 15"
+        }
+      ]
+    },
+    {
+      "id": "moment",
+      "title": "A moment to seize",
+      "short": "A moment to seize",
+      "kick": "Asked in May 2025, as the US cut science funding",
+      "questions": [22, 23, 24, 25, 26],
+      "evidence": [
+        {
+          "type": "stat",
+          "big": "40%",
+          "label": "proposed cut to the $47.4bn budget of the US National Institutes of Health, as the May 2025 letter noted"
+        },
+        {
+          "type": "stat",
+          "big": "3,000",
+          "label": "visas Canada fast-tracked for displaced US researchers, in its Tech Talent Strategy"
+        },
+        {
+          "type": "quote",
+          "context": "On vaccines",
+          "quote": "the vaccine issue in America is going to get incredibly tough",
+          "who": "Sir John Bell, Ellison Institute of Technology",
+          "ref": "Q 47"
+        }
+      ]
+    }
+  ],
+  "recs": [
+    {
+      "n": 1,
+      "theme": "costs",
+      "letter": "l1",
+      "short": "Visa costs",
+      "parts": [
+        {"t": "Visa costs for skilled workers and scientists seeking to work in the UK are unjustifiably high compared with the UK’s competitors."},
+        {"q": 1},
+        {"q": 2}
+      ]
+    },
+    {
+      "n": 2,
+      "theme": "costs",
+      "letter": "l2",
+      "short": "Who fees pay for",
+      "parts": [
+        {"q": 3},
+        {"t": "… the Department for Education describes … “A new international relocation payment to help those moving to England to teach or train to teach languages and physics with the costs of visas …” This suggests that there is in fact some flexibility with respect to the principle that the migration and borders system should be self-financing."},
+        {"q": 4}
+      ]
+    },
+    {
+      "n": 3,
+      "theme": "costs",
+      "letter": "l3",
+      "short": "Up-front costs",
+      "parts": [
+        {"t": "… The previous Government cited administrative burdens as a reason against implementing instalment payments or PAYE deductions, but we believe these burdens could be overcome as the immigration system is digitised and modernised."},
+        {"q": 5},
+        {"q": 6}
+      ]
+    },
+    {
+      "n": 4,
+      "theme": "talent",
+      "letter": "l1",
+      "short": "Global Talent and sponsors",
+      "parts": [
+        {"t": "The Global Talent visa is welcome, but the criteria for it are too narrow. It is too onerous for SMEs and other smaller organisations to become recognised visa sponsors for the Skilled Worker visa."},
+        {"q": 7},
+        {"q": 8}
+      ]
+    },
+    {
+      "n": 5,
+      "theme": "talent",
+      "letter": "l3",
+      "short": "Emerging talent",
+      "parts": [
+        {"t": "The Global Talent visa has been a positive addition to the system. … We are concerned that currently, too many high potential early career researchers fall through the gaps in the current immigration system, being neither well-suited to the Skilled Worker visa route nor the highly selective Global Talent visa."},
+        {"q": 9},
+        {"q": 10}
+      ]
+    },
+    {
+      "n": 6,
+      "theme": "compete",
+      "letter": "l1",
+      "short": "Competing for top talent",
+      "parts": [
+        {"t": "The UK should take a proactive, competitive approach to becoming a destination for top talent."},
+        {"q": 11},
+        {"q": 12},
+        {"q": 13},
+        {"q": 14}
+      ]
+    },
+    {
+      "n": 7,
+      "theme": "compete",
+      "letter": "l2",
+      "short": "Recalibrate",
+      "parts": [
+        {"t": "If the principle of a “self-financing Migration and Borders system” leads the Government to sacrifice attracting top global talent and inward investment into the UK, we will fail in our ambition to become a science superpower."},
+        {"q": 15}
+      ]
+    },
+    {
+      "n": 8,
+      "theme": "compete",
+      "letter": "l3",
+      "short": "A global race",
+      "parts": [
+        {"t": "The UK’s immigration policy must recognise that we are in an increasingly competitive global race for STEM talent. We cannot be complacent about the UK’s continued attractiveness as a destination for top scientists and technology experts, in light of changing global dynamics, and issues such as high up-front visa costs and increasingly uncompetitive salaries."},
+        {"q": 16},
+        {"t": "We are deeply concerned that the current policies including rapidly rising visa fees and immigration policy uncertainty, are severely harming the UK’s ability to compete in this race."}
+      ]
+    },
+    {
+      "n": 9,
+      "theme": "students",
+      "letter": "l3",
+      "short": "Universities",
+      "parts": [
+        {"t": "The freeze on tuition fees has led to a situation where, for many higher education institutions, international student fees cross-subsidise both domestic teaching and research. … In particular, this has been exemplified recently by the ban on dependants for postgraduate taught courses, which has had a disproportionate impact on higher education institutions with high proportions of those courses."},
+        {"q": 17},
+        {"q": 18}
+      ]
+    },
+    {
+      "n": 10,
+      "theme": "students",
+      "letter": "l3",
+      "short": "Data",
+      "parts": [
+        {"t": "The Government must invest in obtaining a better understanding of the impacts of changing visa policies, including those for students. A more holistic and data-driven conversation about immigration in the UK requires moving beyond net migration figures, and restoring trust in the immigration system through transparency, but only the Government is in a position to make data accessible and clear."},
+        {"q": 19},
+        {"q": 20},
+        {"q": 21}
+      ]
+    },
+    {
+      "n": 11,
+      "theme": "moment",
+      "letter": "l4",
+      "short": "The White Paper",
+      "parts": [
+        {"t": "We are aware that the Government’s Immigration White Paper is due to be published imminently."},
+        {"q": 22}
+      ]
+    },
+    {
+      "n": 12,
+      "theme": "moment",
+      "letter": "l4",
+      "short": "A scheme for research talent",
+      "parts": [
+        {"t": "We are also aware of very recent reporting that the Government will launch a scheme to recruit global research talent. We welcome this initiative and look forward to seeing the details."},
+        {"q": 23},
+        {"q": 24},
+        {"q": 25}
+      ]
+    },
+    {
+      "n": 13,
+      "theme": "moment",
+      "letter": "l4",
+      "short": "Act on the recommendations",
+      "parts": [
+        {"t": "Reducing overall net migration is therefore not incompatible with increasing the proportion of science and technology experts who receive visas."},
+        {"q": 26}
+      ]
+    }
+  ],
+  "asks": {
+    "noun": "ask",
+    "plural": "asks",
+    "heading": "What the letters said and asked",
+    "score_title": "How the replies answered the letters’ 26 asks",
+    "note": "We number the 26 things the four letters asked for on visas in the order of these slides. Asks set in roman are set that way in the letters.",
+    "cover": "Four letters ask for <b>26 things</b> on visas; three replies answer them."
+  },
+  "statuses": [
+    {"id": "answered", "label": "Taken up", "note": "The reply agrees, or describes it as done or under way."},
+    {"id": "partly", "label": "Partly taken up", "note": "The reply takes up part of it, or points to related measures."},
+    {"id": "later", "label": "Left to later work", "note": "The reply leaves it to work still to come."},
+    {"id": "none", "label": "Not taken up", "note": "The reply disagrees, has no plans, or does not address it."}
+  ],
+  "questions": [
+    {
+      "n": 1, "label": "1", "rec": 1, "theme": "costs", "letter": "l1",
+      "short": "Break down and benchmark visa costs",
+      "status": "partly", "page": 2,
+      "q": "The Home Office should produce a breakdown of visa costs and benchmark like-for-like costs to those in comparable nations.",
+      "reply": "Says UK fees are “broadly competitive” and annexes an outline of other countries’ fees, but gives no breakdown of its costs. Its table leaves out the health surcharge."
+    },
+    {
+      "n": 2, "label": "2", "rec": 1, "theme": "costs", "letter": "l1",
+      "short": "Pay the health surcharge over time",
+      "status": "none", "page": 2,
+      "q": "The Government should introduce a scheme that allows upfront costs like the immigration health surcharge to be paid over time.",
+      "reply": "The surcharge “must be paid up front”: instalments would be “overly complex” for the Home Office and the NHS to administer. Employers may pay it and recover it from staff, and the Government will keep it under review."
+    },
+    {
+      "n": 3, "label": "3", "rec": 2, "theme": "costs", "letter": "l2",
+      "short": "Say whether visa fees pay for other Home Office work",
+      "status": "answered", "page": 2, "roman": true,
+      "q": "Baroness Walmsley asked the Minister whether … “scientific visa applicants are subsidising other functions of the Home Office?” … Can you confirm whether this is the case?",
+      "reply": "Answers that “The Home Office is not profiting from fees and income from fees does not go to fund any other parts of Government.” Many fees are set above the cost of processing, to meet the cost of the wider system."
+    },
+    {
+      "n": 4, "label": "4", "rec": 2, "theme": "costs", "letter": "l2",
+      "short": "Extend help with visa costs to Global Talent holders",
+      "status": "none", "roman": true,
+      "q": "We see no reason why this flexibility should not be extended to other workers whose skills are in high demand, such as the Global Talent visa recipients.",
+      "reply": "Not addressed. The reply defends fees set with the Treasury and Parliament, and says the cost of the system should fall on those who use it."
+    },
+    {
+      "n": 5, "label": "5", "rec": 3, "theme": "costs", "letter": "l3",
+      "short": "Review up-front visa costs for the most skilled",
+      "status": "none", "page": 3,
+      "q": "The Government should review the high up-front burden of its visa fees for the most skilled applicants with a view to ensuring the UK is competitive with other countries.",
+      "reply": "Fees are “kept under review”, but there is “little evidence that fee levels to date have significantly affected demand on work routes”."
+    },
+    {
+      "n": 6, "label": "6", "rec": 3, "theme": "costs", "letter": "l3",
+      "short": "Let the surcharge be paid in instalments",
+      "status": "none", "page": 4,
+      "q": "If the Immigration Health Surcharge is to be retained, the Government must consider allowing payment in instalments. This could be done through PAYE, as is the case for general taxation, through annual charges, or through other mitigations.",
+      "reply": "No plans for instalments or tax deductions, given pressures on the NHS and the burden of collecting payments. It notes that UKRI grants can now cover the surcharge."
+    },
+    {
+      "n": 7, "label": "7", "rec": 4, "theme": "talent", "letter": "l1",
+      "short": "Widen the Global Talent fast track",
+      "status": "none", "page": 4,
+      "q": "The Global Talent visa fast-track criteria should be expanded.",
+      "reply": "Makes no commitment to widen it. The route’s criteria were set with its endorsing bodies, and the Government will keep working with them “to continue to improve the route”. It does not agree that sponsorship is onerous for SMEs."
+    },
+    {
+      "n": 8, "label": "8", "rec": 4, "theme": "talent", "letter": "l1",
+      "short": "Update the shortage and sponsor lists more often",
+      "status": "answered", "page": 4,
+      "q": "The list of shortage occupations, and the list of eligible employers for visa sponsorships, should be updated more often.",
+      "reply": "Agrees the shortage occupation list should be reviewed more regularly, as the Migration Advisory Committee recommended. The register of licensed sponsors “is, and always has been, updated every working day”."
+    },
+    {
+      "n": 9, "label": "9", "rec": 5, "theme": "talent", "letter": "l3",
+      "short": "Review the offer to emerging talent",
+      "status": "partly", "page": 4,
+      "q": "The Government should review its offer to ‘emerging talent’ including by clarifying and potentially expanding the eligibility criteria for the Global Talent visa, or introducing a new route for high potential individuals and postdoctoral researchers at an early stage in their careers.",
+      "reply": "Points to the White Paper’s promise to make the Global Talent visa “simpler and easier” for top scientific talent, and to the High Potential Individual visa for early-career graduates. The Global Talent route “has never been intended to be the mainstream economic route”."
+    },
+    {
+      "n": 10, "label": "10", "rec": 5, "theme": "talent", "letter": "l3",
+      "short": "Make Global Talent eligibility clear",
+      "status": "none", "page": 5,
+      "q": "It should be clear to applicants in STEM fields when they are eligible to apply for Global Talent visas.",
+      "reply": "Says three fast-track options already use “straightforward, binary criteria” so that applicants can tell whether they qualify, and officials will work with the endorsing bodies on the criteria."
+    },
+    {
+      "n": 11, "label": "11", "rec": 6, "theme": "compete", "letter": "l1",
+      "short": "Drop “user pays” for top talent",
+      "status": "none", "page": 2, "roman": true,
+      "q": "The Home Office policy that the “user should pay” for the immigration system is not appropriate for highly skilled immigrants who can contribute much to the UK economy and should be abandoned.",
+      "reply": "Restates the principle that the immigration system is “funded as much as possible by the user, and not the British taxpayer”."
+    },
+    {
+      "n": 12, "label": "12", "rec": 6, "theme": "compete", "letter": "l1",
+      "short": "A five-year graduate visa",
+      "status": "none", "page": 4,
+      "q": "Reforms could include extending the post-graduation work visa from two to five years.",
+      "reply": "“No plans” to extend the Graduate route from up to three years to five: it would not be consistent with the route’s wider objectives."
+    },
+    {
+      "n": 13, "label": "13", "rec": 6, "theme": "compete", "letter": "l1",
+      "short": "Explore a remote working visa",
+      "status": "none", "page": 5,
+      "q": "New types of visa, such as a remote working visa, should be explored.",
+      "reply": "Visitors can already work remotely for overseas employers, but the Government has no plans for a visa for remote workers or digital nomads."
+    },
+    {
+      "n": 14, "label": "14", "rec": 6, "theme": "compete", "letter": "l1",
+      "short": "Help top talent through the system",
+      "status": "none", "page": 5,
+      "q": "The Government should introduce a support system to help the most talented individuals navigate the UK visa and settlement processes.",
+      "reply": "“It is not for the Government to take on such a function”, which might amount to legal advice. Points instead to the GREAT Talent campaign’s website and a new Global Talent Network in Boston, the Bay Area and Bengaluru."
+    },
+    {
+      "n": 15, "label": "15", "rec": 7, "theme": "compete", "letter": "l2",
+      "short": "Rethink the approach to highly skilled workers",
+      "status": "none", "page": 2, "roman": true,
+      "q": "We urge the Home Office to reconsider its response to our letter, and more broadly to recalibrate its approach to the highly skilled workers the UK should be competing with other nations to attract to settle here and make an invaluable and necessary contribution to our nation.",
+      "reply": "Restates that “the cost of operating the Migration and Borders system” should be “met by those using the system”, and that the surcharge must still be paid up front."
+    },
+    {
+      "n": 16, "label": "16", "rec": 8, "theme": "compete", "letter": "l3",
+      "short": "Keep policy agile and responsive",
+      "status": "partly", "page": 1, "roman": true,
+      "q": "The UK’s policy must be agile and responsive to opportunities as they arise.",
+      "reply": "Agrees the global market for top talent is competitive and points to the White Paper: more arrivals on “very high talent routes”, more research interns, and possibly twice as many universities whose graduates qualify for the High Potential Individual visa. It is “confident” the system already serves STEM talent."
+    },
+    {
+      "n": 17, "label": "17", "rec": 9, "theme": "students", "letter": "l3",
+      "short": "Protect science and universities from student cuts",
+      "status": "later", "page": 6,
+      "q": "If the Government’s intention is to reduce the overall numbers of international students as part of reducing net migration, it should mitigate any negative impacts on science, research and universities from these policies.",
+      "reply": "Leaves it to higher education reforms to come and a review of the International Education Strategy. The sector’s sustainability “is being addressed”, it says."
+    },
+    {
+      "n": 18, "label": "18", "rec": 9, "theme": "students", "letter": "l3",
+      "short": "Review the ban on students’ dependants",
+      "status": "none", "page": 6,
+      "q": "The Government should review its dependants ban and consider whether granting exemptions would result in a net benefit for the UK.",
+      "reply": "No plans to change the policy on dependants, or to exempt students of STEM subjects."
+    },
+    {
+      "n": 19, "label": "19", "rec": 10, "theme": "students", "letter": "l3",
+      "short": "Research the effects of visa changes",
+      "status": "none", "page": 7,
+      "q": "The Government should, as part of its Immigration White Paper, conduct further research into the impacts of its changing visa policies, particularly for students and researchers in STEM subjects, as well as the long-term outcomes for those who enter on student visas.",
+      "reply": "No new research. The Home Office already “publishes a large amount of migration analysis”, the reply says, alongside the Office for National Statistics and the Higher Education Statistics Agency."
+    },
+    {
+      "n": 20, "label": "20", "rec": 10, "theme": "students", "letter": "l3",
+      "short": "Publish findings; split permanent and temporary migrants",
+      "status": "none", "page": 7,
+      "q": "It should communicate its findings publicly, and make a clear distinction between permanent (indefinite leave to remain) and temporary entrants in the statistics.",
+      "reply": "Not addressed: the reply says nothing on publishing findings or separating permanent from temporary migrants in the statistics."
+    },
+    {
+      "n": 21, "label": "21", "rec": 10, "theme": "students", "letter": "l3",
+      "short": "Better data on international students",
+      "status": "none", "page": 7,
+      "q": "The Home Office, Office for National Statistics, and universities should coordinate to obtain better data about international students.",
+      "reply": "Not addressed beyond noting the statistics that the Office for National Statistics and the Higher Education Statistics Agency already publish."
+    },
+    {
+      "n": 22, "label": "22", "rec": 11, "theme": "moment", "letter": "l4",
+      "short": "Use the White Paper to lower barriers",
+      "status": "partly", "page": 1, "roman": true,
+      "q": "The Government must seize this rare opportunity to rectify the situation where it is putting up unnecessarily high barriers to the global talent that want to live and work here, harming the national interest and in stark contrast to the actions of other nations.",
+      "reply": "Points to the White Paper, published on 12 May: more people on “very high talent routes”, and faster routes for those with the skills to “supercharge UK growth”. It changes nothing on costs."
+    },
+    {
+      "n": 23, "label": "23", "rec": 12, "theme": "moment", "letter": "l4",
+      "short": "Open the talent scheme to many researchers",
+      "status": "none", "roman": true,
+      "q": "We strongly recommend that it extends to a wide pool of individual researchers, rather than being restricted to a small number of research teams.",
+      "reply": "Not addressed: the reply does not mention the planned scheme to recruit global research talent."
+    },
+    {
+      "n": 24, "label": "24", "rec": 12, "theme": "moment", "letter": "l4",
+      "short": "Fund the scheme to match the opportunity",
+      "status": "partly", "page": 2, "roman": true,
+      "q": "It should be accompanied with funding commensurate to the scale of the opportunity.",
+      "reply": "Not addressed directly. The reply points to existing talent funding: £773 million for UKRI’s talent schemes and over £200 million for the National Academies’."
+    },
+    {
+      "n": 25, "label": "25", "rec": 12, "theme": "moment", "letter": "l4",
+      "short": "Tackle costs and university finances in the White Paper",
+      "status": "partly", "page": 3, "roman": true,
+      "q": "The issues around high upfront visa costs and the immigration system’s impact on the fiscal sustainability of universities raised in our letter of 30 January must be addressed by the forthcoming Immigration White Paper, or this scheme risks being ineffective.",
+      "reply": "On costs, fees are kept under review. On universities, their sustainability “is being addressed” through the White Paper and reforms to come."
+    },
+    {
+      "n": 26, "label": "26", "rec": 13, "theme": "moment", "letter": "l4",
+      "short": "Act: sensible visas, flexible research funding",
+      "status": "partly", "page": 6, "roman": true,
+      "q": "We urge the Government to act on its recommendations with a sensible visa policy and flexible funding for universities and research institutions to support critical research programmes.",
+      "reply": "Points to protected R&D funding of £20.4 billion in 2025-26, of which “a significant amount” goes to university researchers."
+    }
+  ],
+  "reply_lede": "The Government replied three times, the last in June 2025 to both 2025 letters. Some of what the replies said:",
+  "reply_points": [
+    {
+      "theme": "costs",
+      "title": "March 2023",
+      "items": [
+        {
+          "type": "bars",
+          "title": "Its table of fees: the Global Talent visa, or the nearest equivalent",
+          "rows": [
+            {"label": "Australia", "value": 2378, "v": "£2,378"},
+            {"label": "UK", "value": 623, "v": "£623", "hi": true},
+            {"label": "New Zealand", "value": 391, "v": "£391"},
+            {"label": "USA", "value": 377, "v": "£377"},
+            {"label": "France", "value": 232, "v": "£232"},
+            {"label": "Canada", "value": 93, "v": "£93"},
+            {"label": "Portugal", "value": 78, "v": "£78"},
+            {"label": "Germany", "value": 65, "v": "£65"}
+          ],
+          "source": "Fees only, at December 2022 rates. The health surcharge, then £624 a year, is left out."
+        }
+      ],
+      "quote": "An instalment approach would be overly complex for both the Home Office and the NHS to administer.",
+      "quote_note": "The Department for Science, Innovation and Technology, on the health surcharge."
+    },
+    {
+      "theme": "costs",
+      "title": "August 2023",
+      "items": [
+        {"big": "+64%", "text": "Global Talent visas granted in the year to March 2023, to 3,404"},
+        {"big": "3 years", "text": "to settlement for most Global Talent applicants in STEM"}
+      ],
+      "quote": "It is only right that the cost of operating the Migration and Borders system is met by those using the system, reducing the burden on the UK taxpayer.",
+      "quote_note": "The Home Secretary, Suella Braverman, on fees."
+    },
+    {
+      "theme": "talent",
+      "title": "June 2025: costs and talent",
+      "items": [
+        {"big": "8,623", "text": "Global Talent visas in the year to March 2025, up 4%"},
+        {"big": "£6.9bn", "text": "raised for the NHS by the health surcharge since it began"}
+      ],
+      "quote": "Given the pressures on the NHS, the Government has no plans to implement an instalments or tax deduction approach for payment of the IHS.",
+      "quote_note": "The Minister for Migration and Citizenship. The committee had asked in 2022, 2023 and 2025."
+    },
+    {
+      "theme": "students",
+      "title": "June 2025: universities",
+      "items": [
+        {"big": "159,218", "text": "Graduate visas granted in 2024, up from 104,501 in 2023"},
+        {"big": "£12bn", "text": "and more in tuition fees from international students in 2022/23"}
+      ],
+      "quote": "There are no current plans to change the dependants’ eligibility policy or create exemptions for those studying STEM subjects.",
+      "quote_note": "On the ban on dependants for taught postgraduate students."
+    }
+  ],
+  "since": {
+    "from": "2022-12-01",
+    "until": "2026-12-31",
+    "from_label": "Dec 2022",
+    "kick": "Since December 2022",
+    "name": "Since the first letter",
+    "title": "What has happened since the first letter",
+    "lede": "Since December 2022, visa fees and the health surcharge have risen, students have lost the right to bring dependants, and settlement is to take longer. The Global Talent route, the High Potential Individual visa and help with researchers’ visa costs have widened. The committee’s letters are the red squares and the Government’s replies the teal diamonds. Pick one to read about it.",
+    "key_for": "Aimed at an issue the letters raised",
+    "key_against": "Runs against one of their asks",
+    "key_committee": "The committee’s letters and session",
+    "key_reply": "The Government’s replies",
+    "tag_against": "Runs against the committee’s asks",
+    "lanes": [
+      {"id": "letters", "label": "The letters"},
+      {"id": "costs", "label": "Costs"},
+      {"id": "talent", "label": "Talent routes"},
+      {"id": "students", "label": "Students"}
+    ],
+    "events": [
+      {
+        "d": "2022-12-15", "lane": "letters", "dir": "committee",
+        "title": "The first letter",
+        "text": "Ending its inquiry on people and skills in UK STEM, the committee called visa costs “unjustifiably high” and asked for a breakdown of them, a health surcharge payable over time and a wider Global Talent fast track.",
+        "url": "https://committees.parliament.uk/publications/33254/documents/179987/default/",
+        "src": "The letter (PDF)",
+        "r": ["1", "2", "7"]
+      },
+      {
+        "d": "2023-01", "lane": "costs", "dir": "for",
+        "title": "UKRI grants can pay the surcharge",
+        "text": "UKRI began letting research grants pay the immigration health surcharge for staff recruited to work on them. Its grants now cover visa costs for staff spending at least half their time on a grant.",
+        "url": "https://www.ukri.org/apply-for-funding/develop-your-application/what-costs-are-eligible-for-ukri-funding/",
+        "src": "UKRI",
+        "r": ["2", "6"]
+      },
+      {
+        "d": "2023-03-06", "lane": "letters", "dir": "reply",
+        "title": "The first reply",
+        "text": "Replying for the Government, the Department for Science, Innovation and Technology said UK fees were “broadly competitive”, the surcharge must be paid up front, and there were no plans for a five-year graduate visa.",
+        "url": "https://committees.parliament.uk/publications/34237/documents/188474/default/",
+        "src": "The reply (PDF)",
+        "r": ["1", "2", "12"]
+      },
+      {
+        "d": "2023-05-23", "lane": "students", "dir": "against",
+        "title": "Students’ dependants barred",
+        "text": "The Government announced that from January 2024 international students could bring dependants only on postgraduate research courses, not on taught master’s degrees.",
+        "url": "https://www.gov.uk/government/news/changes-to-student-visa-route-will-reduce-net-migration",
+        "src": "GOV.UK",
+        "r": ["17", "18"]
+      },
+      {
+        "d": "2023-06-13", "lane": "letters", "dir": "committee",
+        "title": "The committee presses the Home Secretary",
+        "text": "Replying to the Government’s response, the committee noted that its fee table left out the health surcharge, regretted that paying the surcharge over time had been ruled out, and asked whether visa fees subsidise other Home Office work.",
+        "url": "https://committees.parliament.uk/publications/40341/documents/196983/default/",
+        "src": "The letter (PDF)",
+        "r": ["3", "4", "15"]
+      },
+      {
+        "d": "2023-08-03", "lane": "letters", "dir": "reply",
+        "title": "The Home Secretary replies",
+        "text": "Suella Braverman defended the fees: the Home Office “is not profiting from fees”, those using the system should meet its cost, and paying the surcharge in instalments would burden the NHS and the Home Office.",
+        "url": "https://committees.parliament.uk/publications/41353/documents/203230/default/",
+        "src": "The reply (PDF)",
+        "r": ["3", "15"]
+      },
+      {
+        "d": "2023-10-04", "lane": "costs", "dir": "against",
+        "title": "Visa fees up by 15% or more",
+        "text": "Most work and visit visa fees rose by 15%, and study visas and certificates of sponsorship by at least 20%.",
+        "url": "https://www.gov.uk/government/news/new-visa-fees-set-to-come-into-effect-next-month",
+        "src": "GOV.UK",
+        "r": ["1", "11"]
+      },
+      {
+        "d": "2024-02-06", "lane": "costs", "dir": "against",
+        "title": "Health surcharge up 66%",
+        "text": "The immigration health surcharge rose from £624 to £1,035 a year, still paid up front for the whole of a visa.",
+        "url": "https://www.ein.org.uk/node/740098",
+        "src": "The Commons Library briefing, via EIN",
+        "r": ["2", "11"]
+      },
+      {
+        "d": "2025-01-07", "lane": "letters", "dir": "committee",
+        "title": "A session on science visas",
+        "text": "The committee took evidence from Cranfield University, Fragomen, Universities UK International and the Royal Society on visa costs, the Global Talent visa and international students.",
+        "url": "https://committees.parliament.uk/oralevidence/15206/html/",
+        "src": "Committee transcript"
+      },
+      {
+        "d": "2025-01-30", "lane": "letters", "dir": "committee",
+        "title": "“An act of national self-harm”",
+        "text": "After the session, the committee told the Home Secretary, the Chancellor and the Science Minister that up-front visa costs had risen by up to 58%, and again asked for the surcharge to be payable in instalments.",
+        "url": "https://committees.parliament.uk/publications/46483/documents/236519/default/",
+        "src": "The letter (PDF)",
+        "r": ["5", "6"]
+      },
+      {
+        "d": "2025-04-09", "lane": "costs", "dir": "against",
+        "title": "Sponsorship fee more than doubled",
+        "text": "Visa fees rose again, the Global Talent visa from £716 to £766, and the fee employers pay for each certificate of sponsorship went from £239 to £525.",
+        "url": "https://www.gov.uk/government/publications/visa-regulations-revised-table/home-office-immigration-and-nationality-fees-9-april-2025",
+        "src": "GOV.UK",
+        "r": ["5"]
+      },
+      {
+        "d": "2025-05-06", "lane": "letters", "dir": "committee",
+        "title": "A follow-up to the Prime Minister",
+        "text": "As US science funding was cut, the committee urged the Prime Minister and ministers to use the coming White Paper to attract researchers to the UK, and to deal with high up-front visa costs.",
+        "url": "https://committees.parliament.uk/publications/47762/documents/249587/default/",
+        "src": "The letter (PDF)",
+        "r": ["22", "25"]
+      },
+      {
+        "d": "2025-05-12", "lane": "talent", "dir": "for",
+        "title": "White Paper: more top talent",
+        "text": "Promises to make the Global Talent visa simpler and easier for top scientific talent to use, to take more research interns, and to double the universities whose graduates can use the High Potential Individual visa.",
+        "url": "https://www.gov.uk/government/news/immigration-white-paper-to-reduce-migration-and-strengthen-border",
+        "src": "GOV.UK",
+        "r": ["7", "9", "22"]
+      },
+      {
+        "d": "2025-05-12", "lane": "students", "dir": "against",
+        "title": "White Paper: a shorter Graduate visa",
+        "text": "The same White Paper proposed cutting the Graduate visa from two years to 18 months, and a levy on universities’ income from international students.",
+        "url": "https://www.gov.uk/government/news/immigration-white-paper-to-reduce-migration-and-strengthen-border",
+        "src": "GOV.UK",
+        "r": ["12", "17"]
+      },
+      {
+        "d": "2025-06-19", "lane": "letters", "dir": "reply",
+        "title": "The Migration Minister replies",
+        "text": "Seema Malhotra answered both 2025 letters: no plans for instalments, or for exemptions from the ban on students’ dependants, but a Global Talent visa to be made “simpler and easier” for top scientific talent.",
+        "url": "https://committees.parliament.uk/publications/48484/documents/253964/default/",
+        "src": "The reply (PDF)",
+        "r": ["6", "9", "18"]
+      },
+      {
+        "d": "2025-06-22", "lane": "talent", "dir": "for",
+        "title": "A £54m Global Talent Fund and a Taskforce",
+        "text": "A Global Talent Taskforce, and a £54 million fund over five years for universities and research organisations to bring world-class researchers and their teams to the UK, paying their relocation, research and visa costs.",
+        "url": "https://www.gov.uk/government/news/uk-launches-global-talent-drive-to-attract-world-leading-researchers-and-innovators",
+        "src": "GOV.UK",
+        "r": ["23", "24", "4"]
+      },
+      {
+        "d": "2025-10-14", "lane": "students", "dir": "against",
+        "title": "Graduate visa to be cut to 18 months",
+        "text": "Changes to the Immigration Rules confirm that, from January 2027, the Graduate visa will last 18 months rather than two years. PhD graduates keep three years.",
+        "url": "https://www.fragomen.com/insights/united-kingdom-updates-to-immigration-rules-in-october-2025-statement-of-changes-significant-immigration-skills-charge-increase-expected.html",
+        "src": "Fragomen",
+        "r": ["12", "17"]
+      },
+      {
+        "d": "2025-11-04", "lane": "talent", "dir": "for",
+        "title": "High Potential Individual visa widened",
+        "text": "Graduates of the world’s top 100 universities can now apply, up from the top 50, within a cap of 8,000 applications a year.",
+        "url": "https://www.faegredrinker.com/en/insights/publications/2025/10/14-oct-2025-statement-of-changes-updates-to-the-uk-immigration-rules-and-implementing-white-paper-proposals",
+        "src": "Faegre Drinker",
+        "r": ["9", "16"]
+      },
+      {
+        "d": "2025-11-24", "lane": "costs", "dir": "for",
+        "title": "MRC fellows’ visa costs covered",
+        "text": "From January 2026, researchers relocating to the UK on two Medical Research Council fellowships can have visa costs paid for themselves and their families, costs the MRC puts at about £20,000 for a family of four.",
+        "url": "https://www.ukri.org/news/mrc-fellowships-to-attract-global-research-talent/",
+        "src": "UKRI",
+        "r": ["4", "5"]
+      },
+      {
+        "d": "2025-11-26", "lane": "students", "dir": "against",
+        "title": "A levy on international students",
+        "text": "The Budget set a levy of £925 a year for each international student at universities in England from August 2028. The first 220 students at each university are exempt.",
+        "url": "https://www.gov.uk/government/publications/introducing-an-international-student-levy-on-higher-education-providers",
+        "src": "GOV.UK",
+        "r": ["17"]
+      },
+      {
+        "d": "2026-01-20", "lane": "costs", "dir": "for",
+        "title": "Visa fees refunded for some",
+        "text": "At Davos, the Chancellor announced that the Government would reimburse visa fees for select ‘trailblazers’ in deep tech and for people joining the most promising UK companies in priority sectors.",
+        "url": "https://www.gov.uk/government/news/reeves-tells-davos-britain-is-the-best-place-in-the-world-to-invest",
+        "src": "GOV.UK",
+        "r": ["4", "5"]
+      },
+      {
+        "d": "2026-01-20", "lane": "students", "dir": "for",
+        "title": "A new International Education Strategy",
+        "text": "The strategy aims to grow education exports to £40 billion a year by 2030, mainly by growing UK education overseas. Unlike its 2019 predecessor, it sets no target for international students in the UK.",
+        "url": "https://www.gov.uk/government/publications/the-uks-international-education-strategy-2026",
+        "src": "GOV.UK",
+        "r": ["17"]
+      },
+      {
+        "d": "2026-04", "lane": "talent", "dir": "for",
+        "title": "Global Talent fast track simplified",
+        "text": "The fast track for academic appointments now covers all academic, research and innovation leadership roles, and PhD-level research and innovation roles, at approved UK institutions.",
+        "url": "https://www.gov.uk/government/news/global-talent-visa-expanded-to-attract-worlds-brightest-researchers-to-power-british-innovation",
+        "src": "GOV.UK",
+        "r": ["7", "9", "10"]
+      },
+      {
+        "d": "2026-08-06", "lane": "talent", "dir": "for",
+        "title": "Global Talent fast track opened to businesses",
+        "text": "More than 100 research-intensive businesses, among them AstraZeneca and Jaguar Land Rover, can now support researchers on funded projects through the visa’s fast track.",
+        "url": "https://www.ukri.org/news/global-talent-visa-expanded-to-innovative-research-businesses/",
+        "src": "UKRI",
+        "r": ["7", "9"]
+      },
+      {
+        "d": "2026-10-28", "lane": "students", "dir": "for",
+        "title": "Budget: a two-year Graduate visa for some",
+        "text": "The Graduate visa will last two years, not 18 months, for graduates of ‘high-compliance’ universities with strong job outcomes. The High Potential Individual visa widens to the top 150 universities.",
+        "url": "https://timeshighereducation.com/news/budget-longer-graduate-visas-high-compliance-universities",
+        "src": "Times Higher Education",
+        "r": ["12", "17"]
+      },
+      {
+        "d": "2026-11-02", "lane": "talent", "dir": "against",
+        "title": "Settlement to take ten years for most",
+        "text": "The Government confirmed that the usual wait for settlement will double from five years to ten, with shorter waits for higher earners. Global Talent holders keep a three-year route. The rules change from 2027.",
+        "url": "https://www.gov.uk/government/consultations/earned-settlement/outcome/a-fairer-pathway-to-settlement-government-response-to-the-consultation",
+        "src": "GOV.UK",
+        "r": ["15", "16"]
+      },
+      {
+        "d": "2026-11-17", "lane": "talent", "dir": "for",
+        "title": "Migration advisers review talent routes",
+        "text": "The Migration Advisory Committee, which advises the Government, found the Global Talent route largely meeting its objectives, recommended small changes, and called for a major review of the route’s guidance.",
+        "url": "https://www.gov.uk/government/publications/talent-routes-review/covering-letter-from-dr-madeleine-sumption-to-the-home-secretary-review-of-talent-routes",
+        "src": "Migration Advisory Committee",
+        "r": ["10"]
+      }
+    ],
+    "areas": [
+      {
+        "lane": "costs",
+        "kick": "Since December 2022: costs",
+        "title": "Costs: higher, with some help from funders",
+        "list_title": "What has been announced",
+        "lede": "Visa fees have kept rising since the committee first wrote, the health surcharge by 66%, and the fee employers pay to sponsor a worker has more than doubled. The surcharge is still paid up front: the Government refused instalments in 2023 and 2025. Some funders now pay researchers’ visa costs, and the Government refunds fees for a few.",
+        "figure": {
+          "type": "bars",
+          "title": "Up-front cost for one researcher on a five-year Global Talent visa: the visa fee plus the health surcharge",
+          "rows": [
+            {"label": "Dec 2022, first letter", "value": 3743, "v": "£3,743"},
+            {"label": "2024", "value": 5891, "v": "£5,891"},
+            {"label": "2025 and 2026", "value": 5941, "v": "£5,941", "hi": true},
+            {"label": "Average of 14 researcher visas elsewhere, 2025", "value": 275, "v": "£275", "mute": true}
+          ],
+          "source": "The fee in the March 2023 reply’s table (£623), then the Home Office’s (£716, £766), plus five years of the surcharge (£624, then £1,035 a year). The 2024 and 2025 totals and the comparison are the Royal Society’s."
+        }
+      },
+      {
+        "lane": "talent",
+        "kick": "Since December 2022: talent routes",
+        "title": "Talent routes: wider doors, a longer wait to settle",
+        "list_title": "What has been announced",
+        "lede": "The Global Talent fast track now covers PhD-level research roles and research-intensive businesses, graduates of more universities can use the High Potential Individual visa, and a £54 million fund pays researchers’ relocation and visa costs. But from 2027 most others, including researchers on Skilled Worker visas, will wait ten years rather than five to settle unless they earn more.",
+        "figure": {
+          "type": "bars",
+          "title": "Applications on the standard route to a Global Talent endorsement",
+          "rows": [
+            {"label": "2020", "value": 2700, "v": "2,700"},
+            {"label": "2025", "value": 9400, "v": "9,400", "hi": true}
+          ],
+          "source": "The Migration Advisory Committee’s review of talent routes (November 2026), as Lewis Silkin reports it."
+        }
+      },
+      {
+        "lane": "students",
+        "kick": "Since December 2022: students",
+        "title": "Students: no dependants, a levy to come",
+        "list_title": "What has been announced",
+        "lede": "Students on taught master’s courses lost the right to bring dependants in January 2024, and the 2025 reply ruled out exemptions. The Graduate visa is being cut to 18 months from 2027, two years for some universities, and from 2028 universities in England will pay £925 a year for each international student beyond their first 220.",
+        "figure": {
+          "type": "stats",
+          "items": [
+            {"big": "−86%", "label": "visa applications from students’ dependants in the year to January 2026, against the year to December 2023, before the ban"},
+            {"big": "−12%", "label": "applications from international students themselves in the year to January 2026, against two years earlier"}
+          ],
+          "source": "Home Office, monthly entry clearance visa applications, January 2026 (provisional)."
+        }
+      }
+    ],
+    "small": "What has happened since draws on GOV.UK, UKRI and other public sources, to December 2026; which asks each announcement bears on is our reading."
+  }
+}

@@ -676,8 +676,11 @@ def curated():
         if viz and not (viz.startswith("../letters/") or viz.startswith("https://")):
             log(f"{CURATED}: letter {topic!r}: 'viz' should start ../letters/ or https://; ignored")
             viz = ""
-        out["letters"].append({"id": slug(e.get("id") or topic), "topic": topic, "about": str(e.get("about") or ""),
-                               "evidence": ev, "letters": ls, "responses": rs, "viz": viz})
+        x = {"id": slug(e.get("id") or topic), "topic": topic, "about": str(e.get("about") or ""),
+             "evidence": ev, "letters": ls, "responses": rs, "viz": viz}
+        if viz and e.get("viz_text"):
+            x["viz_text"] = str(e["viz_text"])
+        out["letters"].append(x)
     out["letters"].sort(key=lambda e: e["letters"][0]["d"], reverse=True)
 
     shown = {e["id"] for e in out["letters"]}

@@ -292,7 +292,7 @@ function sess(e,past){
     const l0=e.letters[0],r0=e.responses[0],ev=e.evidence;
     const more=[...e.letters.slice(1).map(x=>({t:x.label||'Another letter',d:x.d,url:x.url})),
       ...e.responses.slice(1).map(x=>({t:x.from?'Response from '+x.from:'Another response',d:x.d,url:x.url}))];
-    return `<article class="rep pl" id="letter-${esc(e.id)}"><div><h3><a href="${esc(l0.url)}">${esc(e.topic)}</a></h3><div class="about">${esc(e.about)}</div>${also(more)}${e.viz?`<a class="viz" href="${esc(e.viz)}">Explore the letter’s conclusions and recommendations</a>`:''}</div>
+    return `<article class="rep pl" id="letter-${esc(e.id)}"><div><h3><a href="${esc(l0.url)}">${esc(e.topic)}</a></h3><div class="about">${esc(e.about)}</div>${also(more)}${e.viz?`<a class="viz" href="${esc(e.viz)}">${esc(e.viz_text||'Explore the letter’s conclusions and recommendations')}</a>`:''}</div>
   <div class="track t3">${ev&&ev.url?stage('Evidence',esc(ev.v),esc(ev.n),ev.url,true):stage('Evidence','None linked','','',false)}${stage('Letter',esc(fmt(l0.d)),esc(l0.label),l0.url,true)}${r0?stage('Government response',esc(fmt(r0.d)),r0.from?'From '+esc(r0.from):'',r0.url,true):stage('Government response','None published','','',false)}</div></article>`;
   };
   if(L.length)$('#letters').innerHTML=L.map(letter).join('');else $('#policy-letters').hidden=true;

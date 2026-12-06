@@ -1,5 +1,5 @@
 {
-  "_about": "Hand-picked lists for two beta sections of the Science and Technology tracker: the committee's policy letters to ministers since 2021, and its one-off evidence sessions since 2021. Edit freely. Set \"show\": false to keep an entry here but leave it off the page. Dates are YYYY-MM-DD: for letters and responses, the date the committee published them; for sessions, the day the session was held. Links go to the documents on committees.parliament.uk. 'letter' on a session is the 'id' of a policy letter it led to. 'viz' on a letter links its presentation (built from letters/<slug>.json). 'from' is shown after 'From', so include 'the' where it reads better. '_note' fields are reminders for review and are never shown.",
+  "_about": "Hand-picked lists for two beta sections of the Science and Technology tracker: the committee's policy letters to ministers since 2021, and its one-off evidence sessions since 2021. Edit freely. Set \"show\": false to keep an entry here but leave it off the page. Dates are YYYY-MM-DD: for letters and responses, the date the committee published them; for sessions, the day the session was held. Links go to the documents on committees.parliament.uk. 'letter' on a session is the 'id' of a policy letter it led to. 'viz' on a letter links its presentation (built from letters/<slug>.json); 'viz_text', if set, replaces the wording of that link. 'from' is shown after 'From', so include 'the' where it reads better. '_note' fields are reminders for review and are never shown.",
 
   "letters": [
     {
@@ -21,6 +21,8 @@
       "show": true,
       "topic": "Science visa policy",
       "about": "Baroness Brown of Cambridge, the Chair, to the Home Secretary, the Chancellor and the Science Minister. Lord Mair followed up in May 2025, also writing to the Prime Minister.",
+      "viz": "../letters/science-visas/",
+      "viz_text": "Explore all the committee’s visa letters and the replies",
       "evidence": {"v": "One-off session", "n": "7 Jan 2025", "url": "https://committees.parliament.uk/oralevidence/15206/html/"},
       "letters": [
         {"d": "2025-02-04", "url": "https://committees.parliament.uk/publications/46483/documents/236519/default/"},
@@ -29,7 +31,7 @@
       "responses": [
         {"d": "2025-06-24", "from": "Seema Malhotra MP, Home Office", "url": "https://committees.parliament.uk/publications/48484/documents/253964/default/"}
       ],
-      "_note": "The Government response is titled 'Government response to letter on Visa Policy for STEM talent'; it may answer the May follow-up rather than the February letter."
+      "_note": "The Government response is titled 'Government response to letter on Visa Policy for STEM talent'. Checked December 2026: it answers both the February and the May letters (its opening paragraph says so)."
     },
     {
       "id": "vaccine-resilience-for-the-next-pandemic",
@@ -50,6 +52,8 @@
       "show": true,
       "topic": "Visa policy for STEM talent",
       "about": "Baroness Brown of Cambridge, the Chair, to Suella Braverman MP, Home Secretary, following up the committee's letter on people and skills in STEM.",
+      "viz": "../letters/science-visas/",
+      "viz_text": "Explore all the committee’s visa letters and the replies",
       "evidence": {"v": "Inquiry", "n": "People and skills in UK STEM, 2022", "url": "https://committees.parliament.uk/work/6838/default/publications/oral-evidence/"},
       "letters": [
         {"d": "2023-06-13", "url": "https://committees.parliament.uk/publications/40341/documents/196983/default/"}
