@@ -63,6 +63,7 @@
       "show": true,
       "topic": "Clinical academics in the NHS",
       "about": "Baroness Brown of Cambridge, the Chair, to Steve Barclay MP, Secretary of State for Health and Social Care.",
+      "viz": "../letters/clinical-academics/",
       "evidence": {"v": "Short inquiry", "n": "Four transcripts, 2022", "url": "https://committees.parliament.uk/work/7064/default/publications/oral-evidence/"},
       "letters": [
         {"d": "2023-01-26", "url": "https://committees.parliament.uk/publications/33678/documents/184035/default/"}

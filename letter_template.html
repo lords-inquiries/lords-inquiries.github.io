@@ -427,7 +427,7 @@ if(SI&&tld){
     cur=i;const E=SI.events[i],k=ord.indexOf(i);
     $$('#since .tltr .evm').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.e===i)));
     tld.innerHTML=`<div class="tldn"><button type="button" class="tlb" data-step="-1" aria-label="Earlier announcement"${k?'':' disabled'}>‹</button><button type="button" class="tlb" data-step="1" aria-label="Later announcement"${k<ord.length-1?'':' disabled'}>›</button></div>
-<div><p class="evd">${E.d}, ${E.lane.toLowerCase()}${E.tag?`<span class="evtag">${E.tag}</span>`:''}</p><h3>${E.title}</h3><p class="evx">${E.text}</p><p class="evc">${E.chips}<a href="${E.url}">${E.src}</a></p></div>`;
+<div><p class="evd">${E.d}, ${/^[A-Z]{2}/.test(E.lane)?E.lane:E.lane.charAt(0).toLowerCase()+E.lane.slice(1)}${E.tag?`<span class="evtag">${E.tag}</span>`:''}</p><h3>${E.title}</h3><p class="evx">${E.text}</p><p class="evc">${E.chips}<a href="${E.url}">${E.src}</a></p></div>`;
   };
   document.addEventListener('click',e=>{
     const b=e.target.closest('#since .tltr .evm');if(b){show(+b.dataset.e);return}

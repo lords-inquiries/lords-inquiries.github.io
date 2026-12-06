@@ -204,7 +204,7 @@ def page(d):
     return (f'<figure class="page-wrap"><div class="page" aria-hidden="true">'
             f'<div class="lh"><span>Science and Technology Committee</span><small>House of Lords</small></div>'
             f'<p class="to">{e(L["to"])}</p><p class="dt">{fmt(L["dated"])}</p>'
-            f'{"".join(rows)}<p class="sig">{e(L["from"])}, {e(L["from_role"])}</p><p class="ar">Annex: evidence summary</p><i style="width:94%"></i><i style="width:72%"></i></div>'
+            f'{"".join(rows)}<p class="sig">{e(L["from"])}, {e(L["from_role"])}</p><p class="ar">{e(d.get("annex") or "Annex: evidence summary")}</p><i style="width:94%"></i><i style="width:72%"></i></div>'
             f'<figcaption class="qcount">{asks(d)["cover"]}</figcaption></figure>')
 
 
@@ -506,7 +506,7 @@ def s_since_tl(d):
     vlines = "".join(f'<span class="tlv" style="--x:{pos(dt.date(y, 1, 1)) / 100:.4f}" aria-hidden="true"></span>' for y in range(start.year + 1, end.year + 1))
     # on a phone the axis is too short to pick from: the same announcements as a list, by date
     L = {l["id"]: l["label"] for l in S["lanes"]}
-    tlist = "".join(f'<li><span class="evm {S["events"][i]["dir"]}" aria-hidden="true"></span><span><b>{e(ev_date(S["events"][i]["d"]))}, {e(L[S["events"][i]["lane"]].lower())}</b>{e(S["events"][i]["title"])}</span></li>' for i in order)
+    tlist = "".join(f'<li><span class="evm {S["events"][i]["dir"]}" aria-hidden="true"></span><span><b>{e(ev_date(S["events"][i]["d"]))}, {e(lc_first(L[S["events"][i]["lane"]]))}</b>{e(S["events"][i]["title"])}</span></li>' for i in order)
     return f'''<section class="slide" id="since" data-tone="dark" data-name="{e(S.get("name") or "Since the reply")}" aria-labelledby="h-since">
 <div class="frame">
 <p class="kick gold">{e(S.get("kick") or "Since the reply")}</p>
@@ -521,6 +521,11 @@ def s_since_tl(d):
 <ol class="tlist">{tlist}</ol>
 </div>
 </section>'''
+
+
+def lc_first(s):
+    """A label lower-cased for use mid-sentence: its first letter only, so an acronym like NHS keeps its capitals."""
+    return s if s[:2].isupper() else s[:1].lower() + s[1:]
 
 
 def s_since_area(d, a, tone):
@@ -545,7 +550,7 @@ def s_since_area(d, a, tone):
     return f'''<section class="slide" id="{sid}" data-tone="{tone}" data-name="{e(a.get("name") or lane["label"] + " since")}" aria-labelledby="h-{sid}">
 <div class="frame sarea">
 <div>
-<p class="kick gold">{e(a.get("kick") or "Since the reply: " + lane["label"].lower())}</p>
+<p class="kick gold">{e(a.get("kick") or "Since the reply: " + lc_first(lane["label"]))}</p>
 <h2 id="h-{sid}">{e(a["title"])}</h2>
 <p class="lede">{e(a["lede"])}</p>
 {fig}

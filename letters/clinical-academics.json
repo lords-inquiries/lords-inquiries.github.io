@@ -1,0 +1,830 @@
+{
+  "_about": "Content for the clinical academics letter's slides, built by letters_build.py into /letters/clinical-academics/. Quotes are verbatim: from the letter of 26 January 2023 (witnesses' words as its evidence summary gives them, with its question numbers) and from the Department of Health and Social Care's reply, published 28 April 2023. The reply numbers the letter's recommendations 1 to 11; 'recs' gives each as the letter prints it, conclusions in roman and asks in italics, and 'questions' are the 16 asks, lettered within a recommendation that asks for more than one thing. 'page' on a question is the reply's page that answers it. Statuses are our reading of the reply. The Medical Research Council also replied to the letter; its reply is linked, not scored. 'since' lists announcements after the reply, to December 2026, from the sources linked; 'r' names the recommendations or asks each bears on, and 'dir' says whether it is aimed at an issue the letter raised ('for'), runs against one of its asks ('against'), or is the committee's own follow-up ('committee').",
+  "slug": "clinical-academics",
+  "title": "Clinical academics in the NHS",
+  "sub": "The committee’s letter on clinical academics and research in the NHS, and the Government’s reply, in {slides} slides: what the committee heard, what it recommended, how the reply answered, and what has been announced since.",
+  "description": "The House of Lords Science and Technology Committee’s January 2023 letter on clinical academics in the NHS: pay and careers, mentoring, regional inequalities, research time and the NHS’s research culture. With the Department of Health and Social Care’s reply of April 2023, and what has been announced since.",
+  "letter": {
+    "from": "Baroness Brown of Cambridge",
+    "from_role": "Chair",
+    "to": "Steve Barclay MP",
+    "to_role": "Secretary of State for Health and Social Care",
+    "dated": "2023-01-26",
+    "url": "https://committees.parliament.uk/publications/33678/documents/184035/default/"
+  },
+  "letter_note": "Its appendix summarises the evidence.",
+  "annex": "Appendix: summary of evidence",
+  "reply": {
+    "from": "the Department of Health and Social Care",
+    "department": true,
+    "undated": true,
+    "dated": "2023-04-28",
+    "published": "2023-04-28",
+    "url": "https://committees.parliament.uk/publications/39367/documents/193341/default/"
+  },
+  "session": {
+    "about": "a short inquiry into clinical academics in the NHS",
+    "transcripts": []
+  },
+  "close_links": [
+    {
+      "url": "https://committees.parliament.uk/work/7064/default/publications/oral-evidence/",
+      "label": "The inquiry’s oral evidence",
+      "note": "Transcripts of the four 2022 evidence sessions the letter quotes."
+    },
+    {
+      "url": "https://committees.parliament.uk/publications/39370/documents/193345/default/",
+      "label": "The Medical Research Council’s reply (PDF)",
+      "note": "The MRC answered the letter too. These slides follow the Department’s reply."
+    }
+  ],
+  "why_lede": "The letter ended the committee’s short inquiry in January 2023. It warns that the clinical academic workforce “is set for decline”. From its evidence:",
+  "concerns": [
+    {
+      "big": "41%",
+      "quote": "the number of industry trials initiated in the UK declined by 41% in the four years from 2017 to 2021",
+      "after": "in figures from the Association of the British Pharmaceutical Industry"
+    },
+    {
+      "big": "10th",
+      "quote": "the UK’s global ranking for Phase III industry trials declining from fourth in 2017 to tenth in 2021"
+    },
+    {
+      "big": "4.2%",
+      "quote": "clinical academics have declined from 7.5% of NHS medical consultants in 2004 to 4.2% of consultants in 2017",
+      "after": "according to the Academy of Medical Sciences"
+    },
+    {
+      "big": "£100,000",
+      "quote": "Not going straight into being a consultant has cost me over £100,000",
+      "after": "said Dr Jamilla Hussain, a consultant and researcher in Bradford"
+    }
+  ],
+  "headline": {
+    "label": "How the letter opens",
+    "quote": "Our overarching conclusion is that, rather than an additional pressure on the resources of the NHS, engagement with research can help to mitigate workforce challenges and improve patient outcomes. However, the clinical research environment in the NHS is on a dangerous precipice and without urgent action we risk losing out on these benefits."
+  },
+  "areas": [
+    "career progression, pay and pensions",
+    "mentorship for trainees",
+    "regional inequalities",
+    "safeguarding research time",
+    "intercalated BSc degrees",
+    "engagement with research in the NHS"
+  ],
+  "heard_lede": "In late 2022 the committee heard from clinical academics, medical schools, research funders and NHS research leaders. Some of what they said, as the letter’s evidence summary quotes it, with question numbers from the transcripts:",
+  "heard_cols": [
+    {"heading": "Pay and careers"},
+    {"heading": "Mentors and regions"},
+    {"heading": "Research time and training"},
+    {"heading": "Research across the NHS"}
+  ],
+  "witnesses": [
+    {
+      "col": 1,
+      "name": "Professor Rosalind Smyth",
+      "role": "former Chair, Medical Research Council Training and Careers Group",
+      "quote": "They have a mortgage to pay, and they want to take the less risky route.",
+      "ref": "Q 15"
+    },
+    {
+      "col": 1,
+      "name": "Dr Katie Petty-Saphon",
+      "role": "Chief Executive, Medical Schools Council",
+      "quote": "There are all sorts of insecurities in the career pathway, but pay parity is essential.",
+      "ref": "Q 15"
+    },
+    {
+      "col": 2,
+      "name": "Dr Jamilla Hussain",
+      "role": "Consultant in Palliative Medicine and Senior Research Fellow, Bradford Institute for Health Research",
+      "quote": "For years, I have looked for a mentor from a similar background to me; I still have not found one.",
+      "ref": "Q 4"
+    },
+    {
+      "col": 2,
+      "name": "Angela Topping",
+      "role": "Executive Committee Member, NHS Research and Development Forum",
+      "quote": "huge variability in where clinical academics undertake their practice. That is adding to the inequality of access to research.",
+      "ref": "Q 23"
+    },
+    {
+      "col": 3,
+      "name": "Professor Charlotte Summers",
+      "role": "University Professor of Intensive Care Medicine, University of Cambridge",
+      "quote": "Sometimes the academics are the first port of call because it is thought that they are not doing anything else, they are doing their research.",
+      "ref": "Q 5"
+    },
+    {
+      "col": 3,
+      "name": "Professor Lucy Chappell",
+      "role": "Chief Executive, National Institute for Health and Care Research",
+      "quote": "We are concerned that the incentives to pursue a BSc are lower than ever before.",
+      "ref": "Q 24"
+    },
+    {
+      "col": 4,
+      "name": "Professor Paul Stewart",
+      "role": "Vice-President (Clinical), Academy of Medical Sciences",
+      "quote": "sadly, in its day-to-day operation, research and innovation play second fiddle to direct clinical care.",
+      "ref": "Q 10"
+    },
+    {
+      "col": 4,
+      "name": "Professor Waljit Dhillo",
+      "role": "Dean, National Institute for Health and Care Research Academy",
+      "quote": "For most doctors, there is pay parity across the NHS and universities but, for allied health professionals, we need a career structure, which we do not have.",
+      "ref": "Q 15"
+    }
+  ],
+  "themes": [
+    {
+      "id": "pay",
+      "title": "Career progression, pay and pensions",
+      "short": "Pay and careers",
+      "kick": "The letter, part 1 of 2: clinical academics",
+      "cover_title": "Clinical academics",
+      "questions": [1, 2, 3, 4],
+      "evidence": [
+        {
+          "type": "bars",
+          "title": "Clinical academics by age, as the committee heard",
+          "rows": [
+            {"label": "Aged 55 and over", "value": 1060, "v": "1,060", "hi": true},
+            {"label": "Aged 35 to 45", "value": 750, "v": "750"}
+          ],
+          "quote": "The pipeline is in terribly bad shape because the clinical academic workforce is ageing.",
+          "who": "Dr Katie Petty-Saphon, Medical Schools Council",
+          "ref": "Q 18"
+        },
+        {
+          "type": "stat",
+          "big": "55",
+          "label": "the average age at which a clinical academic should be retiring, for pension reasons, colleagues told Professor Dhillo. NHS consultants retire at 59 on average.",
+          "quote": "The pension issue needs addressing really quickly to stop the senior workforce going.",
+          "who": "Professor Waljit Dhillo, NIHR Academy",
+          "ref": "QQ 15, 20"
+        },
+        {
+          "type": "quote",
+          "context": "On local excellence awards",
+          "quote": "clinical academics do not have the contractual right to apply for local clinical excellence awards whereas NHS-employed consultants now do. It is even worse for GPs.",
+          "who": "Dr Katie Petty-Saphon",
+          "ref": "Q 15"
+        }
+      ]
+    },
+    {
+      "id": "mentors",
+      "title": "Mentorship and regional inequalities",
+      "short": "Mentors and regions",
+      "kick": "The letter, part 1 of 2: clinical academics",
+      "cover_title": false,
+      "questions": [5, 6, 7],
+      "evidence": [
+        {
+          "type": "quote",
+          "context": "On mentoring",
+          "quote": "building that confidence and reassurance, enabling people to take what they see as a much more demanding pathway than they would do otherwise",
+          "who": "Professor Rosalind Smyth",
+          "ref": "Q 16"
+        },
+        {
+          "type": "quote",
+          "context": "On the big centres",
+          "quote": "A lot of the big institutes, such as Oxford, Cambridge and the London universities, have a lot of funding to do these big studies",
+          "who": "Dr Jamilla Hussain, Bradford",
+          "ref": "Q 2"
+        },
+        {
+          "type": "quote",
+          "context": "On working across a region",
+          "quote": "It is essential that we look at joined-up regional schemes such as this to ask, ‘How do we bring those from a Chelmsford base into Cambridge and vice versa?’",
+          "who": "Professor Lucy Chappell, NIHR",
+          "ref": "Q 26"
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "title": "Research time and the intercalated BSc",
+      "short": "Research time and training",
+      "kick": "The letter, part 2 of 2: research in the NHS",
+      "cover_title": "Research in the NHS",
+      "questions": [8, 9, 10, 11],
+      "evidence": [
+        {
+          "type": "stat",
+          "big": "125–150%",
+          "label": "of standard hours: the full-time NHS consultant’s job, which leaves “no spare capacity” for research",
+          "source": "Professor Waljit Dhillo, QQ 14, 19."
+        },
+        {
+          "type": "stat",
+          "big": "20%",
+          "label": "of healthcare staff with 20% of their time for research: the Academy of Medical Sciences’ target",
+          "quote": "sweet spot … that would not only dramatically change research culture across the NHS but deliver much-needed research capacity.",
+          "who": "Professor Paul Stewart",
+          "ref": "Q 5"
+        },
+        {
+          "type": "stat",
+          "big": "4",
+          "label": "medical schools still mandate the intercalated BSc, Professor Chappell said",
+          "quote": "People are seeing the service pressures … and are then potentially being put off from doing a BSc",
+          "who": "Professor Waljit Dhillo",
+          "ref": "Q 18"
+        }
+      ]
+    },
+    {
+      "id": "nhs",
+      "title": "Engagement with research in the NHS",
+      "short": "Research across the NHS",
+      "kick": "The letter, part 2 of 2: research in the NHS",
+      "cover_title": false,
+      "questions": [12, 13, 14, 15, 16],
+      "evidence": [
+        {
+          "type": "bars",
+          "title": "Participants in industry-sponsored studies",
+          "rows": [
+            {"label": "2017–18", "value": 50000, "v": "50,000"},
+            {"label": "2021–22", "value": 28000, "v": "28,000", "hi": true}
+          ],
+          "source": "Lord Kakkar, Chair of the Office for the Strategic Coordination of Health Research, Q 34."
+        },
+        {
+          "type": "stat",
+          "big": "42%",
+          "label": "of GP practices are active in research",
+          "source": "The Academy of Medical Sciences, as the letter cites it."
+        },
+        {
+          "type": "quote",
+          "context": "On boards",
+          "quote": "A fundamental issue goes back to how Research & Innovation is represented across our trusts, their boards and at executive level.",
+          "who": "Professor Paul Stewart",
+          "ref": "Q 10"
+        }
+      ]
+    }
+  ],
+  "recs": [
+    {
+      "n": 1,
+      "theme": "pay",
+      "short": "Pay",
+      "parts": [
+        {"t": "As the Committee found in its recent inquiry into people and skills in STEM, there is an increasing precarity associated with academic careers, especially at the postdoctoral level. … There is a substantial opportunity cost for continuing to pursue a research career alongside medical consultancy training, as consultant clinical academics qualify as full consultants and start being promoted on the pay scale later in life. …"},
+        {"q": 1}
+      ]
+    },
+    {
+      "n": 2,
+      "theme": "pay",
+      "short": "Postdoctoral posts",
+      "parts": [
+        {"q": 2}
+      ]
+    },
+    {
+      "n": 3,
+      "theme": "pay",
+      "short": "Pensions",
+      "parts": [
+        {"t": "There are additional concerns about pay and conditions for clinical academics. Clinical academics and GPs engaged in research cannot apply for local clinical excellence awards, although NHS consultants can. The problems highlighted with the tax arrangements for NHS pensions … are particularly acute for clinical academics."},
+        {"q": 3}
+      ]
+    },
+    {
+      "n": 4,
+      "theme": "pay",
+      "short": "Local excellence awards",
+      "parts": [
+        {"q": 4}
+      ]
+    },
+    {
+      "n": 5,
+      "theme": "mentors",
+      "short": "Mentoring and culture",
+      "parts": [
+        {"t": "Our witnesses emphasised that it was important to have a clinical academic mentor working closely with younger clinical academics in order to help them navigate the career path. Yet these mentors can be hard to find in some areas of the country and for some hospital trusts without a strong track record of producing clinical academics, as well as for women or people from minority backgrounds. There were also concerns that clinical researchers may not get significant support from their NHS colleagues, especially in areas without a track record of valuing research. Changing culture requires local examples to be promoted and supported."},
+        {"q": 5},
+        {"q": 6}
+      ]
+    },
+    {
+      "n": 6,
+      "theme": "mentors",
+      "short": "Regional inequalities",
+      "parts": [
+        {"t": "There is a risk that, because of the competitive nature of academic funding, clinical research may end up concentrated in areas with established research centres, which can contribute to inequality of opportunity for clinical academics in different regions of the UK and regional health inequalities in patient outcomes."},
+        {"q": 7}
+      ]
+    },
+    {
+      "n": 7,
+      "theme": "time",
+      "short": "Research time",
+      "parts": [
+        {"t": "Despite research being one of the four pillars of advanced clinical practice, and despite supporting professional activities (including research) in theory taking 25% of the time of any consultant under their contract, in practice the time that consultants and clinical researchers devote to research is increasingly under pressure. We heard that, especially at a junior doctor or postdoctoral level, research time is not safeguarded when pressures on the service are intense. Supporting professional research activity is important for staff retention."},
+        {"q": 8},
+        {"q": 9}
+      ]
+    },
+    {
+      "n": 8,
+      "theme": "time",
+      "short": "Intercalated BScs",
+      "parts": [
+        {"t": "There are concerns that fewer students are taking intercalated BSc degrees, which offer an initial exposure to research to students undergoing medical training. Almost all medical schools no longer mandate the BSc and funding opportunities for the degree may be more limited. This means that medical students are not always exposed to research early in their careers, which can limit later opportunities and could reduce the proportion who ultimately study for a PhD."},
+        {"q": 10},
+        {"q": 11}
+      ]
+    },
+    {
+      "n": 9,
+      "theme": "nhs",
+      "short": "Funders and the REF",
+      "parts": [
+        {"t": "Clinical academics who have formal contracts with universities are reasonably able to safeguard research time, but consultants less so. GPs and other health professionals find it even more difficult. An NHS that is engaged with research at all levels would alleviate many of the issues facing clinical academics and secure the pipeline of clinical research for the future. There are statutory obligations on the NHS to support research, but there is no system in place for measuring and certifying whether these obligations have been met. …"},
+        {"q": 12}
+      ]
+    },
+    {
+      "n": 10,
+      "theme": "nhs",
+      "short": "Pairing schemes and wider access",
+      "parts": [
+        {"q": 13},
+        {"q": 14}
+      ]
+    },
+    {
+      "n": 11,
+      "theme": "nhs",
+      "short": "Research metrics",
+      "parts": [
+        {"q": 15},
+        {"q": 16}
+      ]
+    }
+  ],
+  "asks": {
+    "noun": "recommendation",
+    "plural": "recommendations",
+    "heading": "Its conclusions and recommendations",
+    "score_title": "How the reply answered the letter’s 11 recommendations",
+    "note": "The reply answers the letter’s 11 recommendations in turn. Where one asks for more than one thing we letter its asks, 16 in all.",
+    "cover": "The letter’s <b>11 recommendations</b>, as the reply numbers them, ask for <b>16 things</b>."
+  },
+  "statuses": [
+    {"id": "answered", "label": "Taken up", "note": "The reply agrees, or describes it as done or under way."},
+    {"id": "partly", "label": "Partly taken up", "note": "The reply takes up part of it, or points to related measures."},
+    {"id": "later", "label": "Left to later work", "note": "The reply leaves it to work still to come."},
+    {"id": "none", "label": "Not taken up", "note": "The reply disagrees, has no plans, or does not address it."}
+  ],
+  "questions": [
+    {
+      "n": 1,
+      "label": "1",
+      "rec": 1,
+      "theme": "pay",
+      "short": "Close the pay gap for clinical academics",
+      "status": "later",
+      "page": 2,
+      "q": "The Government should urgently address inequalities in total remuneration that disincentivise clinical academia as a career path. It should work with universities, Governmental and non-Governmental research funders, and NHS trusts, to ensure that clinical academics are not financially disadvantaged by pursuing research compared to the earning potential of full-time clinicians.",
+      "reply": "Accepts that time in research can slow progress up the clinical pay scale. It will work with partners, through the Clinical Academic Training Forum, to keep trainees’ salaries level with NHS colleagues and to explore how lost earnings could be reflected in pay after training."
+    },
+    {
+      "n": 2,
+      "label": "2",
+      "rec": 2,
+      "theme": "pay",
+      "short": "Longer postdoctoral posts",
+      "status": "answered",
+      "page": 2,
+      "q": "Governmental research funders should help to address the career precarity of clinical academics at the postdoctoral level by offering more longer-term postdoctoral positions – for example, with five years of funding and the expectation of a permanent position.",
+      "reply": "NIHR will fund 20 more Clinical Lectureships and up to 11 more Advanced Fellowships, about £16 million a year in steady state. Advanced Fellowships last up to five years, and NIHR Research Professorships already require hosts to commit to a permanent post."
+    },
+    {
+      "n": 3,
+      "label": "3",
+      "rec": 3,
+      "theme": "pay",
+      "short": "End pension incentives to retire early",
+      "status": "partly",
+      "page": 3,
+      "q": "The recommendations by the Health and Social Care Committee on NHS consultant pensions and tax should be implemented at the earliest opportunity to remove the perverse incentives for early retirement.",
+      "reply": "Will answer the Health and Social Care Committee “in due course”. Points to the Budget: the annual allowance rising from £40,000 to £60,000 and the lifetime allowance to be removed, with partial retirement planned from October 2023."
+    },
+    {
+      "n": 4,
+      "label": "4",
+      "rec": 4,
+      "theme": "pay",
+      "short": "Local excellence awards for clinical academics and GPs",
+      "status": "none",
+      "page": 4,
+      "q": "Clinical academics and GPs engaged in research should be contractually able to apply for local clinical excellence awards.",
+      "reply": "Says clinical academics on honorary contracts already get the same chance in practice, and that changing their university contracts “would not be within the Department’s remit”. GPs have no individual NHS contract, though nothing stops a local area offering awards."
+    },
+    {
+      "n": 5,
+      "label": "5a",
+      "rec": 5,
+      "theme": "mentors",
+      "short": "Mentoring schemes in every region",
+      "status": "answered",
+      "page": 5,
+      "q": "The NHS should implement mentorship schemes in different regions, respecting equality, diversity and inclusion, to ensure that would-be clinical academics have examples to follow.",
+      "reply": "Points to the NIHR Mentorship Programme, which is committed to mentoring clinical academics in all regions, with mentors from other disciplines and institutions where that helps."
+    },
+    {
+      "n": 6,
+      "label": "5b",
+      "rec": 5,
+      "theme": "mentors",
+      "short": "A culture that values research",
+      "status": "answered",
+      "page": 5,
+      "q": "More can be done to promote the value of clinical research to medical practitioners and to engage non-researchers with the research undertaken in their organisation, to engender a culture that values research.",
+      "reply": "Commits to raising awareness of research among NHS leaders and to working with regulators to build research into professional standards, admitting research delivery is “not as visible across the NHS as it should be”."
+    },
+    {
+      "n": 7,
+      "label": "6",
+      "rec": 6,
+      "theme": "mentors",
+      "short": "Tackle regional inequalities",
+      "status": "partly",
+      "page": 7,
+      "q": "The Government and its research funders should address these regional inequalities, for example through additional ring-fenced funding for clinical academia in certain regions, bursaries for clinical academics in less well-off areas, and/or hub-and-spoke models where established centres can support those in the surrounding region.",
+      "reply": "No ring-fenced regional money. NIHR will put £17.6 million to 2027/28 into research training at the new medical schools, pays bursaries for clinical research courses, and wants more applications from outside the “golden triangle”."
+    },
+    {
+      "n": 8,
+      "label": "7a",
+      "rec": 7,
+      "theme": "time",
+      "short": "A plan for consultants’ 25% professional time",
+      "status": "later",
+      "page": 8,
+      "q": "NHS trusts and hospitals must set out a plan as to how they will meet the statutory commitment to allow consultants to spend an average of 25% of their time on supporting professional activities on average.",
+      "reply": "Notes that research is a key part of supporting professional activities, and says NHS England’s long-term workforce plan, then being drawn up, will consider “research requirements”."
+    },
+    {
+      "n": 9,
+      "label": "7b",
+      "rec": 7,
+      "theme": "time",
+      "short": "Align incentives so clinicians keep researching",
+      "status": "none",
+      "page": 8,
+      "q": "Universities, NHS hospital trusts, and funders of research should work together to align the incentives for clinicians and consultants to ensure that they can continue to engage with research alongside/as part of clinical practice.",
+      "reply": "Not addressed. The reply’s only answer to this recommendation is the workforce plan."
+    },
+    {
+      "n": 10,
+      "label": "8a",
+      "rec": 8,
+      "theme": "time",
+      "short": "Find out why intercalated BScs are declining",
+      "status": "none",
+      "page": 8,
+      "q": "The Government should determine the factors behind the decline in intercalated BScs and review the role of the intercalated BSc in the training of clinical academics.",
+      "reply": "Makes no commitment to look into the causes or to review the degree’s role. The Government will keep monitoring how many students take it."
+    },
+    {
+      "n": 11,
+      "label": "8b",
+      "rec": 8,
+      "theme": "time",
+      "short": "Expose every medical student to research",
+      "status": "partly",
+      "page": 8,
+      "q": "They should ensure that medical schools expose trainee doctors to clinical research, even where the intercalated BSc is not mandated or offered.",
+      "reply": "The General Medical Council already requires medical schools to train students in research, and NIHR will fund research placements and intercalated BScs at new medical schools. For doctors in training, exposure depends on local capacity."
+    },
+    {
+      "n": 12,
+      "label": "9",
+      "rec": 9,
+      "theme": "nhs",
+      "short": "Funders and the REF to reward research with clinicians",
+      "status": "partly",
+      "page": 9,
+      "q": "Governmental funders of research, including the Medical Research Council and the National Institute for Health and Care Research, and frameworks for awarding academic funding such as the Research Excellence Framework should further incentivise research that engages with clinicians.",
+      "reply": "NIHR is investing more in its Integrated Pathways programmes and, with the MRC, in Clinical Academic Research Partnerships. On the REF, the Government will only “continue to champion” clinical researchers’ role."
+    },
+    {
+      "n": 13,
+      "label": "10a",
+      "rec": 10,
+      "theme": "nhs",
+      "short": "Pairing schemes",
+      "status": "answered",
+      "page": 10,
+      "q": "Governmental research funders should support initiatives such as pairing schemes which bring together clinicians with academic partners.",
+      "reply": "Will keep investing in Clinical Academic Research Partnerships, which pair research-qualified clinicians with established researchers for one to three years, with protected time."
+    },
+    {
+      "n": 14,
+      "label": "10b",
+      "rec": 10,
+      "theme": "nhs",
+      "short": "Open research to more professions",
+      "status": "answered",
+      "page": 9,
+      "q": "They should ensure that applied clinical research is accessible to a wider range of healthcare professionals than just consultants and that funding for these projects is more easily obtained.",
+      "reply": "Lists new routes: an Associate Principal Investigator scheme for doctors in training, master’s-level qualifications, an incubator for nursing and midwifery, undergraduate internships, and work to cut research bureaucracy."
+    },
+    {
+      "n": 15,
+      "label": "11a",
+      "rec": 11,
+      "theme": "nhs",
+      "short": "Research metrics, reported each year by integrated care boards",
+      "status": "partly",
+      "page": 11,
+      "q": "The Department for Health and Social Care should work with the NHS to identify specific metrics for research performance, which should be reported on annually by integrated care boards.",
+      "reply": "Commits to new metrics to make research more visible across the NHS, and notes that under the 2022 Act each board’s annual report must say how it met its research duty. It sets no research metrics for boards to report."
+    },
+    {
+      "n": 16,
+      "label": "11b",
+      "rec": 11,
+      "theme": "nhs",
+      "short": "Reports to the Secretary of State, overseen by the Chief Scientific Adviser",
+      "status": "none",
+      "page": 11,
+      "q": "These reports should be made to the Secretary of State under the overall supervision of the Chief Scientific Advisor for the DHSC.",
+      "reply": "Not addressed. The reply says nothing about reports to the Secretary of State or a role for the Chief Scientific Adviser."
+    }
+  ],
+  "reply_lede": "The Department of Health and Social Care replied in April 2023, accepting there is “a long way to go to ensure clinical academic careers are attractive, sustainable and rewarding”. Some of what it set out:",
+  "reply_points": [
+    {
+      "theme": "pay",
+      "items": [
+        {"big": "£16m", "text": "a year for 20 more NIHR Clinical Lectureships and up to 11 more Advanced Fellowships"},
+        {"big": "£60,000", "text": "pensions annual allowance from April 2023, up from £40,000"}
+      ],
+      "quote": "time away from clinical practice may impact clinical progression and an individual’s ability to move through the clinical pay scale.",
+      "quote_note": "On pay: it will work with partners to keep trainees’ pay level with the NHS."
+    },
+    {
+      "theme": "mentors",
+      "items": [
+        {"big": "£17.6m", "text": "to 2027/28 for research training in the new medical schools"},
+        {"big": "75", "text": "of 109 clinicians on new clinical research delivery courses have their fees paid by DHSC bursaries"}
+      ],
+      "quote": "the numbers applying from outside the golden triangle are much lower.",
+      "quote_note": "On NIHR awards: success rates outside London are as good, the reply says, but fewer people apply."
+    },
+    {
+      "theme": "time",
+      "items": [
+        {"big": "GMC", "text": "rules already require medical schools to train students in research, the reply notes"},
+        {"big": "NIHR", "text": "will fund research placements and intercalated BScs for students at new medical schools"}
+      ],
+      "quote": "Research is a key component of supporting professional activities.",
+      "quote_note": "On research time, the reply adds only that NHS England’s long-term workforce plan, then being drawn up, will consider research requirements."
+    },
+    {
+      "theme": "nhs",
+      "items": [
+        {"big": "1–3", "text": "years: Clinical Academic Research Partnerships, which the MRC and NIHR will keep funding"},
+        {"big": "100%", "text": "of secondary care trusts are research-active, and 51% of primary care trusts"}
+      ],
+      "quote": "Measuring clinical research will support NHS leaders to drive behaviour change and incentivise more engagement in research activity.",
+      "quote_note": "On metrics: it points to integrated care boards’ annual reports."
+    }
+  ],
+  "since": {
+    "from": "2023-04-28",
+    "until": "2026-12-31",
+    "from_label": "The reply",
+    "key_committee": "The committee’s own follow-up sessions",
+    "title": "What has been announced since",
+    "lede": "Since the reply, pension rules have eased, the Government has promised more clinical academic roles, funders have added longer fellowships and regional help, and NHS boards are to review research twice a year. But universities lost grants that helped them match NHS pay. Pick an announcement to read about it.",
+    "lanes": [
+      {"id": "pay", "label": "Pay and posts"},
+      {"id": "careers", "label": "Careers and regions"},
+      {"id": "nhs", "label": "Research in the NHS"},
+      {"id": "committee", "label": "The committee"}
+    ],
+    "events": [
+      {
+        "d": "2023-05-25",
+        "lane": "nhs",
+        "dir": "for",
+        "title": "£121 million for commercial trials",
+        "text": "Answering Lord O’Shaughnessy’s review of commercial clinical trials, the Government welcomed all its recommendations and put up to £121 million behind five first commitments, among them faster approvals and real-time data on trial activity.",
+        "url": "https://www.gov.uk/government/publications/commercial-clinical-trials-in-the-uk-the-lord-oshaughnessy-review/government-response-to-the-lord-oshaughnessy-review-into-commercial-clinical-trials-in-the-uk",
+        "src": "GOV.UK",
+        "r": ["11a"]
+      },
+      {
+        "d": "2023-06-13",
+        "lane": "committee",
+        "dir": "committee",
+        "title": "Lord O’Shaughnessy questioned",
+        "text": "The committee held a one-off session with Lord O’Shaughnessy on his review of commercial clinical trials, which the Chair described as a follow-up to this letter.",
+        "url": "https://committees.parliament.uk/oralevidence/13319/html",
+        "src": "Committee transcript"
+      },
+      {
+        "d": "2023-06-30",
+        "lane": "careers",
+        "dir": "for",
+        "title": "NHS Long Term Workforce Plan",
+        "text": "NHS England’s workforce plan, to which the reply left research time, says more clinical academic posts will be needed as training places grow, and that giving staff dedicated time for research helps keep them.",
+        "url": "https://www.england.nhs.uk/long-read/nhs-long-term-workforce-plan-2/",
+        "src": "NHS England",
+        "r": ["7a"]
+      },
+      {
+        "d": "2023-08",
+        "lane": "nhs",
+        "dir": "for",
+        "title": "£30 million a year for research careers",
+        "text": "NIHR announced an extra £30 million a year to bring more nurses, midwives, allied health professionals, pharmacists and healthcare scientists into research, including a new award that buys senior clinicians and practitioners time for research.",
+        "url": "https://www.nihr.ac.uk/news/extra-30m-a-year-to-boost-research-careers-for-healthcare-professionals/34213",
+        "src": "NIHR",
+        "r": ["10b", "7a"]
+      },
+      {
+        "d": "2023-10-01",
+        "lane": "pay",
+        "dir": "for",
+        "title": "Partial retirement opens to all",
+        "text": "New regulations let members of every section of the NHS Pension Scheme draw part of their pension while still working, one of the changes the reply described.",
+        "url": "https://www.legislation.gov.uk/uksi/2023/952/made",
+        "src": "legislation.gov.uk",
+        "r": ["3"]
+      },
+      {
+        "d": "2024-04-05",
+        "lane": "pay",
+        "dir": "for",
+        "title": "Local awards end for all consultants",
+        "text": "Consultants accepted a deal that reformed their pay scale and ended annual rounds of local clinical excellence awards from April 2024, putting the money into pay. The local awards the letter wanted opened to clinical academics and GPs are no longer made.",
+        "url": "https://www.gov.uk/government/news/end-of-nhs-consultant-strike-action-as-government-offer-accepted",
+        "src": "GOV.UK",
+        "r": ["4"]
+      },
+      {
+        "d": "2024-04-06",
+        "lane": "pay",
+        "dir": "for",
+        "title": "Lifetime allowance abolished",
+        "text": "The pensions lifetime allowance, whose tax charge had been lifted in April 2023, was abolished, as the reply said it would be.",
+        "url": "https://www.nhsbsa.nhs.uk/member-hub/lifetime-allowance",
+        "src": "NHS Business Services Authority",
+        "r": ["3"]
+      },
+      {
+        "d": "2025-01-30",
+        "lane": "careers",
+        "dir": "for",
+        "title": "A report: 40 new posts a year",
+        "text": "A report for OSCHR, which coordinates the Government’s health research funders, called for at least 40 new clinical research posts a year for five years, fairer pay, funded early research experience such as degree bursaries, and research as a board-level measure in every NHS trust.",
+        "url": "https://acmedsci.ac.uk/more/news/clinical-researcher-report-OSCHR",
+        "src": "Academy of Medical Sciences",
+        "r": ["1", "2", "8b", "11a"]
+      },
+      {
+        "d": "2025-05-29",
+        "lane": "pay",
+        "dir": "for",
+        "title": "Seven-year fellowships, with a post at the end",
+        "text": "The MRC, NIHR and Cancer Research UK aligned their Clinical Future Leaders Fellowships: seven-year awards with protected research time, whose hosts must commit to an open-ended post. The MRC added up to £5 million a year, aiming to at least double the fellowships awarded to clinicians.",
+        "url": "https://www.ukri.org/news/mrc-nihr-and-cruk-enhance-support-for-clinical-research-leaders/",
+        "src": "UKRI",
+        "r": ["2"]
+      },
+      {
+        "d": "2025-06-16",
+        "lane": "nhs",
+        "dir": "for",
+        "title": "Trusts’ trial performance to be public",
+        "text": "The Government said the 10 Year Health Plan would make public which trusts perform well in clinical trials and which do not, prioritise funding for the best performers, and cut commercial trial set-up to 150 days or less by March 2026.",
+        "url": "https://www.gov.uk/government/news/unprecedented-boost-for-clinical-trials-under-10-year-health-plan",
+        "src": "GOV.UK",
+        "r": ["11a"]
+      },
+      {
+        "d": "2025-07-03",
+        "lane": "pay",
+        "dir": "for",
+        "title": "A promise to reverse the decline",
+        "text": "The 10 Year Health Plan says the Government will reverse the decline in clinical academic roles, funding a year-on-year increase over five years with major charities, and will give clinicians more time for research as automation frees it up.",
+        "url": "https://www.gov.uk/government/publications/10-year-health-plan-for-england-fit-for-the-future/fit-for-the-future-10-year-health-plan-for-england-accessible-version",
+        "src": "GOV.UK",
+        "r": ["2", "7a"]
+      },
+      {
+        "d": "2025-09-30",
+        "lane": "pay",
+        "dir": "for",
+        "title": "A joint pledge on permanent posts",
+        "text": "More than 40 health leaders, among them the Department of Health and Social Care, the MRC and Wellcome, signed a statement committing to increase permanent clinical academic posts year on year.",
+        "url": "https://acmedsci.ac.uk/news-and-insights/news/uk-health-leaders-unite-protect-future-medical-research-and-patient-care",
+        "src": "Academy of Medical Sciences",
+        "r": ["2"]
+      },
+      {
+        "d": "2026-05-19",
+        "lane": "careers",
+        "dir": "for",
+        "title": "Regional accounts for clinical researchers",
+        "text": "The MRC put £9.7 million into ten regional consortia across the UK, to give around 200 clinicians at career pinch points protected research time, bridge funding and mentoring.",
+        "url": "https://www.ukri.org/news/new-mrc-investment-supports-clinical-research-careers-in-the-uk/",
+        "src": "UKRI",
+        "r": ["5a", "6", "7a"]
+      },
+      {
+        "d": "2026-06-09",
+        "lane": "committee",
+        "dir": "committee",
+        "title": "Clinical academics heard again",
+        "text": "In its inquiry into innovation in the NHS, the committee took evidence from clinical academics and returned to its finding that their careers were becoming harder to pursue.",
+        "url": "https://committees.parliament.uk/oralevidence/17721/html/",
+        "src": "Committee transcript"
+      },
+      {
+        "d": "2026-07-06",
+        "lane": "pay",
+        "dir": "against",
+        "title": "Grants for clinical academics’ pay cut",
+        "text": "The Education Secretary told the Office for Students to stop funding clinical consultants’ pay, senior academic GPs’ pay and NHS pension costs from August 2026. The BMA puts the pay grants, which helped universities match NHS pay, at £16.7 million.",
+        "url": "https://www.officeforstudents.org.uk/media/r5sf44kq/spg-ofs-guidance-programme_and-_heif-fy2026_27_signed.pdf",
+        "src": "Office for Students",
+        "r": ["1"]
+      },
+      {
+        "d": "2026-08-26",
+        "lane": "nhs",
+        "dir": "for",
+        "title": "Boards to review research twice a year",
+        "text": "NHS England set out how trust and integrated care boards should monitor research: every six months, against national measures of trial set-up, recruitment, participants’ experience and NIHR funding, with local evidence on culture and workforce.",
+        "url": "https://www.england.nhs.uk/long-read/framework-for-nhs-boards-monitoring-research-activity/",
+        "src": "NHS England",
+        "r": ["11a", "5b"]
+      }
+    ],
+    "areas": [
+      {
+        "lane": "pay",
+        "title": "Pay and posts: longer fellowships, less parity funding",
+        "list_title": "What has been announced",
+        "lede": "Pension rules eased as the reply expected, and local awards ended for every consultant, with the money moved into pay. Funders now offer seven-year fellowships whose hosts must promise an open-ended post, much as the letter asked, and the Government has promised to reverse the decline in clinical academic roles. But from August 2026 universities lost grants that helped them match NHS pay.",
+        "figure": {
+          "type": "bars",
+          "title": "Clinical academics as a share of all consultants",
+          "rows": [
+            {"label": "2009", "value": 4.7, "v": "4.7%"},
+            {"label": "2024", "value": 3.4, "v": "3.4%"},
+            {"label": "2025", "value": 3.2, "v": "3.2%", "hi": true}
+          ],
+          "source": "Medical Schools Council staffing surveys (July 2025 and June 2026). The letter, using the Academy of Medical Sciences’ figures, gave 4.2% for 2017."
+        }
+      },
+      {
+        "lane": "careers",
+        "title": "Careers and regions: some new help",
+        "list_title": "What has been announced",
+        "lede": "The Medical Research Council is piloting regional accounts in ten consortia across the UK, buying clinicians protected research time, with mentoring. NHS England’s workforce plan, to which the reply left research time, said more clinical academic posts would be needed. We found no Government review of the decline in intercalated BScs, and the number of young clinical academics keeps falling.",
+        "figure": {
+          "type": "stats",
+          "items": [
+            {"big": "105", "label": "full-time-equivalent clinical academics under 36 in 2025, down from 140 a year before"},
+            {"big": "0.9%", "label": "of doctors below consultant level held clinical academic posts in 2025, against 1.5% in 2015"}
+          ],
+          "source": "Medical Schools Council, clinical academic staffing survey (June 2026)."
+        }
+      },
+      {
+        "lane": "nhs",
+        "title": "Research in the NHS: trusts measured on research",
+        "list_title": "What has been announced",
+        "lede": "The Government has funded faster commercial trials, promised to publish how each trust performs in them, and in 2026 NHS England asked trust and integrated care boards to review research every six months, a step towards the metrics the letter wanted. Industry trials have climbed back since 2021, though fewer patients are taking part.",
+        "figure": {
+          "type": "bars",
+          "title": "Industry clinical trials started in the UK each year",
+          "rows": [
+            {"label": "2021, the low the letter describes", "value": 394, "v": "394"},
+            {"label": "2022", "value": 411, "v": "411"},
+            {"label": "2023", "value": 426, "v": "426"},
+            {"label": "2024", "value": 578, "v": "578", "hi": true}
+          ],
+          "source": "The Association of the British Pharmaceutical Industry’s annual reports (2023 to 2025). Patients recruited to industry trials fell by a quarter between 2022/23 and 2024/25."
+        }
+      }
+    ],
+    "small": "What has happened since draws on GOV.UK, NHS England, UKRI, the Medical Schools Council, the Association of the British Pharmaceutical Industry and other public sources, to December 2026; which recommendations each announcement bears on is our reading."
+  }
+}
