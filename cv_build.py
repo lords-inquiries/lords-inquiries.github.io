@@ -11,14 +11,16 @@ The words of the page are in cv_template.html. Its figures and lists are built h
 the same data as the rest of the site, so they stay in step with it:
 
   cv/thomas-hornigold.json   what only this page needs: each report's evidence counts,
-                             debate and coverage, the follow-up items, the Hansard quotes
+                             debate and coverage, the follow-up items, the Hansard quotes, the
+                             notes on each part of the CV, the through-lines and the featured case
+  cv/cv-N.webp               the CV's pages as pictures (contact details removed), copied as is
   reports/<slug>.json        each report's conclusions and recommendations (the dots)
   letters/<deck>.json        the asks in each letter (the rings)
   st_letters_sessions.json   the committee's letters and one-off evidence sessions; anything
                              dated before the JSON's "from" is left out
 
-The shared typefaces come from /recommendations/fonts/ (written by recs_build.py).
-Standard library only.
+The shared typefaces come from /recommendations/fonts/ (written by recs_build.py); the four
+report cards come from st_build.py, so they match the tracker's. Standard library only.
 """
 import argparse
 import html
@@ -37,7 +39,6 @@ SITE_URL = os.environ.get("SITE_URL", "https://lords-inquiries.github.io").rstri
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
           "September", "October", "November", "December"]
-WORDS = {1: "once", 2: "twice", 3: "three times", 4: "four times", 5: "five times", 6: "six times"}
 NUM = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
 
 
@@ -61,10 +62,6 @@ def short(text, n=230):
         return t
     cut = t[:n].rsplit(" ", 1)[0].rstrip(",;:")
     return cut + "…"
-
-
-def times(n):
-    return WORDS.get(n, f"{n} times")
 
 
 def load(path):
@@ -180,7 +177,7 @@ def gather(cv):
     }
     if sum((r["debate"] or {}).get("mentions", 0) for r in reports) != totals["mentions"]:
         errs.append("the reports' mentions do not add up to mentions.total")
-    data = {"from": start, "until": cv["until"], "now": cv["now"], "domains": cv["domains"], "reports": reports,
+    data = {"from": start, "until": cv["until"], "now": cv["now"], "today": date.today().isoformat(), "domains": cv["domains"], "reports": reports,
             "letters": letters, "sessions": sessions, "inquiries": inquiries, "totals": totals}
     return data, errs
 
@@ -209,9 +206,8 @@ def register(data, doms):
             if dd["scheduled"]:
                 steps.append(f'<li><b>Lords debate</b> scheduled for {long_date(dd["d"])}</li>')
             else:
-                link = f'<a href="{e(dd["url"])}">{long_date(dd["d"])}</a>' if dd.get("url") else long_date(dd["d"])
-                thanks = f'; I was thanked by name {times(dd["mentions"])}' if dd["mentions"] else ""
-                steps.append(f'<li><b>Lords debate</b> {link}{thanks}</li>')
+                link = f'<a href="{e(dd["url"])}">{long_date(dd["d"])}, in Hansard</a>' if dd.get("url") else long_date(dd["d"])
+                steps.append(f'<li><b>Lords debate</b> {link}</li>')
         news = ""
         if r["coverage"]:
             news = '<p class="news"><b>Coverage and responses</b> ' + ", ".join(
@@ -223,7 +219,7 @@ def register(data, doms):
 <p class="about">{e(r["about"])}</p>
 <p class="head">{lead}<q>{e(r["headline"])}</q></p>
 <p class="facts"><span><b>{r["written"]}</b> written submissions</span><span><b>{r["oral"]}</b> evidence sessions</span><span><b>{len(r["recs"])}</b> conclusions and recommendations, {nr} of them recommendations</span></p>
-<p class="links"><a href="{e(r["deck"])}">The report in brief</a><a href="{e(r["explore"])}">Explore all {len(r["recs"])}</a>{f'<a href="{e(r["pdf"])}">The report (PDF)</a>' if r.get("pdf") else ""}</p></div>
+<p class="links"><a class="vis" href="{e(r["deck"])}">Visualise the report</a><a href="{e(r["explore"])}">Explore all {len(r["recs"])} conclusions and recommendations</a>{f'<a href="{e(r["pdf"])}">The report (PDF)</a>' if r.get("pdf") else ""}</p></div>
 <div class="rep-side"><ol class="steps">{"".join(steps)}</ol>{news}</div>
 </article>''')
     return "\n".join(out)
@@ -289,7 +285,7 @@ def letters_html(data):
         if l["reply"]:
             who = l["reply"]["from"]
             reply = f'<a href="{e(l["reply"]["url"])}">{long_date(l["reply"]["d"])}</a>' + (f', {e(who)}' if who else "")
-        extra = f'<a class="viz" href="{e(l["viz"])}">The letter in brief</a>' if l["viz"] else ""
+        extra = f'<a class="viz" href="{e(l["viz"])}">Visualise the letter</a>' if l["viz"] else ""
         asks = f'<span class="n">{len(l["asks"])} asks</span>' if l["asks"] else ""
         rows.append(f'<tr><td class="d">{long_date(l["date"])}</td><td><a href="{e(l["url"])}">{e(l["short"])}</a>{asks}<span class="to">To {e(to)}</span></td><td class="reply">{reply or "No published reply"}</td><td class="x">{extra}</td></tr>')
     return "\n".join(rows)
@@ -307,21 +303,190 @@ def quotes_html(cv):
     return "\n".join(out)
 
 
+# ---------- the CV, annotated ----------
+
+CV_ALT = {
+    1: "Page 1 of my CV: the mission statement, and the start of my work as policy analyst to the "
+       "House of Lords Science and Technology Committee.",
+    2: "Page 2 of my CV: the rest of the policy analyst role, my POST fellowship, science writing and "
+       "a start-up internship.",
+    3: "Page 3 of my CV: research projects, the Foundation Future Leaders programme, education and "
+       "other activities.",
+}
+
+
+def check_cv(cv):
+    errs = []
+    pages = cv.get("cv_pages") or {}
+    files = pages.get("files") or []
+    for f in files:
+        if not os.path.exists(os.path.join(HERE, "cv", f)):
+            errs.append(f"no cv/{f}")
+    seen = set()
+    for z in cv.get("zones", []):
+        if z["id"] in seen:
+            errs.append(f"zone {z['id']!r} appears twice")
+        seen.add(z["id"])
+        for a in z["at"]:
+            if not 1 <= a["p"] <= len(files) or not a["y0"] < a["y1"]:
+                errs.append(f"zone {z['id']!r}: bad position {a}")
+    for t in (cv.get("threads") or {}).get("rows", []):
+        for side in ("then", "now"):
+            if not t.get(side):
+                errs.append(f"through-line {t.get('title')!r} has no {side!r} items")
+    return errs
+
+
+def _geom(pages, p, y0, y1, x0=None, x1=None):
+    """Percentages of the page picture for a box given in PDF points on the original page."""
+    cl, ct, cr, cb = pages["crop"]
+    cut0, cut1 = pages["cut"]
+    gx0, gx1 = pages["x"]
+
+    def y(v):
+        if p == 1 and v >= cut1:
+            v -= cut1 - cut0
+        elif p == 1 and v > cut0:
+            v = cut0
+        return (v - ct) / (cb - ct) * 100
+
+    def x(v):
+        return (v - cl) / (cr - cl) * 100
+
+    a, b = x(gx0 if x0 is None else x0), x(gx1 if x1 is None else x1)
+    top, bot = y(y0), y(y1)
+    return f"left:{a:.2f}%;top:{top:.2f}%;width:{b - a:.2f}%;height:{bot - top:.2f}%"
+
+
+def cv_html(cv):
+    pages = cv["cv_pages"]
+    zones = cv["zones"]
+    n = len(zones)
+    sheets = []
+    for pi, f in enumerate(pages["files"], 1):
+        parts, k = [], 0
+        for i, z in enumerate(zones):
+            for a in z["at"]:
+                if a["p"] != pi:
+                    continue
+                parts.append(f'<button type="button" class="zn" data-z="{e(z["id"])}" tabindex="-1" style="{_geom(pages, pi, a["y0"], a["y1"])};--k:{k}" '
+                             f'aria-controls="cvnotes" aria-label="Note {i + 1} of {n}: {e(z["title"])}"><i></i></button>')
+                k += 1
+        for l in cv.get("cv_links", []):
+            if l["p"] == pi:
+                parts.append(f'<a class="cvl" href="{e(l["href"])}" tabindex="-1" style="{_geom(pages, pi, l["y0"], l["y1"], l["x0"], l["x1"])}" '
+                             f'title="{e(l["label"])}"><span class="vh">{e(l["label"])}</span></a>')
+        sheets.append(f'''<figure class="sheet" id="cv-p{pi}"><img src="{e(f)}" width="1300" height="1750" alt="{e(CV_ALT.get(pi, f"Page {pi} of my CV"))}" loading="{'eager' if pi == 1 else 'lazy'}" decoding="async">
+{"".join(parts)}<figcaption>Page {pi} of {len(pages["files"])}</figcaption></figure>''')
+    notes = []
+    for i, z in enumerate(zones):
+        ps = sorted({a["p"] for a in z["at"]})
+        pg = f"page {ps[0]}" if len(ps) == 1 else "pages " + ", ".join(map(str, ps[:-1])) + f" and {ps[-1]}"
+        links = "".join(f'<a class="pill" href="{e(h)}">{e(t)}</a>' for t, h in z.get("links", []))
+        notes.append(f'''<article class="note" id="n-{e(z["id"])}" data-z="{e(z["id"])}">
+<p class="nn">Note {i + 1} of {n}, {pg}</p><h3>{e(z["title"])}</h3><div class="nb">{z["body"]}</div>{f'<p class="nl">{links}</p>' if links else ""}</article>''')
+    return "\n".join(sheets), "\n".join(notes)
+
+
+# ---------- visualise the reports: the tracker's four cards, then the rest ----------
+
+def shelf_html(cv, data, doms):
+    tiles, featured = "", set()
+    try:
+        sys.path.insert(0, HERE)
+        import st_build  # noqa: E402  (the tracker's builder; importing it does nothing by itself)
+        m = re.search(r'<ul class="shelf">.*</ul>', st_build.briefs_html(), re.S)
+        if m:
+            tiles = m.group(0)
+            featured = set(re.findall(r'href="\.\./recommendations/([a-z0-9-]+)/"', tiles))
+    except Exception as ex:  # the page still works without the cards
+        print(f"cv: no report cards ({ex})", file=sys.stderr)
+    chips = [f'<a class="chip" href="{e(r["deck"])}"><i style="--c:{doms[r["domain"]]["color"]}"></i>{e(r["short"])}</a>'
+             for r in data["reports"] if r["id"] not in featured]
+    seen, lchips = set(), []
+    for l in data["letters"]:
+        if l["viz"] and l["viz"] not in seen:
+            seen.add(l["viz"])
+            name = l["short"].replace(" (follow-up)", "")
+            if l["viz"].rstrip("/").endswith("science-visas"):
+                name = "Science visas"
+            lchips.append(f'<a class="chip" href="{e(l["viz"])}"><i style="--c:{doms[l["domain"]]["color"]}"></i>{e(name)}</a>')
+    rows = []
+    if chips:
+        rows.append(f'<p><span class="lbl">{"More reports" if tiles else "The reports"}</span>{"".join(chips)}</p>')
+    if lchips:
+        rows.append(f'<p><span class="lbl">The letters</span>{"".join(lchips)}</p>')
+    return tiles, "\n".join(rows)
+
+
+# ---------- what followed: the featured case ----------
+
+def feature_html(cv, data):
+    f = cv.get("feature")
+    if not f:
+        return ""
+    rep = next((r for r in data["reports"] if r["id"] == f["from"]), None)
+    if not rep:
+        return ""
+    motif, col = "", {"bg": "#0F2A26", "fg": "#EAF2EF", "mute": "#95AEA8", "hi": "#FF4155", "link": "#FF5A6B"}
+    try:
+        import st_build
+        raw = load(os.path.join(HERE, "reports", f["from"] + ".json"))
+        col = {**st_build.CARD_DEFAULT, **(raw.get("card") or {})}
+        svg = st_build.MOTIFS.get(col["motif"], st_build.motif_bars)(raw["recs"], col)
+        motif = f'<svg class="fmotif" viewBox="0 0 480 212" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">{svg}</svg>'
+    except Exception as ex:
+        print(f"cv: no motif for the featured report ({ex})", file=sys.stderr)
+    steps = "".join(f'<li><p class="fw">{e(s["when"])}</p><p>{s["what"]} <a class="src" href="{e(s["url"])}">{e(s["src"])}</a></p></li>'
+                    for s in f["steps"])
+    return f'''<article class="feat" style="--fb:{e(col["bg"])};--ff:{e(col["fg"])};--fm:{e(col["mute"])};--fh:{e(col.get("link", col["hi"]))}">
+<div class="fin"><div class="fh">{motif}<p class="fp">{e(rep["paper"])}, {month(rep["date"])}</p><h3>{e(f["title"])}</h3><p>{e(f["intro"])}</p>
+<p class="fx"><a class="pill" href="{e(rep["deck"])}">Visualise the report</a><a class="pill ghost" href="{e(rep["explore"])}#r=33">Explore the recommendations</a></p></div>
+<ol class="fs">{steps}</ol></div></article>'''
+
+
+# ---------- same questions, different rooms ----------
+
+def threads_html(cv):
+    t = cv.get("threads") or {}
+
+    def items(xs):
+        out = []
+        for title, when, url in xs:
+            name = f'<a href="{e(url)}">{e(title)}</a>' if url else f"<b>{e(title)}</b>"
+            out.append(f'<li>{name}<span>{e(when)}</span></li>')
+        return "".join(out)
+
+    rows = []
+    for r in t.get("rows", []):
+        rows.append(f'''<div class="trow"><h3>{e(r["title"])}</h3>
+<div class="tthen"><h4 class="tl-lbl">Then</h4><ul>{items(r["then"])}</ul></div><span class="tx" aria-hidden="true"></span>
+<div class="tnow"><h4 class="tl-lbl">Now</h4><ul>{items(r["now"])}</ul></div></div>''')
+    return e(t.get("intro", "")), "\n".join(rows)
+
+
 def build(out):
     cv = load(SRC)
     data, errs = gather(cv)
+    errs += check_cv(cv)
     if errs:
         return None, errs
     doms = {d["id"]: d for d in cv["domains"]}
     with open(TEMPLATE, encoding="utf-8") as f:
         page = f.read()
     t = data["totals"]
+    sheets, notes = cv_html(cv)
+    tiles, chips = shelf_html(cv, data, doms)
+    th_intro, th_rows = threads_html(cv)
     fills = {
         "__FONTS__": "../recommendations/fonts/", "__ROOT__": "../",
         "__URL__": f"{SITE_URL}/thomas-hornigold/", "__OG__": f"{SITE_URL}/thomas-hornigold/og.png",
+        "<!--SHEETS-->": sheets, "<!--NOTES-->": notes, "<!--TILES-->": tiles, "<!--CHIPS-->": chips,
+        "<!--FEATURE-->": feature_html(cv, data), "<!--THREADSINTRO-->": th_intro, "<!--THREADS-->": th_rows,
         "<!--REGISTER-->": register(data, doms), "<!--FOLLOWED-->": followed(cv, data, doms),
         "<!--SESSIONS-->": sessions_html(data), "<!--LETTERS-->": letters_html(data),
-        "<!--QUOTES-->": quotes_html(cv),
+        "<!--QUOTES-->": quotes_html(cv), "{{zones}}": str(len(cv["zones"])),
+        "{{followed_more}}": NUM.get(len(cv["followed"]), str(len(cv["followed"]))).capitalize(),
         "__DATA__": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
     }
     for k, v in t.items():
@@ -338,6 +503,8 @@ def build(out):
             f.write(page)
         if os.path.exists(OG):
             shutil.copy(OG, os.path.join(out, "og.png"))
+        for f in cv["cv_pages"]["files"]:
+            shutil.copy(os.path.join(HERE, "cv", f), os.path.join(out, f))
     return t, []
 
 

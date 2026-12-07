@@ -15,19 +15,21 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23A3172B%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2215%22 fill=%22white%22 text-anchor=%22middle%22%3ETH%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 /*
-  Thomas Hornigold's career page (unlisted). Built by cv_build.py: the figures, the
-  report register, the follow-ups, the sessions, the letters and the quotes are filled
-  in from cv/thomas-hornigold.json and the site's data; the rest of the words are here.
-  The chart is drawn in the browser from the JSON in #cvdata.
+  Thomas Hornigold's career page (unlisted). Built by cv_build.py: the CV's pages and the notes on
+  them, the report cards, the featured case, the through-lines, the report register, the follow-ups,
+  the sessions, the letters and the quotes are filled in from cv/thomas-hornigold.json and the
+  site's data; the rest of the words are here. The chart is drawn in the browser from #cvdata.
 */
 @font-face{font-family:"Archivo";src:url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2-variations"),url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
 @font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
 :root{
   --ink:#121B2E;--ink2:#2F3A50;--mute:#5A6478;--line:#DCE1E8;--wash:#F3F5F8;--paper:#fff;
-  --red:#A3172B;--redsoft:#F6E6E9;
+  --red:#A3172B;--redsoft:#F6E6E9;--redlit:#E8475A;
+  --desk:#121B2E;--desk2:#1C2843;--deskink:#D5DCE7;--deskmute:#8F9BB0;
   --sans:"Archivo",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;
   --padX:max(5vw,24px);--max:1240px;
   color-scheme:light
@@ -38,19 +40,28 @@ body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.55 var(--seri
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:var(--red)}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:2px}
+q{quotes:"“" "”" "‘" "’"}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--padX)}
-.skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;font:600 14px var(--sans);z-index:30}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;font:600 14px var(--sans);z-index:60}
 .skip:focus{left:12px}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
+/* buttons */
+.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--red);color:#fff;text-decoration:none;font:600 16px/1.2 var(--sans);padding:13px 24px;border-radius:999px;border:0;cursor:pointer}
+.btn:hover{background:#86101F;color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.pill{display:inline-flex;align-items:center;min-height:40px;padding:9px 17px;border-radius:999px;font:600 14.5px/1.2 var(--sans);text-decoration:none;background:var(--red);color:#fff}
+.pill:hover{background:#86101F;color:#fff}
+
 /* top bar */
-.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
+.bar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
 .bar.down{border-bottom-color:var(--line)}
-.bar .wrap{display:flex;align-items:center;gap:28px;height:56px;font:500 14.5px/1 var(--sans)}
+.bar .wrap{display:flex;align-items:center;gap:26px;height:56px;font:500 14.5px/1 var(--sans)}
 .bar .me{font-weight:700;font-stretch:80%;font-size:17px;text-decoration:none;margin-right:auto;letter-spacing:.01em}
-.bar nav{display:flex;gap:22px}
+.bar nav{display:flex;gap:20px}
 .bar nav a{text-decoration:none;color:var(--ink2)}
-.bar nav a:hover{color:var(--red)}
+.bar nav a:hover,.bar nav a.on{color:var(--red)}
 .bar .li{color:#fff;background:var(--red);text-decoration:none;padding:9px 15px;border-radius:999px;font-weight:600}
 .bar .li:hover{background:#86101F;color:#fff}
 
@@ -62,8 +73,8 @@ a:hover{color:var(--red)}
 .hero .role span{color:var(--mute)}
 .hero .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,88px);align-items:end;margin-top:clamp(36px,4.6vw,60px)}
 .creed{font:italic 400 clamp(28px,3.3vw,46px)/1.12 var(--serif);margin:0;letter-spacing:-.005em;text-wrap:balance}
-.creed small{display:block;font:500 14px/1.4 var(--sans);font-style:normal;color:var(--mute);margin-top:14px;letter-spacing:0}
 .lede{font-size:clamp(19px,1.5vw,21px);line-height:1.55;margin:0;color:var(--ink2)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:clamp(30px,3.6vw,44px) 0 0}
 .ledger{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:clamp(40px,5vw,64px) 0 0;border-top:2px solid var(--ink)}
 .ledger div{padding:16px 18px 0 0}
 .ledger div+div{padding-left:18px;border-left:1px solid var(--line)}
@@ -76,6 +87,78 @@ section.wash{background:var(--wash)}
 h2{font:800 clamp(40px,5.2vw,68px)/.94 var(--sans);font-stretch:68%;letter-spacing:-.008em;margin:0 0 18px;text-wrap:balance}
 .intro{font-size:20px;line-height:1.55;color:var(--ink2);max-width:64ch;margin:0}
 .intro+.intro{margin-top:12px}
+h3.sub{font:750 clamp(26px,2.4vw,32px)/1.05 var(--sans);font-stretch:74%;margin:56px 0 0}
+
+/* ---------- the CV, annotated ---------- */
+.cvsec{background:var(--desk);color:var(--deskink)}
+.cvsec h2{color:#fff}
+.cvsec .intro{color:#B9C3D3}
+.cvsec .intro .n{display:none}
+.cvstart{display:none;margin:20px 0 0}
+.cvgrid{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(300px,5fr);gap:clamp(40px,6vw,96px);margin-top:44px;align-items:start}
+.sheets{display:grid;gap:52px}
+.sheet{position:relative;margin:0;background:#fff;aspect-ratio:1300/1750;box-shadow:0 1px 1px rgba(0,0,0,.35),0 26px 56px -14px rgba(0,0,0,.6)}
+.sheet img{display:block;width:100%;height:auto}
+.sheet figcaption{position:absolute;left:0;top:calc(100% + 12px);font:500 13px/1 var(--sans);color:var(--deskmute)}
+.zn{position:absolute;padding:0;margin:0;border:0;background:transparent;cursor:pointer;border-radius:3px;transition:background-color .15s}
+.zn i{position:absolute;left:-1.35%;top:3px;bottom:3px;width:3px;border-radius:2px;background:var(--red);opacity:.5;transform-origin:50% 0;transition:opacity .15s,width .15s}
+.zn:hover{background:rgba(163,23,43,.06)}
+.zn:hover i{opacity:1}
+.zn.on{background:rgba(163,23,43,.1)}
+.zn.on i{opacity:1;width:6px;left:-1.75%}
+.zn:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.js .zn i{transform:scaleY(0);transition:transform .6s cubic-bezier(.2,.7,.2,1) calc(var(--k)*60ms),opacity .15s,width .15s,left .15s}
+.js .sheet.drawn .zn i{transform:none}
+.cvl{position:absolute;z-index:2;border-radius:2px}
+.cvl:hover{background:rgba(27,100,190,.12);box-shadow:inset 0 -2px 0 #1b64be}
+.cvpanel{color:var(--deskink)}
+.cvpanel:focus{outline:none}
+.cvclose{display:none}
+.note{padding:0 0 32px}
+.js .note{display:none;padding:0}
+.js .note.on{display:block}
+.note .nn{font:500 13px/1.3 var(--sans);color:var(--deskmute);margin:0 0 12px}
+.note h3{font:750 clamp(30px,2.7vw,40px)/1.02 var(--sans);font-stretch:72%;color:#fff;margin:0;letter-spacing:-.005em;text-wrap:balance}
+.note h3::after{content:"";display:block;width:56px;height:5px;border-radius:1px;background:var(--redlit);margin:18px 0 20px}
+.note .nb p{font-size:19.5px;line-height:1.55;margin:0 0 12px}
+.note q,.note cite,.note em{color:#fff}
+.note q{font-style:italic}
+.note .nl{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
+.cvpanel .pill{background:#fff;color:var(--ink)}
+.cvpanel .pill:hover{background:#FFE1E5;color:var(--ink)}
+.cvpanel .pill+.pill{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.cvpanel .pill+.pill:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.cvnav{display:none}
+.js .cvnav{display:flex;align-items:center;gap:10px;margin-top:30px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14)}
+.cvnav button,.cvclose{font:600 14px/1 var(--sans);color:#fff;background:rgba(255,255,255,.09);border:0;border-radius:999px;padding:12px 18px;cursor:pointer}
+.cvnav button:hover,.cvclose:hover{background:rgba(255,255,255,.18)}
+.cvnav button:disabled{opacity:.35;cursor:default;background:rgba(255,255,255,.09)}
+.cvnav .keys{margin-left:auto;font:500 12.5px/1.3 var(--sans);color:var(--deskmute)}
+.lead{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;opacity:0;transition:opacity .2s;z-index:3}
+.lead path{stroke:var(--redlit);stroke-width:1.5}
+.lead circle{fill:var(--redlit);stroke:#fff;stroke-width:2}
+.js .cvpanel{position:sticky;top:88px;max-height:calc(100vh - 112px);overflow:auto;scrollbar-width:thin}
+
+/* ---------- visualise the reports ---------- */
+.shelf{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.brief{position:relative;display:flex;flex-direction:column;background:var(--cb);color:var(--cf);border-radius:8px;font-family:var(--sans);transition:box-shadow .2s}
+.brief .motif{display:block;width:100%;height:auto;padding:14px 12px 4px}
+.bbody{display:flex;flex-direction:column;flex:1;padding:6px 18px 18px}
+.bt{font:700 23px/1.06 var(--sans);font-stretch:78%;letter-spacing:-.005em;margin:0 0 8px;text-wrap:balance}
+.bt a{color:inherit;text-decoration:none}
+.bt a::after{content:"";position:absolute;inset:0;border-radius:8px}
+.bm{margin:0;font-size:13px;line-height:1.45;color:var(--cm)}
+.bx{margin:auto 0 0;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.bx .go{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:999px;background:var(--ch);color:var(--cb);font:600 13.5px/1.2 var(--sans)}
+.brief:hover,.brief:has(.bt a:focus-visible){box-shadow:0 0 0 3px var(--ch)}
+.brief:hover .bt a{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--ch);text-underline-offset:5px}
+.bt a:focus-visible{outline:none}
+.more{display:grid;gap:12px;margin-top:30px}
+.more p{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.more .lbl{font:600 14px/1.3 var(--sans);color:var(--mute);min-width:104px}
+.chip{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:8px 16px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font:600 14.5px/1.2 var(--sans);text-decoration:none;color:var(--ink)}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.chip:hover{box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
 
 /* the record */
 .key{display:flex;flex-wrap:wrap;gap:10px 26px;margin:28px 0 8px;font:500 13.5px/1.3 var(--sans);color:var(--ink2);align-items:center}
@@ -85,7 +168,6 @@ h2{font:800 clamp(40px,5.2vw,68px)/.94 var(--sans);font-stretch:68%;letter-spaci
 .key i.ring{background:#fff;border:1.6px solid var(--ink)}
 .key i.sq{border-radius:1px;width:9px;height:9px;background:var(--ink)}
 .key i.dia{border-radius:1px;width:9px;height:9px;transform:rotate(45deg);background:var(--ink)}
-.key i.th{border-radius:1px;width:6px;height:6px;background:var(--red)}
 .key .gap{width:1px;height:16px;background:var(--line)}
 #record{position:relative;margin-top:18px}
 #record svg{display:block;width:100%;height:auto;overflow:visible}
@@ -95,11 +177,12 @@ h2{font:800 clamp(40px,5.2vw,68px)/.94 var(--sans);font-stretch:68%;letter-spaci
 .ax text{font-size:12.5px;fill:var(--mute)}
 .ax .yr{font-weight:600;fill:var(--ink2)}
 .cl{font-size:12.5px;font-weight:650;fill:var(--ink)}
-.cn{font-size:11.5px;fill:var(--mute)}
 .col{cursor:pointer}
 .col:focus{outline:none}
 .col:focus-visible .hit{stroke:var(--red);stroke-width:2;fill:rgba(163,23,43,.05)}
 .hit{fill:transparent}
+a.lane{cursor:pointer}
+a.lane:hover path{stroke:var(--ink);stroke-width:2}
 svg.hov .col:not(.on),svg.hov .lane:not(.on){opacity:.22}
 svg .col,svg .lane{transition:opacity .2s}
 .dot{transition:opacity .35s}
@@ -107,7 +190,7 @@ svg .col,svg .lane{transition:opacity .2s}
 svg.pre .dot{opacity:0}
 .now{stroke:var(--red);stroke-width:1;stroke-dasharray:3 3}
 .nowl{font-size:11.5px;font-weight:600;fill:var(--red)}
-.lead{stroke:var(--mute);stroke-width:1;opacity:.55}
+.lead2{stroke:var(--mute);stroke-width:1;opacity:.55}
 .tip{position:absolute;z-index:10;left:0;top:0;max-width:360px;background:var(--ink);color:#EEF1F6;border-radius:8px;padding:13px 15px 14px;font:400 13.5px/1.45 var(--sans);box-shadow:0 10px 30px rgba(18,27,46,.28);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
 .tip.show{opacity:1;transform:none}
 .tip.pin{pointer-events:auto}
@@ -115,7 +198,7 @@ svg.pre .dot{opacity:0}
 .tip .m{display:block;color:#A9B3C6;margin-top:3px}
 .tip .t{display:block;font:400 15.5px/1.45 var(--serif);color:#fff;margin-top:8px}
 .tip .s{display:block;margin-top:8px;color:#E7C7CD}
-.tip a{color:#fff;font-weight:600;display:inline-block;margin-top:9px}
+.tip a{color:#fff;font-weight:600;display:inline-block;margin:9px 14px 0 0}
 .tip .x{position:absolute;right:6px;top:4px;border:0;background:none;color:#A9B3C6;font:400 20px/1 var(--sans);cursor:pointer;padding:4px 6px}
 .hint{font:500 13px/1.4 var(--sans);color:var(--mute);margin:12px 0 0}
 #recordList{display:none}
@@ -124,6 +207,7 @@ svg.pre .dot{opacity:0}
 .ri{padding:12px 0;border-bottom:1px solid var(--line);font:400 15px/1.4 var(--sans)}
 .ri .d{color:var(--mute);font-size:13px;display:block}
 .ri b{font-weight:650}
+.ri .v{color:var(--red);font-weight:600;margin-left:6px;white-space:nowrap}
 .ri .dots{display:flex;flex-wrap:wrap;gap:3px;margin-top:8px}
 .ri .dots i{width:7px;height:7px;border-radius:50%;background:var(--c)}
 .ri .dots i.c{background:color-mix(in oklab,var(--c) 36%,#fff)}
@@ -144,11 +228,12 @@ svg.pre .dot{opacity:0}
 .rep h3 a:hover{text-decoration:underline}
 .about{margin:0;color:var(--ink2);font-size:18px}
 .head{margin:16px 0 0;padding-left:16px;border-left:3px solid var(--c);font:italic 400 21px/1.35 var(--serif)}
-.head q{quotes:"“" "”"}
 .facts{display:flex;flex-wrap:wrap;gap:6px 24px;margin:18px 0 0;font:500 14.5px/1.35 var(--sans);color:var(--ink2)}
 .facts b{font:800 21px/1 var(--sans);font-stretch:70%;color:var(--ink);margin-right:4px}
-.links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0 0;font:600 14.5px/1.3 var(--sans)}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:20px 0 0;font:600 14.5px/1.3 var(--sans)}
 .links a{color:var(--red)}
+.links a.vis{display:inline-flex;align-items:center;min-height:42px;padding:10px 19px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none}
+.links a.vis:hover{background:#86101F}
 .steps{list-style:none;margin:0;padding:0;font:400 14.5px/1.4 var(--sans);color:var(--ink2)}
 .steps li{padding:8px 0;border-bottom:1px solid var(--line)}
 .steps li:first-child{padding-top:0}
@@ -157,8 +242,31 @@ svg.pre .dot{opacity:0}
 .news b{display:block;font-weight:600;font-size:12.5px;margin-bottom:2px}
 .news a{color:var(--ink2)}
 
-/* what followed */
-.fol{list-style:none;margin:36px 0 0;padding:0;border-top:2px solid var(--ink)}
+/* what followed: the featured case */
+.feat{margin:40px 0 0;background:var(--fb);color:var(--ff);border-radius:10px;overflow:hidden}
+.fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);padding:clamp(22px,3vw,40px)}
+.fmotif{display:block;width:100%;height:auto;margin:-8px 0 14px}
+.fp{font:500 13.5px/1.3 var(--sans);color:var(--fm);margin:0 0 10px!important}
+.feat h3{font:750 clamp(30px,3vw,44px)/1 var(--sans);font-stretch:72%;margin:0 0 16px;color:#fff;letter-spacing:-.005em;text-wrap:balance}
+.fh p{margin:0;font-size:19px;line-height:1.55}
+.fx{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0!important}
+.feat .pill{background:var(--fh);color:var(--fb)}
+.feat .pill:hover{background:#fff;color:var(--fb)}
+.feat .pill.ghost{background:transparent;color:var(--ff);box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--ff) 45%,transparent)}
+.feat .pill.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ff)}
+.fs{list-style:none;margin:0;padding:4px 0 0;position:relative}
+.fs::before{content:"";position:absolute;left:5px;top:14px;bottom:24px;width:2px;background:color-mix(in oklab,var(--ff) 22%,transparent)}
+.fs li{position:relative;padding:0 0 20px 32px}
+.fs li:last-child{padding-bottom:0}
+.fs li::before{content:"";position:absolute;left:0;top:5px;width:12px;height:12px;border-radius:50%;background:var(--fh);box-shadow:0 0 0 4px var(--fb)}
+.fs p{margin:0;font-size:17.5px;line-height:1.5}
+.fs .fw{font:650 14px/1.3 var(--sans);color:var(--fh);margin:0 0 4px}
+.fs q{font-style:italic;color:#fff}
+.feat a{color:inherit}
+.feat .src{color:var(--fm)}
+
+/* what followed: the rest */
+.fol{list-style:none;margin:24px 0 0;padding:0;border-top:2px solid var(--ink)}
 .fol li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,64px);padding:24px 0 24px 20px;border-bottom:1px solid var(--line);position:relative}
 .fol li::before{content:"";position:absolute;left:0;top:26px;bottom:26px;width:4px;background:var(--c);border-radius:2px}
 .fol p{margin:0}
@@ -170,10 +278,9 @@ svg.pre .dot{opacity:0}
 .fol .then p:last-child{font-size:19px;color:var(--ink)}
 .fol .then .from{color:var(--red)}
 .src{font:600 13px/1 var(--sans);color:var(--mute);margin-left:4px;white-space:nowrap}
-.onrec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:48px}
-.onrec figure{margin:0}
-.onrec blockquote{margin:0;font:italic 400 clamp(26px,2.6vw,34px)/1.2 var(--serif)}
-.onrec figcaption{font:500 14px/1.45 var(--sans);color:var(--mute);margin-top:12px;max-width:44ch}
+.onrec{margin:48px 0 0;max-width:820px}
+.onrec blockquote{margin:0;font:italic 400 clamp(28px,3vw,40px)/1.18 var(--serif)}
+.onrec figcaption{font:500 14px/1.45 var(--sans);color:var(--mute);margin-top:12px;max-width:60ch}
 .onrec figcaption b{color:var(--ink);font-weight:650}
 
 /* ministers */
@@ -197,34 +304,49 @@ svg.pre .dot{opacity:0}
 .lt .n{color:var(--mute);margin-left:10px;font-weight:500}
 .lt .to{display:block;color:var(--mute);font-size:14px;margin-top:2px}
 .lt td.reply a{font-weight:500}
-.lt td.x a{color:var(--red);white-space:nowrap}
+.lt td.x{text-align:right}
+.lt td.x a{display:inline-flex;align-items:center;min-height:36px;padding:7px 14px;border-radius:999px;background:var(--red);color:#fff;white-space:nowrap}
+.lt td.x a:hover{background:#86101F;color:#fff;text-decoration:none}
 
 /* hansard */
 .hstat{font:400 clamp(26px,2.8vw,38px)/1.2 var(--serif);margin:8px 0 0;max-width:30ch;text-wrap:balance}
-.debs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:40px 0 0;border-top:2px solid var(--ink)}
-.debs div{padding:14px 14px 0 0;font:500 13.5px/1.35 var(--sans);color:var(--ink2)}
-.debs div+div{padding-left:14px;border-left:1px solid var(--line)}
-.debs .marks{display:flex;gap:4px;height:22px;align-items:flex-end;margin-bottom:10px}
-.debs .marks i{width:12px;height:22px;background:var(--red);border-radius:1px}
-.debs span{display:block;color:var(--mute);font-weight:400}
-.qts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,64px);margin-top:48px}
+.qts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,64px);margin-top:44px}
 .qt{margin:0;padding:26px 0;border-top:1px solid var(--line)}
 .qt blockquote{margin:0;font:italic 400 clamp(22px,2vw,27px)/1.3 var(--serif)}
-.qt q{quotes:"“" "”"}
 .qt .ctx{font:normal 400 16.5px/1.4 var(--serif);color:var(--mute);display:block;margin-bottom:6px}
 .qt blockquote .ctx:last-child{display:block;margin:6px 0 0}
 .qt figcaption{margin-top:12px;font:400 14px/1.45 var(--sans);color:var(--mute)}
 .qt figcaption b{color:var(--ink);font-weight:650;margin-right:4px}
 .qt figcaption a{display:block;color:var(--mute)}
 
-/* beyond the reports */
-.caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(28px,4vw,56px);margin-top:36px}
-.caps div{padding:20px 0 22px;border-top:1px solid var(--line)}
-.caps h3{font:650 17px/1.3 var(--sans);margin:0 0 8px}
-.caps p{margin:0;font-size:17.5px;color:var(--ink2)}
+/* same questions, different rooms */
+.thr{--tc:minmax(0,.78fr) minmax(0,1.1fr) 64px minmax(0,1.1fr);margin-top:36px;border-top:2px solid var(--ink)}
+.thh{display:grid;grid-template-columns:var(--tc);column-gap:22px;padding:14px 0 12px;font:600 13.5px/1.3 var(--sans);color:var(--mute);border-bottom:1px solid var(--line)}
+.thh span:last-child{grid-column:4}
+.trow{display:grid;grid-template-columns:var(--tc);column-gap:22px;padding:24px 0 14px;border-bottom:1px solid var(--line);align-items:start}
+.trow h3{font:750 23px/1.1 var(--sans);font-stretch:80%;margin:0;letter-spacing:-.003em;text-wrap:balance}
+.trow ul{list-style:none;margin:0;padding:0}
+.trow li{padding:0 0 12px;font:400 17.5px/1.4 var(--serif)}
+.trow li a{text-decoration-color:color-mix(in oklab,var(--ink) 35%,transparent)}
+.trow li a:hover{text-decoration-color:var(--red)}
+.trow li b{font-weight:400}
+.trow li span{display:block;font:500 13px/1.4 var(--sans);color:var(--mute);margin-top:3px}
+.tnow li a{font-weight:500}
+.tl-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tx{position:relative;align-self:stretch}
+.tx::before{content:"";position:absolute;left:4px;right:6px;top:11px;height:2px;background:linear-gradient(90deg,color-mix(in oklab,var(--red) 30%,transparent),var(--red))}
+.tx::after{content:"";position:absolute;right:0;top:7px;width:10px;height:10px;border-radius:50%;background:var(--red)}
 
 /* tools */
-.tools{list-style:none;margin:36px 0 0;padding:0;border-top:2px solid var(--ink)}
+.trk{display:grid;grid-template-columns:minmax(0,1.5fr) auto;gap:24px 48px;align-items:center;background:var(--red);color:#fff;border-radius:10px;padding:clamp(24px,3vw,40px);margin-top:36px}
+.trk h3{font:750 clamp(28px,2.6vw,38px)/1.02 var(--sans);font-stretch:74%;margin:0 0 12px;letter-spacing:-.005em}
+.trk h3 a{color:#fff;text-decoration:none}
+.trk h3 a:hover{text-decoration:underline}
+.trk p{margin:0;color:#FBE3E6;font-size:18.5px;max-width:60ch}
+.trk .btn{background:#fff;color:var(--red)}
+.trk .btn:hover{background:var(--ink);color:#fff}
+.trk :focus-visible{outline-color:#fff}
+.tools{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--ink)}
 .tools li{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(16px,3vw,48px);padding:18px 0;border-bottom:1px solid var(--line)}
 .tools a{font:650 17px/1.3 var(--sans);color:var(--ink);text-decoration:none}
 .tools a:hover{text-decoration:underline;color:var(--red)}
@@ -232,37 +354,44 @@ svg.pre .dot{opacity:0}
 .tools .eg{display:block;font:500 13.5px/1.4 var(--sans);color:var(--mute);margin-top:4px}
 .tools .eg a{font:inherit;color:var(--ink2);text-decoration:underline}
 
-/* background */
-.tl{list-style:none;margin:36px 0 0;padding:0;border-top:2px solid var(--ink)}
-.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:22px 0;border-bottom:1px solid var(--line)}
-.tl .y{font:800 24px/1.05 var(--sans);font-stretch:68%}
-.tl h3{font:650 18px/1.3 var(--sans);margin:0 0 6px}
-.tl p{margin:0;font-size:17.5px;color:var(--ink2)}
-.tl p+p{margin-top:6px}
-
 /* in my words */
 .words{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,6vw,96px);align-items:start}
 .words .m p{font-size:21px;line-height:1.55;margin:0 0 16px;color:var(--ink2)}
 .words .m p:first-child{color:var(--ink)}
 .cta{border-top:2px solid var(--ink);padding-top:18px}
 .cta p{font:italic 400 28px/1.25 var(--serif);margin:0 0 22px}
-.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font:600 16px/1 var(--sans);padding:15px 24px;border-radius:999px}
-.btn:hover{background:#86101F;color:#fff}
 .cta .alt{display:block;font:500 14px/1.5 var(--sans);color:var(--mute);margin-top:16px}
 
 footer{padding:36px 0 56px;border-top:1px solid var(--line);font:400 13.5px/1.6 var(--sans);color:var(--mute)}
 footer p{margin:0 0 6px;max-width:92ch}
 
+@media (max-width:1180px){.bar nav .x{display:none}}
 @media (max-width:1100px){
   .ledger{grid-template-columns:repeat(3,minmax(0,1fr))}
   .ledger div:nth-child(4){border-left:0;padding-left:0}
   .ledger div:nth-child(n+4){margin-top:18px;border-top:1px solid var(--line)}
   .rep{grid-template-columns:140px minmax(0,1fr)}
   .rep-side{grid-column:2}
-  .caps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .debs{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .debs div:nth-child(4){border-left:0;padding-left:0}
-  .debs div:nth-child(n+4){margin-top:16px}
+  .shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fin{grid-template-columns:1fr}
+  .fmotif{max-width:560px}
+  .thr{--tc:minmax(0,.7fr) minmax(0,1fr) 40px minmax(0,1fr)}
+}
+@media (max-width:899px){
+  .cvgrid{grid-template-columns:1fr;gap:0}
+  .lead{display:none}
+  .js .cvsec .intro .w{display:none}
+  .js .cvsec .intro .n{display:inline}
+  .js .cvstart{display:block}
+  .sheets{gap:44px}
+  .js .cvpanel{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:50;max-height:min(74vh,640px);overscroll-behavior:contain;background:var(--desk2);border-radius:18px 18px 0 0;padding:16px 20px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -16px 48px rgba(0,0,0,.45);transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform .28s cubic-bezier(.2,.7,.2,1),visibility 0s .28s}
+  .js .cvpanel.open{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+  .js .cvclose{display:block;margin:0 0 10px auto}
+  .note h3{font-size:30px}
+  .note h3::after{margin:14px 0 14px}
+  .note .nb p{font-size:18px}
+  .js .cvnav{margin-top:18px}
+  .cvnav .keys{display:none}
 }
 @media (max-width:860px){
   .bar nav{display:none}
@@ -273,18 +402,35 @@ footer p{margin:0 0 6px;max-width:92ch}
   .rep-id .when{margin-top:0!important}
   .rep-id .dom{margin-top:0}
   .fol li{grid-template-columns:1fr;gap:12px}
-  .onrec,.qts,.words{grid-template-columns:1fr}
-  .grps{grid-template-columns:1fr}
+  .qts,.words{grid-template-columns:1fr}
   .lt thead{display:none}
   .lt,.lt tbody,.lt tr,.lt td{display:block}
   .lt tr{border-bottom:1px solid var(--line);padding:12px 0}
   .lt td{border:0;padding:2px 0}
-  .tools li,.tl li{grid-template-columns:1fr;gap:6px}
+  .lt td.x{text-align:left;padding-top:8px}
+  .tools li{grid-template-columns:1fr;gap:6px}
+  .trk{grid-template-columns:1fr}
+  .thh,.tx{display:none}
+  .trow{grid-template-columns:1fr;row-gap:14px;padding:22px 0 10px}
+  .tl-lbl{position:static;width:auto;height:auto;clip:auto;white-space:normal;font:600 13px/1.3 var(--sans);color:var(--mute);margin:0 0 6px}
+  .tnow{border-left:3px solid var(--red);padding-left:14px}
+  .tnow .tl-lbl{color:var(--red)}
 }
 @media (max-width:719px){
   #record svg{display:none}
   #recordList{display:block}
   .key .wide{display:none}
+}
+@media (max-width:620px){
+  .shelf{grid-template-columns:1fr;gap:10px}
+  .brief{display:grid;grid-template-columns:76px minmax(0,1fr);overflow:hidden}
+  .brief .motif{width:76px;height:100%;min-height:100%;padding:0}
+  .bbody{padding:12px 14px 13px}
+  .bt{font-size:19px;margin-bottom:3px}
+  .bm{font-size:12.5px}.bc{display:none}
+  .bx{padding-top:9px}
+  .bx .go{min-height:30px;padding:4px 12px;font-size:13px}
+  .more .lbl{width:100%}
 }
 @media (max-width:560px){
   body{font-size:18px}
@@ -292,19 +438,21 @@ footer p{margin:0 0 6px;max-width:92ch}
   .ledger div{border-left:0!important;padding-left:0!important}
   .ledger div:nth-child(n+3){margin-top:16px;border-top:1px solid var(--line)}
   .ledger div:nth-child(even){padding-left:16px!important;border-left:1px solid var(--line)!important}
-  .caps{grid-template-columns:1fr}
-  .debs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .debs div{border-left:0!important;padding-left:0!important}
-  .debs div:nth-child(even){padding-left:14px!important;border-left:1px solid var(--line)!important}
-  .debs div:nth-child(n+3){margin-top:16px}
   .grp li{grid-template-columns:96px minmax(0,1fr)}
+  .acts .btn{width:100%;justify-content:center}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+  .js .zn i{transform:none}
+}
 @media print{
-  .bar,.skip,.tip,.hint{display:none!important}
+  .bar,.skip,.tip,.hint,.lead,.cvnav,.cvclose,.cvstart,.acts{display:none!important}
   section{padding:28px 0;break-inside:auto}
-  section.wash{background:none}
-  .rep,.fol li,.qt,.tl li{break-inside:avoid}
+  section.wash,.cvsec{background:none;color:var(--ink)}
+  .cvsec h2,.note h3{color:var(--ink)}
+  .js .note{display:block;padding:0 0 18px}
+  .js .cvpanel{position:static;max-height:none;overflow:visible}
+  .rep,.fol li,.qt,.trow,.sheet,.note{break-inside:avoid}
   a{text-decoration:none}
   body{font-size:12pt}
 }
@@ -314,7 +462,7 @@ footer p{margin:0 0 6px;max-width:92ch}
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar" id="bar"><div class="wrap">
 <a class="me" href="#top">Thomas Hornigold</a>
-<nav aria-label="Sections"><a href="#record-sec">The record</a><a href="#reports">Reports</a><a href="#followed">What followed</a><a href="#ministers">Ministers</a><a href="#hansard">Hansard</a><a href="#before">Background</a></nav>
+<nav aria-label="Sections"><a href="#cv">The CV</a><a href="#visualise">Visualise</a><a href="#record-sec">The record</a><a href="#reports">Reports</a><a href="#followed">Impact</a><a class="x" href="#hansard">Hansard</a><a class="x" href="#threads">Through-lines</a></nav>
 <a class="li" href="https://www.linkedin.com/in/thomas-hornigold-876057107">LinkedIn</a>
 </div></header>
 
@@ -327,6 +475,7 @@ footer p{margin:0 0 6px;max-width:92ch}
 <p class="creed">Science and technology policy is the question for governments this century.</p>
 <p class="lede">For five and a half years I have conducted the House of Lords Science and Technology Committee’s inquiries. I led the drafting of its eight reports, wrote its letters to ministers, and arranged and briefed more than 150 evidence sessions, with Secretaries of State among the witnesses. The subjects run from peat bogs and pumped hydro to forensic laboratories, NHS genomics and the companies the UK fails to keep.</p>
 </div>
+<p class="acts"><a class="btn" href="__ROOT__science-and-technology/">Explore five years of the committee’s work at a glance</a><a class="btn ghost" href="#cv">Read my CV, annotated</a></p>
 <div class="ledger">
 <div><b>{{reports}}</b><span>reports, as lead drafter</span></div>
 <div><b>{{cr}}</b><span>conclusions and recommendations in them</span></div>
@@ -337,6 +486,34 @@ footer p{margin:0 0 6px;max-width:92ch}
 </div>
 </div></div>
 
+<section class="cvsec" id="cv" aria-labelledby="h-cv"><div class="wrap">
+<h2 id="h-cv">The CV, annotated</h2>
+<p class="intro">My CV, with my contact details taken out. <span class="w">Scroll through it, or choose any part, and the note alongside gives the evidence behind the line, with links to the work itself.</span><span class="n">Tap any part of it for the evidence behind the line, with links to the work itself.</span></p>
+<p class="cvstart"><button type="button" class="btn" id="cvstart">Read the {{zones}} notes in order</button></p>
+<div class="cvgrid">
+<div class="sheets">
+<!--SHEETS-->
+</div>
+<aside class="cvpanel" id="cvpanel" aria-label="Notes on the CV" tabindex="-1">
+<button type="button" class="cvclose" id="cvclose">Close</button>
+<div id="cvnotes" aria-live="off">
+<!--NOTES-->
+</div>
+<div class="cvnav"><button type="button" id="cvprev" aria-label="Previous note">Previous</button><button type="button" id="cvnext" aria-label="Next note">Next</button><span class="keys">Or use the arrow keys on the CV</span></div>
+</aside>
+<svg class="lead" aria-hidden="true" focusable="false"><path d="M0 0" fill="none"/><circle cx="0" cy="0" r="5"/></svg>
+</div>
+</div></section>
+
+<section id="visualise" aria-labelledby="h-vis"><div class="wrap">
+<h2 id="h-vis">Visualise the reports</h2>
+<p class="intro">Every report I worked on has an interactive presentation of its own: the evidence, what the committee concluded and what it wants done. These four open the committee tracker; the other reports, and five of the letters, follow.</p>
+<!--TILES-->
+<div class="more">
+<!--CHIPS-->
+</div>
+</div></section>
+
 <section class="wash" id="record-sec" aria-labelledby="h-record"><div class="wrap">
 <h2 id="h-record">The record</h2>
 <p class="intro">Every conclusion and recommendation in the committee’s reports is a dot here, and every ask in its letters a ring, stacked on the day it was published: {{cr}} of the first and {{asks}} of the second. Below the line are the inquiries behind them, the letters, the sessions with ministers and the heads of science bodies, and the Lords debates on the reports.</p>
@@ -345,29 +522,28 @@ footer p{margin:0 0 6px;max-width:92ch}
 <span class="gap"></span>
 <span><i></i>Recommendation</span><span><i class="pale"></i>Conclusion</span><span><i class="ring"></i>Ask in a letter</span>
 <span class="gap wide"></span>
-<span class="wide"><i class="sq"></i>Letter</span><span class="wide"><i class="dia"></i>Lords debate</span><span class="wide"><i class="th"></i>Thanked by name</span>
+<span class="wide"><i class="sq"></i>Letter</span><span class="wide"><i class="dia"></i>Lords debate, linked to Hansard</span>
 </div>
 <a class="skip" href="#reports">Skip the chart</a>
 <div id="record" role="figure" aria-label="A timeline of the committee’s work from June 2021 to December 2026. The same information is in the sections below."><div id="recordList"></div><div class="tip" id="tip" role="tooltip"></div></div>
-<p class="hint" id="hint">Point at a dot for what it said; choose a report’s column to read about it below.</p>
+<p class="hint" id="hint">Point at a dot for what it said. Choose a report’s column to read about it below, or a debate’s diamond to read it in Hansard.</p>
 </div></section>
 
 <section id="reports" aria-labelledby="h-reports"><div class="wrap">
 <h2 id="h-reports">Eight reports</h2>
-<p class="intro">For each inquiry I scoped the subject, found and briefed the witnesses, analysed the written and oral evidence, and led the drafting of the report for the committee to agree. After publication I analysed the Government’s response and prepared members for the Lords debate, helping to write their speeches for five of them. Each report has a short presentation and an explorer of every conclusion and recommendation, which I built.</p>
+<p class="intro">For each inquiry I scoped the subject, found and briefed the witnesses, analysed the written and oral evidence, and led the drafting of the report for the committee to agree. After publication I analysed the Government’s response and prepared members for the Lords debate, helping to write their speeches for five of them. Each report has an interactive presentation and an explorer of every conclusion and recommendation, which I built.</p>
 <!--REGISTER-->
 </div></section>
 
 <section class="wash" id="followed" aria-labelledby="h-followed"><div class="wrap">
 <h2 id="h-followed">What followed</h2>
-<p class="intro">Things the committee asked for that have since happened. Many voices pushed for each of them, and the committee’s was one; the page claims no more than that.</p>
+<p class="intro">Things the committee asked for that have since happened. Many voices pushed for each of them, and the committee’s was one; the page claims no more than that. The clearest case is the committee’s report on scaling up science and technology companies.</p>
+<!--FEATURE-->
+<h3 class="sub">{{followed_more}} more</h3>
 <ol class="fol">
 <!--FOLLOWED-->
 </ol>
-<div class="onrec">
-<figure><blockquote><q>it is exactly what we need</q></blockquote><figcaption><b>Lord Vallance of Balham</b>, Minister for Science, on the engineering biology report, as the Government weighed its spending review. <a href="https://hansard.parliament.uk/Lords/2025-04-28/debates/0F8D0DE8-25EF-4674-A429-20BBE42E5B26/EngineeringBiology(ScienceAndTechnologyCommitteeReport)">Lords debate, 28 April 2025</a></figcaption></figure>
-<figure><blockquote><q>welcome and agree with most of the Committee’s recommendations</q></blockquote><figcaption><b>The Government’s response</b> to <cite>Bleeding to death: the science and technology growth emergency</cite>. <a href="https://committees.parliament.uk/publications/51379/documents/285273/default/">February 2026</a></figcaption></figure>
-</div>
+<figure class="onrec"><blockquote><q>it is exactly what we need</q></blockquote><figcaption><b>Lord Vallance of Balham</b>, Minister for Science, on the engineering biology report, as the Government weighed its spending review. <a href="https://hansard.parliament.uk/Lords/2025-04-28/debates/0F8D0DE8-25EF-4674-A429-20BBE42E5B26/EngineeringBiology(ScienceAndTechnologyCommitteeReport)">Lords debate, 28 April 2025</a></figcaption></figure>
 </div></section>
 
 <section id="ministers" aria-labelledby="h-ministers"><div class="wrap">
@@ -380,7 +556,7 @@ footer p{margin:0 0 6px;max-width:92ch}
 
 <section class="wash" id="letters" aria-labelledby="h-letters"><div class="wrap">
 <h2 id="h-letters">Letters to ministers</h2>
-<p class="intro">Not every subject needs a full report. These letters took the committee’s conclusions from short inquiries and single sessions to the ministers responsible: on science visas, research funding and clinical academics, through to vaccine manufacturing and maths. Five have a presentation of how the Government’s reply answered each ask.</p>
+<p class="intro">Not every subject needs a full report. These letters took the committee’s conclusions from short inquiries and single sessions to the ministers responsible: on science visas, research funding and clinical academics, through to vaccine manufacturing and maths. Five have an interactive presentation of how the Government’s reply answered each ask.</p>
 <table class="lt">
 <thead><tr><th scope="col">Sent</th><th scope="col">Letter</th><th scope="col">Reply</th><th scope="col"><span class="vh">Presentation</span></th></tr></thead>
 <tbody>
@@ -392,52 +568,37 @@ footer p{margin:0 0 6px;max-width:92ch}
 <section id="hansard" aria-labelledby="h-hansard"><div class="wrap">
 <h2 id="h-hansard">In Hansard</h2>
 <p class="hstat">Peers have thanked me by name in {{mentions}} speeches, in six debates on the committee’s reports: {{members_w}} members, from all four groups in the House.</p>
-<div class="debs" id="debs"></div>
 <div class="qts">
 <!--QUOTES-->
 </div>
 </div></section>
 
-<section class="wash" id="beyond" aria-labelledby="h-beyond"><div class="wrap">
-<h2 id="h-beyond">Beyond the reports</h2>
-<p class="intro">The reports are the visible part. Much of the job is everything around them.</p>
-<div class="caps">
-<div><h3>Briefing</h3><p>Briefed members, orally and in writing, before every evidence session and whenever policy news broke, on scientific, policy and technical questions.</p></div>
-<div><h3>Choosing what to look at</h3><p>Scoped and wrote briefing notes on more than 50 possible subjects for future inquiries, weighing how relevant and timely each would be.</p></div>
-<div><h3>People</h3><p>Supervised three POST fellows, and designed and taught courses for colleagues across the office on policy analysis and on using AI.</p></div>
-<div><h3>Debates</h3><p>Prepared members for the Lords debates on the reports, analysed what each report had achieved, and helped write speeches for five debates.</p></div>
-<div><h3>Reaching people</h3><p>Ran the committee’s social media, promoted its reports and helped brief the press. I speak at conferences, including at the Royal Society, on how to give evidence to select committees.</p></div>
-<div><h3>Networks</h3><p>Built working relationships across Parliament and its research services, with government departments and across science and industry. I have worked for three chairs, with five clerks and under five Prime Ministers.</p></div>
+<section class="wash" id="threads" aria-labelledby="h-threads"><div class="wrap">
+<h2 id="h-threads">Same questions, different rooms</h2>
+<p class="intro"><!--THREADSINTRO--></p>
+<div class="thr">
+<div class="thh" aria-hidden="true"><span></span><span>Then: the podcast, my writing and research</span><span>Now: the committee</span></div>
+<!--THREADS-->
 </div>
 </div></section>
 
 <section id="tools" aria-labelledby="h-tools"><div class="wrap">
 <h2 id="h-tools">Tools I built</h2>
 <p class="intro">As a personal project I built <a href="__ROOT__">lords-inquiries.github.io</a>, a free, unofficial site that makes the work of Lords committees easier to find and use, writing it with generative AI and checking it against the sources. It rebuilds itself every morning from Parliament’s own data.</p>
+<div class="trk">
+<div><h3><a href="__ROOT__science-and-technology/">The Science and Technology Committee tracker</a></h3>
+<p>The committee’s work at a glance: every report with its Government response and Lords debate, every letter and one-off session, a calendar of what is coming and a full-text search of its evidence since 2016.</p></div>
+<a class="btn" href="__ROOT__science-and-technology/">Explore five years of the committee’s work</a>
+</div>
 <ul class="tools">
+<li><a href="__ROOT__recommendations/innovation-in-the-nhs/">Report presentations and explorers</a><p>For each of the eight reports, an interactive presentation and a map of every conclusion and recommendation: who is asked to act, on what, and where it sits in the report.<span class="eg">For example: <a href="__ROOT__recommendations/long-duration-energy-storage/">energy storage</a>, <a href="__ROOT__recommendations/bleeding-to-death/explore/">every recommendation in Bleeding to death</a>.</span></p></li>
+<li><a href="__ROOT__letters/science-visas/">Letter presentations</a><p>For five of the letters, what the committee heard, what it asked and how the Government’s reply answered each ask, with what has happened since for three of them.<span class="eg">For example: <a href="__ROOT__letters/clinical-academics/">clinical academics</a>, <a href="__ROOT__letters/people-and-skills/">people and skills</a>.</span></p></li>
 <li><a href="__ROOT__">Committees at a glance</a><p>Every Lords committee, with its chair, current inquiries, next public session and latest report.</p></li>
 <li><a href="__ROOT__inquiries/">Open inquiries</a><p>Every open Lords inquiry and call for evidence, with a countdown to each deadline and a feed to subscribe to.</p></li>
-<li><a href="__ROOT__science-and-technology/">Science and Technology Committee tracker</a><p>The committee’s reports with their Government responses and Lords debates, its policy letters and one-off sessions, a calendar of what is coming, and a full-text search of its evidence since 2016.</p></li>
-<li><a href="__ROOT__recommendations/engineering-biology/">Report presentations and explorers</a><p>For each of the eight reports, a short presentation and a map of every conclusion and recommendation: who is asked to act, on what, and where it sits in the report.<span class="eg">For example: <a href="__ROOT__recommendations/long-duration-energy-storage/">energy storage</a>, <a href="__ROOT__recommendations/bleeding-to-death/explore/">every recommendation in Bleeding to death</a>.</span></p></li>
-<li><a href="__ROOT__letters/science-visas/">Letter presentations</a><p>For five of the letters, what the committee heard, what it asked and how the Government’s reply answered each ask, with what has happened since for three of them.<span class="eg">For example: <a href="__ROOT__letters/clinical-academics/">clinical academics</a>, <a href="__ROOT__letters/people-and-skills/">people and skills</a>.</span></p></li>
 </ul>
 </div></section>
 
-<section class="wash" id="before" aria-labelledby="h-before"><div class="wrap">
-<h2 id="h-before">Before Parliament</h2>
-<p class="intro">A physicist by training, and a science writer and broadcaster before I was a policy analyst.</p>
-<ol class="tl">
-<li><span class="y">2017–2023</span><div><h3>DPhil, University of Oxford (Linacre College)</h3><p>Thesis: <a href="https://ora.ox.ac.uk/objects/uuid:b35ade36-3aa3-4b48-9d02-6f37eb7e43fa"><cite>Can geoengineering be optimised?</cite></a> Climate modelling of stratospheric aerosol geoengineering, with Professor Myles Allen, Dr William Ingram of the Met Office and the climateprediction.net team. Completed part-time alongside the policy analyst role.</p><p>Best Proposal award, International Conference on Machine Learning, 2019. Wrote a policy briefing for COP26 and facilitated at the Oxford Achieving Net Zero conference.</p></div></li>
-<li><span class="y">2022</span><div><h3>Future Leader, Foundation for Science and Technology</h3><p>One of around 30 people chosen from across research, industry and the public sector for a year of discussion with leaders in government, Parliament, universities and business.</p></div></li>
-<li><span class="y">2020</span><div><h3>Postgraduate Energy Research Fellow, Parliamentary Office of Science and Technology</h3><p>Researched and wrote a briefing on the marine renewables industry, interviewing more than 25 people across academia, industry and government, and a horizon scan of the energy industry under climate change.</p></div></li>
-<li><span class="y">2017–2022</span><div><h3>Host, <a href="https://podcasts.apple.com/us/podcast/physical-attraction/id1253678242">Physical Attraction</a></h3><p>Some 250 episodes on physics, climate, technology and the future, from deep dives to interviews with experts.</p></div></li>
-<li><span class="y">2017–2021</span><div><h3>Freelance writer, <a href="https://singularityhub.com/author/thornigold/">Singularity Hub</a></h3><p>More than 80 articles on artificial intelligence, energy, climate policy, robotics and existential risk, among them early coverage of GPT-2 in 2019, rising from contributor to weekly freelancer. Also for AzoNetwork, Lateral Magazine and the Cherwell.</p></div></li>
-<li><span class="y">2017</span><div><h3>Business project intern, Anglo Scientific</h3><p>Reports on the AI and robotics industry, and a business plan and venture capital pitch for a start-up, presented to the board and a venture capital firm.</p></div></li>
-<li><span class="y">2013–2017</span><div><h3>MPhys Physics, Merton College, Oxford</h3><p>First class, ranked third in the cohort in Part A finals. Master’s project simulating the propagation of ultra-high-energy cosmic rays.</p></div></li>
-</ol>
-</div></section>
-
-<section id="words" aria-labelledby="h-words"><div class="wrap">
+<section class="wash" id="words" aria-labelledby="h-words"><div class="wrap">
 <h2 id="h-words">Why I do this</h2>
 <div class="words">
 <div class="m">
@@ -455,7 +616,7 @@ footer p{margin:0 0 6px;max-width:92ch}
 </main>
 
 <footer><div class="wrap">
-<p>A personal page, not a Parliament publication. The reports and letters belong to the House of Lords Science and Technology Committee, whose members agree them; I was the committee’s policy analyst.</p>
+<p>A personal page, not a Parliament publication. The reports and letters belong to the House of Lords Science and Technology Committee, whose members agree them; I was the committee’s policy analyst. The CV is shown without my address, phone number and email.</p>
 <p>Figures come from the committee’s publications and <a href="__ROOT__science-and-technology/">the site’s tracker</a>; what followed each report comes from the sources linked. Quotes from Hansard and the reports contain Parliamentary information licensed under the Open Parliament Licence v3.0. Typefaces: Archivo and Newsreader (SIL Open Font License). Updated December 2026.</p>
 </div></footer>
 
@@ -472,12 +633,102 @@ const ts=d=>{const p=d.split('-').map(Number);return Date.UTC(p[0],(p[1]||1)-1,p
 const longD=d=>{const p=d.split('-').map(Number);return (p[2]?p[2]+' ':'')+MON[p[1]-1]+' '+p[0]};
 const monD=d=>{const p=d.split('-').map(Number);return MON[p[1]-1]+' '+p[0]};
 const mix=(hex,t)=>{const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,f=v=>Math.round(v*t+255*(1-t));return'#'+[f(r),f(g),f(b)].map(v=>v.toString(16).padStart(2,'0')).join('')};
-const TIMES=n=>n===1?'once':n===2?'twice':(['','','','three','four','five','six','seven','eight'][n]||n)+' times';
 const STATUS={answered:'Taken up in the reply',partly:'Partly taken up in the reply',none:'Not taken up in the reply',later:'Left to later work in the reply'};
-const NOW='2026-12-06';
+const NOW=D.today;
 
 /* sticky bar border */
 const bar=$('#bar');addEventListener('scroll',()=>bar.classList.toggle('down',scrollY>8),{passive:true});
+
+/* ---------- the CV, annotated ---------- */
+(()=>{
+  const sec=$('#cv');if(!sec)return;
+  const grid=sec.querySelector('.cvgrid'),panel=$('#cvpanel'),box=$('#cvnotes');
+  const segs=[...sec.querySelectorAll('.zn')],notes=[...box.querySelectorAll('.note')];
+  if(!segs.length||!notes.length)return;
+  const ids=notes.map(n=>n.dataset.z);
+  const prev=$('#cvprev'),next=$('#cvnext'),shut=$('#cvclose'),start=$('#cvstart');
+  const svg=sec.querySelector('.lead'),path=svg.querySelector('path'),dot=svg.querySelector('circle');
+  const narrow=matchMedia('(max-width:899px)');
+  const line=()=>innerHeight*.42;
+  let cur=-1,hold=null,steer=false,steerT=0,raf=0,inView=false;
+  const segsOf=id=>segs.filter(z=>z.dataset.z===id);
+  const mid=z=>{const r=z.getBoundingClientRect();return r.top+r.height/2};
+  const nearest=id=>{const ss=segsOf(id),ry=line();return ss.reduce((a,b)=>Math.abs(mid(a)-ry)<=Math.abs(mid(b)-ry)?a:b)};
+  function show(i,how){
+    i=Math.max(0,Math.min(ids.length-1,i));
+    box.setAttribute('aria-live',how==='spy'?'off':'polite');
+    if(i!==cur){
+      cur=i;
+      notes.forEach((n,k)=>n.classList.toggle('on',k===i));
+      const first=segsOf(ids[i])[0];
+      segs.forEach(z=>{z.classList.toggle('on',z.dataset.z===ids[i]);z.tabIndex=z===first?0:-1});
+      prev.disabled=i===0;next.disabled=i===ids.length-1;
+      if(!narrow.matches)panel.scrollTop=0;
+    }
+    lead();
+  }
+  function lead(){
+    if(narrow.matches||cur<0||!inView){svg.style.opacity=0;return}
+    const z=nearest(ids[cur]),r=z.getBoundingClientRect(),g=grid.getBoundingClientRect();
+    const h=notes[cur].querySelector('h3').getBoundingClientRect(),sh=z.closest('.sheet').getBoundingClientRect();
+    if(r.bottom<84||r.top>innerHeight-12||h.height===0){svg.style.opacity=0;return}
+    const x1=r.right-g.left,y1=Math.min(r.bottom-8,Math.max(r.top+14,96))-g.top;
+    const x2=h.left-g.left-14,y2=h.top+Math.min(h.height,42)/2-g.top,xm=(sh.right+h.left)/2-g.left;
+    path.setAttribute('d',`M${x1.toFixed(1)} ${y1.toFixed(1)}H${xm.toFixed(1)}V${y2.toFixed(1)}H${x2.toFixed(1)}`);
+    dot.setAttribute('cx',x1.toFixed(1));dot.setAttribute('cy',y1.toFixed(1));
+    svg.style.opacity=1;
+  }
+  function spy(){
+    raf=0;
+    if(!narrow.matches&&inView&&!steer&&(hold===null||Math.abs(scrollY-hold)>200)){
+      hold=null;
+      const ry=line();
+      let hit=null,best=1e9;
+      for(const z of segs){const r=z.getBoundingClientRect();if(r.bottom<70||r.top>innerHeight)continue;
+        const d=r.top>ry?r.top-ry:r.bottom<ry?ry-r.bottom:0;if(d<best){best=d;hit=z}if(!d)break}
+      if(hit)show(ids.indexOf(hit.dataset.z),'spy');
+    }
+    lead();
+  }
+  const queue=()=>{if(!raf)raf=requestAnimationFrame(spy)};
+  addEventListener('scroll',queue,{passive:true});
+  addEventListener('resize',queue);
+  new IntersectionObserver(es=>{inView=es[0].isIntersecting;queue()}).observe(grid);
+  function go(i,how){
+    show(i,'user');
+    const z=segsOf(ids[cur])[0];
+    if(how==='key')z.focus({preventScroll:true});
+    const r=z.getBoundingClientRect();
+    const want=narrow.matches?innerHeight*.16:line()-Math.min(28,r.height/2);
+    const dy=r.top-want;
+    if(Math.abs(dy)>8){
+      steer=true;clearTimeout(steerT);
+      steerT=setTimeout(()=>{steer=false;hold=scrollY;queue()},reduce?60:1100);
+      scrollBy({top:dy,behavior:reduce?'auto':'smooth'});
+    }else hold=scrollY;
+  }
+  addEventListener('scrollend',()=>{if(steer){steer=false;clearTimeout(steerT);hold=scrollY;queue()}});
+  const openSheet=()=>{if(!narrow.matches)return;panel.classList.add('open');panel.focus({preventScroll:true})};
+  const closeSheet=()=>{panel.classList.remove('open');const z=segsOf(ids[cur])[0];if(z)z.focus({preventScroll:true})};
+  segs.forEach(z=>{
+    z.addEventListener('click',()=>{const i=ids.indexOf(z.dataset.z);if(narrow.matches){go(i);openSheet()}else{show(i,'user');hold=scrollY}});
+    z.addEventListener('keydown',ev=>{
+      const k=ev.key;let i=null;
+      if(k==='ArrowDown'||k==='ArrowRight')i=cur+1;else if(k==='ArrowUp'||k==='ArrowLeft')i=cur-1;else if(k==='Home')i=0;else if(k==='End')i=ids.length-1;
+      if(i===null)return;ev.preventDefault();go(i,'key');
+    });
+  });
+  prev.addEventListener('click',()=>go(cur-1));
+  next.addEventListener('click',()=>go(cur+1));
+  shut.addEventListener('click',closeSheet);
+  start.addEventListener('click',()=>{show(0,'user');go(0);openSheet()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))closeSheet()});
+  narrow.addEventListener('change',()=>{panel.classList.remove('open');queue()});
+  /* the notes' brackets draw in once, page by page */
+  if(reduce)sec.querySelectorAll('.sheet').forEach(s=>s.classList.add('drawn'));
+  else{const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('drawn');io.unobserve(en.target)}}),{threshold:.12});sec.querySelectorAll('.sheet').forEach(s=>io.observe(s))}
+  show(0,'spy');
+})();
 
 /* ---------- the record ---------- */
 const box=$('#record'),tip=$('#tip');
@@ -517,7 +768,7 @@ function draw(){
   });
   const minY=Math.min(...placed.map(p=>p.y),...cols.map(c=>-c.h))-14;
   const base=-minY+4,axisY=base+9;
-  const lanes=[{k:'inq',label:'Inquiries',h:34},{k:'let',label:'Letters',h:30},{k:'ses',label:'One-off sessions',sub:'ministers and leaders',h:34},{k:'deb',label:'Lords debates',sub:'red: thanked by name',h:44}];
+  const lanes=[{k:'inq',label:'Inquiries',h:34},{k:'let',label:'Letters',h:30},{k:'ses',label:'One-off sessions',sub:'ministers and leaders',h:34},{k:'deb',label:'Lords debates',sub:'open in Hansard',h:34}];
   let y=axisY+38;lanes.forEach(l=>{l.y=y;y+=l.h});
   const H=y+4;
   let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="${reduce?'':'pre'}" aria-hidden="true">`;
@@ -537,7 +788,7 @@ function draw(){
     s+=`<g class="col" data-col="${ci}" tabindex="0" role="button" aria-label="${esc(lab)}">`;
     s+=`<rect class="hit" x="${c.x0-2}" y="${base-c.h-4}" width="${c.cw+4}" height="${c.h+6}" rx="3"/>`;
     const mx=c.x0+c.cw/2;
-    s+=Math.abs(mx-c.cx)>2?`<path class="lead" d="M${mx} ${base+1} V${base+4.5} H${c.cx} V${axisY}" fill="none"/>`:'';
+    s+=Math.abs(mx-c.cx)>2?`<path class="lead2" d="M${mx} ${base+1} V${base+4.5} H${c.cx} V${axisY}" fill="none"/>`:'';
     s+=`<line x1="${c.cx}" x2="${c.cx}" y1="${axisY-4}" y2="${axisY+4}" stroke="${col}" stroke-width="2"/>`;
     c.dots.forEach((q,i)=>{
       const cx=c.x0+(i%c.w+.5)*P,cy=base-(Math.floor(i/c.w)+.5)*P,dl=reduce?0:Math.min(1600,ci*70+i*6);
@@ -560,17 +811,15 @@ function draw(){
   const sl=lanes[2];const sx=[];
   D.sessions.forEach((q,i)=>{let x=X(q.d),off=0;while(sx.some(v=>Math.abs(v[0]-x)<10&&v[1]===off))off+=1;sx.push([x,off]);
     s+=`<g class="lane" data-k="ses" data-i="${i}"><circle cx="${x}" cy="${sl.y-4-off*11}" r="4.6" fill="${DOM[q.domain].color}" stroke="#fff" stroke-width="1.5"/><rect class="hit" x="${x-8}" y="${sl.y-12-off*11}" width="16" height="16"/></g>`});
-  /* debates and mentions */
+  /* debates, each a link to the debate in Hansard */
   const dl=lanes[3];
-  D.reports.forEach((r,i)=>{if(!r.debate)return;const x=X(r.debate.d),yy=dl.y-1;
-    const fill=r.debate.scheduled?'#fff':DOM[r.domain].color,stroke=r.debate.scheduled?DOM[r.domain].color:'#fff';
-    let m='';for(let k=0;k<r.debate.mentions;k++)m+=`<rect x="${x-2.5}" y="${yy-12-k*6}" width="5" height="4.5" fill="#A3172B"/>`;
-    s+=`<g class="lane" data-k="deb" data-i="${i}"><path d="M${x} ${yy-6} L${x+6} ${yy} L${x} ${yy+6} L${x-6} ${yy}Z" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/>${m}<rect class="hit" x="${x-9}" y="${yy-14-r.debate.mentions*6}" width="18" height="${22+r.debate.mentions*6}"/></g>`});
+  D.reports.forEach((r,i)=>{if(!r.debate)return;const x=X(r.debate.d),yy=dl.y-2,sch=r.debate.scheduled;
+    const shape=`<path d="M${x} ${yy-7} L${x+7} ${yy} L${x} ${yy+7} L${x-7} ${yy}Z" fill="${sch?'#fff':DOM[r.domain].color}" stroke="${sch?DOM[r.domain].color:'#fff'}" stroke-width="1.6"/><rect class="hit" x="${x-10}" y="${yy-11}" width="20" height="22"/>`;
+    s+=r.debate.url&&!sch?`<a class="lane" data-k="deb" data-i="${i}" href="${esc(r.debate.url)}" tabindex="-1">${shape}</a>`:`<g class="lane" data-k="deb" data-i="${i}">${shape}</g>`});
   s+='</svg>';
   const old=box.querySelector('svg');if(old)old.remove();
   box.insertAdjacentHTML('afterbegin',s);
   const svg=box.querySelector('svg');
-  svg._cols=cols;
   wire(svg,cols);
   if(!reduce&&!box.dataset.shown){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){box.dataset.shown=1;requestAnimationFrame(()=>svg.classList.remove('pre'));io.disconnect()}},{threshold:.25});io.observe(box)}
   else svg.classList.remove('pre');
@@ -578,14 +827,14 @@ function draw(){
 function tipHTML(kind,o,c){
   if(kind==='dot'){const r=c.it;
     if(c.kind==='report')return `<b>${o.k==='r'?'Recommendation':'Conclusion'} ${o.n}</b><span class="m">${esc(r.short)}, ${monD(r.date)}${o.p?`, paragraph ${o.p}`:''}</span><span class="t">${esc(o.t)}</span><a href="${esc(r.explore)}#r=${o.n}">Read it in the explorer</a>`;
-    return `<b>Ask ${o.n}</b><span class="m">Letter on ${esc(r.short)}, ${longD(r.date)}</span><span class="t">${esc(o.t)}</span>${STATUS[o.s]?`<span class="s">${STATUS[o.s]}</span>`:''}${r.viz?`<a href="${esc(r.viz)}">How the Government answered</a>`:''}`}
+    return `<b>Ask ${o.n}</b><span class="m">Letter on ${esc(r.short)}, ${longD(r.date)}</span><span class="t">${esc(o.t)}</span>${STATUS[o.s]?`<span class="s">${STATUS[o.s]}</span>`:''}${r.viz?`<a href="${esc(r.viz)}">Visualise the letter</a>`:''}`}
   if(kind==='col'){const r=c.it;
-    if(c.kind==='report'){const nc=r.recs.filter(q=>q[1]==='c').length;return `<b>${esc(r.title)}</b><span class="m">${esc(r.paper)}, published ${longD(r.date)}</span><span class="t">${r.recs.length} conclusions and recommendations, ${r.recs.length-nc} of them recommendations. ${r.oral} evidence sessions and ${r.written} written submissions.</span><a href="#r-${esc(r.id)}">Read about it below</a>`}
-    return `<b>Letter: ${esc(r.title)}</b><span class="m">${longD(r.date)}, to ${esc(r.to)}</span><span class="t">${c.dots.length} asks.${r.reply?` Reply ${longD(r.reply.d)}.`:''}</span>${r.viz?`<a href="${esc(r.viz)}">The letter in brief</a>`:`<a href="${esc(r.url)}">The letter (PDF)</a>`}`}
+    if(c.kind==='report'){const nc=r.recs.filter(q=>q[1]==='c').length;return `<b>${esc(r.title)}</b><span class="m">${esc(r.paper)}, published ${longD(r.date)}</span><span class="t">${r.recs.length} conclusions and recommendations, ${r.recs.length-nc} of them recommendations. ${r.oral} evidence sessions and ${r.written} written submissions.</span><a href="${esc(r.deck)}">Visualise the report</a><a href="#r-${esc(r.id)}">Read about it below</a>`}
+    return `<b>Letter: ${esc(r.title)}</b><span class="m">${longD(r.date)}, to ${esc(r.to)}</span><span class="t">${c.dots.length} asks.${r.reply?` Reply ${longD(r.reply.d)}.`:''}</span>${r.viz?`<a href="${esc(r.viz)}">Visualise the letter</a>`:`<a href="${esc(r.url)}">The letter (PDF)</a>`}`}
   if(kind==='inq')return `<b>Inquiry: ${esc(o.short)}</b><span class="m">${longD(o.start)} to ${longD(o.end)}</span><span class="t">${o.report?'Ended in the report.':'Ended in a letter to the minister.'}</span>${o.report?`<a href="#r-${esc(o.report)}">Read about the report</a>`:''}`;
-  if(kind==='let')return `<b>Letter: ${esc(o.title)}</b><span class="m">${longD(o.date)}, to ${esc(o.to)}</span>${o.reply?`<span class="t">Reply ${longD(o.reply.d)}${o.reply.from?', from '+esc(o.reply.from):''}.</span>`:'<span class="t">No published reply.</span>'}${o.viz?`<a href="${esc(o.viz)}">The letter in brief</a>`:`<a href="${esc(o.url)}">The letter (PDF)</a>`}`;
+  if(kind==='let')return `<b>Letter: ${esc(o.title)}</b><span class="m">${longD(o.date)}, to ${esc(o.to)}</span>${o.reply?`<span class="t">Reply ${longD(o.reply.d)}${o.reply.from?', from '+esc(o.reply.from):''}.</span>`:'<span class="t">No published reply.</span>'}${o.viz?`<a href="${esc(o.viz)}">Visualise the letter</a>`:`<a href="${esc(o.url)}">The letter (PDF)</a>`}`;
   if(kind==='ses')return `<b>${esc(o.who||o.topic)}</b><span class="m">${esc(o.role||'Single-subject session')}, ${longD(o.d)}</span>${o.with?`<span class="t">${esc(o.with)}</span>`:''}${o.url?`<a href="${esc(o.url)}">The transcript</a>`:''}`;
-  if(kind==='deb'){const d=o.debate;return `<b>Lords debate: ${esc(o.short)}</b><span class="m">${d.scheduled?'Scheduled for ':''}${longD(d.d)}</span>${d.mentions?`<span class="t">Peers thanked me by name ${TIMES(d.mentions)}.</span>`:''}${d.url&&!d.scheduled?`<a href="${esc(d.url)}">The debate in Hansard</a>`:''}`}
+  if(kind==='deb'){const d=o.debate;return `<b>Lords debate: ${esc(o.short)}</b><span class="m">${d.scheduled?'Scheduled for ':''}${longD(d.d)}</span>${d.url&&!d.scheduled?'<span class="t">Choose the diamond to read the debate in Hansard.</span>':''}`}
   return '';
 }
 function showTip(html,x,y,pin){
@@ -609,6 +858,7 @@ function wire(svg,cols){
   svg.addEventListener('pointermove',e=>{if(pinned||e.pointerType==='touch')return;const t=target(e);if(!t){mark(null);hideTip();return}focus(t);mark(t.kind==='dot'?e.target.closest('.dot'):null);const[x,y]=at(e);showTip(tipHTML(t.kind,t.o,t.c),x,y,false)});
   svg.addEventListener('pointerleave',()=>{if(!pinned)mark(null);hideTip()});
   svg.addEventListener('click',e=>{const t=target(e);if(!t){hideTip(true);return}
+    if(t.kind==='deb'&&t.el.tagName.toLowerCase()==='a'){hideTip(true);return}
     if(t.kind==='col'&&t.c.kind==='report'&&e.pointerType!=='touch'){hideTip(true);location.hash='r-'+t.c.it.id;return}
     focus(t);const[x,y]=at(e);pinned=t;showTip(tipHTML(t.kind,t.o,t.c),x,y,true)});
   svg.querySelectorAll('.col').forEach(g=>{
@@ -624,22 +874,18 @@ document.addEventListener('click',e=>{if(pinned&&!box.contains(e.target))hideTip
 function drawList(){
   const el=$('#recordList');if(el.dataset.done)return;el.dataset.done=1;
   const items=[];
-  D.reports.forEach(r=>items.push({d:r.date,html:`<div class="ri" style="--c:${DOM[r.domain].color}"><span class="d">${longD(r.date)}, report</span><a href="#r-${esc(r.id)}"><b>${esc(r.short)}</b></a>: ${r.recs.length} conclusions and recommendations<span class="dots">${r.recs.map(q=>`<i class="${q[1]==='c'?'c':''}"></i>`).join('')}</span></div>`}));
-  D.letters.forEach(l=>items.push({d:l.date,html:`<div class="ri${l.asks.length?'':' small'}" style="--c:${DOM[l.domain].color}"><span class="d">${longD(l.date)}, letter</span><b>${esc(l.short)}</b>${l.asks.length?`: ${l.asks.length} asks<span class="dots">${l.asks.map(()=>'<i class="a"></i>').join('')}</span>`:''}</div>`}));
+  D.reports.forEach(r=>items.push({d:r.date,html:`<div class="ri" style="--c:${DOM[r.domain].color}"><span class="d">${longD(r.date)}, report</span><a href="#r-${esc(r.id)}"><b>${esc(r.short)}</b></a>: ${r.recs.length} conclusions and recommendations <a class="v" href="${esc(r.deck)}">Visualise</a><span class="dots">${r.recs.map(q=>`<i class="${q[1]==='c'?'c':''}"></i>`).join('')}</span></div>`}));
+  D.letters.forEach(l=>items.push({d:l.date,html:`<div class="ri${l.asks.length?'':' small'}" style="--c:${DOM[l.domain].color}"><span class="d">${longD(l.date)}, letter</span><b>${esc(l.short)}</b>${l.asks.length?`: ${l.asks.length} asks`:''}${l.viz?` <a class="v" href="${esc(l.viz)}">Visualise</a>`:''}${l.asks.length?`<span class="dots">${l.asks.map(()=>'<i class="a"></i>').join('')}</span>`:''}</div>`}));
   const years={};
   D.sessions.forEach(q=>{const y=q.d.slice(0,4);(years[y]=years[y]||[]).push(q)});
   Object.entries(years).forEach(([y,qs])=>items.push({d:y+'-12-31',html:`<div class="ri small"><span class="d">${y}</span>${qs.length} one-off session${qs.length>1?'s':''}: ${qs.map(q=>esc(q.who||q.topic)).join('; ')}</div>`}));
-  D.reports.forEach(r=>{if(r.debate&&!r.debate.scheduled)items.push({d:r.debate.d,html:`<div class="ri small"><span class="d">${longD(r.debate.d)}, Lords debate</span>${esc(r.short)}${r.debate.mentions?`: thanked by name ${TIMES(r.debate.mentions)}`:''}</div>`})});
+  D.reports.forEach(r=>{if(r.debate&&!r.debate.scheduled)items.push({d:r.debate.d,html:`<div class="ri small"><span class="d">${longD(r.debate.d)}, Lords debate</span>${r.debate.url?`<a href="${esc(r.debate.url)}">${esc(r.short)}, in Hansard</a>`:esc(r.short)}</div>`})});
   items.sort((a,b)=>a.d.localeCompare(b.d));
   let out='',cur='';
   items.forEach(it=>{const y=it.d.slice(0,4);if(y!==cur){if(cur)out+='</div>';out+=`<div class="yr-block"><h3>${y}</h3>`;cur=y}out+=it.html});
   el.innerHTML=out+'</div>';
   $('#hint').hidden=true;
 }
-
-/* the debates in Hansard */
-const debs=D.reports.filter(r=>r.debate&&!r.debate.scheduled).sort((a,b)=>a.debate.d.localeCompare(b.debate.d));
-$('#debs').innerHTML=debs.map(r=>`<div><span class="marks" aria-hidden="true">${'<i></i>'.repeat(r.debate.mentions)}</span>${esc(r.short)}<span>${monD(r.debate.d)}, ${TIMES(r.debate.mentions)}</span></div>`).join('');
 
 draw();
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(box.clientWidth-lastW)>2){hideTip(true);draw()}},150)});
