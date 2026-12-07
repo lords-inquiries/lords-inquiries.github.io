@@ -399,17 +399,18 @@ def cv_html(cv):
     return "\n".join(sheets), "\n".join(notes)
 
 
-# ---------- visualise the reports: the tracker's four cards, then the rest ----------
+# ---------- visualise the reports: the tracker's cards, then a row of the rest (this page only) ----------
 
 def shelf_html(cv, data, doms):
     tiles, featured = "", set()
     try:
         sys.path.insert(0, HERE)
         import st_build  # noqa: E402  (the tracker's builder; importing it does nothing by itself)
-        m = re.search(r'<ul class="shelf">.*</ul>', st_build.briefs_html(), re.S)
-        if m:
-            tiles = m.group(0)
-            featured = set(re.findall(r'href="\.\./recommendations/([a-z0-9-]+)/"', tiles))
+        cards = st_build.report_cards()
+        cards = [x for x in cards if x[3]] + [x for x in cards if not x[3]]
+        if cards:
+            tiles = '<ul class="shelf">' + "".join(x[2] for x in cards) + "</ul>"
+            featured = {x[1] for x in cards}
     except Exception as ex:  # the page still works without the cards
         print(f"cv: no report cards ({ex})", file=sys.stderr)
     chips = [f'<a class="chip" href="{e(r["deck"])}"><i style="--c:{doms[r["domain"]]["color"]}"></i>{e(r["short"])}</a>'

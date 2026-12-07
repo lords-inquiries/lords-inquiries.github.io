@@ -786,8 +786,9 @@ def explorers():
 
 # ----- the reports in brief: one card per report presentation, in that presentation's own look -----
 # Each card draws the report's numbered paragraphs the way its presentation does (the report JSON's
-# "card" sets the motif and colours): drops on an incision, salt caverns, a double helix, or the peaks
-# of a DNA profile. Recommendations are solid, conclusions hollow or fainter; longer paragraphs are larger.
+# "card" sets the motif and colours): drops on an incision, salt caverns, a double helix, the peaks
+# of a DNA profile, or (on the career page only) a hedgerow, a split-flap board, a street at night and a
+# genetic design. Recommendations are solid or lit, conclusions hollow or dark; longer paragraphs are larger.
 
 CARD_DEFAULT = {"motif": "bars", "bg": "#1d181a", "fg": "#f1ecee", "mute": "#b3a8ac", "hi": "#d4485b"}
 
@@ -935,14 +936,197 @@ def motif_bars(recs, c):
     return "".join(out)
 
 
-MOTIFS = {"drops": motif_drops, "caverns": motif_caverns, "helix": motif_helix, "peaks": motif_peaks, "bars": motif_bars}
+def _rng(seed):
+    """The presentations' own xorshift generator, so a card's jitter matches its presentation's."""
+    s = (seed & 0xFFFFFFFF) or 1
+
+    def nxt():
+        nonlocal s
+        s ^= (s << 13) & 0xFFFFFFFF
+        s ^= s >> 17
+        s ^= (s << 5) & 0xFFFFFFFF
+        return s / 4294967296
+    return nxt
+
+
+def _chapters(recs):
+    order = []
+    for r in recs:
+        if r["ch"] not in order:
+            order.append(r["ch"])
+    return [[r for r in recs if r["ch"] == ch] for ch in order]
+
+
+def motif_leaves(recs, c):
+    """Nature-based solutions: a hedgerow, a branch for each chapter and a leaf for each paragraph."""
+    rows = _chapters(recs)
+    rnd = _rng(31)
+    jit = [((rnd() - .5) * 12, .9 + rnd() * .18) for _ in recs]
+    top = max(r["words"] for r in recs) or 1
+    x0, L, hl = 26, 428, 50
+    maxc = max(len(rw) for rw in rows)
+    hsp = (L - hl * .8) / max(1, maxc - 1)
+    ys = [64, 158] if len(rows) == 2 else [40 + k * (150 / max(1, len(rows) - 1)) for k in range(len(rows))]
+    outline = [(.15, 0), (.33, -.27), (.7, -.24), (1, 0), (.7, .24), (.33, .27), (.15, 0)]
+    stems, leaves, i = [], [], 0
+    for ri, rw in enumerate(rows):
+        pts = []
+        for col, rec in enumerate(rw):
+            a, js = jit[i]
+            i += 1
+            x = x0 + col * hsp
+            y = ys[ri] + math.sin(col * .62 + ri * 1.7) * hl * .69 * .1
+            pts.append((x, y))
+            th = math.radians((1 if col % 2 else -1) * (44 + a))
+            ln = hl * js * (.66 + .42 * (rec["words"] / top) ** .5)
+            ca, sa = math.cos(th), math.sin(th)
+            P = lambda u, v: f"{_n(x + ln * (u * ca - v * sa))},{_n(y + ln * (u * sa + v * ca))}"
+            o = outline
+            d = f"M{P(*o[0])}C{P(*o[1])} {P(*o[2])} {P(*o[3])}C{P(*o[4])} {P(*o[5])} {P(*o[6])}Z"
+            stalk = f"M{_n(x)},{_n(y)}L{P(.16, 0)}"
+            if rec["kind"] == "rec":
+                leaves.append(f'<path d="{stalk}" stroke="{c["stem"]}" stroke-width="1.3"/><path d="{d}" fill="{c["hi"]}"/>'
+                              f'<path d="M{P(.18, 0)}L{P(.9, 0)}" stroke="{c["bg"]}" stroke-opacity=".42" stroke-width="1"/>')
+            else:
+                leaves.append(f'<path d="{stalk}" stroke="{c["stem"]}" stroke-width="1.3"/>'
+                              f'<path d="{d}" fill="{c["face"]}" stroke="{c["edge"]}" stroke-width="1.1" stroke-linejoin="round"/>')
+        d = f"M{_n(pts[0][0] - 8)},{_n(pts[0][1])}L{_n(pts[0][0])},{_n(pts[0][1])}"
+        for k in range(1, len(pts) - 1):
+            (x, y), (nx, ny) = pts[k], pts[k + 1]
+            d += f"Q{_n(x)},{_n(y)} {_n((x + nx) / 2)},{_n((y + ny) / 2)}"
+        d += f"L{_n(pts[-1][0])},{_n(pts[-1][1])}L{_n(pts[-1][0] + 10)},{_n(pts[-1][1])}"
+        stems.append(f'<path d="{d}" fill="none" stroke="{c["stem"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
+    return "".join(stems) + "".join(leaves)
+
+
+def motif_flaps(recs, c):
+    """Science and technology superpower: a split-flap board, a block of flaps for each chapter;
+    recommendations are lit."""
+    rows, cols, x0, L, gap = _chapters(recs), 13, 22, 436, 2.6
+    fw = (L - (cols - 1) * gap) / cols
+    lines = [len(rw) // cols + (1 if len(rw) % cols else 0) for rw in rows]
+    rg, cg = 4.5, 13
+    fh = min(30.0, (176 - rg * (sum(lines) - len(rows)) - cg * (len(rows) - 1)) / sum(lines))
+    y = (212 - (fh * sum(lines) + rg * (sum(lines) - len(rows)) + cg * (len(rows) - 1))) / 2
+    out = []
+    for ri, rw in enumerate(rows):
+        for k, rec in enumerate(rw):
+            x, yy = x0 + (k % cols) * (fw + gap), y + (k // cols) * (fh + rg)
+            if rec["kind"] == "rec":
+                out.append(f'<rect x="{_n(x)}" y="{_n(yy)}" width="{_n(fw)}" height="{_n(fh)}" rx="2.4" fill="{c["hi"]}"/>')
+            else:
+                out.append(f'<rect x="{_n(x + .6)}" y="{_n(yy + .6)}" width="{_n(fw - 1.2)}" height="{_n(fh - 1.2)}" rx="2.4" fill="{c["face"]}" stroke="{c["edge"]}" stroke-width="1.2"/>')
+            out.append(f'<line x1="{_n(x)}" y1="{_n(yy + fh / 2)}" x2="{_n(x + fw)}" y2="{_n(yy + fh / 2)}" stroke="{c["bg"]}" stroke-width="1.3"/>')
+        y += lines[ri] * fh + (lines[ri] - 1) * rg + cg
+    return "".join(out)
+
+
+def motif_street(recs, c):
+    """The neglected pollutants: a street at night, a district for each chapter and a building for each
+    paragraph, taller for longer ones; the recommendations have their lights on."""
+    rows = _chapters(recs)
+    words = [r["words"] for r in recs]
+    w0, w1 = min(words), max(words)
+    rnd = _rng(23)
+    roofs = [0 if v < .45 else 1 if v < .75 else 2 for v in (rnd() for _ in recs)]
+    x0, L = 22, 436
+    sp = L / max(len(rw) for rw in rows)
+    sw = sp * .84
+    bases = [100, 204] if len(rows) == 2 else [200 - k * 100 for k in range(len(rows))][::-1]
+    out, i = [], 0
+    for ri, rw in enumerate(rows):
+        base = bases[ri]
+        xa = x0 + (L - len(rw) * sp) / 2
+        out.append(f'<line x1="{_n(xa - 6)}" y1="{_n(base)}" x2="{_n(xa + len(rw) * sp + 6)}" y2="{_n(base)}" stroke="{c["edge"]}" stroke-width="1.6" stroke-linecap="round"/>')
+        for k, rec in enumerate(rw):
+            a = .95 + 3.25 * (((rec["words"] - w0) / ((w1 - w0) or 1)) ** .75)
+            x, s = xa + k * sp + (sp - sw) / 2, sw
+            X = lambda u: _n(x + u * s)
+            Y = lambda v: _n(base + v * s)
+            rf = roofs[i]
+            if rf == 1:
+                d = f"M{X(0)},{Y(0)}V{Y(-a + .2)}H{X(.16)}V{Y(-a)}H{X(.84)}V{Y(-a + .2)}H{X(1)}V{Y(0)}Z"
+            elif rf == 2:
+                d = f"M{X(0)},{Y(0)}V{Y(-a + .12)}H{X(.6)}V{Y(-a)}H{X(.76)}V{Y(-a + .12)}H{X(1)}V{Y(0)}Z"
+            else:
+                d = f"M{X(0)},{Y(0)}V{Y(-a)}H{X(1)}V{Y(0)}Z"
+            out.append(f'<path d="{d}" fill="{c["face"]}" stroke="{c["edge"]}" stroke-width="1" stroke-linejoin="round"/>')
+            out.append(f'<rect x="{X(.4)}" y="{Y(-.24)}" width="{_n(.2 * s)}" height="{_n(.24 * s)}" fill="{c["win"]}"/>')
+            tm = .3 if rf else .17
+            lit = c["hi"] if rec["kind"] == "rec" else c["win"]
+            for r_ in range(max(1, int((a - tm - .3 - .22) / .34) + 1)):
+                for cc in range(3):
+                    out.append(f'<rect x="{X(.1 + cc * .3)}" y="{Y(-a + tm + r_ * .34)}" width="{_n(.2 * s)}" height="{_n(.22 * s)}" fill="{lit}"/>')
+            i += 1
+    return "".join(out)
+
+
+def motif_construct(recs, c):
+    """Engineering biology: a genetic design. Each chapter is a transcription unit (a promoter, a part for
+    each paragraph, longer for longer ones, and a terminator), wrapped onto three strands; filled parts
+    are recommendations."""
+    PU, TU, GU, AU = 40, 40, 90, 18
+    items = []  # (kind, length, rec)
+    for ci, rw in enumerate(_chapters(recs)):
+        if ci:
+            items.append(("gap", GU, None))
+        items.append(("prom", PU, None))
+        items += [("part", AU + r["words"], r) for r in rw]
+        items.append(("term", TU, None))
+    total = sum(l for _, l, _ in items)
+    nl, lines = 3, None
+    lmax = total / nl
+    while lines is None or len(lines) > nl:
+        lines, cur, used = [], [], 0
+        for it in items:
+            if cur and used + it[1] > lmax:
+                lines.append(cur)
+                cur, used = [], 0
+            if not cur and it[0] == "gap":
+                continue
+            cur.append(it)
+            used += it[1]
+        if cur:
+            lines.append(cur)
+        lmax *= 1.03
+    x0, L = 26, 428
+    k = L / lmax
+    h, out = 24, []
+    for li, ln in enumerate(lines):
+        y = 64 + li * 62
+        u = 0
+        end = sum(l for _, l, _ in ln)
+        out.append(f'<line x1="{_n(x0 - 8)}" y1="{y}" x2="{_n(x0 + end * k + 8)}" y2="{y}" stroke="{c["fg"]}" stroke-width="1.8" stroke-linecap="round"/>')
+        for kind, l, rec in ln:
+            xa = x0 + u * k
+            if kind == "prom":
+                xp, ph, pa = xa + PU * .3 * k, h * 1.6, max(h * .9, PU * .55 * k)
+                ah = min(h * .3, pa * .45)
+                out.append(f'<path d="M{_n(xp)},{y}V{_n(y - ph)}H{_n(xp + pa - ah)}" fill="none" stroke="{c["fg"]}" stroke-width="1.8" stroke-linejoin="round"/>'
+                           f'<path d="M{_n(xp + pa - ah * 1.4)},{_n(y - ph - ah)}L{_n(xp + pa)},{_n(y - ph)}L{_n(xp + pa - ah * 1.4)},{_n(y - ph + ah)}Z" fill="{c["fg"]}"/>')
+            elif kind == "term":
+                xt, th, tw = xa + TU * .5 * k, h * 1.1, h * .42
+                out.append(f'<path d="M{_n(xt)},{y}V{_n(y - th)}M{_n(xt - tw)},{_n(y - th)}H{_n(xt + tw)}" fill="none" stroke="{c["fg"]}" stroke-width="1.8" stroke-linecap="round"/>')
+            elif kind == "part":
+                gp = min(2.2, l * k * .2)
+                x1, ln_ = xa + gp / 2, l * k - gp
+                tip = min(h * .45, ln_ * .45)
+                d = f"M{_n(x1)},{_n(y - h / 2)}H{_n(x1 + ln_ - tip)}L{_n(x1 + ln_)},{y}L{_n(x1 + ln_ - tip)},{_n(y + h / 2)}H{_n(x1)}Z"
+                out.append(f'<path d="{d}" fill="{c["hi"]}"/>' if rec["kind"] == "rec"
+                           else f'<path d="{d}" fill="{c["bg"]}" stroke="{c["hi"]}" stroke-width="1.2" stroke-linejoin="round"/>')
+            u += l
+    return "".join(out)
+
+
+MOTIFS = {"drops": motif_drops, "caverns": motif_caverns, "helix": motif_helix, "peaks": motif_peaks, "bars": motif_bars,
+          "leaves": motif_leaves, "flaps": motif_flaps, "street": motif_street, "construct": motif_construct}
 NUMBER_WORDS = "zero one two three four five six seven eight nine ten eleven twelve".split()
 
 
-def briefs_html():
-    """The 'reports in brief' section: a card for every report with a presentation, newest first.
-    A report whose JSON sets "card": false keeps its presentation and its link in the tracker's table,
-    but gets no card here."""
+def report_cards():
+    """A card for every report with a presentation and a card design, newest first, as
+    (published, slug, <li>, on_tracker). "card": false means no card anywhere; a card with
+    "tracker": false is drawn for other pages (the career page) but not the tracker."""
     cards = []
     for path in sorted(glob.glob(os.path.join(HERE, "reports", "*.json"))):
         slug = os.path.splitext(os.path.basename(path))[0]
@@ -967,12 +1151,19 @@ def briefs_html():
 <svg class="motif" viewBox="0 0 480 212" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">{svg}</svg>
 <div class="bbody"><h3 class="bt"><a href="{url}">{e(d["title"])}<span class="vh">: visualise the report</span></a></h3>
 <p class="bm">{e(d["paper"])}, {when}.<span class="bc"> {slides} slides; {n} conclusions and recommendations.</span></p>
-<p class="bx"><span class="go" aria-hidden="true">Visualise the report</span></p></div></li>'''))
+<p class="bx"><span class="go" aria-hidden="true">Visualise the report</span></p></div></li>''', c.get("tracker") is not False))
         except Exception as ex:
             log(f"Skipping card for {path}: {ex}")
+    cards.sort(reverse=True)
+    return cards
+
+
+def briefs_html():
+    """The 'reports in brief' section: a card for every report with a presentation, newest first,
+    except those whose card is kept off the tracker (see report_cards)."""
+    cards = [x[:3] for x in report_cards() if x[3]]
     if not cards:
         return ""
-    cards.sort(reverse=True)
     k = len(cards)
     count = NUMBER_WORDS[k] if k < len(NUMBER_WORDS) else str(k)
     return f'''<section class="band briefs" aria-labelledby="h-briefs"><div class="wrap">

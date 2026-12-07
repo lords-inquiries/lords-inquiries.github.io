@@ -11,6 +11,10 @@ the paragraphs in its body. For each report this writes:
     <out>/<slug>/explore/index.html  the explorer (recs_template.html)
     <out>/<slug>/data.json           the data
     <out>/<slug>/og.png              link-preview image, from reports/<slug>.og.png
+    <out>/<slug>/summary/index.html  the report on one slide, from reports/<slug>.summary.html
+                                     if there is one (a prototype, so far for one report)
+    <out>/<slug>/summary.pdf         that slide as a PDF: the workflow prints it afresh with
+                                     Chrome; reports/<slug>.summary.pdf is the fallback copy
 
 and the shared typefaces go to <out>/fonts/. Set SITE_URL for absolute links
 in link previews (default https://lords-inquiries.github.io/).
@@ -18,6 +22,7 @@ in link previews (default https://lords-inquiries.github.io/).
 Usage:
     python recs_build.py --out site/recommendations
     python recs_build.py --check            # validate the JSON files only
+    python recs_build.py --check-pdf FILE   # is FILE a one-page PDF? (for the printed summaries)
 
 Standard library only.
 """
@@ -122,7 +127,14 @@ def main():
     ap.add_argument("--out", default="site/recommendations")
     ap.add_argument("--src", default=os.path.join(HERE, "reports"), help="folder of report JSON files")
     ap.add_argument("--check", action="store_true", help="validate only, write nothing")
+    ap.add_argument("--check-pdf", metavar="FILE", help="check that FILE is a one-page PDF, then stop")
     a = ap.parse_args()
+    if a.check_pdf:
+        errs = check_pdf(a.check_pdf)
+        if errs:
+            sys.exit(f"{a.check_pdf}: " + "; ".join(errs))
+        print(f"{a.check_pdf}: a one-page PDF, {os.path.getsize(a.check_pdf):,} bytes")
+        return
 
     reports = load_all(a.src)
     bad = [(s, e) for s, _, e in reports if e]
@@ -180,7 +192,43 @@ def main():
             deck = REDIRECT
         with open(os.path.join(dest, "index.html"), "w", encoding="utf-8") as f:
             f.write(deck)
-        print(f"Wrote {dest}/ (" + ("presentation" if os.path.exists(deck_src) else "redirect") + " and explore/)")
+        extra = ""
+        summary_src = os.path.join(a.src, slug + ".summary.html")
+        if os.path.exists(summary_src):
+            with open(summary_src, encoding="utf-8") as f:
+                page = f.read()
+            url = f"{SITE_URL}recommendations/{slug}/"
+            if not os.path.exists(og):
+                page = "\n".join(l for l in page.split("\n") if "__OG__" not in l and "twitter:card" not in l)
+            page = (page.replace("__FONTS__", "../../fonts/").replace("__ROOT__", "../../../")
+                        .replace("__URL__", url + "summary/").replace("__OG__", url + "og.png")
+                        .replace("__DECK__", url).replace("/*__DATA__*/null", blob))
+            os.makedirs(os.path.join(dest, "summary"), exist_ok=True)
+            with open(os.path.join(dest, "summary", "index.html"), "w", encoding="utf-8") as f:
+                f.write(page)
+            pdf = os.path.join(a.src, slug + ".summary.pdf")
+            if os.path.exists(pdf):
+                shutil.copy(pdf, os.path.join(dest, "summary.pdf"))
+            extra = ", summary/" + (" and summary.pdf" if os.path.exists(pdf) else "")
+        print(f"Wrote {dest}/ (" + ("presentation" if os.path.exists(deck_src) else "redirect") + f", explore/{extra})")
+
+
+def check_pdf(path):
+    """A printed one-slide summary is usable if it is a PDF of exactly one page and a reasonable size."""
+    try:
+        with open(path, "rb") as f:
+            b = f.read()
+    except OSError as ex:
+        return [f"no PDF ({ex})"]
+    pages = len(re.findall(rb"/Type\s*/Page(?!s)", b))
+    errs = []
+    if not b.startswith(b"%PDF"):
+        errs.append("not a PDF")
+    if pages != 1:
+        errs.append(f"{pages} pages, not one")
+    if len(b) < 20_000:
+        errs.append(f"only {len(b):,} bytes")
+    return errs
 
 
 if __name__ == "__main__":

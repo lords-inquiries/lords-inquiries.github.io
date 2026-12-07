@@ -13,7 +13,7 @@
  "pdf": "https://committees.parliament.uk/publications/40937/documents/199438/default/",
  "page_offset": 2,
  "work": "https://committees.parliament.uk/work/7256/the-effects-of-artificial-light-and-noise-on-human-health/",
- "card": false,
+ "card": {"motif": "street", "tracker": false, "bg": "#111A2C", "fg": "#EEF1F6", "mute": "#A7B0C0", "hi": "#F5A83B", "face": "#232D46", "edge": "#3A4663", "win": "#0C1222"},
  "finding": "light and noise remain neglected pollutants, poorly understood and poorly regulated",
  "finding_note": "From the committee’s summary. Noise and light pollution contribute to adverse health outcomes including heart disease and premature death, it found, but the Government’s approach is confused: no targets, no national monitoring of light, and the levers spread across departments and local councils.",
  "priorities_label": "Six themes",

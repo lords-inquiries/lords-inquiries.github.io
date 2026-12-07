@@ -13,7 +13,7 @@
  "pdf": "https://committees.parliament.uk/publications/23309/documents/172140/default/",
  "page_offset": 2,
  "work": "https://committees.parliament.uk/work/6522/delivering-a-uk-science-and-technology-strategy/",
- "card": false,
+ "card": {"motif": "flaps", "tracker": false, "bg": "#2A1217", "fg": "#F6EDEF", "mute": "#C4A9B0", "hi": "#8FD3FF", "face": "#1B0A0E", "edge": "#4A2830"},
  "finding": "there must be a laser focus on implementation, or ‘science and tech superpower’ will become an empty slogan.",
  "finding_note": "From the committee’s summary. It found welcome ambitions, money and new bodies, but no overarching plan, few measurable outcomes and too little evidence of delivery.",
  "priorities_label": "Six themes",

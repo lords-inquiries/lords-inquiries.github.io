@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Long-duration energy storage: get on with it, on one slide</title>
+<meta name="description" content="The House of Lords Science and Technology Committee’s 2024 report on long-duration energy storage on one slide: why it matters now, what the committee wants, and what has happened since. An unofficial summary.">
+<link rel="canonical" href="__URL__">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Long-duration energy storage: get on with it, on one slide">
+<meta property="og:description" content="The committee’s 2024 report on one slide: why it matters now, what it wants and what has happened since.">
+<meta property="og:url" content="__URL__">
+<meta property="og:image" content="__OG__">
+<meta name="twitter:card" content="summary_large_image">
+<!--
+ONE-SLIDE SUMMARY (a prototype for the report presentations). The slide is a 16:9 page: above ground, the report,
+why it matters now and what has happened since; below the ground line, what the committee wants, a theme to a column,
+each with its paragraphs drawn as the presentation draws them, a salt cavern for each, deeper for longer paragraphs,
+filled for recommendations. The same page prints to a one-page PDF at 13.333 × 7.5 inches (a widescreen slide).
+Sizes are in cqw (hundredths of the slide's width), so the slide scales as one; below 900px it reflows into a column.
+-->
+<style>
+@font-face{font-family:"Archivo";src:url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2-variations"),url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@page{size:13.333in 7.5in;margin:0}
+:root{--sans:"Archivo",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;
+  --paper:#F1F4F6;--ink:#101C29;--mute:#4C5B6B;--line:#C3CCD5;--ochre:#9A5209;
+  --rock:#0C1826;--rock2:#14263A;--uink:#E8EDF2;--umute:#97A6B6;--uline:#23364A;--amber:#F4A938;
+  --desk:#C9D1D9}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--sans)}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--ochre);outline-offset:3px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* the viewer: a bar, then the slide as large as the window allows */
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:min(calc(100% - 32px), calc((100vh - 86px) * 16 / 9));margin:0 auto;padding:14px 0 12px;font:500 14px/1.3 var(--sans)}
+.tools .back{margin-right:auto;font-weight:600;text-decoration:none}
+.tools .back:hover{text-decoration:underline}
+.tools .btn{display:inline-flex;align-items:center;min-height:40px;padding:9px 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
+.tools .btn:hover{background:#26364A}
+.stage{padding:0 16px 22px}
+
+.slide{position:relative;container-type:inline-size;width:min(100%, calc((100vh - 86px) * 16 / 9));aspect-ratio:16/9;margin:0 auto;background:var(--paper);overflow:hidden;
+  display:grid;grid-template-rows:auto auto minmax(0,1fr);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.above{padding:2.7cqw 4cqw 0;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);column-gap:3.4cqw;align-items:start}
+.left{display:flex;flex-direction:column}
+.kick{grid-column:1/-1;margin:0;font:500 .86cqw/1.3 var(--sans);color:var(--mute)}
+h1{grid-column:1/-1;margin:.55cqw 0 0;font:820 4.35cqw/.98 var(--sans);font-stretch:74%;letter-spacing:-.012em;color:var(--ink)}
+.lede{margin:1.35cqw 0 0;font:400 1.36cqw/1.42 var(--serif);color:var(--ink)}
+.lede q{quotes:"“" "”" "‘" "’"}
+.col{margin-top:1.7cqw;border-top:.16cqw solid var(--ink);padding-top:.7cqw}
+h2{margin:0;font:700 .98cqw/1.25 var(--sans);color:var(--ink)}
+
+/* why now: three figures */
+.figs{list-style:none;margin:.45cqw 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw}
+.figs b{display:block;font:800 2.55cqw/1 var(--sans);font-stretch:68%;letter-spacing:-.005em;color:var(--ink)}
+.figs span{display:block;margin-top:.22cqw;font:400 .93cqw/1.36 var(--serif);color:var(--ink)}
+.figs cite{font-style:normal;color:var(--mute)}
+
+/* since: a dated list */
+.since{list-style:none;margin:.45cqw 0 0;padding:0}
+.since li{display:grid;grid-template-columns:6.4cqw minmax(0,1fr);gap:.8cqw;padding:.31cqw 0;border-top:1px solid var(--line);font:400 .9cqw/1.3 var(--serif)}
+.since li:first-child{border-top:0}
+.since time{font:600 .78cqw/1.5 var(--sans);color:var(--mute)}
+.since .new time{color:var(--ochre)}
+
+/* the ground line, and what lies beneath it */
+.wants-h{display:flex;align-items:baseline;gap:1.4cqw;padding:1.3cqw 4cqw .6cqw;flex-wrap:wrap}
+.wants-h h2{font-size:1.22cqw}
+.wants-h p{margin:0;font:400 .86cqw/1.3 var(--sans);color:var(--mute)}
+.keys{display:flex;gap:1.1cqw}
+.key{display:inline-flex;align-items:center;gap:.4cqw}
+.key i{display:inline-block;width:.62cqw;height:1.05cqw;border-radius:.4cqw;background:var(--ochre)}
+.key i.c{background:transparent;box-shadow:inset 0 0 0 .1cqw var(--ochre)}
+.under{background:var(--rock);color:var(--uink);padding:0 4cqw 1.3cqw}
+.themes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:1.55cqw}
+.themes li{display:flex;flex-direction:column}
+.cav{display:block;width:100%;height:auto;overflow:visible}
+.cav a:focus-visible{outline:none}
+.cav a:focus-visible path{stroke:#fff;stroke-width:2}
+.tally{margin:.35cqw 0 0;font:500 .72cqw/1.3 var(--sans);color:var(--umute)}
+.themes h3{margin:.75cqw 0 0;font:700 1.08cqw/1.12 var(--sans);font-stretch:84%;color:#fff;text-wrap:balance}
+.themes p.ask{margin:.4cqw 0 0;font:400 .93cqw/1.34 var(--serif);color:var(--uink)}
+.themes p.refs{margin:.45cqw 0 0;font:500 .74cqw/1.35 var(--sans);color:var(--umute)}
+.themes p.refs a{color:var(--amber);text-decoration-color:rgba(244,169,56,.5)}
+.foot{display:flex;gap:2cqw;align-items:flex-end;justify-content:space-between;margin-top:1.1cqw;padding-top:.75cqw;border-top:1px solid var(--uline);font:400 .72cqw/1.4 var(--sans);color:var(--umute)}
+.foot p{margin:0;max-width:76em}
+.foot .url{white-space:nowrap;text-align:right;color:var(--uink)}
+.foot .url a{color:var(--amber);font-weight:600}
+
+/* a phone or a tablet held upright: one column, ordinary sizes (screens only: Chrome tests print media queries against its
+   default paper, not this page's @page size, so an unqualified query would catch the PDF too) */
+@media screen and (max-width:900px){
+  .tools{max-width:none;padding:12px 16px}
+  .stage{padding:0}
+  .slide{width:auto;aspect-ratio:auto;container-type:normal;overflow:visible}
+  .above{display:block;padding:24px 20px 0}
+  .kick{font-size:13px}
+  h1{margin-top:8px;font-size:40px}
+  .lede{margin-top:16px;font-size:19px}
+  .col{margin-top:24px;padding-top:10px;border-top-width:2px}
+  h2{font-size:16px}
+  .figs{gap:14px;margin-top:8px}
+  .figs b{font-size:36px}
+  .figs span{font-size:16px}
+  .since li{grid-template-columns:96px minmax(0,1fr);gap:12px;padding:8px 0;font-size:16px}
+  .since time{font-size:13px}
+  .figs{grid-template-columns:1fr}
+  .wants-h{padding:28px 20px 10px;gap:8px}
+  .wants-h h2{font-size:19px}
+  .wants-h p{font-size:13.5px}
+  .keys{gap:16px;width:100%}
+  .key{gap:6px}
+  .key i{width:8px;height:13px;border-radius:5px}
+  .under{padding:0 20px 24px}
+  .themes{display:block}
+  .themes li{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:16px;padding:0 0 18px}
+  .themes li+li{border-top:1px solid var(--uline)}
+  .themes li .cav,.themes li .tally{grid-column:1}
+  .themes li .cav{grid-row:1/span 2}
+  .themes li .tally{grid-row:3;margin-top:6px;font-size:12px}
+  .themes h3{grid-column:2;grid-row:1;margin-top:12px;font-size:18px}
+  .themes p.ask{grid-column:2;grid-row:2;font-size:16px}
+  .themes p.refs{grid-column:2;grid-row:3;font-size:12.5px}
+  .foot{display:block;margin-top:8px;padding-top:12px;font-size:12px}
+  .foot .url{white-space:normal;text-align:left;margin-top:8px}
+}
+@media print{
+  body{background:none}
+  .tools{display:none}
+  .stage{padding:0}
+  .slide{width:13.333in;height:7.5in;aspect-ratio:auto}
+}
+</style>
+</head>
+<body>
+<nav class="tools" aria-label="This summary">
+<a class="back" href="__DECK__">Back to the presentation</a>
+<a class="btn" href="__DECK__summary.pdf" download="long-duration-energy-storage-summary.pdf">Download as a PDF</a>
+</nav>
+<div class="stage">
+<main class="slide" aria-labelledby="t">
+<div class="above">
+<p class="kick">House of Lords Science and Technology Committee, 1st Report of Session 2023–24 (HL Paper 68), published 13 March 2024</p>
+<h1 id="t">Long-duration energy storage: get on with it</h1>
+<div class="left">
+<p class="lede">A grid that runs on wind and sun needs energy stored for days, weeks and months, not hours, to replace fossil fuels as its back-up. Deploying that storage at scale is <q>critical to ensure the UK can maintain energy security and reach Net Zero</q>, the committee found, but it was not being treated with sufficient urgency.</p>
+
+<section class="col" aria-labelledby="h-why">
+<h2 id="h-why">Why now</h2>
+<ul class="figs">
+<li><b>Twice</b><span>today’s electricity demand by 2050, as heating and transport move onto the grid <cite>(box 3)</cite></span></li>
+<li><b>Tens of TWh</b><span>of long-duration storage needed, several orders of magnitude more than the UK has <cite>(conclusion 5)</cite></span></li>
+<li><b>7–10 years</b><span>to deliver most storage, so the decisions for 2035 are due now <cite>(conclusion 11)</cite></span></li>
+</ul>
+</section>
+</div>
+
+<section class="col" aria-labelledby="h-since">
+<h2 id="h-since">What has happened since</h2>
+<ol class="since">
+<li><time datetime="2024-05-16">16 May 2024</time><span><a href="https://committees.parliament.uk/publications/44802/documents/222500/default/">The Government responds</a>: no target yet, a reserve to be considered, a cap and floor designed by the end of 2024.</span></li>
+<li><time datetime="2024-10">October 2024</time><span>It confirms a cap and floor, run by Ofgem, and commissions a Strategic Spatial Energy Plan from NESO.</span></li>
+<li><time datetime="2024-12-13">13 Dec 2024</time><span><a href="https://www.gov.uk/government/publications/clean-power-2030-action-plan">Clean Power 2030</a> aims for 4–6 GW of long-duration storage by 2030.</span></li>
+<li><time datetime="2025-01-09">9 Jan 2025</time><span><a href="https://hansard.parliament.uk/lords/2025-01-09/debates/153F76F7-801D-4E7C-929E-5490D37F83B7/Long-DurationEnergyStorage(ScienceAndTechnologyCommitteeReport)">The House of Lords debates the report.</a></span></li>
+<li><time datetime="2025">2025</time><span>Ofgem’s first window opens: 171 projects apply, 77 are eligible.</span></li>
+<li><time datetime="2026-10">October 2026</time><span><a href="https://www.gov.uk/government/publications/strategic-spatial-energy-plan-deadline-extension">The spatial plan is put back a year</a>, to the end of 2027.</span></li>
+<li class="new"><time datetime="2026-12-04">4 Dec 2026</time><span><a href="https://ofgem.gov.uk/press-release/ofgem-gives-green-light-first-wave-long-duration-electricity-storage-projects">Ofgem approves 16 projects</a>, 7.65 GW: pumped hydro, compressed air, lithium-ion and flow batteries.</span></li>
+</ol>
+</section>
+</div>
+
+<div class="wants-h">
+<h2>What the committee wants</h2>
+<p>Its 61 conclusions and recommendations, in seven themes: a cavern for each paragraph, deeper for longer ones.</p>
+<p class="keys"><span class="key"><i aria-hidden="true"></i>recommendation</span><span class="key"><i class="c" aria-hidden="true"></i>conclusion</span></p>
+</div>
+
+<section class="under" aria-label="What the committee wants, by theme">
+<ol class="themes">
+<li data-pri="dunkel"><svg class="cav" aria-hidden="true"></svg><p class="tally"></p><h3>Ride out the dunkelflaute</h3><p class="ask">Commit to a strategic reserve on the scale the National Infrastructure Commission suggests.</p><p class="refs"><a href="__DECK__explore/#r=17">Recommendation 17</a></p></li>
+<li data-pri="scale"><svg class="cav" aria-hidden="true"></svg><p class="tally"></p><h3>Set a target in terawatt-hours</h3><p class="ask">Urgently set a minimum target for no-regrets storage by 2035, in both GW and TWh.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=6">6</a> and <a href="__DECK__explore/#r=8">8</a></p></li>
+<li data-pri="grid"><svg class="cav" aria-hidden="true"></svg><p class="tally"></p><h3>Grid capacity and flexibility</h3><p class="ask">Cut the grid connection queue urgently, and consider putting storage projects first.</p><p class="refs"><a href="__DECK__explore/#r=42">Recommendation 42</a></p></li>
+<li data-pri="invest"><svg class="cav" aria-hidden="true"></svg><p class="tally"></p><h3>Make storage investable</h3><p class="ask">Finalise the cap and floor as a matter of urgency, with the funding to deploy storage at scale.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=14">14</a> and <a href="__DECK__explore/#r=15">15</a></p></li>
+<li data-pri="hydrogen"><svg class="cav" aria-hidden="true"></svg><p class="tally"></p><h3>Hydrogen, the long-duration store</h3><p class="ask">Commission a pilot that combines electrolysis, salt-cavern storage and hydrogen power.</p><p class="refs"><a href="__DECK__explore/#r=20">Recommendation 20</a></p></li>
+<li data-pri="pace"><svg class="cav" aria-hidden="true"></svg><p class="tally"></p><h3>Pace, not perfection</h3><p class="ask">Bring support and no-regrets investment forward, reform planning and fund skills training.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=12">12</a>, <a href="__DECK__explore/#r=44">44</a> and <a href="__DECK__explore/#r=46">46</a></p></li>
+<li data-pri="plan"><svg class="cav" aria-hidden="true"></svg><p class="tally"></p><h3>A plan and a guiding mind</h3><p class="ask">Clarify who answers for security of supply, and commit every actor to a plan with storage in it.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=55">55</a>, <a href="__DECK__explore/#r=59">59</a> and <a href="__DECK__explore/#r=60">60</a></p></li>
+</ol>
+<div class="foot">
+<p>An unofficial summary, not a Parliament publication: the themes and summaries are ours, so check <a href="https://publications.parliament.uk/pa/ld5804/ldselect/ldsctech/68/68.pdf">the report</a> for the exact wording. 27 of the 30 recommendations are addressed to the Government. Events are to 7 December 2026; we do not claim the report caused them.</p>
+<p class="url">The full guide, in 17 slides:<br><a href="__DECK__">lords-inquiries.github.io/recommendations/long-duration-energy-storage</a></p>
+</div>
+</section>
+</main>
+</div>
+<script>
+(()=>{
+const D=/*__DATA__*/null;
+if(!D)return;
+const NS='http://www.w3.org/2000/svg',R=D.recs,TOP=Math.max(...R.map(r=>r.words));
+const MAXN=Math.max(...D.priorities.map(p=>R.filter(r=>r.pri===p.id).length));
+const q=v=>(+v).toFixed(1);
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+/* one column of caverns per theme, on a common scale, so the columns can be compared */
+document.querySelectorAll('.themes li').forEach(li=>{
+  const rs=R.filter(r=>r.pri===li.dataset.pri),svg=li.querySelector('svg');
+  const W=200,H=86,SH=13,SP=W/MAXN,RR=Math.min(SP*.36,6.4);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  rs.forEach((r,i)=>{
+    const x=SP*(i+.5),dep=Math.max(2*RR+1,(H-SH-2)*(.24+.76*Math.sqrt(r.words/TOP))),yt=SH,yb=yt+dep;
+    const a=el('a',{href:document.querySelector('.back').getAttribute('href')+'explore/#r='+r.n},svg);
+    el('title',{},a).textContent=(r.kind==='rec'?'Recommendation ':'Conclusion ')+r.n;
+    el('line',{x1:q(x),y1:0,x2:q(x),y2:SH,stroke:'#97A6B6','stroke-width':1},a);
+    const d=`M${q(x-RR)},${q(yt+RR)}A${q(RR)},${q(RR)} 0 0,1 ${q(x+RR)},${q(yt+RR)}V${q(yb-RR)}A${q(RR)},${q(RR)} 0 0,1 ${q(x-RR)},${q(yb-RR)}Z`;
+    el('path',r.kind==='rec'?{d,fill:'#F4A938'}:{d,fill:'#0C1826',stroke:'#F4A938','stroke-width':1.3},a);
+  });
+  const n=rs.filter(r=>r.kind==='rec').length;
+  li.querySelector('.tally').textContent=`${n} recommendation${n===1?'':'s'}, ${rs.length-n} conclusion${rs.length-n===1?'':'s'}`;
+});
+})();
+</script>
+</body>
+</html>

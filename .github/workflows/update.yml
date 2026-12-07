@@ -94,6 +94,25 @@ jobs:
           python cv_build.py --check-pdf /tmp/career.pdf
           cp /tmp/career.pdf site/thomas-hornigold/thomas-hornigold-science-policy.pdf
 
+      # One-slide report summaries as PDFs (a prototype, so far for one report): the runner's Chrome
+      # prints each /recommendations/<slug>/summary/ page to <slug>/summary.pdf. If this fails, the
+      # copy committed as reports/<slug>.summary.pdf stays in place.
+      - name: Print the one-slide report summaries
+        continue-on-error: true
+        run: |
+          python -m http.server 8124 --directory site >/dev/null 2>&1 &
+          trap "kill $! 2>/dev/null || true" EXIT
+          sleep 2
+          chrome=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)
+          for page in site/recommendations/*/summary/index.html; do
+            [ -e "$page" ] || continue
+            slug=$(basename "$(dirname "$(dirname "$page")")")
+            timeout 120 "$chrome" --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
+              --virtual-time-budget=15000 --print-to-pdf="/tmp/$slug-summary.pdf" "http://localhost:8124/recommendations/$slug/summary/"
+            python recs_build.py --check-pdf "/tmp/$slug-summary.pdf"
+            cp "/tmp/$slug-summary.pdf" "site/recommendations/$slug/summary.pdf"
+          done
+
       # Unlisted working tools for exploring an inquiry's evidence (data in
       # evidence_explorers/; fonts from the step above). No page links to them.
       - name: Build the evidence explorers

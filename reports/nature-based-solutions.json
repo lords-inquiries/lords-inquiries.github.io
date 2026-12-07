@@ -13,7 +13,7 @@
  "pdf": "https://committees.parliament.uk/publications/8646/documents/87644/default/",
  "page_offset": 2,
  "work": "https://committees.parliament.uk/work/1294/naturebased-solutions-for-climate-change/",
- "card": false,
+ "card": {"motif": "leaves", "tracker": false, "bg": "#251D16", "fg": "#F3EEE3", "mute": "#BEB3A1", "hi": "#9FCB63", "face": "#5E5142", "edge": "#8C7D68", "stem": "#8C7D68"},
  "finding": "while the Government’s ambitions for nature-based solutions are admirable, there is a clear and present danger that they will not be achieved",
  "finding_note": "From the committee’s summary. It found big uncertainties in the science, too few skills, unclear farm policy, too little funding, farmers not yet engaged, markets in need of regulation and no plan for the competing demands on land.",
  "priorities_label": "Six themes",

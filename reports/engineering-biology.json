@@ -13,7 +13,7 @@
  "pdf": "https://publications.parliament.uk/pa/ld5901/ldselect/ldsctech/55/55.pdf",
  "page_offset": 2,
  "work": "https://committees.parliament.uk/work/8377/engineering-biology/",
- "card": false,
+ "card": {"motif": "construct", "tracker": false, "bg": "#1C1430", "fg": "#EFEAF7", "mute": "#A79DBF", "hi": "#6EE6B4"},
  "finding": "unless we act quickly, the UK is at a severe risk, once again, of seeing the economic and industrial benefits of science and technology developed here exploited overseas.",
  "finding_note": "From the committee’s summary. It found that the UK’s early lead in engineering biology has slipped as other countries invest more and plan more strategically.",
  "priorities_label": "Seven key areas",
