@@ -6,7 +6,10 @@ letter asked, and how the Government's reply answered (see the file's _about).
 A letter closer to a report (letters/people-and-skills.json) can also set
 "heard_cols" (witnesses grouped by theme), "recs" (the numbered recommendations,
 printed as the letter prints them, each ask lettered), and "since" (closing
-slides on what the Government has announced since the reply).
+slides on what the Government has announced since the reply). A letter that
+quotes no witnesses (letters/nature-based-solutions-at-cop26.json) sets
+"heard": false and leaves out "session" and "witnesses": it then has no
+"What the committee heard" slide.
 For each letter this writes, using letter_template.html:
 
     <out>/<slug>/index.html   the slides
@@ -59,7 +62,8 @@ def fmt(d):
 def validate(d):
     errs = []
     corr = bool(d.get("docs"))
-    for k in ("slug", "title", "sub", "description") + (() if corr else ("letter", "reply")) + ("session", "concerns", "witnesses", "themes", "questions", "statuses"):
+    heard = d.get("heard", True) is not False
+    for k in ("slug", "title", "sub", "description") + (() if corr else ("letter", "reply")) + (("session", "witnesses") if heard else ()) + ("concerns", "themes", "questions", "statuses"):
         if not d.get(k):
             errs.append(f"missing {k}")
     if errs:
@@ -79,6 +83,9 @@ def validate(d):
     if nums != list(range(1, len(nums) + 1)):
         errs.append("questions must be numbered 1, 2, 3 … in order")
     themes = {t["id"]: t for t in d["themes"]}
+    for t in d["themes"]:
+        if not t.get("evidence"):
+            errs.append(f"theme {t['id']!r} needs evidence for its slide")
     for q in d["questions"]:
         if q.get("status") not in STATUSES:
             errs.append(f"question {q['n']}: status {q.get('status')!r}")
@@ -256,7 +263,7 @@ def page(d):
         k += 1
         # one block of lines per numbered recommendation if the letter has them, else one per question
         items = ([(str(r["n"]), r["n"], " ".join(p.get("t") or Q[p["q"]]["q"] for p in r["parts"]), 420) for r in R if r["theme"] == t["id"]] if R
-                 else [(label(Q[n]), n, Q[n]["q"], 150) for n in t["questions"]])
+                 else [(label(Q[n]), n, Q[n]["q"], d.get("cover_line_chars", 150)) for n in t["questions"]])
         for lab, seed, text, per in items:
             lines = max(1, -(-len(text.replace("**", "")) // per))
             for j in range(lines):
@@ -317,7 +324,7 @@ def s_cover(d, n_slides):
 
 
 def s_why(d):
-    S, w, hd = d["session"], d.get("waffle"), d.get("headline")
+    S, w, hd = d.get("session") or {}, d.get("waffle"), d.get("headline")
     items = "".join(f'<li><span class="big">{e(c["big"])}</span><p>“{e(c["quote"])}”{(", " + e(c["after"])) if c.get("after") else "."}</p></li>' for c in d["concerns"])
     fig = ""
     if w:
@@ -327,13 +334,14 @@ def s_why(d):
         fig = f'<figure class="headline"><figcaption class="kick">{e(hd["label"])}</figcaption><blockquote>“{md(hd["quote"])}”</blockquote></figure>'
     areas = d.get("areas") or []
     alist = "; ".join(e(a) for a in areas[:-1]) + (f"; and {e(areas[-1])}" if len(areas) > 1 else e(areas[0]) if areas else "")
+    wide = " wide" if d.get("concerns_wide") else ""  # room for words rather than figures, like Greenwash
     return f'''<section class="slide" id="why" data-tone="light" data-name="Why the committee wrote" aria-labelledby="h-why">
 <div class="frame">
 <div class="two">
 <div>
 <h2 id="h-why">Why the committee wrote</h2>
 <p class="lede">{e(d["why_lede"]) if d.get("why_lede") else f'On {fmt(S["date"])} the committee held {e(S["about"])}. The letter that followed opens with three concerns:'}</p>
-<ul class="concerns">{items}</ul>
+<ul class="concerns{wide}">{items}</ul>
 </div>
 {fig}
 </div>
@@ -704,7 +712,7 @@ def s_close(d):
 <p class="small" style="margin-top:6px">A personal project maintained by Thomas Hornigold, Lords Science &amp; Technology Committee Policy Analyst. Built with generative AI, which may introduce mistakes: always check the underlying letters or website for complete accuracy. Contact: <a href="mailto:hornigoldt@parliament.uk">hornigoldt@parliament.uk</a></p>
 </div>
 </section>'''
-    L, R, S = d["letter"], d["reply"], d["session"]
+    L, R, S = d["letter"], d["reply"], d.get("session") or {"transcripts": []}
     pub = lambda x: f", published {fmt(x['published'])}" if x.get("published") else ""
     trs = "".join(f'<li><a href="{e(t["url"])}">{e(t.get("link") or "Transcript of the " + t["panel"].lower())}</a><span>{fmt(t.get("date") or S["date"])}, on {e(t["topic"])}: {e(t["who"])}.</span></li>' for t in S["transcripts"])
     # links of the letter's own choosing (the inquiry's evidence, follow-up letters) after the letter and the reply
@@ -721,7 +729,7 @@ def s_close(d):
 <li><a href="../../science-and-technology/#policy-letters">The committee’s other policy letters</a><span>{e(d.get("close_letters_note") or "On the Science and Technology Committee reports tracker, with the Government’s replies.")}</span></li>
 </ul>
 <div class="acts"><button type="button" class="btn" data-go="0">Back to the start</button></div>
-<p class="small">An unofficial guide, not a Parliament service. Quotes come from the letter and the reply; the witnesses’ words are quoted as the letter gives them. How the reply answered each {asks(d)["noun"]} is our reading.{(" " + e(d["since"]["small"])) if (d.get("since") or {}).get("small") else ""}</p>
+<p class="small">An unofficial guide, not a Parliament service. Quotes come from the letter and the reply{"; the witnesses’ words are quoted as the letter gives them" if d.get("heard", True) is not False else ""}. How the reply answered each {asks(d)["noun"]} is our reading.{(" " + e(d["since"]["small"])) if (d.get("since") or {}).get("small") else ""}</p>
 <p class="small" style="margin-top:6px">A personal project maintained by Thomas Hornigold, Lords Science &amp; Technology Committee Policy Analyst. Built with generative AI, which may introduce mistakes: always check the underlying letter or website for complete accuracy. Contact: <a href="mailto:hornigoldt@parliament.uk">hornigoldt@parliament.uk</a></p>
 </div>
 </section>'''
@@ -730,8 +738,9 @@ def s_close(d):
 def render(d, tpl):
     S = d.get("since")
     areas = (S or {}).get("areas") or []
-    n_slides = 6 + len(d["themes"]) + ((1 + len(areas)) if S else 0)
-    slides = [s_cover(d, n_slides), s_why(d), s_heard(d)]
+    heard = d.get("heard", True) is not False
+    n_slides = 5 + heard + len(d["themes"]) + ((1 + len(areas)) if S else 0)
+    slides = [s_cover(d, n_slides), s_why(d)] + ([s_heard(d)] if heard else [])
     slides += [s_theme(d, t, i) for i, t in enumerate(d["themes"], 1)]
     slides += [s_reply(d), s_score(d)]
     if S:  # what the Government has announced since: an overview, then an area at a time, light and dark in turn

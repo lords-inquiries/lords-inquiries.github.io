@@ -120,6 +120,7 @@ blockquote{margin:0}
 .concerns{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:18px}
 .concerns li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:18px;align-items:start;padding-top:14px;border-top:1px solid var(--line)}
 .concerns .big{font:800 clamp(38px,3.6vw,56px)/.95 var(--sans);font-stretch:68%;color:var(--red)}
+.concerns.wide li{grid-template-columns:minmax(0,250px) minmax(0,1fr)}
 .concerns p{margin:0;padding-top:4px;font:400 18px/1.45 var(--serif)}
 .waffle{margin:0}
 .waffle .grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:330px}
@@ -363,7 +364,7 @@ h2.wide{max-width:none}
   .slide:first-child{min-height:100svh}
   .chrome{position:absolute}
   .pager #slidename{display:none}
-  .concerns li{grid-template-columns:1fr;gap:4px}
+  .concerns li,.concerns.wide li{grid-template-columns:1fr;gap:4px}
   .sheet{padding:20px 18px 16px}
   .rgrid{grid-template-columns:1fr}
   .sumline{gap:5px}.sumline .mk{width:16px;height:21px}

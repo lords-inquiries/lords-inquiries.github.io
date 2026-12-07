@@ -161,6 +161,7 @@
       "show": true,
       "topic": "Nature-based solutions at COP26",
       "about": "Lord Patel, the Chair, to Alok Sharma MP, COP26 President, during the committee's inquiry into nature-based solutions.",
+      "viz": "../letters/nature-based-solutions-at-cop26/",
       "evidence": {"v": "Inquiry", "n": "Nature-based solutions for climate change", "url": "https://committees.parliament.uk/work/1294/default/publications/oral-evidence/"},
       "letters": [
         {"d": "2021-10-15", "url": "https://committees.parliament.uk/publications/7506/documents/79045/default/"}

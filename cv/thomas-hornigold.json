@@ -256,6 +256,11 @@
   "nature-based-solutions-at-cop26": {
    "short": "Nature-based solutions at COP26",
    "domain": "climate",
+   "asks": [
+    {
+     "deck": "nature-based-solutions-at-cop26"
+    }
+   ],
    "to": [
     "Alok Sharma MP, COP26 President"
    ]
@@ -707,7 +712,7 @@
      "y1": 120
     }
    ],
-   "body": "<p>When a subject needed a quicker answer than a full inquiry, the committee wrote a letter, and I drafted it: on science visas, R&amp;D funding, clinical academics, vaccine manufacturing, maths education and more, to ministers and two Prime Ministers. Five have presentations showing how the Government answered each ask.</p>",
+   "body": "<p>When a subject needed a quicker answer than a full inquiry, the committee wrote a letter, and I drafted it: on science visas, R&amp;D funding, clinical academics, vaccine manufacturing, maths education and more, to ministers and two Prime Ministers. {{vizletters_W}} have presentations showing how the Government answered each ask.</p>",
    "links": [
     [
      "Visualise the letters",
@@ -1123,7 +1128,7 @@
      [
       "Nature-based solutions at COP26, a letter to the COP26 President",
       "Letter, October 2021",
-      "https://committees.parliament.uk/publications/7506/documents/79045/default/"
+      "../letters/nature-based-solutions-at-cop26/"
      ],
      [
       "Nature-based solutions: rhetoric or reality?",

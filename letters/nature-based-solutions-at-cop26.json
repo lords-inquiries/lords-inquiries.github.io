@@ -1,0 +1,530 @@
+{
+ "_about": "Content for the slides on the committee's letter to the COP26 President on nature-based solutions, built by letters_build.py into /letters/nature-based-solutions-at-cop26/. Quotes are verbatim: from the letter (15 October 2021) or from the reply (dated January 2022, published 31 January 2022). The letter quotes no witnesses, so there is no 'What the committee heard' slide (heard: false); the evidence on each area's slide comes from the letter's own footnotes. In 'q' text, **double asterisks** mark the letter's own bold type; the letter sets its principles upright, so every ask is 'roman'. The letter sets out eight principles and three calls (one about the committee's battery report); we split them into nineteen asks and group them into five areas of our own. Each ask's 'status' and 'reply' note are our reading of the reply, not an official assessment.",
+ "slug": "nature-based-solutions-at-cop26",
+ "title": "Nature-based solutions at COP26",
+ "sub": "The committee’s letter to the COP26 President on nature-based solutions, and his reply, in {slides} slides: the principles it set out, what it urged the summit to do, and how the reply answered.",
+ "description": "The House of Lords Science and Technology Committee’s October 2021 letter to Alok Sharma, the COP26 President, on nature-based solutions for climate change, and his reply, in ten slides: the principles it set out, what it urged the summit to do, and how the reply answered.",
+ "heard": false,
+ "letter": {
+  "from": "Lord Patel",
+  "from_role": "Chair",
+  "to": "Alok Sharma MP",
+  "to_role": "COP26 President",
+  "dated": "2021-10-15",
+  "url": "https://committees.parliament.uk/publications/7506/documents/79045/default/"
+ },
+ "letter_note": "It sets out eight principles for nature-based solutions, with footnotes on the evidence behind them.",
+ "annex": "Notes",
+ "cover_line_chars": 260,
+ "reply": {
+  "from": "Alok Sharma MP",
+  "from_role": "COP26 President",
+  "dated": "2022-01-31",
+  "published": "2022-01-31",
+  "undated": true,
+  "url": "https://committees.parliament.uk/publications/8680/documents/88195/default/"
+ },
+ "why_lede": "Four months into its inquiry into nature-based solutions for climate change, and just over a fortnight before the Glasgow summit opened, the committee wrote to the COP26 President to share “some early findings”. The risks it saw:",
+ "concerns": [
+  {
+   "big": "Broken promises",
+   "quote": "The risk, seen too often historically, is that bold promises on restoring or conserving nature are not fulfilled",
+   "after": ""
+  },
+  {
+   "big": "Greenwash",
+   "quote": "Pledges and financing risk being misdirected towards scientifically uncertain, poorly planned initiatives which have few lasting impacts other than to greenwash the activities of polluters",
+   "after": ""
+  },
+  {
+   "big": "Complexity",
+   "quote": "Restoring nature is a more complex process than destroying it",
+   "after": ""
+  }
+ ],
+ "concerns_wide": true,
+ "headline": {
+  "label": "The first of its eight principles",
+  "quote": "Nature-based solutions are not a substitute for rapid decarbonisation of all sectors of the economy."
+ },
+ "asks": {
+  "noun": "ask",
+  "plural": "asks",
+  "heading": "What it asked for",
+  "score_title": "How the reply answered the letter’s 19 asks",
+  "note": "The letter sets out eight principles and three calls to action; we split them into the 19 things they ask for, and number them area by area.",
+  "cover": "The letter’s <b>eight principles</b> and its calls to the summit, split here into the <b>19 things</b> they ask for."
+ },
+ "statuses": [
+  {
+   "id": "answered",
+   "label": "Taken up",
+   "note": "The reply agrees, and describes action on it."
+  },
+  {
+   "id": "partly",
+   "label": "Partly taken up",
+   "note": "The reply takes up part of it, or describes related action."
+  },
+  {
+   "id": "later",
+   "label": "Left to later work",
+   "note": "The reply leaves it to work still to come."
+  },
+  {
+   "id": "none",
+   "label": "Not addressed",
+   "note": "The reply does not take it up."
+  }
+ ],
+ "close_links": [
+  {
+   "label": "Nature-based solutions: rhetoric or reality?",
+   "url": "https://lords-inquiries.github.io/recommendations/nature-based-solutions/",
+   "note": "The committee’s report, published on 27 January 2022 at the end of the inquiry, and its recommendations, as a presentation."
+  },
+  {
+   "label": "The inquiry on the committee’s website",
+   "url": "https://committees.parliament.uk/work/1294/naturebased-solutions-for-climate-change/",
+   "note": "Nature-based solutions for climate change: the evidence, the report and the Government’s response."
+  }
+ ],
+ "themes": [
+  {
+   "id": "decarbonise",
+   "title": "Not a substitute for cutting emissions",
+   "short": "Cutting emissions first",
+   "questions": [
+    1,
+    2,
+    3
+   ],
+   "letter": [
+    "Nature-based solutions are solutions to societal challenges that involve working with nature. They can draw down greenhouse gases from the atmosphere, and prevent further emissions from the degradation of critical ecosystems, through protecting, restoring, managing or creating those natural systems."
+   ],
+   "evidence": [
+    {
+     "type": "bars",
+     "title": "The most nature-based solutions could do each year, by one estimate, against today’s emissions (billion tonnes of CO2)",
+     "rows": [
+      {
+       "label": "Nature-based solutions, upper limit",
+       "value": 10,
+       "v": "10",
+       "hi": true
+      },
+      {
+       "label": "Global emissions today",
+       "value": 40,
+       "v": "c. 40",
+       "mute": true
+      }
+     ],
+     "source": "Girardin et al., as the letter’s footnotes give it: worth 0.1–0.3°C to the global temperature target, depending on the path of emissions."
+    },
+    {
+     "type": "quote",
+     "context": "From the letter’s footnotes",
+     "quote": "even in the most optimistic case with a robust, large-scale global deployment, nature-based solutions can only compensate for a fraction of humanity’s current emissions",
+     "who": "The letter"
+    }
+   ]
+  },
+  {
+   "id": "ecosystems",
+   "title": "Ecosystems, not just trees",
+   "short": "Ecosystems, not just trees",
+   "questions": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "letter": [],
+   "evidence": [
+    {
+     "type": "bars",
+     "title": "Where the greenhouse gas benefits of nature-based solutions could come from, by one estimate",
+     "unit": "%",
+     "rows": [
+      {
+       "label": "Protecting intact ecosystems",
+       "value": 40,
+       "hi": true
+      },
+      {
+       "label": "Better management of working lands",
+       "value": 40
+      },
+      {
+       "label": "Restoring native ecosystems",
+       "value": 20
+      }
+     ],
+     "source": "Jenkins et al. 2018, as the letter’s footnotes give it."
+    },
+    {
+     "type": "stat",
+     "big": "6 of 20",
+     "label": "Aichi biodiversity targets were “partially achieved”; the rest were not achieved",
+     "source": "The recent stocktake, as the letter’s footnotes give it."
+    },
+    {
+     "type": "quote",
+     "context": "Planting trees on peat",
+     "quote": "the historical drainage and tree-planting on peatland in the UK, which in some cases resulted in increased emissions",
+     "who": "The letter"
+    }
+   ]
+  },
+  {
+   "id": "accounting",
+   "title": "Rigorous carbon accounting",
+   "short": "Carbon accounting",
+   "questions": [
+    10,
+    11,
+    12
+   ],
+   "letter": [],
+   "evidence": [
+    {
+     "type": "stat",
+     "big": "A decade",
+     "label": "of confirmed storage before the UK’s Woodland Carbon Code verifies the provisional carbon tokens it issues",
+     "source": "As the letter’s footnotes describe the Code."
+    },
+    {
+     "type": "quote",
+     "context": "Carbon benefits that are sold must be, under the guidelines of the International Carbon Reduction and Offset Alliance:",
+     "quote": "Real, Measurable, Unique, Independently verified, Permanent and Additional.",
+     "who": "As the letter’s footnotes quote them"
+    }
+   ]
+  },
+  {
+   "id": "finance",
+   "title": "Local communities, and money for poorer nations",
+   "short": "Communities and finance",
+   "questions": [
+    13,
+    14,
+    15,
+    16
+   ],
+   "letter": [
+    "Indigenous and local populations often have the greatest knowledge, and the greatest stake, in the management of local ecosystems. Projects that provide local benefits are more likely to be resilient and maintained in the long term."
+   ],
+   "evidence": [
+    {
+     "type": "stat",
+     "big": "×4",
+     "label": "the rise in financing for nature-based solutions by 2050 that the UN Environment Programme recommends",
+     "source": "State of Finance for Nature, 2021, as the letter cites it. Nature-based solutions get only a small fraction of climate finance, it notes."
+    },
+    {
+     "type": "stat",
+     "big": "$100bn",
+     "label": "a year, pledged by wealthy nations to developing nations in 2010, and not yet met when the committee wrote",
+     "source": "The letter and its footnotes."
+    },
+    {
+     "type": "quote",
+     "context": "Why mangrove restoration has failed, the IUCN found",
+     "quote": "a failure to adequately engage local communities in the restoration projects",
+     "who": "The letter, citing the IUCN"
+    }
+   ]
+  },
+  {
+   "id": "cop26",
+   "title": "What the summit should do",
+   "short": "At COP26",
+   "questions": [
+    17,
+    18,
+    19
+   ],
+   "letter": [
+    "Our report into the role of batteries and fuel cells in achieving Net-zero, Battery strategy goes flat: Net-zero target at risk, was published in July.",
+    "The UK’s domestic policies and negotiating stance can be an example to the world as we seek international action to restore and protect the home we share."
+   ],
+   "evidence": [
+    {
+     "type": "stat",
+     "big": "2030",
+     "label": "the year by which nations in the Leaders’ Pledge for Nature pledged to reverse biodiversity loss. COP26 was a chance to build on such pledges, the letter says.",
+     "source": "The letter and its footnotes."
+    },
+    {
+     "type": "stat",
+     "big": "Halve",
+     "label": "deforestation by 2020: the aim of the 2014 New York Declaration on Forests. By some measures, deforestation increased.",
+     "source": "The letter’s footnotes, on promises not kept."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "n": 1,
+   "theme": "decarbonise",
+   "short": "Cut emissions in every sector",
+   "status": "answered",
+   "roman": true,
+   "page": 1,
+   "q": "**Nature-based solutions are not a substitute for rapid decarbonisation of all sectors of the economy.**",
+   "reply": "Agrees “that emissions reductions are essential across every sector”, and names phasing out coal power, zero emission vehicles and the “circa 23% of global emissions” from agriculture, forestry and other land use as priorities for the Presidency and the Government."
+  },
+  {
+   "n": 2,
+   "theme": "decarbonise",
+   "short": "Separate targets for removals",
+   "status": "none",
+   "roman": true,
+   "q": "Carbon accountancy for nature-based solutions must be realistic and rigorous. Separate targets for emissions reductions and greenhouse gas removal (through nature-based solutions or engineered sinks) can help to achieve this.",
+   "reply": "The reply does not mention separate targets for cutting emissions and for removing greenhouse gases."
+  },
+  {
+   "n": 3,
+   "theme": "decarbonise",
+   "short": "Limit reliance on removals",
+   "status": "none",
+   "roman": true,
+   "q": "Decarbonisation plans should add up: any reliance on greenhouse gas removals should be limited, quantified and detailed so that it can be subject to rigorous scientific and feasibility scrutiny. The promise of greenhouse gas removals must not act as a deterrent to the main task: rapidly reducing emissions.",
+   "reply": "The reply does not discuss how far plans should rely on removing greenhouse gases."
+  },
+  {
+   "n": 4,
+   "theme": "ecosystems",
+   "short": "Ecosystems on land and at sea",
+   "status": "answered",
+   "roman": true,
+   "page": 2,
+   "q": "**Nature-based solutions should involve a wide range of ecosystems on land and in the sea, not just tree-planting.**",
+   "reply": "Points to the Glasgow Leaders’ Declaration on Forests and Land Use, a global target to protect “at least 30% of land and sea” by 2030 backed by a coalition the UK co-chairs, and a new UK Blue Carbon Evidence Partnership on saltmarsh and seagrass."
+  },
+  {
+   "n": 5,
+   "theme": "ecosystems",
+   "short": "Plan each site for several aims",
+   "status": "none",
+   "roman": true,
+   "q": "They should be planned carefully, localised to the specific site, and should aim to fulfil multiple objectives.",
+   "reply": "The reply does not discuss how schemes should be planned for each site."
+  },
+  {
+   "n": 6,
+   "theme": "ecosystems",
+   "short": "Measurable biodiversity gains",
+   "status": "partly",
+   "roman": true,
+   "page": 3,
+   "q": "**Nature-based solutions should provide measurable benefits to biodiversity**. They should be designed and managed according to the best scientific evidence base for the location.",
+   "reply": "Says Defra has co-commissioned research on “the synergies between biodiversity targets and mitigation potential”, and that the UK will help develop an ambitious post-2020 framework of biodiversity targets for COP15. It does not say how schemes would show measurable benefits."
+  },
+  {
+   "n": 7,
+   "theme": "ecosystems",
+   "short": "Fund research on the gaps",
+   "status": "partly",
+   "roman": true,
+   "page": 2,
+   "q": "Support should include expertise and funding for research, and case studies where this is appropriate or required to shore up this evidence base.",
+   "reply": "Describes a new UK Blue Carbon Evidence Partnership to “address key research questions” and fill the evidence gaps on saltmarsh and seagrass, as well as the Defra-commissioned research. It does not mention support for research in other countries."
+  },
+  {
+   "n": 8,
+   "theme": "ecosystems",
+   "short": "Protect existing ecosystems",
+   "status": "answered",
+   "roman": true,
+   "page": 2,
+   "q": "**Protection of existing ecosystems should be emphasised.** … Pledges to restore nature are insufficient while existing ecosystems remain unprotected: stronger action on existing international commitments is required to ensure that successful nature-based solutions schemes in one territory do not simply displace environmental degradation to other areas.",
+   "reply": "Points to the Glasgow Leaders’ Declaration, which 141 countries endorsed, “committing to halt and reverse forest loss and land degradation by 2030”, the target to protect 30% of land and sea, and a commitment that the Declaration and the Leaders’ Pledge for Nature “translate into sustained, transformative action on the ground”."
+  },
+  {
+   "n": 9,
+   "theme": "ecosystems",
+   "short": "Resilience, not monocultures",
+   "status": "partly",
+   "roman": true,
+   "page": 1,
+   "q": "**Resilience must be a key factor in design and implementation.** … Interventions should embed resilience to future climate change, to pests and diseases, and to changing socio-economic conditions. Encouraging biodiverse ecosystems, rather than, for example, monoculture plantations, is key to this: biodiverse ecosystems are more resilient to a range of threats.",
+   "reply": "Agrees in general terms that “Healthy ecosystems will be more resilient to climate change”, but says nothing about designing schemes for resilience or avoiding monoculture plantations."
+  },
+  {
+   "n": 10,
+   "theme": "accounting",
+   "short": "Rigorous carbon accounting",
+   "status": "partly",
+   "roman": true,
+   "page": 3,
+   "q": "**Any carbon benefits that are claimed must be rigorous in their accounting**. Standards could follow the example of UK schemes like the Woodland Carbon Code, which insists that for carbon benefits to be counted towards Net-zero targets, or financed through carbon credit mechanisms, they should be “real, quantifiable, verifiable, and additional (i.e., would not have occurred otherwise.)”",
+   "reply": "Says that carbon accounting “is challenging” and that “there are many different estimates”, and commits to “using the very best science available” and to pooling knowledge with partners. It names no standard for carbon claims."
+  },
+  {
+   "n": 11,
+   "theme": "accounting",
+   "short": "Agreed rules, audits, monitoring",
+   "status": "none",
+   "roman": true,
+   "q": "Internationally agreed-upon regulations, independent auditing, and long-term monitoring and verification should be in place to ensure the integrity of carbon sinks and to avoid fraud and double counting.",
+   "reply": "The reply does not mention rules, independent auditing or long-term monitoring of carbon sinks."
+  },
+  {
+   "n": 12,
+   "theme": "accounting",
+   "short": "Liability if carbon stores fail",
+   "status": "none",
+   "roman": true,
+   "q": "Mechanisms should be designed to determine liability for carbon removals and credits if the nature-based solution fails to perform as predicted as a carbon store.",
+   "reply": "The reply does not mention who would be liable if a carbon store fails."
+  },
+  {
+   "n": 13,
+   "theme": "finance",
+   "short": "Partnership with communities",
+   "status": "answered",
+   "roman": true,
+   "page": 2,
+   "q": "**Nature-based solutions should be designed and implemented in partnership with local communities and stakeholders.**",
+   "reply": "Says “the meaningful participation of Indigenous Peoples” is essential, that COP26 recognised Indigenous Peoples and local communities “in both decision text and non-negotiated outcomes”, and that the UK funded an Indigenous Peoples Pavilion at the summit."
+  },
+  {
+   "n": 14,
+   "theme": "finance",
+   "short": "Money that includes communities",
+   "status": "answered",
+   "roman": true,
+   "page": 3,
+   "q": "Any financing for nature-based solutions must include the local communities and stakeholders who will be the drivers of change.",
+   "reply": "Points to at least $1.7 billion pledged from 2021 to 2025 to advance Indigenous Peoples’ and local communities’ forest tenure rights, including the UK’s new £105m Land Facility Programme."
+  },
+  {
+   "n": 15,
+   "theme": "finance",
+   "short": "Money for poorer nations",
+   "status": "answered",
+   "roman": true,
+   "page": 3,
+   "q": "**Substantial financing and expertise should be provided by wealthy nations to poorer nations**. Part of this financing should be targeted to support the scale-up of nature-based solutions, following these guiding principles.",
+   "reply": "Points to $12 billion of public climate finance for forests from 2021 to 2025 in a new Global Forest Finance Pledge, and at least $1.5 billion for the forests of the Congo Basin."
+  },
+  {
+   "n": 16,
+   "theme": "finance",
+   "short": "$100bn, subsidies and markets",
+   "status": "partly",
+   "roman": true,
+   "page": 3,
+   "q": "Financing for nature-based solutions can form a part of the $100bn annually, pledged by wealthy nations to developing nations in 2010. This could involve redirecting government subsidies that currently go to ecologically harmful activities, as in the UK’s proposed Environmental Land Management schemes, or suitably well-regulated market mechanisms to incentivise private sector investment.",
+   "reply": "Describes private money: 30 financial institutions with over $8.7 trillion of assets committing to eliminate investment linked to commodity-driven deforestation, and at least $7.2 billion of private finance mobilised. It does not mention the $100bn pledge, subsidies or how markets would be regulated."
+  },
+  {
+   "n": 17,
+   "theme": "cop26",
+   "short": "In the COP26 decision text",
+   "status": "none",
+   "roman": true,
+   "page": 2,
+   "q": "We urge the Parties to acknowledge the role of nature-based solutions in climate change mitigation and adaptation in the COP26 decision text.",
+   "reply": "The reply mentions the decision text only for Indigenous Peoples’ and local communities’ “stewardship of and living in harmony with nature”. It does not say whether the text acknowledges nature-based solutions."
+  },
+  {
+   "n": 18,
+   "theme": "cop26",
+   "short": "In national climate pledges",
+   "status": "none",
+   "roman": true,
+   "q": "We urge the Parties, including the UK, to enhance ambition and to include nature-based solutions in their Nationally Determined Contributions alongside increased targets on emissions reductions. This would involve evidence-based targets, leading to comprehensive plans, for improved protection, restoration and management of a range of ecosystems, in accordance with the principles outlined above.",
+   "reply": "The reply does not mention Nationally Determined Contributions."
+  },
+  {
+   "n": 19,
+   "theme": "cop26",
+   "short": "Use the battery report",
+   "status": "none",
+   "roman": true,
+   "q": "We urge you to use the recommendations in that report to inform the Government’s domestic policy and agenda at COP26.",
+   "reply": "The reply does not mention the committee’s report on batteries and fuel cells."
+  }
+ ],
+ "reply_lede": "Alok Sharma replied in January 2022, after the summit, with “sincere apologies for the time it has taken to respond”. He took the letter’s points under five headings. Some of what the reply set out:",
+ "reply_points": [
+  {
+   "theme": "decarbonise",
+   "items": [
+    {
+     "big": "23%",
+     "text": "of global emissions, from agriculture, forestry and other land use: a priority, with coal power and zero emission vehicles"
+    }
+   ],
+   "quote": "We can, and must, urgently decarbonise",
+   "quote_note": "On cutting emissions in every sector."
+  },
+  {
+   "theme": "ecosystems",
+   "items": [
+    {
+     "big": "141",
+     "text": "countries endorsed the Glasgow Leaders’ Declaration on Forests and Land Use, to halt and reverse forest loss and land degradation by 2030"
+    },
+    {
+     "big": "30%",
+     "text": "of land and sea to be protected by 2030: a global target that over 100 countries support"
+    }
+   ],
+   "quote": "countries cannot tackle environmental and climate crises alone; we need a concerted global effort",
+   "quote_note": "The reply also describes a new UK Blue Carbon Evidence Partnership, and looks to a post-2020 biodiversity framework at COP15."
+  },
+  {
+   "theme": "accounting",
+   "items": [
+    {
+     "big": "7.6 Gt",
+     "text": "of CO2: the feasible potential to cut net emissions by 2030 through forests, wetlands, peat and soils, in an Energy Transitions Commission report the reply welcomes"
+    }
+   ],
+   "quote": "Calculating carbon accounting is challenging",
+   "quote_note": "It commits to “using the very best science available”."
+  },
+  {
+   "theme": "finance",
+   "items": [
+    {
+     "type": "bars",
+     "title": "Money for forests announced at COP26, as the reply lists it",
+     "rows": [
+      {
+       "label": "Forest pledge",
+       "value": 12,
+       "v": "$12bn",
+       "hi": true
+      },
+      {
+       "label": "Private finance",
+       "value": 7.2,
+       "v": "$7.2bn"
+      },
+      {
+       "label": "Land rights",
+       "value": 1.7,
+       "v": "$1.7bn"
+      },
+      {
+       "label": "Congo Basin",
+       "value": 1.5,
+       "v": "$1.5bn"
+      }
+     ],
+     "source": "Public climate finance pledged for 2021 to 2025; private finance mobilised, at least; money for Indigenous Peoples’ and local communities’ forest tenure rights, at least; and for the Congo Basin, at least."
+    }
+   ],
+   "quote": "Indigenous Peoples are leaders in developing nature-based, resilient and effective solutions to climate change",
+   "quote_note": "On working with local communities."
+  }
+ ]
+}

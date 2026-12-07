@@ -476,6 +476,7 @@ def build(out):
         page = f.read()
     t = data["totals"]
     sheets, notes = cv_html(cv)
+    nviz = len({l["viz"] for l in data["letters"] if l["viz"]})  # letter presentations (one covers three visa letters)
     tiles, chips = shelf_html(cv, data, doms)
     th_intro, th_rows = threads_html(cv)
     fills = {
@@ -487,6 +488,7 @@ def build(out):
         "<!--SESSIONS-->": sessions_html(data), "<!--LETTERS-->": letters_html(data),
         "<!--QUOTES-->": quotes_html(cv), "{{zones}}": str(len(cv["zones"])),
         "{{followed_more}}": NUM.get(len(cv["followed"]), str(len(cv["followed"]))).capitalize(),
+        "{{vizletters_w}}": NUM.get(nviz, str(nviz)), "{{vizletters_W}}": NUM.get(nviz, str(nviz)).capitalize(),
         "__DATA__": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
     }
     for k, v in t.items():
