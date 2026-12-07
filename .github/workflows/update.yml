@@ -79,6 +79,21 @@ jobs:
         continue-on-error: true
         run: python cv_build.py --out site/thomas-hornigold
 
+      # The career page as a PDF: the runner's Chrome prints the page's print
+      # edition (/thomas-hornigold/print/, served locally so its fonts load).
+      # If this fails, the page keeps the copy committed in cv/.
+      - name: Print the career page PDF
+        continue-on-error: true
+        run: |
+          python -m http.server 8123 --directory site >/dev/null 2>&1 &
+          trap "kill $! 2>/dev/null || true" EXIT
+          sleep 2
+          chrome=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)
+          timeout 180 "$chrome" --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
+            --virtual-time-budget=15000 --print-to-pdf=/tmp/career.pdf http://localhost:8123/thomas-hornigold/print/
+          python cv_build.py --check-pdf /tmp/career.pdf
+          cp /tmp/career.pdf site/thomas-hornigold/thomas-hornigold-science-policy.pdf
+
       # Unlisted working tools for exploring an inquiry's evidence (data in
       # evidence_explorers/; fonts from the step above). No page links to them.
       - name: Build the evidence explorers

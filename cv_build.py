@@ -14,6 +14,12 @@ the same data as the rest of the site, so they stay in step with it:
                              debate and coverage, the follow-up items, the Hansard quotes, the
                              notes on each part of the CV, the through-lines and the featured case
   cv/cv-N.webp               the CV's pages as pictures (contact details removed), copied as is
+  cv/thomas-hornigold.pdf    a copy of the PDF edition, used if the daily build cannot print one
+
+It writes the page, its print edition (print/index.html, A4, with links made absolute) and
+the PDF. The workflow then prints print/ to the PDF with the runner's Chrome; check it with
+--check-pdf. cv_summary.html (the one-slide summary) and cv_record.js (the timeline) go
+into both the page and the print edition.
   reports/<slug>.json        each report's conclusions and recommendations (the dots)
   letters/<deck>.json        the asks in each letter (the rings)
   st_letters_sessions.json   the committee's letters and one-off evidence sessions; anything
@@ -35,6 +41,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "cv", "thomas-hornigold.json")
 OG = os.path.join(HERE, "cv", "thomas-hornigold.og.png")
 TEMPLATE = os.path.join(HERE, "cv_template.html")
+PRINT_TEMPLATE = os.path.join(HERE, "cv_print_template.html")  # the A4 edition the PDF is printed from
+SUMMARY = os.path.join(HERE, "cv_summary.html")    # the one-slide summary, in both
+RECORD_JS = os.path.join(HERE, "cv_record.js")     # the timeline, in both
+PDF = os.path.join(HERE, "cv", "thomas-hornigold.pdf")  # a fallback copy; the daily build prints a fresh one
+PDF_NAME = "thomas-hornigold-science-policy.pdf"
 SITE_URL = os.environ.get("SITE_URL", "https://lords-inquiries.github.io").rstrip("/")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
@@ -465,6 +476,89 @@ def threads_html(cv):
     return e(t.get("intro", "")), "\n".join(rows)
 
 
+# ---------- the one-slide summary ("Start here"), in the page and on the PDF's first page ----------
+
+def summary_html(cv, data, doms, root, page):
+    with open(SUMMARY, encoding="utf-8") as f:
+        s = re.sub(r"^\s*<!--.*?-->\s*", "", f.read(), count=1, flags=re.S)
+    top = max(len(r["recs"]) for r in data["reports"]) or 1
+    reps = "\n".join(
+        f'<li style="--c:{doms[r["domain"]]["color"]}"><a href="{e(r["deck"])}" aria-label="{e(r["title"])}, {r["date"][:4]}: '
+        f'{len(r["recs"])} conclusions and recommendations. Visualise the report">'
+        f'<span class="y">{r["date"][:4]}</span><span class="t">{e(r["short"])}</span>'
+        f'<span class="b" aria-hidden="true"><i style="width:{len(r["recs"]) / top * 100:.0f}%"></i></span><span class="n">{len(r["recs"])}</span></a></li>'
+        for r in data["reports"])
+    fol = "\n".join(f'<li><span class="y">{e(f["year"])}</span><a href="{e(f["url"])}">{e(f["short"])}</a></li>'
+                    for f in cv["followed"])
+    sos = list(dict.fromkeys(x["who"].replace(" MP", "") for x in sorted(data["sessions"], key=lambda x: x["d"], reverse=True)
+                             if (x.get("role") or "").startswith("Secretary of State")))
+    names = ", ".join(sos[:-1]) + " and " + sos[-1] if len(sos) > 1 else "".join(sos)
+    q = next((q for q in cv["quotes"] if q["who"] == cv.get("summary_quote", "Baroness Northover")), cv["quotes"][0])
+    deb = q["debate"][:1].lower() + q["debate"][1:]
+    quote = (f'<blockquote class="sm-q"><q>{e(q["text"])}</q></blockquote>'
+             f'<p class="sm-cite"><a href="{e(q["url"])}">{e(q["who"])}, in the Lords debate on {e(deb)}, {month(q["date"])}</a></p>')
+    for k, v in {"<!--SM-REPORTS-->": reps, "<!--SM-FOLLOWED-->": fol, "<!--SM-SOS-->": e(names), "<!--SM-QUOTE-->": quote,
+                 "{{sos_w}}": NUM.get(len(sos), str(len(sos))), "__ROOT__": root, "__PAGE__": page}.items():
+        s = s.replace(k, v)
+    return s
+
+
+# ---------- the PDF edition: the reports as one table ----------
+
+def print_reports(data, doms):
+    rows = []
+    for r in data["reports"]:
+        n, nrec = len(r["recs"]), sum(1 for q in r["recs"] if q[1] == "r")
+        if r["gr"] and r["gr"]["d"]:
+            gd = long_date(r["gr"]["d"]) if len(r["gr"]["d"]) == 10 else month(r["gr"]["d"])
+            gr = f'<a href="{e(r["gr"]["url"])}">{gd}</a>'
+        else:
+            gr = f'due {long_date(r["gr_due"])}' if r.get("gr_due") else "awaited"
+        dd = r.get("debate")
+        if dd and not dd.get("scheduled"):
+            deb = f'<a href="{e(dd["url"])}">{long_date(dd["d"])}</a>' if dd.get("url") else long_date(dd["d"])
+        elif dd:
+            deb = f'scheduled for {long_date(dd["d"])}'
+        else:
+            deb = "to come"
+        lead = (e(r["headline_lead"]) + " ") if r["headline_lead"] else ""
+        rows.append(f'''<tr style="--c:{doms[r["domain"]]["color"]}">
+<td class="pp"><b>{e(r["paper"]).replace("HL Paper ", "HL&nbsp;Paper&nbsp;")}</b><span>{month(r["date"])}</span></td>
+<td class="tt"><a href="{e(r["deck"])}">{e(r["title"])}</a><span class="hd">{lead}<q>{e(r["headline"])}</q></span></td>
+<td class="nm"><b>{n}</b> conclusions and recommendations, <b>{nrec}</b> of them recommendations<br><b>{r["oral"]}</b> oral sessions, <b>{r["written"]}</b> written submissions</td>
+<td class="fu">Response {gr}<br>Lords debate {deb}</td></tr>''')
+    return "\n".join(rows)
+
+
+def mission_html(cv):
+    return "\n".join(f"<p>{p}</p>" for p in cv.get("mission", []))
+
+
+def check_pdf(path):
+    """A printed PDF is usable if it is a PDF of a few pages and a reasonable size."""
+    try:
+        with open(path, "rb") as f:
+            b = f.read()
+    except OSError as ex:
+        return [f"no PDF ({ex})"]
+    pages = len(re.findall(rb"/Type\s*/Page(?!s)", b))
+    errs = []
+    if not b.startswith(b"%PDF"):
+        errs.append("not a PDF")
+    if not 3 <= pages <= 20:
+        errs.append(f"{pages} pages")
+    if len(b) < 40_000:
+        errs.append(f"only {len(b):,} bytes")
+    return errs
+
+
+def fill(page, fills, extra=()):
+    for k, v in fills.items():
+        page = page.replace(k, v)
+    left = re.findall(r"\{\{\w+\}\}|__[A-Z]+__|<!--[A-Z]+-->|<!--SM-[A-Z]+-->|/\*__[A-Z]+__\*/", page)
+    return page, sorted(set(left))
+
+
 def build(out):
     cv = load(SRC)
     data, errs = gather(cv)
@@ -479,32 +573,51 @@ def build(out):
     nviz = len({l["viz"] for l in data["letters"] if l["viz"]})  # letter presentations (one covers three visa letters)
     tiles, chips = shelf_html(cv, data, doms)
     th_intro, th_rows = threads_html(cv)
-    fills = {
-        "__FONTS__": "../recommendations/fonts/", "__ROOT__": "../",
-        "__URL__": f"{SITE_URL}/thomas-hornigold/", "__OG__": f"{SITE_URL}/thomas-hornigold/og.png",
-        "<!--SHEETS-->": sheets, "<!--NOTES-->": notes, "<!--TILES-->": tiles, "<!--CHIPS-->": chips,
+    with open(RECORD_JS, encoding="utf-8") as f:
+        record_js = f.read()
+    page_url = f"{SITE_URL}/thomas-hornigold/"
+    shared = {
         "<!--FEATURE-->": feature_html(cv, data), "<!--THREADSINTRO-->": th_intro, "<!--THREADS-->": th_rows,
-        "<!--REGISTER-->": register(data, doms), "<!--FOLLOWED-->": followed(cv, data, doms),
-        "<!--SESSIONS-->": sessions_html(data), "<!--LETTERS-->": letters_html(data),
-        "<!--QUOTES-->": quotes_html(cv), "{{zones}}": str(len(cv["zones"])),
-        "{{followed_more}}": NUM.get(len(cv["followed"]), str(len(cv["followed"]))).capitalize(),
-        "{{vizletters_w}}": NUM.get(nviz, str(nviz)), "{{vizletters_W}}": NUM.get(nviz, str(nviz)).capitalize(),
-        "__DATA__": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
+        "<!--FOLLOWED-->": followed(cv, data, doms), "<!--SESSIONS-->": sessions_html(data),
+        "<!--LETTERS-->": letters_html(data), "<!--QUOTES-->": quotes_html(cv), "<!--MISSION-->": mission_html(cv),
+        "/*__RECORDJS__*/": record_js,
     }
+    words = {"{{zones}}": str(len(cv["zones"])),
+             "{{followed_more}}": NUM.get(len(cv["followed"]), str(len(cv["followed"]))).capitalize(),
+             "{{vizletters_w}}": NUM.get(nviz, str(nviz)), "{{vizletters_W}}": NUM.get(nviz, str(nviz)).capitalize(),
+             "__DATA__": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
+             "__URL__": page_url, "__OG__": f"{page_url}og.png", "__PDF__": PDF_NAME}
     for k, v in t.items():
-        fills["{{" + k + "}}"] = f"{v:,}"
-        fills["{{" + k + "_w}}"] = NUM.get(v, f"{v:,}")
-    for k, v in fills.items():
-        page = page.replace(k, v)
-    left = re.findall(r"\{\{\w+\}\}|__[A-Z]+__|<!--[A-Z]+-->", page)
+        words["{{" + k + "}}"] = f"{v:,}"
+        words["{{" + k + "_w}}"] = NUM.get(v, f"{v:,}")
+    # the page: links are relative to /thomas-hornigold/
+    fills = {"<!--SUMMARY-->": summary_html(cv, data, doms, "../", ""),
+             "<!--SHEETS-->": sheets, "<!--NOTES-->": notes, "<!--TILES-->": tiles, "<!--CHIPS-->": chips,
+             "<!--REGISTER-->": register(data, doms), **shared,
+             "__FONTS__": "../recommendations/fonts/", "__ROOT__": "../", **words}
+    with open(TEMPLATE, encoding="utf-8") as f:
+        page, left = fill(f.read(), fills)
     if left:
-        return None, [f"unfilled placeholders in the template: {sorted(set(left))}"]
+        return None, [f"unfilled placeholders in the template: {left}"]
+    # the print edition, at /thomas-hornigold/print/: every link made absolute, for the PDF
+    pfills = {"<!--SUMMARY-->": summary_html(cv, data, doms, f"{SITE_URL}/", page_url),
+              "<!--PREPORTS-->": print_reports(data, doms), **shared,
+              "__FONTS__": "../../recommendations/fonts/", "__ROOT__": f"{SITE_URL}/", **words}
+    with open(PRINT_TEMPLATE, encoding="utf-8") as f:
+        pr, left = fill(f.read(), pfills)
+    if left:
+        return None, [f"unfilled placeholders in the print template: {left}"]
+    pr = pr.replace('href="../', f'href="{SITE_URL}/').replace('href="#', f'href="{page_url}#')
     if out:
-        os.makedirs(out, exist_ok=True)
+        os.makedirs(os.path.join(out, "print"), exist_ok=True)
         with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
             f.write(page)
+        with open(os.path.join(out, "print", "index.html"), "w", encoding="utf-8") as f:
+            f.write(pr)
         if os.path.exists(OG):
             shutil.copy(OG, os.path.join(out, "og.png"))
+        if os.path.exists(PDF):
+            shutil.copy(PDF, os.path.join(out, PDF_NAME))
         for f in cv["cv_pages"]["files"]:
             shutil.copy(os.path.join(HERE, "cv", f), os.path.join(out, f))
     return t, []
@@ -514,7 +627,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="site/thomas-hornigold")
     ap.add_argument("--check", action="store_true", help="validate only, write nothing")
+    ap.add_argument("--check-pdf", metavar="PDF", help="check a PDF printed from print/ and stop")
     a = ap.parse_args()
+    if a.check_pdf:
+        errs = check_pdf(a.check_pdf)
+        if errs:
+            sys.exit(f"cv: the printed PDF is not usable: {'; '.join(errs)}")
+        print(f"cv: the printed PDF looks right ({os.path.getsize(a.check_pdf):,} bytes)")
+        return
     totals, errs = build(None if a.check else a.out)
     if errs:
         for x in errs:

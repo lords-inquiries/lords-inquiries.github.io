@@ -387,7 +387,9 @@
    "when": "February 2023",
    "what": "A new Department for Science, Innovation and Technology gave science a Secretary of State in the Cabinet.",
    "src": "GOV.UK",
-   "url": "https://www.gov.uk/government/news/science-innovation-and-technology-takes-top-seat-at-cabinet-table"
+   "url": "https://www.gov.uk/government/news/science-innovation-and-technology-takes-top-seat-at-cabinet-table",
+   "short": "A science department with a seat in the Cabinet",
+   "year": "2023"
   },
   {
    "from": "science-and-technology-superpower",
@@ -396,7 +398,9 @@
    "when": "September 2023",
    "what": "The UK agreed to associate to Horizon Europe, from 1 January 2024.",
    "src": "GOV.UK",
-   "url": "https://www.gov.uk/government/news/uk-joins-horizon-europe-under-a-new-bespoke-deal"
+   "url": "https://www.gov.uk/government/news/uk-joins-horizon-europe-under-a-new-bespoke-deal",
+   "short": "Association to Horizon Europe",
+   "year": "2023"
   },
   {
    "from": "nature-based-solutions",
@@ -405,7 +409,9 @@
    "when": "March 2026",
    "what": "The Government published a Land Use Framework for England.",
    "src": "GOV.UK",
-   "url": "https://www.gov.uk/government/publications/land-use-framework"
+   "url": "https://www.gov.uk/government/publications/land-use-framework",
+   "short": "A Land Use Framework for England",
+   "year": "2026"
   },
   {
    "from": "long-duration-energy-storage",
@@ -414,7 +420,9 @@
    "when": "October 2024 to June 2026",
    "what": "The Government confirmed a cap and floor scheme run by Ofgem; Ofgem is now minded to support 16 projects, about 7.6 GW.",
    "src": "Ofgem",
-   "url": "https://www.ofgem.gov.uk/press-release/ofgem-boosts-long-duration-storage-secure-more-homegrown-energy-customers"
+   "url": "https://www.ofgem.gov.uk/press-release/ofgem-boosts-long-duration-storage-secure-more-homegrown-energy-customers",
+   "short": "A cap and floor scheme for long-duration storage",
+   "year": "2024–26"
   },
   {
    "from": "engineering-biology",
@@ -423,7 +431,9 @@
    "when": "June 2025",
    "what": "The Industrial Strategy named engineering biology one of six frontier technologies, with £380 million, including £184 million to help firms scale up.",
    "src": "GOV.UK",
-   "url": "https://www.gov.uk/government/news/tech-innovators-backed-to-set-up-and-scale-up-in-britain-through-industrial-strategy"
+   "url": "https://www.gov.uk/government/news/tech-innovators-backed-to-set-up-and-scale-up-in-britain-through-industrial-strategy",
+   "short": "Engineering biology in the Industrial Strategy",
+   "year": "2025"
   },
   {
    "from": "clinical-academics",
@@ -433,7 +443,9 @@
    "when": "July 2025",
    "what": "The 10 Year Health Plan promised to reverse the decline in clinical academic roles, funding a year-on-year increase over five years with major charities.",
    "src": "GOV.UK",
-   "url": "https://www.gov.uk/government/publications/10-year-health-plan-for-england-fit-for-the-future/fit-for-the-future-10-year-health-plan-for-england-accessible-version"
+   "url": "https://www.gov.uk/government/publications/10-year-health-plan-for-england-fit-for-the-future/fit-for-the-future-10-year-health-plan-for-england-accessible-version",
+   "short": "Clinical academics in the 10 Year Health Plan",
+   "year": "2025"
   },
   {
    "from": "science-visas",
@@ -443,7 +455,9 @@
    "when": "June 2025",
    "what": "A £54 million Global Talent Fund, over five years, to cover top researchers’ relocation, research and visa costs.",
    "src": "GOV.UK",
-   "url": "https://www.gov.uk/government/news/uk-launches-global-talent-drive-to-attract-world-leading-researchers-and-innovators"
+   "url": "https://www.gov.uk/government/news/uk-launches-global-talent-drive-to-attract-world-leading-researchers-and-innovators",
+   "short": "A £54 million Global Talent Fund",
+   "year": "2025"
   }
  ],
  "quotes": [
@@ -1245,5 +1259,10 @@
     "url": "https://committees.parliament.uk/oralevidence/17976/html/"
    }
   ]
- }
+ },
+ "mission": [
+  "Thinking about science, technology, and the future, in various capacities; currently with the House of Lords Science and Technology Committee. It is a mission, but also often a privilege and a joy, to try to understand, scrutinise, and, hopefully, improve science and technology policy for the benefit of the UK.",
+  "Science and technology policy is <em>the</em> question for governments this century, decade even. It is critical that we harness new technologies in ways that benefit the public, protect us from risks, and manage the transitions. It is critical that we bring scientific analysis to bear on policy issues today and in the future. This is true across every field, from AI, climate change, sustainability, healthcare and synthetic biology through to the future of work and the economy. Now, more than ever, science and technology policy is the challenge, and we are not prepared.",
+  "This belief is reflected in what I’ve done so far. As a research scientist, I investigated geoengineering, a controversial and nascent field of study with serious policy implications. It turns out the really tricky things can’t be modelled on a computer."
+ ]
 }
