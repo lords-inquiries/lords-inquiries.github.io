@@ -878,7 +878,7 @@ hooks.next=(()=>{
   const f=Math.min(1,Math.max(0,(Date.now()-Date.parse(pub+'T00:00:00Z'))/(Date.parse(due+'T00:00:00Z')-Date.parse(pub+'T00:00:00Z'))));
   $('#tl').innerHTML=`<span class="today" style="left:${(f*100/3).toFixed(2)}%" aria-hidden="true">Today</span>
     <li class="done"><span class="when">${fmt(pub)}</span><span class="what">The report is published.</span></li>
-    <li${days<0?' class="done"':''}><span class="when">By ${fmt(due)}</span><span class="what">The Government is expected to respond. It normally replies within two months.</span>${days>0?`<span class="count">${days} ${days===1?'day':'days'}</span><span class="what">to go</span>`:''}</li>
+    <li${days<0?' class="done"':''}><span class="when">By ${fmt(due)}</span><span class="what">The Government is expected to respond. ${D.gr_due_was?`The deadline was extended from ${fmt(D.gr_due_was)}.`:'It normally replies within two months.'}</span>${days>0?`<span class="count">${days} ${days===1?'day':'days'}</span><span class="what">to go</span>`:''}</li>
     <li><span class="when">After that</span><span class="what">The House of Lords may debate the report and the Government’s response.</span></li>`;
   return{};
 })();

@@ -54,7 +54,7 @@ def validate(d):
     errs = [f"missing {k}" for k in REQUIRED if not d.get(k)]
     if errs:
         return errs
-    for k in ("published", "gr_due"):
+    for k in ("published", "gr_due", "gr_due_was"):
         if d.get(k) and not DATE.match(d[k]):
             errs.append(f"{k} is not YYYY-MM-DD: {d[k]!r}")
     chapters = [c["n"] for c in d["chapters"]]

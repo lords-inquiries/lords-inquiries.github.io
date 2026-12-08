@@ -91,7 +91,7 @@ a.st:hover{border-color:var(--red)}
 .sess .x{color:var(--red);font-weight:700}
 .panel{margin:8px 0 0;padding:0;list-style:none;font-size:15px}
 .panel li{margin:0 0 4px}.panel .t{color:var(--mute);font-size:13px;font-weight:600;white-space:nowrap;margin-inline-end:6px}
-.links{margin-top:8px;font-size:14px;display:flex;gap:16px;flex-wrap:wrap}.links a{color:var(--ink);font-weight:600}
+.links{margin-top:8px;font-size:14px;display:flex;gap:16px;flex-wrap:wrap}.links a{color:var(--ink);font-weight:600}.links .soon{color:var(--mute)}
 details.past{margin-top:12px}details.past summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 @media(max-width:600px){.sess{grid-template-columns:1fr}}
 .beta{border:2px dashed var(--gold);background:light-dark(#fdf8e6,#2a2412);border-radius:6px;padding:12px 16px;margin:0 0 18px;font-size:15px}
@@ -237,7 +237,7 @@ function ev(r,key,label,path){
 function row(r){
   const g=firstGr(r);
   const grS=r.gr.length?stage('Government response',g.d?fmt(g.d):'Published',g.d&&r.d?days(r.d,g.d)+' days after report'+(r.gr.length>1?' · '+r.gr.length+' responses':''):'',g.url,true)
-    :awaiting(r)?stage('Government response','Awaiting',r.due>=today?'Due by '+fmt(r.due):'Was due '+fmt(r.due),'',false):stage('Government response','Not found','','',false);
+    :awaiting(r)?stage('Government response','Awaiting',(r.due>=today?'Due by '+fmt(r.due):'Was due '+fmt(r.due))+(r.duenote?' ('+esc(r.duenote)+')':''),'',false):stage('Government response','Not found','','',false);
   // a debate known to be scheduled (st_overrides.json) wins until Hansard has it
   const dS=r.debsched?`<div class="st sched"><span class="k">Lords debate</span><span class="v">${fmt(r.debsched.d)}</span><span class="n">${esc(r.debsched.note||(r.debsched.d>=today?'Scheduled':'Scheduled; not yet in Hansard'))}</span></div>`
     :r.deb?stage('Lords debate',fmt(r.deb.d),'Read in Hansard',r.deb.url,true):stage('Lords debate','Not found','','',false);
@@ -273,9 +273,11 @@ const hm=s=>s?new Date(s).toLocaleTimeString('en-GB',{...tz,hour:'2-digit',minut
 function sess(e,past){
   const acts=e.a.map(a=>`<li><span class="t">${esc(hm(a.s))}${a.e?'–'+esc(hm(a.e)):''}</span>${a.w.length?a.w.map(w=>esc([w.n,w.o].filter(Boolean).join(', '))).join('; '):esc(a.k||'Session')}</li>`).join('');
   const watch=e.tv?`<a href="${esc(e.tv)}">${past?'Watch the recording':'Watch live'}</a>`:(past?'':`<a href="https://parliamentlive.tv/Lords/Committees">Watch on Parliament TV</a>`);
+  const tr=e.tr||[];
+  const read=tr.length?tr.map((t,i)=>`<a href="${esc(t.url)}">${tr.length>1?'Transcript, part '+(i+1):'Read the transcript'}</a>`).join(''):(past&&!e.x?'<span class="soon">Transcript to follow</span>':'');
   return `<article class="sess"><div class="day">${esc(dLong(e.s))}<small>${esc(hm(e.s))}${e.e?'–'+esc(hm(e.e)):''}${e.loc?' · '+esc(e.loc):''}</small></div>
   <div><h3>${e.x?'<span class="x">Cancelled: </span>':''}${esc(e.inq.join(' / ')||'Evidence session')}</h3><ul class="panel">${acts}</ul>
-  <div class="links"><a href="${esc(e.url)}">Session details</a>${watch}</div></div></article>`;
+  <div class="links"><a href="${esc(e.url)}">Session details</a>${watch}${read}</div></div></article>`;
 }
 {
   const nowIso=new Date().toISOString();

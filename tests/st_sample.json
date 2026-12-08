@@ -409,5 +409,9 @@
     }
    ]
   }
- ]
+ ],
+  "oral": [
+    {"id": 99001, "activityStartDate": "2026-11-24T10:15:00", "meetingDate": "2026-11-24T00:00:00", "committeeBusinesses": [{"id": 10109, "title": "Future of UK compute in the age of AI"}]},
+    {"id": 99002, "activityStartDate": "2026-10-20T10:15:00", "committeeBusinesses": [{"id": 10109, "title": "Future of UK compute in the age of AI"}]}
+  ]
 }

@@ -108,13 +108,38 @@ class Live:
             if not items or skip >= data.get("totalResults", 0):
                 break
         details = []
+        soon = (dt.datetime.now(UTC) + dt.timedelta(days=2)).strftime("%Y-%m-%d")
         for e in out:
             if "oral evidence" in (pick(pick(e, "eventType", default={}), "name", default="") or "").lower():
                 det = get_json(f"{COMMITTEES_API}/Events/{e['id']}")
+                # The API sometimes leaves out a session's video link that it gives at other times, so for a
+                # session that has been held (or is about to be) without one, ask twice more.
+                for _ in range(2):
+                    if pick(det, "parliamentTvUrl") or pick(det, "cancelledDate") or (day(pick(det, "startDate")) or "") > soon:
+                        break
+                    time.sleep(3)
+                    det = get_json(f"{COMMITTEES_API}/Events/{e['id']}")
                 if DEBUG and not details:
                     sample("Event detail activities", pick(det, "activities"))
                 details.append(det)
         return details
+
+    def oral_evidence(self, since):
+        """The committee's published oral evidence transcripts since a date (YYYY-MM-DD)."""
+        out, skip = [], 0
+        while True:
+            data = capi("OralEvidence", CommitteeId=COMMITTEE_ID, StartDate=since, Take=100, Skip=skip)
+            items = data.get("items") or []
+            out += items
+            skip += 100
+            if not items or skip >= data.get("totalResults", 0):
+                return out
+
+    def previous_events(self):
+        """The sessions in the data the live site was last built from (one quick try: it is only a backstop)."""
+        req = urllib.request.Request(SITE_URL + "data.json", headers={"User-Agent": "lords-inquiries/1.0"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return json.load(r).get("events") or []
 
     def evidence_count(self, kind, business_id):
         data = capi(kind, CommitteeBusinessId=business_id, Take=1)
@@ -157,6 +182,12 @@ class Sample:
 
     def events(self, since):
         return self.d.get("events", [])
+
+    def oral_evidence(self, since):
+        return self.d.get("oral", [])
+
+    def previous_events(self):
+        return []
 
     def evidence_count(self, kind, business_id):
         return self.d["evidence"].get(kind, {}).get(str(business_id))
@@ -348,6 +379,7 @@ def shape_event(e):
     if not acts:
         return None  # nothing public at this meeting
     bus = [pick(b, "title") for b in pick(e, "committeeBusinesses", default=[]) or [] if pick(b, "title")]
+    bids = [pick(b, "id") for b in pick(e, "committeeBusinesses", default=[]) or [] if pick(b, "id")]
     starts = [a["s"] for a in acts if a["s"]]
     ends = [a["e"] for a in acts if a["e"]]
     return {
@@ -358,9 +390,55 @@ def shape_event(e):
         "x": bool(pick(e, "cancelledDate")),
         "tv": pick(e, "parliamentTvUrl"),
         "inq": list(dict.fromkeys(bus)),
+        "bids": bids,
+        "day": day(pick(e, "startDate")),
         "a": acts,
         "url": f"https://committees.parliament.uk/event/{e['id']}/formal-meeting-oral-evidence-session/",
     }
+
+
+def add_recordings_and_transcripts(src, events, since):
+    """Video links and transcripts for the sessions. Parliament's API gives a session's video link on some
+    requests and not others (in December 2026 one session had it in four builds out of six), so a link seen
+    in an earlier build is kept: the live site's data.json is that build's. Transcripts are published a few
+    weeks after a session, as the committee's oral evidence; each is matched to the session held the same day
+    (and on the same inquiry, where both say)."""
+    try:
+        prev = {e.get("id"): e for e in src.previous_events()}
+    except Exception as ex:
+        prev = {}
+        log(f"The live site's data could not be read, so no video links or transcripts are carried over: {ex}")
+    try:
+        items = src.oral_evidence(since)
+    except Exception as ex:
+        items = None
+        log(f"Transcripts failed, keeping those from the last build: {ex}")
+    by_day = {}
+    for t in items or []:
+        d = day(pick(t, "activityStartDate", "meetingDate"))
+        if not d or not pick(t, "id"):
+            continue
+        bus = pick(t, "committeeBusinesses", default=[]) or ([pick(t, "committeeBusiness")] if pick(t, "committeeBusiness") else [])
+        by_day.setdefault(d, []).append((pick(t, "activityStartDate", "meetingDate") or "", t["id"], {pick(b, "id") for b in bus if isinstance(b, dict)} - {None}))
+    kept_tv = kept_tr = found = 0
+    for ev in events:
+        p = prev.get(ev["id"]) or {}
+        if not ev.get("tv") and p.get("tv"):
+            ev["tv"] = p["tv"]
+            kept_tv += 1
+        hits = sorted((when, tid) for when, tid, bids in by_day.get(ev.get("day"), [])
+                      if not ev["x"] and (not bids or not ev["bids"] or bids & set(ev["bids"])))
+        if hits:
+            ev["tr"] = [{"url": f"https://committees.parliament.uk/oralevidence/{tid}/html/",
+                         "pdf": f"https://committees.parliament.uk/oralevidence/{tid}/pdf/"} for _, tid in hits]
+            found += 1
+        elif p.get("tr"):
+            ev["tr"] = p["tr"]
+            kept_tr += 1
+        ev.pop("bids", None)
+        ev.pop("day", None)
+    log(f"Sessions: {sum(1 for e in events if e.get('tv'))} with a video link ({kept_tv} kept from the last build), "
+        f"{found} with a transcript" + (f" ({kept_tr} more kept from the last build)" if kept_tr else ""))
 
 
 def ics_text(s):
@@ -397,6 +475,8 @@ def make_ics(events, now, page_url):
                 desc.append("- " + ", ".join(x for x in (w["n"], w["o"]) if x))
         if ev.get("tv"):
             desc.append("Watch: " + ev["tv"])
+        for t in ev.get("tr") or []:
+            desc.append("Transcript: " + t["url"])
         desc.append("Details: " + ev["url"])
         desc.append("Unofficial calendar: " + page_url)
         lines += ["BEGIN:VEVENT", f"UID:st-event-{ev['id']}@lords-inquiries.github.io", f"DTSTAMP:{stamp(iso(now))}",
@@ -583,6 +663,7 @@ def build(src, now):
                 events.append(se)
         events.sort(key=lambda e: e["s"] or "")
         log(f"Events: {len(events)} public evidence sessions since {since}")
+        add_recordings_and_transcripts(src, events, since)
         for ev in events[-4:]:
             log(f"  {ev['s']} | {' / '.join(ev['inq'])[:50]} | tv={bool(ev['tv'])} | " + "; ".join(", ".join(x for x in (w['n'], w['o']) if x) for a in ev['a'] for w in a['w'])[:300])
     except Exception as ex:
@@ -597,8 +678,9 @@ def squash(s):
 
 
 def apply_overrides(reports):
-    """Manual corrections from st_overrides.json. For now, a Lords debate that is scheduled but not yet held:
-    it is stored as "debsched" and shown in light green, until Hansard has a debate on or after that date."""
+    """Manual corrections from st_overrides.json, for things the Parliament APIs do not have yet: a Lords debate
+    that is scheduled but not yet held (stored as "debsched" and shown in light green until Hansard has a debate
+    on or after that date), and a Government response deadline that has moved (shown in place of the API's)."""
     path = os.path.join(HERE, "st_overrides.json")
     if not os.path.exists(path):
         return
@@ -614,16 +696,38 @@ def apply_overrides(reports):
         if not r:
             log(f"st_overrides.json: no report titled {o.get('title')!r}")
             continue
-        deb = o.get("debate") or {}
-        date = str(deb.get("date") or "")
-        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
-            log(f"st_overrides.json: debate date for {r['t'][:50]!r} should be YYYY-MM-DD, not {date!r}")
-            continue
-        if r.get("deb") and r["deb"]["d"] >= date:
-            log(f"Scheduled debate on {date} for {r['t'][:50]!r} is in Hansard now; the override can be deleted")
-            continue
-        r["debsched"] = {"d": date, "note": str(deb.get("note") or "")}
-        log(f"Scheduled Lords debate for {r['t'][:50]!r}: {date}")
+        if o.get("debate") is not None:
+            schedule_debate(r, o["debate"] or {})
+        if o.get("response_due") is not None:
+            move_deadline(r, o["response_due"] or {})
+
+
+def schedule_debate(r, deb):
+    date = str(deb.get("date") or "")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
+        log(f"st_overrides.json: debate date for {r['t'][:50]!r} should be YYYY-MM-DD, not {date!r}")
+        return
+    if r.get("deb") and r["deb"]["d"] >= date:
+        log(f"Scheduled debate on {date} for {r['t'][:50]!r} is in Hansard now; the override can be deleted")
+        return
+    r["debsched"] = {"d": date, "note": str(deb.get("note") or "")}
+    log(f"Scheduled Lords debate for {r['t'][:50]!r}: {date}")
+
+
+def move_deadline(r, due):
+    date = str(due.get("date") or "")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
+        log(f"st_overrides.json: response deadline for {r['t'][:50]!r} should be YYYY-MM-DD, not {date!r}")
+        return
+    if r.get("gr"):
+        log(f"The Government has responded to {r['t'][:50]!r}; its response_due override can be deleted")
+        return
+    if r.get("due") == date:
+        log(f"Parliament's data has the response deadline {date} for {r['t'][:50]!r} now; the override can be deleted")
+    else:
+        log(f"Response deadline for {r['t'][:50]!r}: {date} (Parliament's data says {r.get('due')})")
+    r["due"] = date
+    r["duenote"] = str(due.get("note") or "")
 
 
 CURATED = "st_letters_sessions.json"
