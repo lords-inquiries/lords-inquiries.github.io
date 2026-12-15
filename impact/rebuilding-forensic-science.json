@@ -1,7 +1,7 @@
 {
  "as_of": "2026-12-15",
  "headline": "The Government agreed forensic science needs national leadership but routed everything through a future National Police Service: no institute, no sterile corridor and no new money for defence experts.",
- "summary": "The response accepted the diagnosis and promised a national forensic service inside the planned National Police Service, and a Director of Forensic Services was appointed in April 2026. It declined the report’s central proposal, a National Institute for Forensic Science set up this year, and committed no new money: changes to defence expert rates are to be cost-neutral. Most of the recommendations on the market, storage and research now wait on police reform legislation promised for the next session.",
+ "summary": "The response accepted the diagnosis and promised a national forensic service inside the planned National Police Service, and a Director of Forensic Services was appointed in April 2026. It declined the report’s central proposal, a National Institute for Forensic Science set up this year, and committed no new money: changes to defence expert rates are to be cost-neutral. Most of the recommendations on the market, storage and research now wait on police reform legislation promised for the next session. In the November 2026 debate the Minister still gave no date for the police reform bill.",
  "changes": [
   {
    "d": "2026-04-01",
@@ -44,13 +44,16 @@
   {
    "d": "2026-11-11",
    "when": "November 2026",
-   "what": "Peers debate the report in Grand Committee.",
+   "what": "Peers debate the report. The Minister gives no date for the police reform bill and rules out a separate institute.",
    "src": "debate",
-   "recs": []
+   "recs": [
+    5,
+    56
+   ]
   }
  ],
  "watch": [
-  "Police reform legislation and where the national forensic service sits",
+  "A police reform bill, which the Minister said in November 2026 would come “in the near future”",
   "The review of the Forensic Archive’s remit",
   "The review of defence expert rates",
   "Investment in digital forensics after the Leveson review"
@@ -73,32 +76,38 @@
    "https://questions-statements.parliament.uk/written-questions/detail/2026-10-09/31166"
   ],
   "debate": [
-   "Lords business, 11 November 2026",
-   "https://parallelparliament.co.uk/debate/2026-11-11/lords"
+   "the debate, 11 November 2026 (Hansard)",
+   "https://hansard.parliament.uk/Lords/2026-11-11/debates/8D5B9E43-DEA4-4575-BD1C-52BDF52FEE48/RebuildingForensicScienceForCriminalJusticeScienceAndTechnologyCommitteeReport"
+  ],
+  "laa26": [
+   "Legal Aid Agency guidance, July 2026",
+   "https://www.gov.uk/government/news/new-guidance-published-on-expert-witness-costs-in-criminal-cases"
   ]
  },
  "recs": {
   "5": {
    "s": "part",
-   "w": "The Government agreed on the need for national leadership and safeguards. A national forensic service will sit inside the planned National Police Service, with legislation promised for the next session.",
+   "w": "The Government agreed on the need for national leadership and safeguards. A national forensic service will sit inside the planned National Police Service, with legislation promised for the next session. In November 2026 the Minister gave no date for the bill, and we found none introduced by mid-December.",
    "src": [
     "gr",
-    "lib"
+    "lib",
+    "debate"
    ]
   },
   "6": {
-   "s": "none",
-   "w": "The response sets out the roles of the Home Office and the Ministry of Justice but names no minister responsible for forensic science.",
+   "s": "part",
+   "w": "The response divides responsibility: the Home Office for forensic science for policing and the prosecution, the Ministry of Justice for making sure the defence and the courts have enough expertise. It names no minister responsible for forensic science.",
    "src": [
     "gr"
    ]
   },
   "10": {
    "s": "accepted",
-   "w": "The Government promised national governance that will set a commercial strategy and assess the market’s resilience. We found no action on the market since.",
+   "w": "The Government promised national governance that will set a commercial strategy and assess the market’s resilience. We found no action on the market since. In November 2026 the Minister set out no contingency plan if the main provider withdrew; a delivery project is talking to suppliers of vulnerable specialist services.",
    "src": [
     "gr",
-    "lib"
+    "lib",
+    "debate"
    ]
   },
   "11": {
@@ -130,10 +139,11 @@
    ]
   },
   "18": {
-   "s": "rejected",
-   "w": "The Government called Scotland’s model “well-regarded” but did not adopt it: the national service will sit within the National Police Service.",
+   "s": "none",
+   "w": "The response calls Scotland’s model “well-regarded” but does not commit to it, and in November 2026 the Minister said it “has some merits, but it is not the only model”. Nor has it been ruled out.",
    "src": [
-    "gr"
+    "gr",
+    "debate"
    ]
   },
   "19": {
@@ -145,10 +155,12 @@
   },
   "22": {
    "s": "part",
-   "w": "The Ministry of Justice will review the structure of expert rates, but immediate changes are to be cost-neutral and no increase was committed.",
+   "w": "The Ministry of Justice will review the structure of expert rates, but immediate changes are to be cost-neutral and no increase was committed. The Legal Aid Agency published consolidated guidance on expert fees in July 2026, and in November the Minister said the Ministry of Justice was considering rates in the spending review.",
    "src": [
     "gr",
-    "lib"
+    "lib",
+    "laa26",
+    "debate"
    ]
   },
   "23": {
@@ -174,17 +186,19 @@
   },
   "29": {
    "s": "accepted",
-   "w": "The planned national service is to hold specialist expertise. Nothing is in place yet.",
+   "w": "The planned national service is to hold specialist expertise. Nothing is in place yet. In November 2026 the Minister pointed to a national annual plan under the National Police Service to set priorities.",
    "src": [
-    "gr"
+    "gr",
+    "debate"
    ]
   },
   "31": {
    "s": "part",
-   "w": "The Director of Forensic Services will review the Forensic Archive’s remit. The Government did not commit to an independent national store.",
+   "w": "The Director of Forensic Services will review the Forensic Archive’s remit. The Government did not commit to an independent national store. In November 2026 the Minister made no commitment to expand or fund the Archive; two forces are developing a more consistent approach to storage.",
    "src": [
     "gr",
-    "lib"
+    "lib",
+    "debate"
    ]
   },
   "32": {
@@ -213,10 +227,11 @@
   },
   "41": {
    "s": "part",
-   "w": "There is no single programme, but the Home Office is investing in audiovisual redaction and AI tools and drawing up a plan for deepfake evidence. In October 2026 the Government accepted in principle Lord Leveson’s call to invest more in digital forensics.",
+   "w": "There is no single programme, but the Home Office is investing in audiovisual redaction and AI tools and drawing up a plan for deepfake evidence. In October 2026 the Government accepted in principle Lord Leveson’s call to invest more in digital forensics. In November 2026 the Minister said digital forensics, including CCTV analysis, was being modernised, but could not say how much of the AI funding goes to forensics.",
    "src": [
     "gr",
-    "leveson"
+    "leveson",
+    "debate"
    ]
   },
   "42": {
@@ -269,18 +284,19 @@
    ]
   },
   "54": {
-   "s": "none",
-   "w": "We found no review of the cost of accreditation for small providers.",
+   "s": "rejected",
+   "w": "The Government declined to review the cost of accreditation, saying requirements are a matter for the Forensic Science Regulator, and expects consolidation to cut compliance costs.",
    "src": [
     "gr"
    ]
   },
   "56": {
    "s": "rejected",
-   "w": "The Government did not create a National Institute for Forensic Science; its roles go to the planned national service.",
+   "w": "The Government did not create a National Institute for Forensic Science; its roles go to the planned national service. In November 2026 the Minister said: “We do not believe that a separate national institute is necessary.”",
    "src": [
     "gr",
-    "lib"
+    "lib",
+    "debate"
    ]
   },
   "57": {
@@ -298,5 +314,104 @@
     "lib"
    ]
   }
+ },
+ "debate": {
+  "date": "2026-11-11",
+  "src": "debate",
+  "opened": "Lord Mair, chair of the Committee",
+  "minister": "Lord Hanson of Flint, Home Office minister",
+  "lede": "Lord Mair told peers the system is “not working for anyone” and warned that the policing reforms risked kicking urgent issues “into the long grass”. He put five questions to the Minister, the last covering specialisms, defence experts’ pay and a national institute.",
+  "asks": [
+   {
+    "ask": "When will the police reform bill be introduced, and when will the national forensic service start?",
+    "reply": "No date: the bill would come “at some point in the near future”, while the Government looked through a report on the size of police forces.",
+    "since": "A Director of Forensic Services was appointed in April 2026, but we found no bill introduced by mid-December 2026.",
+    "s": "part",
+    "recs": [
+     5,
+     17
+    ],
+    "src": [
+     "lib",
+     "wq"
+    ]
+   },
+   {
+    "ask": "Will the service be operationally independent of the police, as in Scotland, with that written into the bill?",
+    "reply": "No commitment: the Scottish model “has some merits, but it is not the only model”, and robust checks and balances are being designed.",
+    "since": "Nothing decided either way.",
+    "s": "none",
+    "recs": [
+     18
+    ],
+    "src": []
+   },
+   {
+    "ask": "What is the plan if Eurofins, with over 80% of the external market, withdrew?",
+    "reply": "No plan was set out. A delivery project is talking to suppliers of vulnerable specialist services, and national governance will review market resilience.",
+    "since": "Promised as part of the national service; no measures yet.",
+    "s": "accepted",
+    "recs": [
+     10,
+     52
+    ],
+    "src": [
+     "gr"
+    ]
+   },
+   {
+    "ask": "Will the Forensic Archive’s capacity be reviewed, and will it be allowed to expand?",
+    "reply": "No commitment to expand or fund it. The Director of Forensic Services is working with forces and the Archive.",
+    "since": "The review of the Archive’s remit continues; two forces are developing a more consistent approach to storage.",
+    "s": "part",
+    "recs": [
+     31,
+     32
+    ],
+    "src": [
+     "gr"
+    ]
+   },
+   {
+    "ask": "What will be done in the next year to keep dying specialisms such as fibre analysis?",
+    "reply": "A national annual plan under the National Police Service will set shared priorities.",
+    "since": "The plan waits on the National Police Service, which does not yet exist; we found no measures for the meantime.",
+    "s": "accepted",
+    "recs": [
+     29,
+     57
+    ],
+    "src": [
+     "gr"
+    ]
+   },
+   {
+    "ask": "Will defence experts be paid on a par with the prosecution’s (£83 an hour against £130)?",
+    "reply": "Immediate changes must be “cost-neutral”; the Ministry of Justice is considering rates in the spending review, and higher rates are possible case by case.",
+    "since": "A review of rates continues and new guidance on fees came in July 2026, but we found no rise in rates.",
+    "s": "none",
+    "recs": [
+     22,
+     24
+    ],
+    "src": [
+     "laa26"
+    ]
+   },
+   {
+    "ask": "Will a National Institute for Forensic Science be set up now, while the reforms proceed?",
+    "reply": "Refused: “We do not believe that a separate national institute is necessary.”",
+    "since": "Its roles are left to the planned national service.",
+    "s": "rejected",
+    "recs": [
+     56,
+     57
+    ],
+    "src": [
+     "gr"
+    ]
+   }
+  ],
+  "close": "Closing, Lord Mair said the worry was that everything is delayed until the national service exists, asked why funding for the Archive could not be found now, and asked the Minister to write on what was left unanswered."
  }
 }

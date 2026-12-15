@@ -99,7 +99,8 @@
   "Whether the pension reserve power is used from 2028",
   "How the Front Door copes with demand, given the office’s limited capacity",
   "The international student levy from August 2028",
-  "Civil service pay reform promised for this Parliament"
+  "Civil service pay reform promised for this Parliament",
+  "The Lords debate on the report, scheduled for 29 January 2027"
  ],
  "src": {
   "gr": [
@@ -435,5 +436,6 @@
     "gr"
    ]
   }
- }
+ },
+ "debate_scheduled": "2027-01-29"
 }

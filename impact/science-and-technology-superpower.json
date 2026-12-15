@@ -236,6 +236,10 @@
   "bbb": [
    "GOV.UK on the Industrial Strategy",
    "https://www.gov.uk/government/news/making-the-uk-the-best-place-to-do-business-modern-industrial-strategy-set-to-deepen-global-collaboration"
+  ],
+  "debate": [
+   "the debate, 7 June 2023 (Hansard)",
+   "https://hansard.parliament.uk/Lords/2023-06-07/debates/B8892237-BEA7-4509-99B6-F3009A9D859D/ScienceAndTechnologySuperpowerScienceAndTechnologyCommitteeReport"
   ]
  },
  "recs": {
@@ -249,9 +253,10 @@
   },
   "5": {
    "s": "none",
-   "w": "We found no published metrics defining a “science and tech superpower”, and no independent body reporting on progress. DSIT published its own update on the Framework in February 2024.",
+   "w": "We found no published metrics defining a “science and tech superpower”, and no independent body reporting on progress. DSIT published its own update on the Framework in February 2024. In the June 2023 debate the Minister promised a progress update by the end of 2023 but offered no metrics.",
    "src": [
-    "fw24"
+    "fw24",
+    "debate"
    ]
   },
   "7": {
@@ -289,10 +294,11 @@
   },
   "15": {
    "s": "part",
-   "w": "The Council was dropped in September 2022 and restored under the Prime Minister that November; Labour kept a Science and Technology cabinet committee chaired by the Prime Minister. How often it meets is not published.",
+   "w": "The Council was dropped in September 2022 and restored under the Prime Minister that November; Labour kept a Science and Technology cabinet committee chaired by the Prime Minister. How often it meets is not published. In the 2023 debate the Minister declined to say how often it met.",
    "src": [
     "nstcBack",
-    "cabcom"
+    "cabcom",
+    "debate"
    ]
   },
   "17": {
@@ -458,5 +464,81 @@
     "sectors"
    ]
   }
+ },
+ "debate": {
+  "date": "2023-06-07",
+  "src": "debate",
+  "opened": "Baroness Brown of Cambridge, chair of the Committee",
+  "minister": "Viscount Camrose, science minister",
+  "lede": "Baroness Brown asked the Government to say what being a science superpower means, with metrics and independent monitoring, and put three questions on Horizon Europe, the strategy office and skills.",
+  "asks": [
+   {
+    "ask": "Define the ambition with specific metrics, and have an independent body monitor progress.",
+    "reply": "A progress update on the Framework would come by the end of 2023; no metrics were offered.",
+    "since": "DSIT published an update in February 2024. We found no superpower metrics and no independent monitor.",
+    "s": "none",
+    "recs": [
+     3,
+     5,
+     37
+    ],
+    "src": [
+     "fw24"
+    ]
+   },
+   {
+    "ask": "What is holding up association to Horizon Europe, and when will it be resolved?",
+    "reply": "Talks were ongoing, with no timing; without fair terms the UK would launch its own alternative, Pioneer.",
+    "since": "The UK rejoined Horizon Europe from January 2024.",
+    "s": "done",
+    "recs": [
+     13
+    ],
+    "src": [
+     "horizon"
+    ]
+   },
+   {
+    "ask": "What has happened to the Office for Science and Technology Strategy?",
+    "reply": "It had been folded into the new Department for Science, Innovation and Technology.",
+    "since": "The department itself was merged into a business department in July 2026.",
+    "s": "part",
+    "recs": [
+     17,
+     23
+    ],
+    "src": [
+     "osts",
+     "dbist"
+    ]
+   },
+   {
+    "ask": "Will there be a skills strategy for the superpower ambition?",
+    "reply": "No new strategy: the Government pointed to its response on STEM skills and its R&D people and culture strategy.",
+    "since": "Talent and skills is one of the levers in the 2025 Framework.",
+    "s": "part",
+    "recs": [
+     19
+    ],
+    "src": [
+     "fw25"
+    ]
+   },
+   {
+    "ask": "Have the National Science and Technology Council meet more often, with science at the cabinet table.",
+    "reply": "The Council would stay a cabinet committee chaired by the Prime Minister; how often it meets would not be published.",
+    "since": "A cabinet committee chaired by the Prime Minister continues; science lost its own department in July 2026.",
+    "s": "part",
+    "recs": [
+     15,
+     27
+    ],
+    "src": [
+     "cabcom",
+     "dbist"
+    ]
+   }
+  ],
+  "close": "Closing, she welcomed the new department but said “we must go further and faster”, on Horizon association, overseas talent and R&D spending."
  }
 }

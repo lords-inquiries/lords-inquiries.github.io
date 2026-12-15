@@ -79,10 +79,10 @@ jobs:
         continue-on-error: true
         run: python cv_build.py --out site/thomas-hornigold
 
-      # An unlisted review of what followed the committee's reports, at
+      # A beta review of what followed the committee's reports, at
       # /science-and-tech-impact/ (readings in impact/, report data in reports/;
-      # fonts from the recommendations step). No page links to it.
-      - name: Build the unlisted impact review
+      # fonts from the recommendations step). Linked from the committee page; not indexed.
+      - name: Build the impact review
         continue-on-error: true
         run: python impact_build.py --out site/science-and-tech-impact
 

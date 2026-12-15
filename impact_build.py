@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the unlisted review of what followed the committee's reports, at /science-and-tech-impact/.
+"""Build the beta review of what followed the committee's reports, at /science-and-tech-impact/.
 
 Each report with a presentation (reports/<slug>.json) can have a reading in impact/<slug>.json:
 
@@ -13,13 +13,21 @@ Each report with a presentation (reports/<slug>.json) can have a reading in impa
   watch     things to watch next
   src       {key: [label, url]}: the sources that readings and changes cite by key
   recs      {n: {s, w, src}}: a status, a note and source keys for every recommendation
+  debate    optional, for a report the Lords has debated: {date, src (the Hansard transcript, as
+            linked from the committee page), opened, minister, lede, asks [{ask, reply, since, s,
+            recs, src, who?}], close}. Each ask is something pressed for in the debate (by the
+            member who opened it unless "who" names others), with the Minister's reply and where it
+            stands now; its recommendations are marked "Raised in the debate" on the scorecard.
+  debate_scheduled  optional date of a Lords debate that is scheduled but not yet held
 
 Statuses: done, part, accepted (shown as "Promised"), none, rejected, back, awaiting.
 
-The page is unlisted: nothing on the site links to it, it asks search engines not to index it,
-and it is not named in robots.txt (which would advertise the address). Words are in
-impact_template.html; the fonts come from /recommendations/fonts/ (written by recs_build.py).
-Standard library only.
+RUN_DATE below is the date of the last comprehensive run, shown as "when this analysis was run".
+Change it only when every report has been re-read, not for a single correction.
+
+The page is a beta, linked from the committee page (st_template.html) but asking search engines
+not to index it. Words are in impact_template.html; the fonts come from /recommendations/fonts/
+(written by recs_build.py). Standard library only.
 
   python3 impact_build.py --out site/science-and-tech-impact
   python3 impact_build.py --check
@@ -35,6 +43,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, "impact_template.html")
+RUN_DATE = "2026-12-15"  # the last comprehensive run: update only when every report is re-read
 e = html.escape
 
 # status code, label, colour (checked with the dataviz palette validator against #F3F5F4), meaning
@@ -226,6 +235,25 @@ def check(slug, rep, imp):
             errs.append(f"{slug}: change has a bad date {c.get('d')!r}")
     if imp.get("credit") and imp["credit"].get("src") not in src:
         errs.append(f"{slug}: credit cites unknown source")
+    deb = imp.get("debate")
+    if deb:
+        for k in ("date", "src", "opened", "minister", "lede", "asks", "close"):
+            if not deb.get(k):
+                errs.append(f"{slug}: debate is missing {k}")
+        if deb.get("src") not in src or "hansard.parliament.uk" not in src.get(deb.get("src"), ["", ""])[1]:
+            errs.append(f"{slug}: the debate should cite its Hansard transcript")
+        for i, a in enumerate(deb.get("asks", []), 1):
+            for k in ("ask", "reply", "since"):
+                if not a.get(k):
+                    errs.append(f"{slug}: debate ask {i} has no {k}")
+            if a.get("s") not in CODES:
+                errs.append(f"{slug}: debate ask {i} has unknown status {a.get('s')!r}")
+            for n in a.get("recs", []):
+                if str(n) not in imp["recs"]:
+                    errs.append(f"{slug}: debate ask {i} names recommendation {n}, which has no reading")
+            for k in a.get("src", []):
+                if k not in src:
+                    errs.append(f"{slug}: debate ask {i} cites unknown source {k}")
     try:
         dt.date.fromisoformat(imp["as_of"])
     except Exception:
@@ -290,8 +318,8 @@ def slide_title(reports, tot, as_of):
 <div class="intro">
 <h1 id="h-start">What followed</h1>
 <p class="sub">{NUM.get(n_reports, n_reports).capitalize()} reports from the House of Lords Science and Technology Committee, {first} to {last}, and what has changed in policy since.</p>
-<p class="caveat">This is a reading of the public record. When policy moves the way a report recommended, that does not show the report caused it: government, other committees, campaigners and events all play a part. What it shows is where the recommendations have, and have not, been acted on.</p>
-<p class="meta">Checked against government responses, policy papers and announcements up to {day(as_of)}. A working page, not a Parliament publication.</p>
+<p class="caveat">This is a high-level, initial, non-comprehensive reading of the public record intended to help track the government responses and impacts of reports. However, it is not systematic and may miss out important developments. When policy moves the way a report recommended, that does not show the report caused it: government, other committees, campaigners and events all play a part.</p>
+<p class="meta">Checked against government responses, policy papers and announcements up to {day(as_of)} when this analysis was run. A working page, not a Parliament publication.</p>
 <div class="acts"><button type="button" class="btn primary" data-next>Start</button><a class="btn" href="#overview">Report by report</a></div>
 </div>
 <figure class="mosaic" id="mosaic" style="--cols:{max(len(r["imp"]["recs"]) for r in reports)}">
@@ -342,9 +370,12 @@ def slide_overview(reports, tot):
             gr = rep.get("gr") or {}
             lab = re.sub(r"^on\s+", "", gr.get("label", "")) if isinstance(gr, dict) else ""
             resp = f"Response {lab}" if lab else ""
+        deb = imp.get("debate")
+        debl = (f'<span>Debated {day(deb["date"])}</span>' if deb else
+                f'<span>Debate due {day(imp["debate_scheduled"])}</span>' if imp.get("debate_scheduled") else "")
         rows.append(f'''<tr>
 <th scope="row"><a href="#{slug}">{e(SHORT.get(slug, rep["title"]))}</a><span class="ot">{e(rep["title"])}</span></th>
-<td class="od">{month(rep["published"])}<span>{e(resp)}</span></td>
+<td class="od">{month(rep["published"])}<span>{e(resp)}</span>{debl}</td>
 <td class="on">{n}</td>
 <td class="ob">{bar(c)}<span class="ow">{e(tally_words(c))}</span></td>
 </tr>''')
@@ -384,6 +415,8 @@ def slide_opener(r, i, n_reports):
         url = imp["src"][cr["src"]][1]
         credit = (f'<blockquote class="credit"><p>“{e(cr["quote"])}”</p>'
                   f'<footer>{link(url, cr["who"])}</footer></blockquote>')
+    debated = (f'Debated in the Lords on {day(imp["debate"]["date"])}. ' if imp.get("debate") else
+               f'A Lords debate is scheduled for {day(imp["debate_scheduled"])}. ' if imp.get("debate_scheduled") else "")
     tally = (f'{n} recommendations: {e(tally_words(c))}.' if not imp.get("awaiting")
              else f'{n} recommendations, all awaiting a response.')
     style = (f'--bg:{card["bg"]};--fg:{card["fg"]};--mute:{card["mute"]};--hi:{card.get("link", card["hi"])};'
@@ -407,7 +440,7 @@ def slide_opener(r, i, n_reports):
 <p class="kicker">Report {i} of {n_reports}, {month(rep["published"])}</p>
 <h2 id="h-{slug}">{e(rep["title"])}</h2>
 <p class="head">{e(imp["headline"])}</p>
-<p class="meta">{e(rep.get("paper", ""))}. {"" if imp.get("awaiting") else resp + " "}{tally}</p>
+<p class="meta">{e(rep.get("paper", ""))}. {"" if imp.get("awaiting") else resp + " "}{debated}{tally}</p>
 {credit}
 <div class="acts">{'<button type="button" class="btn primary" data-next>What changed</button>' if not imp.get("awaiting") else ""}<a class="btn" href="{deck}">The report in brief</a></div>
 </div>
@@ -451,6 +484,7 @@ def slide_recs(r):
     c = counts(imp)
     src = imp["src"]
     recs = {x["n"]: x for x in rep["recs"] if x["kind"] == "rec"}
+    raised = {n for a in (imp.get("debate") or {}).get("asks", []) for n in a.get("recs", [])}
     pri = [p for p in rep["priorities"]]
     known = {p["id"] for p in pri}
     groups = []
@@ -468,10 +502,11 @@ def slide_recs(r):
             more = (f'<details><summary>Read it in full</summary>{paras(recs[n]["text"])}</details>'
                     if short != full else "")
             sl = ", ".join(link(src[k][1], src[k][0]) for k in rd.get("src", []))
-            rows.append(f'''<tr id="{slug}-r{n}" class="r s-{rd["s"]}" data-s="{rd["s"]}">
+            deb = n in raised
+            rows.append(f'''<tr id="{slug}-r{n}" class="r s-{rd["s"]}" data-s="{rd["s"]}"{' data-deb="1"' if deb else ""}>
 <td class="n">{n}</td>
 <td class="t"><p>{e(short)}</p>{more}</td>
-<td class="s">{chip(rd["s"])}</td>
+<td class="s">{chip(rd["s"])}{f'<a class="deb" href="#{slug}-debate">Raised in the debate</a>' if deb else ""}</td>
 <td class="w"><p>{e(rd["w"])}</p>{f'<p class="src">{sl}</p>' if sl else ""}</td>
 </tr>''')
         groups.append(f'''<tbody class="grp" data-pri="{e(p["id"] or "other")}">
@@ -486,7 +521,7 @@ def slide_recs(r):
 <div><p class="kicker">{e(short)}</p>
 <h2 id="h-{slug}-recs">Every recommendation</h2>
 <p class="lede">All {n} of the report’s recommendations, by theme, with what we found and where.</p></div>
-<div class="filters" role="group" aria-label="Show only">{legend(c, slug)}<button type="button" class="lg clear" data-f="" hidden>Show all</button></div>
+<div class="filters" role="group" aria-label="Show only">{legend(c, slug)}{f'<button type="button" class="lg debf" data-f="deb" aria-pressed="false">Raised in the debate <b>{len(raised)}</b></button>' if raised else ""}<button type="button" class="lg clear" data-f="" hidden>Show all</button></div>
 </div>
 <table class="sc">
 <colgroup><col class="cn"><col class="ct"><col class="cs"><col class="cw"></colgroup>
@@ -498,6 +533,39 @@ def slide_recs(r):
 </section>'''
 
 
+def slide_debate(r):
+    slug, rep, imp = r["slug"], r["rep"], r["imp"]
+    deb = imp["debate"]
+    src = imp["src"]
+    lab, url = src[deb["src"]]
+    rows = []
+    for a in deb["asks"]:
+        recs = "".join(f'<a class="rn" href="#{slug}-r{n}">{n}</a>' for n in a.get("recs", []))
+        sl = ", ".join(link(src[k][1], src[k][0]) for k in a.get("src", []))
+        rows.append(f'''<tr class="r s-{a["s"]}">
+<td class="t"><p>{e(a["ask"])}</p>{f'<p class="by">Raised by {e(a["who"])}</p>' if a.get("who") else ""}{f'<p class="rl"><span class="vh">Recommendations</span>{recs}</p>' if recs else ""}</td>
+<td class="w"><p>{e(a["reply"])}</p></td>
+<td class="w now">{chip(a["s"])}<p>{e(a["since"])}</p>{f'<p class="src">{sl}</p>' if sl else ""}</td>
+</tr>''')
+    short = SHORT.get(slug, rep["title"])
+    return f'''<section class="slide s-deb" id="{slug}-debate" data-tone="light" data-name="{e(short)}: in the debate" aria-labelledby="h-{slug}-debate">
+<div class="frame">
+<div class="dhead">
+<div><p class="kicker">{e(short)}</p>
+<h2 id="h-{slug}-debate">In the debate</h2></div>
+<div><p class="lede">{e(deb["lede"])}</p>
+<p class="meta">{day(deb["date"])}. Opened by {e(deb["opened"])}; the reply came from {e(deb["minister"])}. {link(url, "Read the debate in Hansard")}</p></div>
+</div>
+<table class="sc db">
+<colgroup><col class="da"><col class="dr"><col class="dn"></colgroup>
+<thead><tr><th scope="col">Pressed for in the debate</th><th scope="col">The Minister said</th><th scope="col">Where it stands now</th></tr></thead>
+<tbody>{"".join(rows)}</tbody>
+</table>
+<p class="close">{e(deb["close"])}</p>
+</div>
+</section>'''
+
+
 def slide_end(as_of):
     defs = "".join(f'<div><dt>{chip(k)}</dt><dd>{e(d)}</dd></div>' for k, _, _, d in STATUS)
     return f'''<section class="slide s-end" id="method" data-tone="light" data-name="How to read this" aria-labelledby="h-method">
@@ -505,7 +573,8 @@ def slide_end(as_of):
 <div>
 <h2 id="h-method">How to read this</h2>
 <p class="lede">Each reading starts from the Government’s response, then follows the recommendation through later policy papers, legislation, budgets, regulators’ decisions and announcements. Sources are linked beside every reading.</p>
-<p class="meta">Readings are as of {day(as_of)}. Recommendations are numbered as in each report; conclusions are not scored.</p>
+<p class="lede">Where the Lords has debated a report, a slide sets out what was pressed for in the debate, mostly by the Committee’s chair, what the Minister said and where each point stands now, from the Hansard record. Those recommendations are marked on the scorecard.</p>
+<p class="meta">Readings are as of {day(as_of)}, when this analysis was run. Recommendations are numbered as in each report; conclusions are not scored.</p>
 </div>
 <dl class="defs">{defs}</dl>
 </div>
@@ -535,12 +604,15 @@ def build(out):
     for r in reports:
         for k, v in counts(r["imp"]).items():
             tot[k] += v
-    as_of = max(r["imp"]["as_of"] for r in reports)
+    as_of = RUN_DATE
     slides = [slide_title(reports, tot, as_of), slide_key_changes(reports), slide_overview(reports, tot)]
     for i, r in enumerate(reports, 1):
         slides.append(slide_opener(r, i, len(reports)))
         if not r["imp"].get("awaiting"):
-            slides += [slide_since(r), slide_recs(r)]
+            slides.append(slide_since(r))
+            if r["imp"].get("debate"):
+                slides.append(slide_debate(r))
+            slides.append(slide_recs(r))
     slides.append(slide_end(as_of))
     status_css = "".join(f".s-{k}{{--sc:{col}}}" for k, _, col, _ in STATUS if col)
     data = {"tips": tip_data(reports), "labels": LABEL}

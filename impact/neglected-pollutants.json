@@ -97,8 +97,8 @@
    "https://committees.parliament.uk/publications/44620/documents/221633/default/"
   ],
   "debate": [
-   "the 2024 debate",
-   "https://parallelparliament.co.uk/debate/2024-05-09/lords/grand-committee/artificial-light-and-noise-effects-on-human-health-science-and-technology-committee-report"
+   "the debate, 9 May 2024 (Hansard)",
+   "https://hansard.parliament.uk/Lords/2024-05-09/debates/5B245C7D-B677-4E68-81B7-543BE0AA4450/ArtificialLightAndNoiseEffectsOnHumanHealthScienceAndTechnologyCommitteeReport"
   ],
   "ies26": [
    "the IES on the third anniversary",
@@ -191,10 +191,11 @@
   },
   "8": {
    "s": "none",
-   "w": "The response promised round tables to find the most significant gaps in evidence, and said developing the evidence base would depend on government priorities. We found no research programme of this kind; COMARE’s Light and Health Subcommittee, set up in 2025, is reviewing what is known.",
+   "w": "The response promised round tables to find the most significant gaps in evidence, and said developing the evidence base would depend on government priorities. We found no research programme of this kind; COMARE’s Light and Health Subcommittee, set up in 2025, is reviewing what is known. In the 2024 debate the Minister said COMARE had agreed to scope the evidence.",
    "src": [
     "gr",
-    "comare"
+    "comare",
+    "debate"
    ]
   },
   "10": {
@@ -250,10 +251,11 @@
   },
   "18": {
    "s": "rejected",
-   "w": "Turned down: a target was “not feasible without a significant amount of work”, the response said, though UKHSA could first explore hypothetical intervention scenarios. In 2026 there was still no national plan with measurable targets, speakers marking the anniversary said.",
+   "w": "Turned down: a target was “not feasible without a significant amount of work”, the response said, though UKHSA could first explore hypothetical intervention scenarios. In 2026 there was still no national plan with measurable targets, speakers marking the anniversary said. In the 2024 debate the Minister said the science could not yet support “a meaningful target”.",
    "src": [
     "gr",
-    "ies26"
+    "ies26",
+    "debate"
    ]
   },
   "20": {
@@ -332,11 +334,88 @@
   },
   "33": {
    "s": "rejected",
-   "w": "Turned down: setting out the resources councils should have would restrict their own choices on staffing and funding, “which is not current government policy”, the response said. In 2026 the Institute of Acoustics described a “shocking lack of resource” in central and local government.",
+   "w": "Turned down: setting out the resources councils should have would restrict their own choices on staffing and funding, “which is not current government policy”, the response said. In 2026 the Institute of Acoustics described a “shocking lack of resource” in central and local government. In the 2024 debate the Minister said central government could not impose costly new burdens without strong evidence.",
    "src": [
     "gr",
-    "ies26"
+    "ies26",
+    "debate"
    ]
   }
+ },
+ "debate": {
+  "date": "2024-05-09",
+  "src": "debate",
+  "opened": "Baroness Brown of Cambridge, chair of the Committee",
+  "minister": "Lord Benyon, Defra minister",
+  "lede": "Baroness Brown told peers that “no one in government really seems to own” light and noise, and pressed for measurement, research and coordinated action.",
+  "asks": [
+   {
+    "ask": "Give light and noise a clear owner across government.",
+    "reply": "A cross-government group on the costs and benefits of noise was reviewing the health research; Defra could bring the issues “to the table”, but other departments must weigh them.",
+    "since": "Since November 2023 ministers must have due regard to the environmental principles, but we found no change in who leads.",
+    "s": "part",
+    "recs": [
+     31
+    ],
+    "src": [
+     "epps"
+    ]
+   },
+   {
+    "ask": "Use the new noise model to cost interventions: “Will the Minister commit to this today?”",
+    "reply": "A round table might inform a cost-benefit analysis, but there was no commitment, and a noise reduction target was refused for now.",
+    "since": "The noise maps were published in October 2024 and are public; we found no national work ranking interventions by cost.",
+    "s": "part",
+    "recs": [
+     18,
+     20,
+     23
+    ],
+    "src": [
+     "maps"
+    ]
+   },
+   {
+    "ask": "Issue a light policy statement and fund research on light and health.",
+    "reply": "No commitment to a statement: the health evidence on light may not yet justify changes to legislation. COMARE had agreed to scope the evidence, and a UKHSA working group was considering a UK lighting strategy.",
+    "since": "COMARE set up a light and health subcommittee in 2025; no statement or research programme has followed.",
+    "s": "part",
+    "recs": [
+     8,
+     13,
+     24
+    ],
+    "src": [
+     "comare"
+    ]
+   },
+   {
+    "ask": "Measure light pollution nationally.",
+    "reply": "The Minister was not yet able to commit to a timeframe for mapping light.",
+    "since": "The response had called it not yet feasible. We found no national monitoring, and campaigners said the 2025 Environmental Improvement Plan left a gap.",
+    "s": "rejected",
+    "recs": [
+     12
+    ],
+    "src": [
+     "gr",
+     "cpre"
+    ]
+   },
+   {
+    "ask": "Give councils the money and expertise to tackle noise and light.",
+    "reply": "Central government “cannot enforce costly new burdens” on councils without strong evidence, and most council funding is not ring-fenced.",
+    "since": "In 2026 acoustics professionals described a severe lack of resource in central and local government.",
+    "s": "rejected",
+    "recs": [
+     33
+    ],
+    "src": [
+     "ies26",
+     "cieh"
+    ]
+   }
+  ],
+  "close": "Closing, she regretted that intermittent noise only “may” be added to Defra’s modelling and that a noise target was judged not yet feasible, adding, as others had said: “if we do not measure it, we cannot manage it”."
  }
 }

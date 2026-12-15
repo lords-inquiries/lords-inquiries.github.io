@@ -121,8 +121,8 @@
    "https://www.manchester.ac.uk/about/news/neil-dixon-appointed-to-dsit-college-of-experts/"
   ],
   "debate": [
-   "the April 2025 debate",
-   "https://parallelparliament.co.uk/debate/2025-04-28/lords/grand-committee/engineering-biology-science-and-technology-committee-report"
+   "the debate, 28 April 2025 (Hansard)",
+   "https://hansard.parliament.uk/Lords/2025-04-28/debates/0F8D0DE8-25EF-4674-A429-20BBE42E5B26/EngineeringBiologyScienceAndTechnologyCommitteeReport"
   ],
   "mog": [
    "machinery of government changes",
@@ -211,6 +211,10 @@
   "transat": [
    "DSIT and Edinburgh symposium, 2026",
    "https://files.edinburgh-innovations.ed.ac.uk/ei-web/production/images/26IND06_DSIT_Digital_brochure_A5_V9_090326.pdf"
+  ],
+  "psa26": [
+   "Linklaters on the Pension Schemes Act 2026",
+   "https://www.linklaters.com/insights/blogs/pensionlinks/2026/may/pension-schemes-act-2026"
   ]
  },
  "recs": {
@@ -238,9 +242,10 @@
   },
   "8": {
    "s": "part",
-   "w": "UKRI has committed £643 million to engineering biology, £263 million more than first planned. We found no renewed commitment to the National Vision’s £2 billion over ten years.",
+   "w": "UKRI has committed £643 million to engineering biology, £263 million more than first planned. We found no renewed commitment to the National Vision’s £2 billion over ten years. In the April 2025 debate the Minister committed to ten-year budgets for key R&D but would not give amounts.",
    "src": [
-    "yr1"
+    "yr1",
+    "debate"
    ]
   },
   "10": {
@@ -259,7 +264,7 @@
   },
   "13": {
    "s": "none",
-   "w": "No champion has been appointed. The response promised to “explore the feasibility of a national EB champion”; neither the 2026 update nor the December 2026 package mentions one.",
+   "w": "No champion has been appointed. The response promised to “explore the feasibility of a national EB champion”; neither the 2026 update nor the December 2026 package mentions one. In the April 2025 debate the Minister said only that the advisory board had discussed the role.",
    "src": [
     "debate",
     "yr1",
@@ -283,9 +288,10 @@
   },
   "19": {
    "s": "part",
-   "w": "Over £12 million more for engineering biology doctoral training was announced, with industrial doctoral awards to follow in 2026. We could not tell how many places include a year in industry.",
+   "w": "Over £12 million more for engineering biology doctoral training was announced, with industrial doctoral awards to follow in 2026. We could not tell how many places include a year in industry. In the 2025 debate the Minister cited £10 million for a new engineering biology doctoral centre.",
    "src": [
-    "yr1"
+    "yr1",
+    "debate"
    ]
   },
   "21": {
@@ -371,10 +377,11 @@
   },
   "41": {
    "s": "part",
-   "w": "£184 million is planned for engineering biology infrastructure, and Innovate UK piloted grants for using existing facilities in 2026.",
+   "w": "£184 million is planned for engineering biology infrastructure, and Innovate UK piloted grants for using existing facilities in 2026. In the 2025 debate the Minister said the Centre for Process Innovation was studying 50:50 match funding to make access cheaper for small firms.",
    "src": [
     "yr1",
-    "infra"
+    "infra",
+    "debate"
    ]
   },
   "43": {
@@ -497,5 +504,100 @@
    "w": "We found no role for Natural England in the new precision breeding rules.",
    "src": []
   }
+ },
+ "debate": {
+  "date": "2025-04-28",
+  "src": "debate",
+  "opened": "Baroness Brown of Cambridge, who chaired the inquiry, with a speech from Lord Mair, the new chair",
+  "minister": "Lord Vallance of Balham, science minister",
+  "lede": "Presenting her last report as chair, Baroness Brown pressed for long-term funding, a firmer commitment to a champion for the sector and a rethink of visas, calling the Government’s response on visas “the most disappointing”. Lord Mair, the new chair, linked the report to the Committee’s new inquiry on scaling up.",
+  "asks": [
+   {
+    "ask": "Recommit to the previous Government’s £2 billion over ten years.",
+    "reply": "He committed to ten-year budgets for key R&D but said “I am unable to give exact amounts”.",
+    "since": "UKRI has committed £643 million to engineering biology; no ten-year figure for the sector.",
+    "s": "part",
+    "recs": [
+     8
+    ],
+    "src": [
+     "yr1"
+    ]
+   },
+   {
+    "ask": "Sustain funding for research infrastructure such as biofoundries, and map what exists.",
+    "reply": "He cited £100 million already announced for six engineering biology hubs, and said the Centre for Process Innovation was studying 50:50 match funding to make its facilities cheaper for small firms.",
+    "since": "A £131 million Scale-Up Infrastructure Fund opened in December 2026, and Innovate UK piloted access grants.",
+    "s": "part",
+    "recs": [
+     40,
+     41,
+     43,
+     45
+    ],
+    "src": [
+     "dec26",
+     "infra"
+    ]
+   },
+   {
+    "ask": "Show how engineering biology fits the Industrial Strategy, and let the National Wealth Fund and British Business Bank invest in it.",
+    "reply": "Engineering biology would get “a specific section” in the digital and technologies plan, and the National Wealth Fund could now invest in it.",
+    "since": "The June 2025 Industrial Strategy named it a frontier technology, with £380 million. We found no National Wealth Fund team or target for it.",
+    "s": "part",
+    "recs": [
+     4,
+     5,
+     49
+    ],
+    "src": [
+     "is25",
+     "nwf"
+    ]
+   },
+   {
+    "ask": "Make a firmer commitment to a national sector champion.",
+    "reply": "No appointment; the engineering biology advisory board had discussed the role.",
+    "since": "No champion has been appointed.",
+    "s": "none",
+    "recs": [
+     13
+    ],
+    "src": [
+     "yr1",
+     "dec26"
+    ]
+   },
+   {
+    "ask": "Rethink visa policy for scientists, with measures in the Immigration White Paper.",
+    "reply": "The Chancellor wanted “easier routes” for scientists and technicians, with more to come shortly.",
+    "since": "The White Paper promised a simpler Global Talent visa and a £54 million talent fund followed, but visa fees rose in 2025 and 2026.",
+    "s": "part",
+    "recs": [
+     23,
+     24
+    ],
+    "src": [
+     "wp25",
+     "gtf",
+     "fees26"
+    ]
+   },
+   {
+    "ask": "Move faster on pension reform, so more savings reach UK science and technology companies.",
+    "reply": "Signatories held about 0.36% in unlisted equities against a 5% target, and a pensions review was under way.",
+    "since": "Seventeen providers signed the Mansion House Accord in May 2025, and the Pension Schemes Act 2026 followed.",
+    "s": "done",
+    "recs": [
+     53
+    ],
+    "src": [
+     "accord",
+     "psa26"
+    ],
+    "who": "Lord Mair"
+   }
+  ],
+  "close": "Closing, Baroness Brown said the Committee would hold the Minister to his words, “We must act—and urgently”, said the sector still needs a national champion, and called for a national strategy covering skills, regulation, standards and sequence screening."
  }
 }

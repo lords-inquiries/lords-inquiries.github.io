@@ -248,6 +248,14 @@
   "gr": [
    "the Government’s response",
    "https://committees.parliament.uk/publications/44802/documents/222500/default/"
+  ],
+  "debate": [
+   "the debate, 9 January 2025 (Hansard)",
+   "https://hansard.parliament.uk/Lords/2025-01-09/debates/153F76F7-801D-4E7C-929E-5490D37F83B7/LongDurationEnergyStorageScienceAndTechnologyCommitteeReport"
+  ],
+  "h2q": [
+   "written answer, April 2026",
+   "https://parallelparliament.co.uk/question/123594/hydrogen-storage-and-transport"
   ]
  },
  "recs": {
@@ -285,27 +293,30 @@
   },
   "14": {
    "s": "done",
-   "w": "The cap and floor was confirmed in October 2024 and its design finalised in March 2025, with separate streams for established and newer technologies. The Planning and Infrastructure Act 2025 puts the scheme in law. Hydrogen storage has its own business model rather than being eligible.",
+   "w": "The cap and floor was confirmed in October 2024 and its design finalised in March 2025, with separate streams for established and newer technologies. The Planning and Infrastructure Act 2025 puts the scheme in law. Hydrogen storage has its own business model rather than being eligible. In April 2026 ministers said the first hydrogen storage contracts would come through a regional hydrogen network competition, with timings to follow.",
    "src": [
     "ldesgr",
     "tdd",
-    "pia"
+    "pia",
+    "h2q"
    ]
   },
   "15": {
    "s": "done",
-   "w": "The scheme aims to support 2.7–7.7 GW by 2035, and Ofgem’s first window approved 16 projects, 7.65 GW, in December 2026.",
+   "w": "The scheme aims to support 2.7–7.7 GW by 2035, and Ofgem’s first window approved 16 projects, 7.65 GW, in December 2026. In January 2025 the Minister had expected the first agreements early in 2026.",
    "src": [
     "tdd",
-    "ofgem26"
+    "ofgem26",
+    "debate"
    ]
   },
   "17": {
    "s": "none",
-   "w": "No reserve of stored energy has been committed to. The Government consulted on gas security, including strategic gas storage, from November 2025; its interim response (August 2026) set out no reserve.",
+   "w": "No reserve of stored energy has been committed to. The Government consulted on gas security, including strategic gas storage, from November 2025; its interim response (August 2026) set out no reserve. In the January 2025 debate the Minister said the Government would keep exploring options for strategic reserves, with no decision.",
    "src": [
     "gascons",
-    "gasint"
+    "gasint",
+    "debate"
    ]
   },
   "18": {
@@ -484,5 +495,75 @@
     "ssepx"
    ]
   }
+ },
+ "debate": {
+  "date": "2025-01-09",
+  "src": "debate",
+  "opened": "Baroness Brown of Cambridge, chair of the Committee",
+  "minister": "Baroness Gustafsson, replying for the Government in her maiden speech",
+  "lede": "Baroness Brown asked whether the Government would hold a strategic reserve of energy, how it would wean the country off gas after 2030 and how it intends to “accelerate these plans”. Other members pressed on planning, grid connections and spatial planning.",
+  "asks": [
+   {
+    "ask": "Commit to a strategic reserve of energy, with a minimum storage target: will there be “an actual strategic reserve of gas”?",
+    "reply": "The Government recognised the value of strategic reserves and would keep exploring options, with no decision. Gas would keep a role while its use declines.",
+    "since": "A 2025–26 consultation on gas security set out no reserve, and in November 2026 the Government turned down a short-term deal for the Rough store.",
+    "s": "none",
+    "recs": [
+     17,
+     22
+    ],
+    "src": [
+     "gascons",
+     "gasint",
+     "rough"
+    ]
+   },
+   {
+    "ask": "Speed up support for long-duration storage and for hydrogen.",
+    "reply": "Cap and floor applications would open in spring 2025, with first agreements “early next year”; hydrogen transport and storage business models were still being designed.",
+    "since": "Ofgem approved 16 projects (7.65 GW) in December 2026, later than the Minister expected. Hydrogen storage contracts still await a regional network competition.",
+    "s": "part",
+    "recs": [
+     14,
+     15,
+     33
+    ],
+    "src": [
+     "ofgem26",
+     "h2q"
+    ]
+   },
+   {
+    "ask": "Speed up planning and grid connections, so that projects get built.",
+    "reply": "A planning and infrastructure bill would speed up major projects, and grid barriers were being tackled with Ofgem and NESO.",
+    "since": "The Planning and Infrastructure Act became law in December 2025, and connections reform cleared 221 GW from the queue.",
+    "s": "done",
+    "recs": [
+     42,
+     44
+    ],
+    "src": [
+     "pia",
+     "conn"
+    ],
+    "who": "Viscount Stansgate and Baroness Neuberger"
+   },
+   {
+    "ask": "Say when NESO’s strategic spatial energy plan will appear, and how it will fit the land use framework.",
+    "reply": "NESO, with the Scottish and Welsh Governments, was developing the first spatial energy plan, with its method out for consultation.",
+    "since": "The first plan has slipped a year, to the end of 2027.",
+    "s": "part",
+    "recs": [
+     59,
+     60
+    ],
+    "src": [
+     "ssep",
+     "ssepx"
+    ],
+    "who": "Viscount Stansgate and Baroness Young of Old Scone"
+   }
+  ],
+  "close": "Closing, she said the Minister’s “optimism on timing” worried her, since such infrastructure typically takes seven to ten years, asked whether the reserve meant stored energy or generating capacity, and urged the Government to “just get on with it”."
  }
 }

@@ -134,8 +134,8 @@
    "https://gov.uk/government/publications/our-position-on-woodland-creation-in-england/natural-england-and-forestry-commission-our-position-on-woodland-creation"
   ],
   "debate": [
-   "the 2023 debate",
-   "https://parallelparliament.co.uk/debate/2023-02-09/lords/grand-committee/climate-change-nature-based-solutions-stc-report"
+   "the debate, 9 February 2023 (Hansard)",
+   "https://hansard.parliament.uk/Lords/2023-02-09/debates/1288711F-695F-46DD-84B7-72FEDBD40FE3/ClimateChangeNatureBasedSolutionsStcReport"
   ],
   "saltq": [
    "a parliamentary answer",
@@ -450,11 +450,75 @@
   },
   "43": {
    "s": "done",
-   "w": "A Land Use Framework for England was published in March 2026, after a 2025 consultation suggesting that about 9% of farmland might need to change use by 2050.",
+   "w": "A Land Use Framework for England was published in March 2026, after a 2025 consultation suggesting that about 9% of farmland might need to change use by 2050. In the February 2023 debate the Minister had promised it “in 2023”.",
    "src": [
     "luf",
-    "lucons"
+    "lucons",
+    "debate"
    ]
   }
+ },
+ "debate": {
+  "date": "2023-02-09",
+  "src": "debate",
+  "opened": "Baroness Brown of Cambridge, chair of the Committee",
+  "minister": "Lord Harlech, Defra minister",
+  "lede": "Baroness Brown asked how the Government would catch up on tree planting, settle trade-offs between food and carbon, set standards and close a funding gap for nature put at £4–10 billion a year.",
+  "asks": [
+   {
+    "ask": "Fix the shortages of nursery stock and skilled people holding back tree planting.",
+    "reply": "He cited £750 million through the Nature for Climate Fund, support for nurseries and a Tree Production Capital Grant.",
+    "since": "The nursery grant, first opened in 2022, helps nurseries grow more young trees at home; we found no skills programme on the scale the committee asked for.",
+    "s": "part",
+    "recs": [
+     33,
+     28
+    ],
+    "src": [
+     "tpcg"
+    ]
+   },
+   {
+    "ask": "Publish a land use strategy that settles trade-offs such as food against carbon.",
+    "reply": "A land use framework would be published “in 2023”.",
+    "since": "It was published in March 2026, three years later.",
+    "s": "done",
+    "recs": [
+     43
+    ],
+    "src": [
+     "luf"
+    ]
+   },
+   {
+    "ask": "Set national standards for nature-based solutions, through an independent body.",
+    "reply": "There were plans for a comprehensive suite of domestic standards for nature markets, with no date.",
+    "since": "BSI’s nature investment standards followed in 2024–26; one for nature-based carbon is still being written.",
+    "s": "part",
+    "recs": [
+     41,
+     35,
+     37
+    ],
+    "src": [
+     "nis"
+    ]
+   },
+   {
+    "ask": "Close a funding gap put at £4–10 billion a year, against about £650 million of government spending.",
+    "reply": "The farming budget would stay at £2.4 billion a year, aiming for 70% of farmed land in schemes by 2028.",
+    "since": "The Sustainable Farming Incentive closed suddenly in March 2025, and Natural England has recorded cuts to its core budget.",
+    "s": "back",
+    "recs": [
+     22,
+     24
+    ],
+    "src": [
+     "sfiShut",
+     "neMar26"
+    ]
+   }
+  ],
+  "close": "Closing, she said she was “still not convinced” that the measures add up to an integrated solution, and asked the Government to reflect on whether their scale and pace are enough."
  }
 }
