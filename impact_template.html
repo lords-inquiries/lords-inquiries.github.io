@@ -313,6 +313,29 @@ h3{font:650 15px var(--sans);margin:26px 0 8px}
 .yr .dir{display:flex;align-items:center;gap:4px;font:650 12.5px var(--sans);color:#FF9C8F;margin-bottom:1px}
 .yr .dir svg{width:12px;height:12px;position:absolute;left:-2px;top:.15em}
 
+/* contents */
+.s-toc .frame{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px clamp(36px,5vw,90px);align-items:start}
+.s-toc h2{margin:0 0 12px}
+.s-toc .lede{max-width:46ch;margin:0 0 22px}
+.s-toc h3{font:650 14px var(--sans);color:var(--mute);margin:20px 0 6px}
+.s-toc .cright h3{margin-top:4px}
+.clist{list-style:none;margin:0;padding:0;border-top:2px solid var(--fg)}
+.clist li{border-bottom:1px solid var(--line)}
+.clist a{text-decoration:none}
+.clist > li > a{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:10px;padding:8px 0}
+.clist .cnum{grid-row:span 2;font:700 22px/1.05 var(--sans);font-stretch:80%;font-variant-numeric:tabular-nums;color:var(--mute)}
+.clist .ct{font:650 16.5px/1.25 var(--sans)}
+.clist .cy{font-weight:400;color:var(--mute)}
+.clist .cd{font:14px/1.35 var(--serif);color:var(--mute)}
+.clist > li > a:hover .ct{text-decoration:underline;text-underline-offset:3px}
+.creps li{position:relative;padding-bottom:8px}
+.creps li::before{content:"";position:absolute;left:-14px;top:15px;width:7px;height:7px;border-radius:2px;background:var(--rh)}
+.creps > li > a{padding-bottom:2px}
+.csub{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 0 48px;font-size:13.5px}
+.csub a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.csub a:hover{text-decoration-color:var(--fg)}
+.csub .aw{color:var(--mute)}
+
 /* how to read this */
 .s-end .frame{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px clamp(36px,5vw,90px);align-items:start}
 .defs{margin:0;display:grid;gap:12px}
@@ -337,7 +360,7 @@ h3{font:650 15px var(--sans);margin:26px 0 8px}
   .over td,.over tbody th{padding:8px 14px 8px 0}
 }
 @media (max-width:1100px){
-  .s-title .frame,.s-since .frame,.s-end .frame,.ohead,.dhead,.vhead,.vbody,.abody{grid-template-columns:1fr}
+  .s-title .frame,.s-since .frame,.s-end .frame,.s-toc .frame,.ohead,.dhead,.vhead,.vbody,.abody{grid-template-columns:1fr}
   .years{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
   .yr.wide ol{grid-template-columns:1fr}
   .rhead{grid-template-columns:1fr}
@@ -391,8 +414,8 @@ h3{font:650 15px var(--sans);margin:26px 0 8px}
 </style>
 </head>
 <body data-tone="light">
-<a class="skiplink" href="#overview">Skip to the report-by-report table</a>
-<header class="chrome"><a class="home" href="#start">What followed</a><a class="pill" href="#overview">Report by report</a></header>
+<a class="skiplink" href="#contents">Skip to the contents</a>
+<header class="chrome"><a class="home" href="#start">What followed</a><a class="pill" href="#contents">Contents</a></header>
 <nav class="pager" aria-label="Slides"><button type="button" id="prev" aria-label="Previous slide">&#8593;</button><button type="button" id="next-btn" aria-label="Next slide">&#8595;</button><span id="count" aria-live="polite"></span><span id="slidename"></span></nav>
 <div id="tip" role="tooltip" aria-hidden="true"></div>
 

@@ -376,7 +376,7 @@ def slide_title(reports, tot, as_of):
 <p class="sub">{NUM.get(n_reports, n_reports).capitalize()} reports from the House of Lords Science and Technology Committee, {first} to {last}, and what has changed in policy since.</p>
 <p class="caveat">This is a high-level, initial, non-comprehensive reading of the public record intended to help track the government responses and impacts of reports. However, it is not systematic and may miss out important developments. When policy moves the way a report recommended, that does not show the report caused it: government, other committees, campaigners and events all play a part.</p>
 <p class="meta">Checked against government responses, policy papers and announcements up to {day(as_of)} when this analysis was run. A working page, not a Parliament publication.</p>
-<div class="acts"><button type="button" class="btn primary" data-next>Start</button><a class="btn" href="#overview">Report by report</a></div>
+<div class="acts"><button type="button" class="btn primary" data-next>Start</button><a class="btn" href="#contents">Contents</a></div>
 </div>
 <figure class="mosaic" id="mosaic" style="--cols:{max(len(r["imp"]["recs"]) for r in reports)}">
 <figcaption class="mcap">Every recommendation, one square each, in the order the reports made them</figcaption>
@@ -622,6 +622,51 @@ def slide_asks(reports):
 </table>
 <p class="meta">Our own classification, by each recommendation’s main ask; many ask for several things, and small groups move a lot with one or two readings. The report matters at least as much as the kind of ask: {pct(rep_by[hi]["acted"], rep_by[hi]["n"])}% of the {year[hi]} {e(SHORT[hi].lower() if hi != "bleeding-to-death" else SHORT[hi])} report’s recommendations saw some action, against {pct(rep_by[lo]["acted"], rep_by[lo]["n"])}% of the {year[lo]} {e(SHORT[lo].lower())} report’s, which has had less time.</p>
 </div>
+</div>
+</div>
+</section>'''
+
+
+def slide_contents(reports, nums):
+    """Contents: the cross-report slides, then each report and its slides, with slide numbers."""
+    def num(i):
+        return f'<span class="cnum">{nums[i]}</span>' if i in nums else ""
+    n_back = sum(1 for r in reports for c in r["imp"]["changes"] if c.get("key") and c.get("dir") == "back")
+    across = [
+        ("key", "The biggest changes", f"The moves that most closely match what was asked, and {NUM.get(n_back, n_back)} the other way"),
+        ("overview", "Report by report", "Every report, what it asked and what followed"),
+        ("solved", "Done is not the same as solved", "Which problems have actually gone away"),
+        ("asks", "What kind of ask gets acted on?", "Publishing, plans, money, new bodies; and are they SMART?"),
+    ]
+    alist = "".join(f'<li><a href="#{i}">{num(i)}<span class="ct">{e(t)}</span><span class="cd">{e(d)}</span></a></li>'
+                    for i, t, d in across if i in nums)
+    rlist = []
+    for k, r in enumerate(reports, 1):
+        slug, rep, imp = r["slug"], r["rep"], r["imp"]
+        card = rep.get("card") or {}
+        subs = []
+        for sid, lab in ((f"{slug}-since", "What changed"), (f"{slug}-debate", "In the debate"), (f"{slug}-recs", "Every recommendation")):
+            if sid in nums:
+                subs.append(f'<a href="#{sid}">{e(lab)}</a>')
+        if imp.get("awaiting"):
+            subs.append('<span class="aw">Awaiting a response</span>')
+        rlist.append(f'''<li style="--rh:{e(card.get("hi", "#16232E"))}">
+<a class="cr" href="#{slug}">{num(slug)}<span class="ct">{e(SHORT.get(slug, rep["title"]))} <span class="cy">{rep["published"][:4]}</span></span><span class="cd">{e(rep["title"])}</span></a>
+<p class="csub">{"".join(subs)}</p>
+</li>''')
+    return f'''<section class="slide s-toc" id="contents" data-tone="light" data-name="Contents" aria-labelledby="h-toc">
+<div class="frame">
+<div class="cleft">
+<h2 id="h-toc">Contents</h2>
+<p class="lede">Start with the picture across all {NUM.get(len(reports), len(reports))} reports, or go straight to one. The numbers are the slide numbers shown at the bottom of the screen.</p>
+<h3>Across the reports</h3>
+<ol class="clist">{alist}</ol>
+<h3>And finally</h3>
+<ol class="clist"><li><a href="#method">{num("method")}<span class="ct">How to read this</span><span class="cd">What each status and verdict means</span></a></li></ol>
+</div>
+<div class="cright">
+<h3>The reports</h3>
+<ol class="clist creps">{"".join(rlist)}</ol>
 </div>
 </div>
 </section>'''
@@ -873,6 +918,10 @@ def build(out):
                 slides.append(slide_debate(r))
             slides.append(slide_recs(r))
     slides.append(slide_end(as_of))
+    ids = [re.search(r'id="([^"]+)" data-tone', x).group(1) for x in slides]
+    ids.insert(1, "contents")
+    nums = {sid: i for i, sid in enumerate(ids, 1)}
+    slides.insert(1, slide_contents(reports, nums))
     status_css = "".join(f".s-{k}{{--sc:{col}}}" for k, _, col, _ in STATUS if col)
     data = {"tips": tip_data(reports), "labels": LABEL, "olabels": OLABEL}
     with open(TEMPLATE, encoding="utf-8") as f:
