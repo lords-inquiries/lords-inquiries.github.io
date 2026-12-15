@@ -246,6 +246,43 @@ h3{font:650 15px var(--sans);margin:26px 0 8px}
 .sc td.s .deb:hover{color:var(--fg)}
 .filters .debf{padding-left:12px}
 
+/* verdicts: whether the problem itself has gone; a full, half or empty square in ink, never a status colour */
+.vsw{display:inline-block;width:11px;height:11px;border-radius:2px;flex:none;box-shadow:inset 0 0 0 1.5px var(--fg);margin-right:7px;vertical-align:-1px}
+.vsw.v-solved{background:var(--fg)}
+.vsw.v-partly{background:linear-gradient(135deg,var(--fg) 50%,transparent 50%)}
+.vsw.v-not{box-shadow:inset 0 0 0 1.5px var(--mute)}
+.c.v-solved{background:var(--fg)}
+.c.v-partly{background:linear-gradient(135deg,var(--fg) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--fg)}
+.c.v-not{background:transparent;box-shadow:inset 0 0 0 1.5px var(--mute)}
+.c.v-partly:hover,.c.v-partly.on{box-shadow:inset 0 0 0 1.5px var(--fg),0 0 0 2px var(--bg),0 0 0 3.5px var(--fg)}
+.c.v-not:hover,.c.v-not.on{box-shadow:inset 0 0 0 1.5px var(--mute),0 0 0 2px var(--bg),0 0 0 3.5px var(--fg)}
+.sc td.w p.out{font:400 15.5px/1.45 var(--serif);margin-top:9px;padding-left:11px;border-left:2px solid var(--line)}
+.sc td.w p.out b{font:650 13.5px var(--sans)}
+.filters .fbreak{flex-basis:100%;height:0}
+.filters .fl{font:600 13px var(--sans);color:var(--mute);align-self:center;margin-left:auto}
+.filters .of{padding-left:11px}
+.filters .lg[aria-pressed=true] .vsw{box-shadow:inset 0 0 0 1.5px var(--bg)}
+.filters .lg[aria-pressed=true] .vsw.v-solved{background:var(--bg)}
+.filters .lg[aria-pressed=true] .vsw.v-partly{background:linear-gradient(135deg,var(--bg) 50%,transparent 50%)}
+.ov{display:inline-flex;align-items:center;font:600 14px var(--sans);white-space:nowrap}
+.dlh{font:600 14px var(--sans);color:var(--mute);margin:28px 0 14px}
+#tip .w b{font-weight:650}
+
+/* done is not solved */
+.vhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 64px;align-items:end;margin-bottom:22px}
+.vhead h2{margin:0;max-width:14ch}
+.vhead .lede{margin:0;max-width:66ch}
+.vbody{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px clamp(36px,4vw,72px);align-items:start}
+.vmos .mrow{grid-template-columns:10.5em minmax(0,1fr) 3.4em}
+.vn{font:700 21px/1 var(--sans);font-stretch:80%;text-align:right;font-variant-numeric:tabular-nums}
+.vn i{font-style:normal;font-weight:500;font-size:14px;color:var(--mute)}
+.vlist h3{font:650 15px var(--sans);margin:0 0 10px}
+.vlist ol{list-style:none;margin:0;padding:0;border-top:2px solid var(--fg)}
+.vlist li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0;border-bottom:1px solid var(--line)}
+.vlist li a{flex:1 1 auto;min-width:0;font:550 15px/1.3 var(--sans);text-decoration:none}
+.vlist li a:hover{text-decoration:underline}
+.vlist li span{flex:none;color:var(--mute);font-size:13px;white-space:nowrap}
+
 /* how to read this */
 .s-end .frame{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px clamp(36px,5vw,90px);align-items:start}
 .defs{margin:0;display:grid;gap:12px}
@@ -270,7 +307,7 @@ h3{font:650 15px var(--sans);margin:26px 0 8px}
   .over td,.over tbody th{padding:8px 14px 8px 0}
 }
 @media (max-width:1100px){
-  .s-title .frame,.s-since .frame,.s-end .frame,.ohead,.dhead{grid-template-columns:1fr}
+  .s-title .frame,.s-since .frame,.s-end .frame,.ohead,.dhead,.vhead,.vbody{grid-template-columns:1fr}
   .years{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
   .yr.wide ol{grid-template-columns:1fr}
   .rhead{grid-template-columns:1fr}
@@ -303,6 +340,9 @@ h3{font:650 15px var(--sans);margin:26px 0 8px}
   .sc td.w{grid-column:2}
   .defs div{grid-template-columns:1fr;gap:6px}
   .dhead{grid-template-columns:1fr}
+  .vmos .mrow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"lab vn" "cells cells"}
+  .vmos .mlab{grid-area:lab}.vmos .vn{grid-area:vn}.vmos .cells{grid-area:cells}
+  .filters .fl{margin-left:0}
   .db .r{display:block;padding:12px 0 14px 14px;box-shadow:inset 4px 0 0 var(--sc,var(--hollow))}
   .db td,.db td.t{display:block;padding:3px 0;box-shadow:none}
   .db td.w::before{display:block;font:600 12.5px var(--sans);color:var(--mute);margin:8px 0 2px}
@@ -380,25 +420,25 @@ const tip=$('#tip');let tipOn=null;
 function chipHTML(s){const sw=document.querySelector(`.legend .lg .sw.s-${s}`);return `<span class="st s-${s}">${sw?`<svg class="ic" viewBox="0 0 12 12" aria-hidden="true">${sw.querySelector('svg').innerHTML}</svg>`:''}${esc(D.labels[s])}</span>`}
 function showTip(c){
   const t=D.tips[c.dataset.k];if(!t)return;tipOn=c;$$('.c.on').forEach(x=>x.classList.remove('on'));c.classList.add('on');
-  tip.innerHTML=`<div class="th"><span>${esc(t[0])}, recommendation ${t[1]}</span>${chipHTML(t[2])}</div><div class="x">${esc(t[3])}</div>${t[4]?`<div class="w">${esc(t[4])}</div>`:''}<div class="go">Select to open the scorecard</div>`;
+  const why=c.closest('#vmos')&&t[5]?`<div class="w"><b>${esc(D.olabels[t[5]])}.</b> ${esc(t[6])}</div>`:(t[4]?`<div class="w">${esc(t[4])}</div>`:'');
+  tip.innerHTML=`<div class="th"><span>${esc(t[0])}, recommendation ${t[1]}</span>${chipHTML(t[2])}</div><div class="x">${esc(t[3])}</div>${why}<div class="go">Select to open the scorecard</div>`;
   const b=c.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
   let x=b.left+b.width/2-tw/2,y=b.top-th-12;if(y<70)y=b.bottom+12;
   tip.style.left=Math.max(8,Math.min(innerWidth-tw-8,x))+'px';tip.style.top=Math.max(8,Math.min(innerHeight-th-8,y))+'px';tip.style.opacity=1;
 }
 function hideTip(){tip.style.opacity=0;if(tipOn)tipOn.classList.remove('on');tipOn=null}
-const mos=$('#mosaic');
-if(mos){
+$$('#mosaic,#vmos').forEach(mos=>{
   mos.addEventListener('pointerover',e=>{const c=e.target.closest('.c');if(c&&e.pointerType!=='touch')showTip(c)});
   mos.addEventListener('pointerout',e=>{if(e.target.closest('.c'))hideTip()});
-}
+});
 addEventListener('scroll',hideTip,{passive:true});
 
 /* ---------- scorecards: filters and jumping to a row ---------- */
 function applyFilter(sec){
   const on=$$('.filters .lg[aria-pressed=true]',sec).map(b=>b.dataset.f);
-  const deb=on.includes('deb'),st=on.filter(f=>f!=='deb');
+  const deb=on.includes('deb'),oc=on.filter(f=>f.startsWith('o:')).map(f=>f.slice(2)),st=on.filter(f=>f!=='deb'&&!f.startsWith('o:'));
   let shown=0;
-  $$('.sc .r',sec).forEach(r=>{const v=(!st.length||st.includes(r.dataset.s))&&(!deb||r.dataset.deb==='1');r.hidden=!v;if(v)shown++});
+  $$('.sc .r',sec).forEach(r=>{const v=(!st.length||st.includes(r.dataset.s))&&(!oc.length||oc.includes(r.dataset.o))&&(!deb||r.dataset.deb==='1');r.hidden=!v;if(v)shown++});
   $$('.sc tbody.grp',sec).forEach(g=>{g.hidden=!$$('.r',g).some(r=>!r.hidden)});
   $('.filters .clear',sec).hidden=!on.length;$('.none-shown',sec).hidden=shown>0;
 }

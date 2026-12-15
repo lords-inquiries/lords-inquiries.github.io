@@ -240,6 +240,30 @@
   "debate": [
    "the debate, 7 June 2023 (Hansard)",
    "https://hansard.parliament.uk/Lords/2023-06-07/debates/B8892237-BEA7-4509-99B6-F3009A9D859D/ScienceAndTechnologySuperpowerScienceAndTechnologyCommitteeReport"
+  ],
+  "hstats": [
+   "DSIT statistics on Horizon participation",
+   "https://www.gov.uk/government/publications/statistics-on-uk-participation-in-eu-framework-programmes/statistics-on-uk-participation-in-eu-framework-programmes-2014-to-2024-executive-summary"
+  ],
+  "ai26": [
+   "Computing on the AI bill, 2026",
+   "https://www.computing.co.uk/news/2026/government/ai-minister-leaves-door-open-to-regulation-of-advanced-ai-models"
+  ],
+  "rio1": [
+   "Regulatory Innovation Office: One Year On",
+   "https://www.gov.uk/government/publications/regulatory-innovation-office-report-one-year-on/regulatory-innovation-office-one-year-on-html"
+  ],
+  "rd26": [
+   "HMRC R&D tax credit statistics, September 2026",
+   "https://www.gov.uk/government/statistics/corporate-tax-research-and-development-tax-credit/research-and-development-tax-credits-statistics-september-2026"
+  ],
+  "pp26": [
+   "Professional Pensions on the Accord’s first progress update",
+   "https://www.professionalpensions.com/news/4537634/mansion-house-accord-private-capital-allocations-rise-66-dc-assets"
+  ],
+  "ukpc26": [
+   "UK Private Capital, May 2026",
+   "https://www.ukprivatecapital.co.uk/resource/vc-funds-still-waiting-for-mansion-house-commitments-to-materialise.html"
   ]
  },
  "recs": {
@@ -249,7 +273,11 @@
    "src": [
     "fw23",
     "is25"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Without measurable targets for each technology there is still no way to judge progress, the problem the committee identified."
+   }
   },
   "5": {
    "s": "none",
@@ -265,7 +293,11 @@
    "src": [
     "fw25",
     "sectors"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "The Industrial Strategy has pulled sector strategies together into eight sector plans. It is too early to say whether that has ended the mixed messages the committee described."
+   }
   },
   "9": {
    "s": "part",
@@ -274,14 +306,22 @@
     "case25",
     "is25",
     "dbist"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "Policy survived the 2024 change of government: the new government kept the Framework’s ten levers and critical technologies and published a ten-year Industrial Strategy. But the science department set up in 2023 was abolished in July 2026, the kind of churn the committee warned against."
+   }
   },
   "11": {
    "s": "part",
    "w": "The International Technology Strategy (March 2023) set priorities for working with allies on five critical technologies. We found no published list of what the UK aims to own, collaborate on or access.",
    "src": [
     "its"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Without the list it is still unclear where the UK aims to lead and where it will rely on others."
+   }
   },
   "13": {
    "s": "part",
@@ -290,7 +330,14 @@
     "horizon",
     "oda",
     "wellcome"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "Rejoining Horizon Europe is working: the UK’s share of its funding rose from 5.8% in 2023 to 9.3% in 2024, though it is still below earlier peaks. Cuts to aid, which pays for much international research, pull the other way.",
+    "src": [
+     "hstats"
+    ]
+   }
   },
   "15": {
    "s": "part",
@@ -299,7 +346,11 @@
     "nstcBack",
     "cabcom",
     "debate"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "How often it meets is not published, so there is no evidence the problem has been fixed."
+   }
   },
   "17": {
    "s": "part",
@@ -307,7 +358,14 @@
    "src": [
     "osts",
     "fw24"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "The Council’s decisions are still not published, by long-standing convention, so the transparency the committee wanted has not arrived.",
+    "src": [
+     "debate"
+    ]
+   }
   },
   "19": {
    "s": "done",
@@ -315,7 +373,12 @@
    "src": [
     "fw23",
     "fw25"
-   ]
+   ],
+   "o": {
+    "v": "solved",
+    "t": "Skills is a core part of the strategy, as asked: “talent and skills” is one of the Framework’s levers.",
+    "k": "Skills made a core lever of science strategy"
+   }
   },
   "21": {
    "s": "none",
@@ -328,14 +391,22 @@
    "src": [
     "osts",
     "dbist"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "The landscape is simpler: strategy and the main funder, UKRI, have sat in one department since 2023. But that department was merged into another in July 2026, so the arrangements are still moving."
+   }
   },
   "25": {
    "s": "part",
    "w": "The February 2024 progress update describes each strand of the Framework as led by a department. We found no named individuals accountable for each element.",
    "src": [
     "fw24"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "No named individuals are accountable for each part, so accountability is still diffuse."
+   }
   },
   "27": {
    "s": "done",
@@ -343,14 +414,26 @@
    "src": [
     "dsit",
     "dbist"
-   ]
+   ],
+   "o": {
+    "v": "solved",
+    "t": "Science has had a seat at the cabinet table since 2023 and still does, though since July 2026 it shares a Secretary of State with business and trade.",
+    "k": "Science kept a seat at the cabinet table"
+   }
   },
   "29": {
    "s": "part",
    "w": "UKRI’s budget for the four years from 2026–27 is split into ‘buckets’, with £14.5 billion for curiosity-driven research alongside government priorities and support for innovative companies.",
    "src": [
     "ukri"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "Curiosity-driven research now has a protected budget, £14.5 billion over four years, which answers the worry about blue-skies research. But overall R&D budgets are broadly flat in real terms.",
+    "src": [
+     "caseSR"
+    ]
+   }
   },
   "31": {
    "s": "part",
@@ -358,7 +441,11 @@
    "src": [
     "nurse",
     "ukri"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "A four-year budget, to 2029–30, gives UKRI more certainty than before. But its department changed again in July 2026."
+   }
   },
   "33": {
    "s": "part",
@@ -366,14 +453,22 @@
    "src": [
     "ari",
     "arig"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Research interests are updated every three years or so rather than every year, and we found no sign that duplication has been tackled."
+   }
   },
   "35": {
    "s": "part",
    "w": "The Government Office for Science published a progress update on the 2019 science capability review in January 2024.",
    "src": [
     "scr"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "We found nothing showing that every department now has an independent chief scientific adviser who approves its R&D spending."
+   }
   },
   "37": {
    "s": "none",
@@ -387,21 +482,39 @@
     "sr25",
     "caseSR",
     "wellcome"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "Setting budgets years ahead guards against boom and bust. But the money is broadly flat in real terms, and the £22 billion once planned for 2024–25 has slipped to 2029–30."
+   }
   },
   "42": {
    "s": "done",
    "w": "The UK convened the first global AI Safety Summit, at Bletchley Park in November 2023, and launched an AI Safety Institute.",
    "src": [
     "ai"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "The UK took an early lead on AI safety, with the first global summit and a state-backed institute, now the AI Security Institute. But its promised AI bill has been delayed repeatedly, so it does not lead on regulation.",
+    "src": [
+     "ai26"
+    ]
+   }
   },
   "44": {
    "s": "done",
    "w": "The Regulatory Innovation Office, launched in October 2024, works with regulators sector by sector to speed up approvals for new technologies.",
    "src": [
     "rio"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "The office is getting results in its priority sectors: its first-year report says a new risk assessment process cut drone approval times by more than 60%. It covers a handful of sectors rather than taskforces across the economy.",
+    "src": [
+     "rio1"
+    ]
+   }
   },
   "46": {
    "s": "part",
@@ -409,7 +522,11 @@
    "src": [
     "proc",
     "sdr"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Beyond defence, no share of procurement is set aside for priority technologies, so public buying still does little to pull them through."
+   }
   },
   "48": {
    "s": "part",
@@ -417,7 +534,11 @@
    "src": [
     "nao",
     "aria"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "There are bolder pockets, such as ARIA and UKRI’s stated appetite for risk, but we found no change in how government as a whole treats risk with public money."
+   }
   },
   "50": {
    "s": "done",
@@ -426,7 +547,14 @@
     "rdtax",
     "accord",
     "proc"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "The changes have been made and communicated, and the early signs are mixed: R&D spending claimed under the tax relief rose 7% to £51 billion in 2024–25, while the number of claims fell 17%.",
+    "src": [
+     "rd26"
+    ]
+   }
   },
   "51": {
    "s": "none",
@@ -439,14 +567,23 @@
    "src": [
     "ons",
     "isann"
-   ]
+   ],
+   "o": {
+    "v": "solved",
+    "t": "No longer a problem, though not because of new effort: revised statistics in 2022 showed the UK already spent more than 2.4% of GDP on R&D.",
+    "k": "R&D above 2.4% of GDP, on revised figures"
+   }
   },
   "55": {
    "s": "part",
    "w": "Three of the Industrial Strategy’s eight growth sectors are services: financial services, professional and business services, and the creative industries.",
    "src": [
     "wales"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "The services sector’s role in R&D, and how the target fits the economy, has still not been explained."
+   }
   },
   "57": {
    "s": "part",
@@ -454,7 +591,15 @@
    "src": [
     "accord",
     "bbb"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Scale-up capital is still short: at the end of 2025 pension providers under the Mansion House Accord held £0.5 billion of UK private equity, and venture funds said they were still waiting for the money. Nothing recoups public money from firms that move abroad.",
+    "src": [
+     "pp26",
+     "ukpc26"
+    ]
+   }
   },
   "59": {
    "s": "done",
@@ -462,7 +607,12 @@
    "src": [
     "is25",
     "sectors"
-   ]
+   ],
+   "o": {
+    "v": "solved",
+    "t": "The Industrial Strategy now sets out the sectors, technologies and funding routes the committee asked about.",
+    "k": "The Industrial Strategy names its sectors and funding routes"
+   }
   }
  },
  "debate": {

@@ -264,6 +264,50 @@
   "gr": [
    "the Government’s response",
    "https://committees.parliament.uk/publications/21945/documents/163133/default/"
+  ],
+  "ccc26": [
+   "the Climate Change Committee’s 2026 progress report",
+   "https://www.theccc.org.uk/publication/progress-in-reducing-emissions-2026-report-to-parliament/"
+  ],
+  "ceh": [
+   "UKCEH on saltmarsh carbon",
+   "https://www.ceh.ac.uk/news-and-media/news/role-saltmarshes-tackling-climate-change"
+  ],
+  "oceana": [
+   "Oceana on trawling in protected areas",
+   "https://uk.oceana.org/blog/new-ban-on-bottom-trawling/"
+  ],
+  "neKPI26": [
+   "Natural England’s results for 2025–26",
+   "https://www.gov.uk/government/publications/natural-england-key-performance-indicator-information/natural-england-key-performance-indicator-information-2025-to-2026"
+  ],
+  "confor26": [
+   "Confor on the 2026 planting figures",
+   "https://www.confor.org.uk/news/latest-news/new-tree-planting-figures-are-failing-future-generations/"
+  ],
+  "sfiSep26": [
+   "Defra statistics on the scheme, September 2026",
+   "https://www.gov.uk/government/statistics/sfi-uptake-september-2026/sustainable-farming-incentive-agreement-uptake-and-applications-september-2026"
+  ],
+  "sfiW2": [
+   "Defra statistics on Window 2",
+   "https://www.gov.uk/government/statistics/sfi-uptake-september-2026-window-2/sustainable-farming-incentive-applications-window-2-september-2026"
+  ],
+  "tfa": [
+   "FarmingUK on the Tenant Farmers Association",
+   "https://www.farminguk.com/news/tenant-farming-future-at-risk-amid-policy-shifts-warns-tfa-chair_68158.html"
+  ],
+  "fg26": [
+   "Farmers Guardian, March 2026",
+   "https://www.farmersguardian.com/news/4083605/warning-tenant-farmers-barrier-environmental-schemes"
+  ],
+  "imports": [
+   "a parliamentary answer on plant imports",
+   "https://parallelparliament.co.uk/question/HL12911/plants-imports"
+  ],
+  "tsr26": [
+   "the Tree Supply Report 2026",
+   "https://www.gov.uk/government/publications/tree-supply-report-2026/tree-supply-report-data-analysis-and-appendix"
   ]
  },
  "recs": {
@@ -273,7 +317,11 @@
    "src": [
     "ukfs",
     "ukfs24"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "The core ask, a Government life-cycle analysis that follows carbon beyond harvest, has not been done, so the gap the committee pointed to is still there."
+   }
   },
   "3": {
    "s": "part",
@@ -281,14 +329,25 @@
    "src": [
     "fseo",
     "cbgdp"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "A target now exists, four years after the report, but for England only and as a departmental objective rather than in law. The Climate Change Committee’s 2026 progress report found progress on agriculture and land use too slow: farming’s emissions were 46.5 MtCO2e in 2024, slightly higher than in 2022.",
+    "src": [
+     "ccc26"
+    ]
+   }
   },
   "4": {
    "s": "part",
    "w": "Defra’s Farming Innovation Programme, run with Innovate UK, funds farmers and businesses to develop and test new ideas on farms: £123 million in 2026–27. We found no use of tax credits, or work on regulatory barriers, of the kind the committee suggested.",
    "src": [
     "fip"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Research is funded, but not the monitored programme on farm emissions, the tax credits or the regulatory fixes the committee asked for, and we found no sign that the evidence gap on farm emissions has closed."
+   }
   },
   "5": {
    "s": "done",
@@ -296,7 +355,12 @@
    "src": [
     "dsf",
     "peatpos"
-   ]
+   ],
+   "o": {
+    "v": "solved",
+    "t": "The policy was reviewed and is now clear: no new woodland on peat deeper than 30cm. That deals with the risk the committee raised.",
+    "k": "No new woodland on deep peat"
+   }
   },
   "7": {
    "s": "part",
@@ -304,7 +368,14 @@
    "src": [
     "debate",
     "saltq"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "Government-backed research is filling the gap: flux towers now measure saltmarsh carbon, and research for Defra published in December 2025 set out new evidence on it. But saltmarsh is still left out of the UK’s greenhouse gas inventory, so its value is not yet counted.",
+    "src": [
+     "ceh"
+    ]
+   }
   },
   "8": {
    "s": "part",
@@ -312,7 +383,12 @@
    "src": [
     "maps22",
     "bcmp"
-   ]
+   ],
+   "o": {
+    "v": "solved",
+    "t": "The gap has been filled, though not by Government: since 2024 there has been a UK-wide map of carbon stored in the seabed, alongside the 2022 maps of England’s saltmarsh and seagrass.",
+    "k": "Seabed carbon mapped across the UK, by charities"
+   }
   },
   "9": {
    "s": "part",
@@ -320,21 +396,36 @@
    "src": [
     "trawl24",
     "trawl25"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Trawling is being restricted, but the research the committee wanted, on why seagrass is declining and what ending trawling would do for carbon, has not been set up. One count found over 20,000 hours of suspected bottom trawling in UK offshore protected areas in 2024.",
+    "src": [
+     "oceana"
+    ]
+   }
   },
   "11": {
    "s": "part",
    "w": "Since November 2023 ministers must have due regard to five environmental principles when making policy, one of them the precautionary principle. It is not weighted in favour of nature, as the committee asked.",
    "src": [
     "epps"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "The precautionary principle now has to be considered, but it is not weighted towards nature as asked, so the committee’s concern about acting on incomplete evidence stands."
+   }
   },
   "14": {
    "s": "part",
    "w": "The Natural Capital and Ecosystem Assessment, the £140 million programme the report mentions, is to give a baseline for England’s land and sea by 2029. We found no network measuring greenhouse gases across habitats of the kind the committee described.",
    "src": [
     "ncea"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "The assessment will give a baseline of habitats, but not the measurements of greenhouse gas flows across habitats that the committee said were needed to know how long carbon stays stored."
+   }
   },
   "16": {
    "s": "part",
@@ -342,7 +433,11 @@
    "src": [
     "hedge",
     "ahdb"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Paying for hedgerows and agroforestry is not the same as knowing their effect on soil carbon, and that research gap remains."
+   }
   },
   "18": {
    "s": "part",
@@ -350,7 +445,14 @@
    "src": [
     "eip",
     "pct30"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Habitat is still being restored too slowly: Natural England’s schemes created or restored just under 6,750 hectares in 2025–26, short of its own target, against a national aim of 250,000 hectares by the end of 2030.",
+    "src": [
+     "neKPI26"
+    ]
+   }
   },
   "20": {
    "s": "part",
@@ -358,7 +460,15 @@
    "src": [
     "crit30",
     "fseo"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Targets have been missed rather than explained. The UK created 13,480 hectares of new woodland in 2025–26, down from 15,690 the year before and less than half its 30,000-hectare annual target, though peatland restoration rose by a quarter in 2025, to about 21,400 hectares.",
+    "src": [
+     "confor26",
+     "ccc26"
+    ]
+   }
   },
   "22": {
    "s": "back",
@@ -376,22 +486,43 @@
     "sr25",
     "sfiShut",
     "sfi26"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "The assurance the committee asked for was broken when the scheme closed abruptly in March 2025. It reopened in June 2026, but new agreements are worth £28,000 on average, half as much as earlier ones.",
+    "src": [
+     "tfa",
+     "sfiW2"
+    ]
+   }
   },
   "26": {
-   "s": "done",
-   "w": "The Sustainable Farming Incentive pays farmers for land sharing actions such as managing hedgerows, alongside large land sparing projects under Landscape Recovery; its 2026 version has 71 actions to choose from.",
+   "s": "part",
+   "w": "The Sustainable Farming Incentive pays farmers for land sharing actions such as managing hedgerows, alongside large land sparing projects under Landscape Recovery; its 2026 version has 71 actions to choose from. Communication is another matter: the scheme closed to new applicants abruptly in March 2025.",
    "src": [
     "ahdb",
-    "hedge"
-   ]
+    "hedge",
+    "tfa"
+   ],
+   "o": {
+    "v": "partly",
+    "t": "Land sharing is in the scheme and widely taken up: 38,300 farm businesses held agreements in September 2026. But the scheme’s abrupt closure in March 2025 left many farmers frustrated, so communication, the other half of the ask, has not improved.",
+    "src": [
+     "sfiSep26",
+     "tfa"
+    ]
+   }
   },
   "28": {
    "s": "part",
    "w": "By 2023 the Forestry Commission had launched a woodland officer apprenticeship. We found no skills programme on the scale the committee asked for, funded by the education and business departments.",
    "src": [
     "debate"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "With no programme on the scale asked for, there is no sign that the shortage of trained people the committee warned of has eased."
+   }
   },
   "30": {
    "s": "part",
@@ -400,7 +531,11 @@
     "debate",
     "fas",
     "neKPI"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Without a dedicated advisory service, land managers still rely on webinars and a limited number of visits, so the barrier the committee described is still there."
+   }
   },
   "32": {
    "s": "done",
@@ -409,14 +544,29 @@
     "rock",
     "code",
     "ctfs"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "A code and a commissioner are in place, but in March 2026 the Tenant Farmers Association was still warning that new tenancy agreements can bar tenants from environmental schemes.",
+    "src": [
+     "fg26"
+    ]
+   }
   },
   "33": {
    "s": "done",
    "w": "The Tree Production Capital Grant, first opened in May 2022 with £8.8 million, helps nurseries in England grow more young trees at home.",
    "src": [
     "tpcg"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "Imports have fallen sharply, from about 216 million trees, shrubs and bushes in 2020 to about 120 million in 2024. But the largest nurseries grew 14% fewer saplings in 2025–26 than the year before.",
+    "src": [
+     "imports",
+     "tsr26"
+    ]
+   }
   },
   "35": {
    "s": "part",
@@ -424,14 +574,22 @@
    "src": [
     "nmf",
     "pc2"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Benefits can now be sold together, but the carbon codes still do not measure co-benefits as the committee asked."
+   }
   },
   "37": {
    "s": "part",
    "w": "Version 2 of the Peatland Code (March 2023) extended it to fens, among the biggest emitters when drained. We found no change to greenhouse gas rules to reward restoration that only stops emissions.",
    "src": [
     "pc2"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Beyond the Peatland Code, greenhouse gas rules still do not reward restoration that only stops emissions."
+   }
   },
   "39": {
    "s": "part",
@@ -439,14 +597,22 @@
    "src": [
     "vcm24",
     "vcm26"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Companies can still make net zero claims with no limit on offsets, the risk the committee identified."
+   }
   },
   "41": {
    "s": "part",
    "w": "BSI’s nature investment standards (2024–26) set rules for nature markets; one for nature-based carbon is still being written. We found no central broker.",
    "src": [
     "nis"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "Standards for nature markets now exist, which goes some way to making offsets genuine, but the one for nature-based carbon is still being written and there is no central broker."
+   }
   },
   "43": {
    "s": "done",
@@ -455,7 +621,11 @@
     "luf",
     "lucons",
     "debate"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "The strategy now exists, three years later than promised. It is too early to see whether it settles the trade-offs in land use it was meant to."
+   }
   }
  },
  "debate": {

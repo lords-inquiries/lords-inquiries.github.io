@@ -92,14 +92,22 @@
     "gr",
     "lib",
     "debate"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "No national service exists yet, independent or otherwise, and the bill has no date."
+   }
   },
   "6": {
    "s": "part",
    "w": "The response divides responsibility: the Home Office for forensic science for policing and the prosecution, the Ministry of Justice for making sure the defence and the courts have enough expertise. It names no minister responsible for forensic science.",
    "src": [
     "gr"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Responsibility is still split, with no named minister: the problem the committee called an abdication."
+   }
   },
   "10": {
    "s": "accepted",
@@ -136,7 +144,11 @@
    "src": [
     "lib",
     "wq"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Consolidation has started with a Director, but no national service exists and its independence from the police is undecided."
+   }
   },
   "18": {
    "s": "none",
@@ -151,7 +163,11 @@
    "w": "The Forensic Science Regulator keeps enforcing its statutory Code, and the Government agreed in-house provision needs more transparency.",
    "src": [
     "gr"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "The Regulator’s statutory Code applies to police in-house work, but the extra scrutiny and transparency the committee wanted is still to come."
+   }
   },
   "22": {
    "s": "part",
@@ -161,7 +177,11 @@
     "lib",
     "laa26",
     "debate"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Rates have not risen, so the gap between defence and prosecution experts remains."
+   }
   },
   "23": {
    "s": "none",
@@ -182,7 +202,11 @@
    "w": "The Forensic Capability Network, which runs streamlined reporting, will encourage supplementary technical notes, and the Ministry of Justice will attend its board meetings.",
    "src": [
     "gr"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Encouraging technical notes falls short of the minimum standards asked for."
+   }
   },
   "29": {
    "s": "accepted",
@@ -199,7 +223,11 @@
     "gr",
     "lib",
     "debate"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Long-term storage still falls to the police, the problem the committee identified."
+   }
   },
   "32": {
    "s": "none",
@@ -232,14 +260,22 @@
     "gr",
     "leveson",
     "debate"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "There is still no single research programme on digital evidence."
+   }
   },
   "42": {
    "s": "part",
    "w": "The Government said the £115 million is not specific to forensics. A joint procedure with the CPS now governs approval of AI tools.",
    "src": [
     "gr"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "National capacity, guidance and training for AI in forensics are still to be built."
+   }
   },
   "45": {
    "s": "none",
@@ -312,7 +348,11 @@
    "src": [
     "gr",
     "lib"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Each role has an owner on paper, but delivery waits on legislation with no date."
+   }
   }
  },
  "debate": {

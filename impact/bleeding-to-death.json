@@ -182,6 +182,30 @@
   "yr1": [
    "the sector plan’s year-one update",
    "https://www.gov.uk/government/publications/digital-and-technologies-sector-plan-year-one-update/digital-and-technologies-sector-plan-year-one-update"
+  ],
+  "pp26": [
+   "Professional Pensions on the Accord’s first progress update",
+   "https://www.professionalpensions.com/news/4537634/mansion-house-accord-private-capital-allocations-rise-66-dc-assets"
+  ],
+  "ukpc26": [
+   "UK Private Capital, May 2026",
+   "https://www.ukprivatecapital.co.uk/resource/vc-funds-still-waiting-for-mansion-house-commitments-to-materialise.html"
+  ],
+  "rd26": [
+   "HMRC R&D tax credit statistics, September 2026",
+   "https://www.gov.uk/government/statistics/corporate-tax-research-and-development-tax-credit/research-and-development-tax-credits-statistics-september-2026"
+  ],
+  "ey26": [
+   "EY on UK listings, October 2026",
+   "https://www.ey.com/en_uk/newsroom/2026/10/uk-listings-fall-to-lowest-level-since-2023-as-ipo-pipeline-builds"
+  ],
+  "the26": [
+   "Times Higher Education on talent visas",
+   "https://www.timeshighereducation.com/news/uk-talent-visas-stagnate-mac-review-gets-under-way"
+  ],
+  "gtv26": [
+   "GOV.UK on the visa’s expansion, August 2026",
+   "https://www.gov.uk/government/news/global-talent-visa-expanded-to-attract-worlds-brightest-researchers-to-power-british-innovation"
   ]
  },
  "recs": {
@@ -197,14 +221,22 @@
    "w": "The Government agreed, pointing to AI teams in Whitehall and plans to double its digital experts. We found no new incentives for officials who take risks.",
    "src": [
     "gr"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "We found no change in the incentives facing officials, the problem the committee identified."
+   }
   },
   "8": {
    "s": "part",
    "w": "DSIT commissioned research on appraising R&D in December 2025 and in November 2026 published a suggested value-for-money framework, towards supplementary Green Book guidance.",
    "src": [
     "appr"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "A suggested framework has been published, but the supplementary guidance is still being developed, so R&D is still appraised as before."
+   }
   },
   "9": {
    "s": "part",
@@ -212,7 +244,11 @@
    "src": [
     "greenbook",
     "appr"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "The Green Book was rewritten in February 2026 and no longer rests decisions on single measures such as benefit-cost ratios, which helps long-term investments like R&D. Guidance specific to R&D is still to come."
+   }
   },
   "12": {
    "s": "part",
@@ -220,7 +256,11 @@
    "src": [
     "gr",
     "budget25"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "None of the three changes asked for, in how foreign investment is reported, exit surveys or public equity stakes, has been made."
+   }
   },
   "16": {
    "s": "part",
@@ -228,14 +268,29 @@
    "src": [
     "psa26",
     "gr"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "The law is in place, but money is moving slowly and mostly elsewhere: Accord signatories held £11.1 billion in UK private markets at the end of 2025, £8 billion of it in property, and venture funds said in May 2026 that they were still waiting for Mansion House money.",
+    "src": [
+     "pp26",
+     "ukpc26"
+    ]
+   }
   },
   "17": {
    "s": "part",
    "w": "The Government agreed, citing the British Growth Partnership fund to bring in pension money, the VentureLink service and a second cohort of Venture Capital Fellowships.",
    "src": [
     "gr"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Coordination has produced schemes, but in May 2026 venture capital funds said Mansion House commitments had yet to materialise.",
+    "src": [
+     "ukpc26"
+    ]
+   }
   },
   "20": {
    "s": "done",
@@ -243,28 +298,50 @@
    "src": [
     "budget25",
     "isa"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "Both measures are in place, the ISA change from April 2027. Listings have not yet picked up: eight companies listed in London in the first nine months of 2026, the fewest since 2023.",
+    "src": [
+     "ey26"
+    ]
+   }
   },
   "22": {
    "s": "part",
    "w": "Relief rates were kept and an advance assurance pilot was promised for spring 2026. The Government only partly agreed, and we found no plan to put money recovered from fraud into scale-up support.",
    "src": [
     "gr"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "Relief rates have been held since the report, as asked. But the figures show the effect of earlier changes: in 2024–25 the number of claims fell 17% and relief for small firms fell 29%, while total relief rose to £8.2 billion.",
+    "src": [
+     "rd26"
+    ]
+   }
   },
   "25": {
    "s": "part",
    "w": "The Government rejected a US-style mandatory target. Defence will spend 10% of its equipment budget on novel technologies and £400 million a year through UK Defence Innovation.",
    "src": [
     "gr"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Without targets, there is no sign that government buys more from innovative UK small firms outside defence."
+   }
   },
   "27": {
    "s": "part",
    "w": "The Government agreed. A Public Investment Roundtable replaced the Strategic Public Investment Forum, and Innovate UK and the British Business Bank work under a 2024 agreement.",
    "src": [
     "gr"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "We found no tracking of referrals between the bodies, the test the committee set, so there is no sign the pipeline leaks less."
+   }
   },
   "29": {
    "s": "rejected",
@@ -287,14 +364,22 @@
    "src": [
     "iuk26",
     "bm"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "Innovate UK has moved to fewer, larger programmes; it is too early to see faster grants."
+   }
   },
   "35": {
    "s": "done",
    "w": "Innovate UK’s March 2026 prospectus sets out to make it a “trusted due diligence engine”, so that its backing tells investors the technical checks have been done.",
    "src": [
     "iuk26"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "Innovate UK has taken on the role; it is too early to see whether investors treat its backing as a signal."
+   }
   },
   "37": {
    "s": "accepted",
@@ -315,7 +400,11 @@
    "w": "The National Wealth Fund’s January 2026 plan adds AI, semiconductors, quantum and life sciences to the sectors where it will lend, guarantee and, as capacity allows, take equity.",
    "src": [
     "nwf26"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "The Fund’s remit now covers these technologies, but it takes equity only as capacity allows, and we found no figures yet on its science and technology investments."
+   }
   },
   "44": {
    "s": "part",
@@ -323,7 +412,15 @@
    "src": [
     "visa26",
     "gr"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Fees were not abolished, and Global Talent visa grants were flat at 6,655 in 2025, before the route was widened in August 2026.",
+    "src": [
+     "the26",
+     "gtv26"
+    ]
+   }
   },
   "45": {
    "s": "rejected",
@@ -338,14 +435,22 @@
    "w": "The Government agreed, citing TechFirst, which aims to train 7.5 million workers in AI skills by 2030, and new apprenticeship units from April 2026.",
    "src": [
     "gr"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Programmes exist, but we found no check that training matches the needs Skills England has identified."
+   }
   },
   "48": {
    "s": "part",
    "w": "The Government agreed, citing Enterprise Fellowships for up to 100 researchers and up to £25 million for entrepreneurship in doctoral training.",
    "src": [
     "gr"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "New fellowships and doctoral funding address the gap; it is too early to see more entrepreneurial researchers."
+   }
   },
   "50": {
    "s": "part",
@@ -353,7 +458,11 @@
    "src": [
     "gr",
     "coe"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "More experts are moving into government, 131 since 2023, but there are no targets to grow movement between sectors."
+   }
   },
   "51": {
    "s": "accepted",
@@ -368,21 +477,33 @@
    "src": [
     "gr",
     "sb"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "There is still no body with the power to clear blockages for scaling companies."
+   }
   },
   "55": {
    "s": "part",
    "w": "The Government agreed, citing a £500 million Local Innovation Partnerships Fund, AI Growth Zones and investment in the Oxford–Cambridge corridor. We found no start-up campus on the Station F model.",
    "src": [
     "gr"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "New money for local innovation and AI Growth Zones supports clusters; it is too early to see denser networks."
+   }
   },
   "58": {
    "s": "part",
    "w": "The Government partly agreed, pointing to the Regulatory Innovation Office’s first-year report and a fourth round of the Regulators’ Pioneer Fund. We found no new powers for the office.",
    "src": [
     "gr"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "The office has no new powers, the gap the committee identified."
+   }
   },
   "59": {
    "s": "done",
@@ -390,7 +511,11 @@
    "src": [
     "riopilot",
     "riofd"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "The Front Door is open; it is too early to see whether it speeds companies through regulation."
+   }
   },
   "61": {
    "s": "rejected",
@@ -405,7 +530,11 @@
    "w": "The Government agreed and said UKRI already tracks the patents its funding supports. We found no new incentives.",
    "src": [
     "gr"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "UKRI tracks patents, but no new incentives have been added."
+   }
   },
   "66": {
    "s": "part",
@@ -413,14 +542,22 @@
    "src": [
     "gr",
     "yr1"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "There is a framework with regular reporting, but not the committee’s measures of scale-up funding, foreign capital or listings."
+   }
   },
   "67": {
    "s": "part",
    "w": "Progress is reported quarterly, but the Government did not commit to the committee’s metrics or to using them to trigger action.",
    "src": [
     "gr"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Reporting is not tied to action when indicators lag."
+   }
   },
   "68": {
    "s": "rejected",

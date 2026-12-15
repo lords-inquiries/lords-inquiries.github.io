@@ -12,7 +12,10 @@ Each report with a presentation (reports/<slug>.json) can have a reading in impa
             the cross-report slide of the biggest changes
   watch     things to watch next
   src       {key: [label, url]}: the sources that readings and changes cite by key
-  recs      {n: {s, w, src}}: a status, a note and source keys for every recommendation
+  recs      {n: {s, w, src, o?}}: a status, a note and source keys for every recommendation. Every
+            reading marked done or part also has o = {v, t, src?, k?}: whether the problem behind the
+            recommendation has gone away (v: solved, partly or not), why (t, a sentence or three),
+            any extra sources, and for a solved problem a short label (k) for the summary slide
   debate    optional, for a report the Lords has debated: {date, src (the Hansard transcript, as
             linked from the committee page), opened, minister, lede, asks [{ask, reply, since, s,
             recs, src, who?}], close}. Each ask is something pressed for in the debate (by the
@@ -57,6 +60,14 @@ STATUS = [
     ("awaiting", "Awaiting a response", None, "The Government has not responded yet."),
 ]
 CODES = [s[0] for s in STATUS]
+# For readings marked done or in part: has the problem behind the recommendation gone away?
+OUTCOME = [
+    ("solved", "Solved", "The problem the recommendation was meant to fix has been fixed, as far as the public record shows."),
+    ("partly", "Partly solved", "The fix is in place or the problem is easing, but it has not gone away; often it is too early to tell."),
+    ("not", "Not solved", "Something has been done, but the problem the committee identified is still there."),
+]
+OCODES = [o[0] for o in OUTCOME]
+OLABEL = {o[0]: o[1] for o in OUTCOME}
 LABEL = {s[0]: s[1] for s in STATUS}
 LOWER = {"done": "done", "part": "in part", "accepted": "promised", "none": "with no sign found",
          "rejected": "turned down", "back": "gone backwards", "awaiting": "awaiting a response"}
@@ -80,7 +91,9 @@ SHORT = {
     "rebuilding-forensic-science": "Forensic science",
     "innovation-in-the-nhs": "NHS innovation",
 }
-NUM = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
+NUM = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten",
+       11: "eleven", 12: "twelve", 13: "thirteen", 14: "fourteen", 15: "fifteen", 16: "sixteen", 17: "seventeen",
+       18: "eighteen", 19: "nineteen", 20: "twenty"}
 
 
 def log(msg):
@@ -221,6 +234,18 @@ def check(slug, rep, imp):
         for k in r.get("src", []):
             if k not in src:
                 errs.append(f"{slug} rec {n}: unknown source {k}")
+        o = r.get("o")
+        if r.get("s") in ("done", "part"):
+            if not isinstance(o, dict) or o.get("v") not in OCODES or not o.get("t"):
+                errs.append(f"{slug} rec {n}: a reading marked {r.get('s')} needs a verdict on the problem (o.v, o.t)")
+            else:
+                for k in o.get("src", []):
+                    if k not in src:
+                        errs.append(f"{slug} rec {n}: verdict cites unknown source {k}")
+                if o["v"] == "solved" and not o.get("k"):
+                    errs.append(f"{slug} rec {n}: a solved problem needs a short label (o.k)")
+        elif o:
+            errs.append(f"{slug} rec {n}: only readings marked done or part carry a verdict")
         if imp.get("awaiting") and r.get("s") != "awaiting":
             errs.append(f"{slug} rec {n}: the report awaits a response, so every reading should be 'awaiting'")
     for c in imp["changes"]:
@@ -266,6 +291,19 @@ def counts(imp):
     for r in imp["recs"].values():
         c[r["s"]] += 1
     return c
+
+
+def ocounts(imp):
+    c = {k: 0 for k in OCODES}
+    for r in imp["recs"].values():
+        if r.get("o"):
+            c[r["o"]["v"]] += 1
+    return c
+
+
+def ovs(code):
+    """The verdict's small square: full, half or empty."""
+    return f'<span class="vsw v-{code}" aria-hidden="true"></span>'
 
 
 def tally_words(c):
@@ -395,6 +433,57 @@ def slide_overview(reports, tot):
 </section>'''
 
 
+def slide_solved(reports, tot):
+    """Done is not the same as solved: of the recommendations done or done in part, which problems have gone."""
+    oc_all = {k: 0 for k in OCODES}
+    rows, solved = [], []
+    width = 0
+    for r in reports:
+        slug, rep, imp = r["slug"], r["rep"], r["imp"]
+        if imp.get("awaiting"):
+            continue
+        oc = ocounts(imp)
+        dp = sum(oc.values())
+        width = max(width, dp)
+        for k in OCODES:
+            oc_all[k] += oc[k]
+        cells = []
+        order = {"solved": 0, "partly": 1, "not": 2}
+        items = sorted(((int(n), x) for n, x in imp["recs"].items() if x.get("o")), key=lambda t: (order[t[1]["o"]["v"]], t[0]))
+        for n, x in items:
+            v = x["o"]["v"]
+            cells.append(f'<a class="c v-{v}" href="#{slug}-r{n}" data-k="{slug}:{n}" tabindex="-1"></a>')
+            if v == "solved":
+                solved.append(f'<li><a href="#{slug}-r{n}">{e(x["o"]["k"])}</a> <span>{e(SHORT.get(slug, rep["title"]))}, {n}</span></li>')
+        words = f'{oc["solved"]} solved, {oc["partly"]} partly solved and {oc["not"]} not solved, of {dp} done or in part'
+        rows.append(f'<div class="mrow"><a class="mlab" href="#{slug}-recs">{e(SHORT.get(slug, rep["title"]))}'
+                    f'<span class="vh">: {e(words)}</span></a>'
+                    f'<div class="cells" aria-hidden="true">{"".join(cells)}</div>'
+                    f'<span class="vn" aria-hidden="true">{oc["solved"]}<i>/{dp}</i></span></div>')
+    dp_all = sum(oc_all.values())
+    legend_ = "".join(f'<span class="lg">{ovs(k)}<span class="ll">{e(OLABEL[k])}</span> <b>{oc_all[k]}</b></span>' for k in OCODES)
+    return f'''<section class="slide s-solved" id="solved" data-tone="light" data-name="Done is not solved" aria-labelledby="h-solved">
+<div class="frame">
+<div class="vhead">
+<h2 id="h-solved">Done is not the same as solved</h2>
+<p class="lede">The Government has done {tot["done"]} recommendations and done {tot["part"]} in part. For each of those {dp_all}, we asked whether the problem the committee identified has actually gone away. For {oc_all["solved"]} it has. {oc_all["partly"]} are partly solved: the fix is in place or the problem is easing. For {oc_all["not"]}, something was done but the problem remains.</p>
+</div>
+<div class="vbody">
+<figure class="mosaic vmos" id="vmos" style="--cols:{width}">
+<figcaption class="mcap">Each recommendation done or done in part, one square each, by whether its problem has gone</figcaption>
+{"".join(rows)}
+<div class="legend">{legend_}</div>
+<p class="hint">Point at a square to read why; select it to open the report’s scorecard. The number is how many problems each report has seen solved.</p>
+</figure>
+<div class="vlist">
+<h3>The {NUM.get(oc_all["solved"], oc_all["solved"])} problems solved</h3>
+<ol>{"".join(solved)}</ol>
+</div>
+</div>
+</div>
+</section>'''
+
+
 def slide_opener(r, i, n_reports):
     slug, rep, imp = r["slug"], r["rep"], r["imp"]
     card = {**{"bg": "#16232E", "fg": "#E8EEF1", "mute": "#9FB0BC", "hi": "#FF4FA3"}, **(rep.get("card") or {})}
@@ -417,7 +506,13 @@ def slide_opener(r, i, n_reports):
                   f'<footer>{link(url, cr["who"])}</footer></blockquote>')
     debated = (f'Debated in the Lords on {day(imp["debate"]["date"])}. ' if imp.get("debate") else
                f'A Lords debate is scheduled for {day(imp["debate_scheduled"])}. ' if imp.get("debate_scheduled") else "")
-    tally = (f'{n} recommendations: {e(tally_words(c))}.' if not imp.get("awaiting")
+    oc = ocounts(imp)
+    dp = sum(oc.values())
+    sol = oc["solved"]
+    solved = ("" if not dp else
+              f' Of the {dp} done or done in part, none has yet solved the problem behind it.' if not sol else
+              f' Of the {dp} done or done in part, {sol} {"has" if sol == 1 else "have"} solved the problem behind {"it" if sol == 1 else "them"}.')
+    tally = (f'{n} recommendations: {e(tally_words(c))}.{solved}' if not imp.get("awaiting")
              else f'{n} recommendations, all awaiting a response.')
     style = (f'--bg:{card["bg"]};--fg:{card["fg"]};--mute:{card["mute"]};--hi:{card.get("link", card["hi"])};'
              f'--line:color-mix(in srgb,{card["fg"]} 18%,{card["bg"]})')
@@ -485,6 +580,7 @@ def slide_recs(r):
     src = imp["src"]
     recs = {x["n"]: x for x in rep["recs"] if x["kind"] == "rec"}
     raised = {n for a in (imp.get("debate") or {}).get("asks", []) for n in a.get("recs", [])}
+    oc = {k: 0 for k in OCODES}
     pri = [p for p in rep["priorities"]]
     known = {p["id"] for p in pri}
     groups = []
@@ -501,13 +597,18 @@ def slide_recs(r):
             short = clip(recs[n]["text"])
             more = (f'<details><summary>Read it in full</summary>{paras(recs[n]["text"])}</details>'
                     if short != full else "")
-            sl = ", ".join(link(src[k][1], src[k][0]) for k in rd.get("src", []))
+            o = rd.get("o")
+            keys = list(dict.fromkeys(rd.get("src", []) + ((o or {}).get("src") or [])))
+            sl = ", ".join(link(src[k][1], src[k][0]) for k in keys)
+            if o:
+                oc[o["v"]] += 1
+            out = (f'<p class="out">{ovs(o["v"])}<b>{e(OLABEL[o["v"]])}.</b> {e(o["t"])}</p>' if o else "")
             deb = n in raised
-            rows.append(f'''<tr id="{slug}-r{n}" class="r s-{rd["s"]}" data-s="{rd["s"]}"{' data-deb="1"' if deb else ""}>
+            rows.append(f'''<tr id="{slug}-r{n}" class="r s-{rd["s"]}" data-s="{rd["s"]}"{f' data-o="{o["v"]}"' if o else ""}{' data-deb="1"' if deb else ""}>
 <td class="n">{n}</td>
 <td class="t"><p>{e(short)}</p>{more}</td>
 <td class="s">{chip(rd["s"])}{f'<a class="deb" href="#{slug}-debate">Raised in the debate</a>' if deb else ""}</td>
-<td class="w"><p>{e(rd["w"])}</p>{f'<p class="src">{sl}</p>' if sl else ""}</td>
+<td class="w"><p>{e(rd["w"])}</p>{out}{f'<p class="src">{sl}</p>' if sl else ""}</td>
 </tr>''')
         groups.append(f'''<tbody class="grp" data-pri="{e(p["id"] or "other")}">
 <tr class="gh"><th colspan="4" scope="colgroup"><span class="gt">{e(p["title"])}</span>{bar(gc, "bar mini")}<span class="gn">{len(ns)}</span></th></tr>
@@ -515,13 +616,17 @@ def slide_recs(r):
 </tbody>''')
     short = SHORT.get(slug, rep["title"])
     n = sum(c.values())
+    ofilters = "".join(f'<button type="button" class="lg of" data-f="o:{k}" aria-pressed="false">{ovs(k)}<span class="ll">{e(OLABEL[k])}</span> <b>{oc[k]}</b></button>'
+                       for k in OCODES if oc[k])
+    if ofilters:
+        ofilters = f'<span class="fbreak" aria-hidden="true"></span><span class="fl">The problem:</span>{ofilters}'
     return f'''<section class="slide s-recs" id="{slug}-recs" data-tone="light" data-name="{e(short)}: every recommendation" aria-labelledby="h-{slug}-recs">
 <div class="frame">
 <div class="rhead">
 <div><p class="kicker">{e(short)}</p>
 <h2 id="h-{slug}-recs">Every recommendation</h2>
-<p class="lede">All {n} of the report’s recommendations, by theme, with what we found and where.</p></div>
-<div class="filters" role="group" aria-label="Show only">{legend(c, slug)}{f'<button type="button" class="lg debf" data-f="deb" aria-pressed="false">Raised in the debate <b>{len(raised)}</b></button>' if raised else ""}<button type="button" class="lg clear" data-f="" hidden>Show all</button></div>
+<p class="lede">All {n} of the report’s recommendations, by theme, with what we found and where. For those done or done in part, we also say whether the problem itself has been solved.</p></div>
+<div class="filters" role="group" aria-label="Show only">{legend(c, slug)}{f'<button type="button" class="lg debf" data-f="deb" aria-pressed="false">Raised in the debate <b>{len(raised)}</b></button>' if raised else ""}{ofilters}<button type="button" class="lg clear" data-f="" hidden>Show all</button></div>
 </div>
 <table class="sc">
 <colgroup><col class="cn"><col class="ct"><col class="cs"><col class="cw"></colgroup>
@@ -568,6 +673,7 @@ def slide_debate(r):
 
 def slide_end(as_of):
     defs = "".join(f'<div><dt>{chip(k)}</dt><dd>{e(d)}</dd></div>' for k, _, _, d in STATUS)
+    odefs = "".join(f'<div><dt><span class="ov">{ovs(k)}{e(lab)}</span></dt><dd>{e(d)}</dd></div>' for k, lab, d in OUTCOME)
     return f'''<section class="slide s-end" id="method" data-tone="light" data-name="How to read this" aria-labelledby="h-method">
 <div class="frame">
 <div>
@@ -576,7 +682,11 @@ def slide_end(as_of):
 <p class="lede">Where the Lords has debated a report, a slide sets out what was pressed for in the debate, mostly by the Committee’s chair, what the Minister said and where each point stands now, from the Hansard record. Those recommendations are marked on the scorecard.</p>
 <p class="meta">Readings are as of {day(as_of)}, when this analysis was run. Recommendations are numbered as in each report; conclusions are not scored.</p>
 </div>
+<div class="dcol">
 <dl class="defs">{defs}</dl>
+<p class="dlh">For every recommendation done or done in part, we also ask whether the problem behind it has gone away:</p>
+<dl class="defs odefs">{odefs}</dl>
+</div>
 </div>
 </section>'''
 
@@ -590,7 +700,9 @@ def tip_data(reports):
         slug, rep, imp = r["slug"], r["rep"], r["imp"]
         recs = {x["n"]: x for x in rep["recs"] if x["kind"] == "rec"}
         for n, rd in imp["recs"].items():
-            out[f"{slug}:{n}"] = [SHORT.get(slug, rep["title"]), int(n), rd["s"], clip(recs[int(n)]["text"], 150), rd.get("w", "")]
+            o = rd.get("o") or {}
+            out[f"{slug}:{n}"] = [SHORT.get(slug, rep["title"]), int(n), rd["s"], clip(recs[int(n)]["text"], 150), rd.get("w", ""),
+                                  o.get("v", ""), o.get("t", "")]
     return out
 
 
@@ -605,7 +717,7 @@ def build(out):
         for k, v in counts(r["imp"]).items():
             tot[k] += v
     as_of = RUN_DATE
-    slides = [slide_title(reports, tot, as_of), slide_key_changes(reports), slide_overview(reports, tot)]
+    slides = [slide_title(reports, tot, as_of), slide_key_changes(reports), slide_overview(reports, tot), slide_solved(reports, tot)]
     for i, r in enumerate(reports, 1):
         slides.append(slide_opener(r, i, len(reports)))
         if not r["imp"].get("awaiting"):
@@ -615,7 +727,7 @@ def build(out):
             slides.append(slide_recs(r))
     slides.append(slide_end(as_of))
     status_css = "".join(f".s-{k}{{--sc:{col}}}" for k, _, col, _ in STATUS if col)
-    data = {"tips": tip_data(reports), "labels": LABEL}
+    data = {"tips": tip_data(reports), "labels": LABEL, "olabels": OLABEL}
     with open(TEMPLATE, encoding="utf-8") as f:
         page = f.read()
     fills = {"<!--SLIDES-->": symbols() + "\n" + "\n\n".join(slides), "/*__STATUSCSS__*/": status_css,
@@ -631,7 +743,11 @@ def build(out):
         os.makedirs(out, exist_ok=True)
         with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
             f.write(page)
-    return {"reports": len(reports), "slides": len(slides), **tot}, []
+    otot = {k: 0 for k in OCODES}
+    for r in reports:
+        for k, v in ocounts(r["imp"]).items():
+            otot[k] += v
+    return {"reports": len(reports), "slides": len(slides), **tot, **{"problem " + OLABEL[k].lower(): v for k, v in otot.items()}}, []
 
 
 def main():
@@ -645,7 +761,9 @@ def main():
             log("impact: " + x)
         sys.exit(1)
     log(f"impact: {res['reports']} reports, {res['slides']} slides; " +
-        ", ".join(f"{LABEL[k].lower()} {res[k]}" for k in CODES) + ("" if a.check else f"; written to {a.out}"))
+        ", ".join(f"{LABEL[k].lower()} {res[k]}" for k in CODES) + "; problems " +
+        ", ".join(f"{OLABEL[k].lower()} {res['problem ' + OLABEL[k].lower()]}" for k in OCODES) +
+        ("" if a.check else f"; written to {a.out}"))
 
 
 if __name__ == "__main__":

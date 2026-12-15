@@ -256,6 +256,14 @@
   "h2q": [
    "written answer, April 2026",
    "https://parallelparliament.co.uk/question/123594/hydrogen-storage-and-transport"
+  ],
+  "g2a": [
+   "Ofgem on the timetable for new connection offers",
+   "https://www.ofgem.gov.uk/decision/ofgem-agreement-regarding-timetable-issuing-connection-offers-under-gate-2-whole-queue-g2twq-process"
+  ],
+  "g2b": [
+   "Ofgem’s second extension, October 2026",
+   "https://www.ofgem.gov.uk/sites/default/files/2026-10/Ofgem-agreement-for-revision-to-G2TWQ-timetable.pdf"
   ]
  },
  "recs": {
@@ -265,14 +273,22 @@
    "src": [
     "cp30",
     "tdd"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "Targets now exist, and Ofgem approved 7.65 GW of projects in December 2026, but they still have to be built, so whether the targets will be met is still open."
+   }
   },
   "8": {
    "s": "part",
    "w": "The cap and floor requires at least eight hours of storage, so its 2.7–7.7 GW aim is also about 22–62 GWh of energy. Hydrogen targets are still set only in GW.",
    "src": [
     "tdd"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Hydrogen targets are still set only in GW, so they still say nothing about how much energy would be stored."
+   }
   },
   "10": {
    "s": "part",
@@ -280,7 +296,11 @@
    "src": [
     "tdd",
     "elig"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "Definitions are settled and support reaches well beyond batteries, but the assessment of how much storage is needed, due by the end of 2024, was never published."
+   }
   },
   "12": {
    "s": "part",
@@ -289,7 +309,11 @@
     "ldesgr",
     "elig",
     "ofgem26"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Pace was not put first: the first projects were approved more than two and a half years after the report."
+   }
   },
   "14": {
    "s": "done",
@@ -299,7 +323,12 @@
     "tdd",
     "pia",
     "h2q"
-   ]
+   ],
+   "o": {
+    "v": "solved",
+    "t": "The business model the committee wanted finalised is in place and working: its first window approved 16 projects in December 2026. Hydrogen storage was given its own model rather than made eligible.",
+    "k": "A storage business model, finalised and working"
+   }
   },
   "15": {
    "s": "done",
@@ -308,7 +337,11 @@
     "tdd",
     "ofgem26",
     "debate"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "Ofgem approved 16 projects, 7.65 GW, at the top of the scheme’s range, though later than ministers expected. Approval is not construction, so deployment at scale is still to come."
+   }
   },
   "17": {
    "s": "none",
@@ -324,7 +357,12 @@
    "w": "Clean Power 2030 explains gas’s role: about 4% of generation in 2030, with 35 GW kept in reserve for security. It says 40–50 GW of long-duration flexibility will be needed for long periods of low wind and sun, from pumped hydro, gas with carbon capture, hydrogen and liquid air.",
    "src": [
     "cp30"
-   ]
+   ],
+   "o": {
+    "v": "solved",
+    "t": "The Government has set out gas’s shrinking role and how the system will cope with long spells of low wind and sun, the explanation the committee asked for.",
+    "k": "Gas’s role in a clean grid explained"
+   }
   },
   "20": {
    "s": "part",
@@ -332,7 +370,11 @@
    "src": [
     "h2mkt",
     "h2cms"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "No pilot of the kind asked has been commissioned and hydrogen storage support has slipped, so the no-regrets investments are still waiting."
+   }
   },
   "22": {
    "s": "none",
@@ -346,7 +388,11 @@
    "w": "The 2026 decision has not been taken, but in March 2026 the Government said hydrogen “is not yet a proven technology for home heating” and any role “would come later and likely be limited”, with heat pumps and heat networks the main route, as the committee advised.",
    "src": [
     "h2heat"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "The Government now says hydrogen is unproven for home heating and any role would be limited, as the committee advised, but the formal decision is still to come."
+   }
   },
   "26": {
    "s": "part",
@@ -354,7 +400,11 @@
    "src": [
     "har1",
     "har2"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Contracts so far are small, 125 MW in the first round, and we found no plan to make electrolysers in the UK."
+   }
   },
   "29": {
    "s": "none",
@@ -369,14 +419,23 @@
    "src": [
     "uhs",
     "emstor"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "The research asked for is under way, on safe underground storage and on public attitudes; results are still to come."
+   }
   },
   "33": {
    "s": "done",
    "w": "Pumped storage hydro was supported through the cap and floor scheme, and was among the technologies Ofgem approved in December 2026.",
    "src": [
     "ofgem26"
-   ]
+   ],
+   "o": {
+    "v": "solved",
+    "t": "Pumped storage projects now have the support the committee asked for, and were among those approved in December 2026.",
+    "k": "Pumped storage hydro supported"
+   }
   },
   "35": {
    "s": "done",
@@ -384,21 +443,34 @@
    "src": [
     "elig",
     "ofgem26"
-   ]
+   ],
+   "o": {
+    "v": "solved",
+    "t": "Compressed air storage is now supported through the scheme and among the projects approved, two years later than the committee hoped.",
+    "k": "Compressed air storage supported"
+   }
   },
   "37": {
    "s": "part",
    "w": "The Faraday Institution’s UltraStore programme now funds iron-air and aluminium batteries for low-cost long-duration grid storage. We found no change to industrial battery policy on flow or iron-air batteries.",
    "src": [
     "ultra"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "Dedicated funding for grid-scale chemistries such as iron-air now exists, but industrial battery policy still sets out no role for them."
+   }
   },
   "38": {
    "s": "part",
    "w": "The state-owned UK Infrastructure Bank (now the National Wealth Fund) put £165 million into Highview Power’s first commercial liquid air plant in June 2024. We found no programme of large demonstrations for compressed air, flow batteries or thermal storage.",
    "src": [
     "nwf"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "One first-of-a-kind plant, Highview Power’s liquid air project, got public backing, but there is no programme of demonstrations for the other technologies the committee named."
+   }
   },
   "40": {
    "s": "part",
@@ -406,7 +478,11 @@
    "src": [
     "tdd",
     "cp30"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Without a published list of services and payment levels, developers still cannot forecast revenues as the committee wanted."
+   }
   },
   "42": {
    "s": "done",
@@ -414,14 +490,26 @@
    "src": [
     "conn",
     "connletter"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "The queue has been cleared and reordered, but the new connection offers are still going out: the deadline for the first phase was extended twice, to 31 October 2026, and the last are due by mid-March 2027. Faster connections are still to be shown.",
+    "src": [
+     "g2a",
+     "g2b"
+    ]
+   }
   },
   "44": {
    "s": "part",
    "w": "The Planning and Infrastructure Act 2025 speeds up consent for major infrastructure and puts the storage scheme in law. We found no published account of the regulatory barriers to storage of the kind asked for.",
    "src": [
     "pia"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "Planning has been reformed, which should help, but the account of regulatory barriers to storage the committee asked for has not been published."
+   }
   },
   "46": {
    "s": "part",
@@ -429,7 +517,11 @@
    "src": [
     "h2skills",
     "h2acc"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Without a government estimate of the skilled people needed, training cannot be planned to match, the committee’s concern."
+   }
   },
   "49": {
    "s": "done",
@@ -437,7 +529,11 @@
    "src": [
     "dfs",
     "flex26"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "Demand flexibility is now permanent and growing, and half-hourly settlement is rolling out. How much flexibility households provide is still to be seen."
+   }
   },
   "51": {
    "s": "part",
@@ -445,7 +541,11 @@
    "src": [
     "w3",
     "xlinks"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "The Government turned down the further-afield link the committee had in mind, so the seasonal weather risk it raised is not being met that way."
+   }
   },
   "53": {
    "s": "part",
@@ -453,14 +553,23 @@
    "src": [
     "whp",
     "flex26"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Heat batteries still get no grant, so flexible heating is not being rewarded as the committee asked."
+   }
   },
   "55": {
    "s": "done",
    "w": "The National Energy System Operator took over in public ownership on 1 October 2024, with duties on security of supply for electricity and gas.",
    "src": [
     "neso"
-   ]
+   ],
+   "o": {
+    "v": "solved",
+    "t": "The system operator now exists in public ownership with duties on security of supply, as the committee wanted.",
+    "k": "A system operator with duties on security of supply"
+   }
   },
   "57": {
    "s": "part",
@@ -469,7 +578,11 @@
     "ssep",
     "ssepx",
     "h2plan"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Network decisions are still waiting on a plan now due at the end of 2027."
+   }
   },
   "59": {
    "s": "part",
@@ -477,7 +590,11 @@
    "src": [
     "ssep",
     "ssepx"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "The plan is a year late, so where storage should go is still undecided."
+   }
   },
   "60": {
    "s": "part",
@@ -485,7 +602,11 @@
    "src": [
     "ssepm",
     "ssepx"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "The plan is a year late, so the swift decisions it was meant to prompt have not been made."
+   }
   },
   "61": {
    "s": "part",
@@ -493,7 +614,11 @@
    "src": [
     "ssep",
     "ssepx"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "The timeline slipped and the plan has no statutory basis."
+   }
   }
  },
  "debate": {

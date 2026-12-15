@@ -215,6 +215,22 @@
   "psa26": [
    "Linklaters on the Pension Schemes Act 2026",
    "https://www.linklaters.com/insights/blogs/pensionlinks/2026/may/pension-schemes-act-2026"
+  ],
+  "gtv26": [
+   "GOV.UK on the visa’s expansion, August 2026",
+   "https://www.gov.uk/government/news/global-talent-visa-expanded-to-attract-worlds-brightest-researchers-to-power-british-innovation"
+  ],
+  "the26": [
+   "Times Higher Education on talent visas",
+   "https://www.timeshighereducation.com/news/uk-talent-visas-stagnate-mac-review-gets-under-way"
+  ],
+  "pbg": [
+   "GOV.UK on precision breeding, June 2026",
+   "https://www.gov.uk/government/publications/precision-breeding/precision-breeding"
+  ],
+  "pp26": [
+   "Professional Pensions on the Accord’s first progress update",
+   "https://www.professionalpensions.com/news/4537634/mansion-house-accord-private-capital-allocations-rise-66-dc-assets"
   ]
  },
  "recs": {
@@ -223,7 +239,11 @@
    "w": "The Industrial Strategy (June 2025) made engineering biology one of six frontier technologies in its Digital and Technologies Sector Plan, with £380 million for research, building on the National Vision.",
    "src": [
     "is25"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "Engineering biology now has a place and money in the Industrial Strategy, but no targets of its own (see recommendation 6), so the plan is general rather than clear."
+   }
   },
   "5": {
    "s": "part",
@@ -231,14 +251,22 @@
    "src": [
     "is25",
     "yr1"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "Most of the policy areas are covered by the sector plan, but visas and incentives, two the committee named, are not."
+   }
   },
   "6": {
    "s": "part",
    "w": "A year-one update (June 2026) reported progress, but set no targets specific to engineering biology; only the sector plan’s general measures apply.",
    "src": [
     "yr1"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Without specific metrics, progress cannot be tracked, the problem the committee identified."
+   }
   },
   "8": {
    "s": "part",
@@ -246,14 +274,22 @@
    "src": [
     "yr1",
     "debate"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "Funding has risen: UKRI has committed £643 million, £263 million more than first planned. But there is no ten-year commitment, so the long-term certainty the committee wanted is missing."
+   }
   },
   "10": {
    "s": "part",
    "w": "DSIT launched a College of Experts in June 2026 to draw on outside specialists, with a University of Manchester professor as its engineering biology lead. We found no change to pay scales or secondments from industry.",
    "src": [
     "coe"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "A College of Experts gives access to outside specialists, but DSIT’s ability to hire them, on flexible pay or on secondment, has not changed."
+   }
   },
   "12": {
    "s": "none",
@@ -277,14 +313,22 @@
    "src": [
     "dec26",
     "cfi"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "No procurement budget is set aside, so public buying still does little for engineering biology firms."
+   }
   },
   "17": {
    "s": "part",
    "w": "In September 2026 Innovate UK opened Contracts for Innovation in engineering biology, up to £200,000 a project, to meet challenges set by Defra and the Food Standards Agency. Other departments have not followed so far.",
    "src": [
     "cfi"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "One department and one agency have tried it; the cross-government approach the committee asked for is not in place."
+   }
   },
   "19": {
    "s": "part",
@@ -292,7 +336,11 @@
    "src": [
     "yr1",
     "debate"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "More training has been funded, but we cannot tell whether it includes time in industry, the link the committee stressed."
+   }
   },
   "21": {
    "s": "none",
@@ -305,7 +353,15 @@
    "src": [
     "wp25",
     "gtf"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "In August 2026 the Global Talent visa was opened to more than 100 research businesses, the wider sponsorship the committee wanted. But grants were flat at 6,655 in 2025, and other work routes and visa fees have moved the other way.",
+    "src": [
+     "gtv26",
+     "the26"
+    ]
+   }
   },
   "24": {
    "s": "back",
@@ -321,14 +377,23 @@
    "src": [
     "ebrn",
     "rio1"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Companies still have no single map of which regulator covers what, the gap the committee identified."
+   }
   },
   "27": {
    "s": "done",
    "w": "The network’s twelve members, from the Food Standards Agency to the Civil Aviation Authority, are listed on GOV.UK with a contact for each.",
    "src": [
     "ebrn"
-   ]
+   ],
+   "o": {
+    "v": "solved",
+    "t": "The network’s membership and contacts are public, as asked.",
+    "k": "The regulators’ network made public"
+   }
   },
   "29": {
    "s": "part",
@@ -336,35 +401,61 @@
    "src": [
     "dec26",
     "rio1"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "Regulators have more support, but approvals are still slow: the Food Standards Agency expects to finish its first two safety assessments of cell-cultivated products only by February 2027.",
+    "src": [
+     "rio1"
+    ]
+   }
   },
   "31": {
    "s": "done",
    "w": "The Precision Breeding Regulations were approved in May 2025 and came into force on 13 November 2025.",
    "src": [
     "pb"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "The rules are in force, which gives the certainty asked for. But as of June 2026 no precision-bred crop or animal had been authorised for sale as food or feed.",
+    "src": [
+     "pbg"
+    ]
+   }
   },
   "33": {
    "s": "part",
    "w": "The Ricardo Fund will support engineering biology standards to 2029, working with the British Standards Institution, the MHRA and the National Physical Laboratory.",
    "src": [
     "dec26"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "Funding for standards runs to 2029; it is too early to see the standards themselves."
+   }
   },
   "35": {
    "s": "part",
    "w": "DSIT hosted a transatlantic symposium in 2026 on data, models and standards for AI in engineering biology. We found no sign of a step up at the International Organization for Standardization.",
    "src": [
     "transat"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "We found no stepped-up presence in international standards bodies."
+   }
   },
   "38": {
    "s": "part",
    "w": "Innovate UK’s 2026 Access to Infrastructure Pilot offers up to £5 million for pilot-scale and validation work in existing facilities. We found no help aimed at patent data.",
    "src": [
     "infra"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Small companies still get no help to gather the data that patents need."
+   }
   },
   "40": {
    "s": "part",
@@ -373,7 +464,11 @@
     "ukri",
     "tenyr",
     "nao26"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "Budgets are now set years ahead, which eases stop-start funding. But the National Audit Office found in March 2026 that some existing infrastructure can no longer be used for its intended purpose, and that university maintenance lags."
+   }
   },
   "41": {
    "s": "part",
@@ -382,21 +477,33 @@
     "yr1",
     "infra",
     "debate"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "Money for engineering biology infrastructure and a pilot of grants for using it are in place; it is too early to see whether access has become cheaper."
+   }
   },
   "43": {
    "s": "part",
    "w": "UKRI’s refreshed roadmap maps the research and innovation infrastructure landscape. We found no map of engineering biology facilities and their terms of use.",
    "src": [
     "nao26"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "We found no map of facilities and their terms of use, so barriers to access are not being identified."
+   }
   },
   "45": {
    "s": "part",
    "w": "A £131 million Engineering Biology Scale-Up Infrastructure Fund opened its first phase in December 2026, for pilot and demonstration facilities and large-scale bioreactors.",
    "src": [
     "dec26"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "A dedicated scale-up fund opened in December 2026; it is too early to see facilities built."
+   }
   },
   "47": {
    "s": "part",
@@ -404,35 +511,58 @@
    "src": [
     "yr1",
     "dec26"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "The coordinated push on every front has not happened: adoption by larger firms and procurement have seen least action, and we found no sign that the failure to scale has turned round."
+   }
   },
   "49": {
    "s": "part",
    "w": "The National Wealth Fund’s mandate now reaches beyond infrastructure, with digital and technologies one of four priority sectors. We found no team or target for engineering biology.",
    "src": [
     "nwf"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "The Fund can now invest in technologies like engineering biology, but has no team or target for it."
+   }
   },
   "51": {
    "s": "part",
    "w": "Innovate UK’s Engineering Biology Investor Partnerships (2026) pair grants with private investment. We found no joined-up pipeline between the National Wealth Fund and British Patient Capital.",
    "src": [
     "inv"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "The funding pipeline is still not joined up between the public investors."
+   }
   },
   "53": {
    "s": "done",
    "w": "Seventeen pension providers signed the Mansion House Accord in May 2025, committing at least 10% of their main default funds to private markets by 2030, at least half of it in the UK.",
    "src": [
     "accord"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "Money is moving, but mostly not to tech companies: at the end of 2025 signatories held £11.1 billion in UK private markets, 3.3% of their default funds against a 5% aim for 2030, of which £8 billion was property and £0.5 billion private equity.",
+    "src": [
+     "pp26"
+    ]
+   }
   },
   "55": {
    "s": "part",
    "w": "The scale-up fund pays for pilot and demonstration plants and the value chain fund covers biomanufacturing. We found no statement of which parts of the supply chain the UK wants at home.",
    "src": [
     "dec26"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "The Government has not said which parts of the supply chain it wants at home, so companies still lack that direction."
+   }
   },
   "57": {
    "s": "none",
@@ -454,14 +584,22 @@
    "w": "The Sustainable Aviation Fuel Act 2026 guarantees UK producers of sustainable aviation fuel a price for their fuel. We found no waste valorisation strategy.",
    "src": [
     "saf"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "There is still no waste valorisation strategy; only sustainable aviation fuel has a price guarantee."
+   }
   },
   "63": {
    "s": "done",
    "w": "A UK-wide public dialogue on engineering biology began in 2026, run with Sciencewise.",
    "src": [
     "yr1"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "The public dialogue has begun; its findings are still to come."
+   }
   },
   "65": {
    "s": "done",
@@ -469,14 +607,23 @@
    "src": [
     "bss25",
     "bss26"
-   ]
+   ],
+   "o": {
+    "v": "solved",
+    "t": "Implementation reports are now published every year, as asked.",
+    "k": "Yearly reports on the Biological Security Strategy"
+   }
   },
   "67": {
    "s": "part",
    "w": "The July 2026 report launched a national approach to biosurveillance, alongside a Pandemic Preparedness Strategy backed by around £1 billion and a new network of national biosecurity centres. Population-level testing is not yet in place.",
    "src": [
     "bss26"
-   ]
+   ],
+   "o": {
+    "v": "partly",
+    "t": "A national approach to biosurveillance and new money for pandemic preparedness are in place, but population-level testing is not."
+   }
   },
   "69": {
    "s": "part",
@@ -484,7 +631,11 @@
    "src": [
     "dna24",
     "transat"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "The UK has aligned its guidance with the US, but we found no international rules it has led."
+   }
   },
   "71": {
    "s": "part",
@@ -492,7 +643,11 @@
    "src": [
     "dna24",
     "dna26"
-   ]
+   ],
+   "o": {
+    "v": "not",
+    "t": "Screening is still voluntary."
+   }
   },
   "73": {
    "s": "none",
