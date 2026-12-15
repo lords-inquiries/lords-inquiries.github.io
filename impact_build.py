@@ -8,14 +8,17 @@ Each report with a presentation (reports/<slug>.json) can have a reading in impa
   summary   a short paragraph on what changed
   credit    optional {quote, who, src}: someone in government or Parliament crediting the report
   awaiting  optional true: no government response yet (every recommendation is "awaiting")
-  changes   [{d, when, what, src, recs, key?}]: dated policy changes; "key" is a short line for
+  changes   [{d, when, what, src, recs, key?, dir?}] (dir "back" marks a move away from what was asked): dated policy changes; "key" is a short line for
             the cross-report slide of the biggest changes
   watch     things to watch next
   src       {key: [label, url]}: the sources that readings and changes cite by key
   recs      {n: {s, w, src, o?}}: a status, a note and source keys for every recommendation. Every
             reading marked done or part also has o = {v, t, src?, k?}: whether the problem behind the
             recommendation has gone away (v: solved, partly or not), why (t, a sentence or three),
-            any extra sources, and for a solved problem a short label (k) for the summary slide
+            any extra sources, and for a solved problem a short label (k) for the summary slide.
+            Every answered reading also has a = {k, due?, num?, who?}: what the recommendation mainly
+            asks for (one of ASKS), and whether it sets a deadline, names a number to hit or names a
+            body to act; the "What kind of ask gets acted on?" slide is built from these
   debate    optional, for a report the Lords has debated: {date, src (the Hansard transcript, as
             linked from the committee page), opened, minister, lede, asks [{ask, reply, since, s,
             recs, src, who?}], close}. Each ask is something pressed for in the debate (by the
@@ -67,6 +70,17 @@ OUTCOME = [
     ("not", "Not solved", "Something has been done, but the problem the committee identified is still there."),
 ]
 OCODES = [o[0] for o in OUTCOME]
+# what each answered recommendation mainly asks for (our classification), with an example of each
+ASKS = [
+    ("publish", "Publish, explain or clarify", "a timeline, a list of members"),
+    ("research", "Research, review or monitor", "new research, a map"),
+    ("plan", "Set a strategy, plan or target", "a land use strategy"),
+    ("policy", "Change a policy, scheme or rule", "a business model, visa costs"),
+    ("money", "Spend more or resource", "£2 billion, doctoral training"),
+    ("practice", "Work differently", "coordinate, take more risks"),
+    ("body", "Set up or reform a body or role", "a council, a champion"),
+]
+AKEYS = [a[0] for a in ASKS]
 OLABEL = {o[0]: o[1] for o in OUTCOME}
 LABEL = {s[0]: s[1] for s in STATUS}
 LOWER = {"done": "done", "part": "in part", "accepted": "promised", "none": "with no sign found",
@@ -234,6 +248,10 @@ def check(slug, rep, imp):
         for k in r.get("src", []):
             if k not in src:
                 errs.append(f"{slug} rec {n}: unknown source {k}")
+        a = r.get("a")
+        if r.get("s") != "awaiting":
+            if not isinstance(a, dict) or a.get("k") not in AKEYS:
+                errs.append(f"{slug} rec {n}: needs a kind of ask (a.k)")
         o = r.get("o")
         if r.get("s") in ("done", "part"):
             if not isinstance(o, dict) or o.get("v") not in OCODES or not o.get("t"):
@@ -371,6 +389,7 @@ def slide_title(reports, tot, as_of):
 
 
 def slide_key_changes(reports):
+    n_back = 0
     by_year = {}
     for r in reports:
         for c in r["imp"]["changes"]:
@@ -381,7 +400,11 @@ def slide_key_changes(reports):
         items = []
         for d, r, c in sorted(by_year[y], key=lambda x: x[0]):
             card = r["rep"].get("card") or {}
-            items.append(f'<li style="--rh:{e(card.get("hi", "#fff"))}"><span class="when">{e(c["when"].replace(" " + y, ""))}</span>'
+            back = c.get("dir") == "back"
+            if back:
+                n_back += 1
+            dirl = (f'<span class="dir"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">{ICON["back"]}</svg>Went the other way</span>' if back else "")
+            items.append(f'<li{" class=\"back\"" if back else ""} style="--rh:{e(card.get("hi", "#fff"))}">{dirl}<span class="when">{e(c["when"].replace(" " + y, ""))}</span>'
                          f'<span class="what">{e(c["key"])}</span>'
                          f'<a class="who" href="#{r["slug"]}-since">{e(SHORT.get(r["slug"], r["rep"]["title"]))}</a></li>')
         wide = len(items) > 4
@@ -390,7 +413,7 @@ def slide_key_changes(reports):
     return f'''<section class="slide s-key" id="key" data-tone="dark" data-name="The biggest changes" aria-labelledby="h-key">
 <div class="frame">
 <h2 id="h-key">The biggest changes</h2>
-<p class="lede">The moves in policy that most closely match what the committee asked for, and two that went the other way.</p>
+<p class="lede">The moves in policy that most closely match what the committee asked for, and {NUM.get(n_back, n_back)} that went the other way, marked with a downward arrow.</p>
 <div class="years" style="--yc:{" ".join(f"minmax(0,{w})" for w in weights)}">{"".join(cols)}</div>
 </div>
 </section>'''
@@ -478,6 +501,126 @@ def slide_solved(reports, tot):
 <div class="vlist">
 <h3>The {NUM.get(oc_all["solved"], oc_all["solved"])} problems solved</h3>
 <ol>{"".join(solved)}</ol>
+</div>
+</div>
+</div>
+</section>'''
+
+
+def pct(a, b):
+    return round(100 * a / b) if b else 0
+
+
+def ask_rows(items):
+    """Counts for a group of answered recommendations: status counts, any action, done, solved, refused."""
+    c = {k: 0 for k in CODES}
+    for _, _, rd in items:
+        c[rd["s"]] += 1
+    n = len(items)
+    acted = c["done"] + c["part"]
+    solved = sum(1 for _, _, rd in items if (rd.get("o") or {}).get("v") == "solved")
+    return {"c": c, "n": n, "acted": acted, "done": c["done"], "solved": solved, "neg": c["rejected"] + c["back"]}
+
+
+def slide_asks(reports):
+    """What kind of ask gets acted on: answered recommendations by what they ask for, and how SMART they are."""
+    items = []  # (report, n, reading)
+    for r in reports:
+        if r["imp"].get("awaiting"):
+            continue
+        for n, rd in r["imp"]["recs"].items():
+            items.append((r, int(n), rd))
+    N = len(items)
+    tot_solved = sum(1 for _, _, rd in items if (rd.get("o") or {}).get("v") == "solved")
+
+    def caption(g):
+        return (f'{pct(g["acted"], g["n"])}% some action, {pct(g["done"], g["n"])}% done in full'
+                + (f', {g["solved"]} solved' if g["solved"] else ", none solved"))
+
+    def which(group):
+        by = {}
+        for r, n, _ in sorted(group, key=lambda x: (reports.index(x[0]), x[1])):
+            by.setdefault(r["slug"], []).append(f'<a href="#{r["slug"]}-r{n}">{n}</a>')
+        lis = "".join(f'<li><span>{e(SHORT[slug])}</span> {" ".join(ns)}</li>' for slug, ns in by.items())
+        return f'<details class="which"><summary>Which ones</summary><ul>{lis}</ul></details>'
+
+    kinds = []
+    for k, lab, ex in ASKS:
+        group = [x for x in items if x[2]["a"]["k"] == k]
+        kinds.append((k, lab, ex, group, ask_rows(group)))
+    kinds.sort(key=lambda t: -t[4]["acted"] / t[4]["n"])
+    rows = "".join(f'''<tr>
+<th scope="row"><span class="ak">{e(lab)}</span><span class="ax">For example, {e(ex)}</span></th>
+<td class="an">{g["n"]}</td>
+<td class="ab">{bar(g["c"])}<span class="ow">{caption(g)}</span>{which(group)}</td>
+</tr>''' for k, lab, ex, group, g in kinds)
+
+    def pair(flag, yes, no):
+        out = []
+        for lab, group in ((yes, [x for x in items if x[2]["a"].get(flag)]), (no, [x for x in items if not x[2]["a"].get(flag)])):
+            g = ask_rows(group)
+            out.append((lab, group, g))
+        return out
+    due = pair("due", "Sets a deadline", "No deadline")
+    num = pair("num", "Names a number to hit", "No number")
+    who = pair("who", "Names a body to act", "Leaves it to ‘the Government’")
+    srows = []
+    for grp in (due, num, who):
+        for i, (lab, group, g) in enumerate(grp):
+            srows.append(f'''<tr class="{"p1" if i == 0 else "p2"}">
+<th scope="row"><span class="ak">{e(lab)}</span></th>
+<td class="an">{g["n"]}</td>
+<td class="ab">{bar(g["c"])}<span class="ow">{caption(g)}</span>{which(group) if i == 0 else ""}</td>
+</tr>''')
+    both = [x for x in items if x[2]["a"].get("due") and x[2]["a"].get("num")]
+
+    # the words below make claims about the data: fail the build if they stop being true
+    best, worst = kinds[0], kinds[-1]
+    gd_y, gd_n = due[0][2], due[1][2]
+    gn_y, gn_n = num[0][2], num[1][2]
+    gw_y, gw_n = who[0][2], who[1][2]
+    claims = {
+        "publishing fares best": best[0] == "publish",
+        "none of the publishing asks turned down": best[4]["neg"] == 0,
+        "a body fares worst": worst[0] == "body",
+        "numbers: none done in full": gn_y["done"] == 0,
+        "numbers: most saw some action": gn_y["acted"] * 2 > gn_y["n"],
+        "deadlines: no more action": gd_y["acted"] / gd_y["n"] <= gd_n["acted"] / gd_n["n"],
+        "deadlines: more refusals": gd_y["neg"] / gd_y["n"] > gd_n["neg"] / gd_n["n"],
+        "both: two, neither done": len(both) == 2 and all(x[2]["s"] != "done" for x in both),
+        "named body: little difference": abs(gw_y["acted"] / gw_y["n"] - gw_n["acted"] / gw_n["n"]) < 0.1,
+    }
+    bad = [k for k, v in claims.items() if not v]
+    if bad:
+        raise ValueError("the asks slide's words no longer match the data: " + "; ".join(bad))
+    bothl = " and ".join(f'<a href="#{r["slug"]}-r{n}">{e(SHORT[r["slug"]])} {n}</a>' for r, n, _ in both)
+    rep_by = {r["slug"]: ask_rows([x for x in items if x[0] is r]) for r in reports if not r["imp"].get("awaiting")}
+    hi = max(rep_by, key=lambda k: rep_by[k]["acted"] / rep_by[k]["n"])
+    lo = min(rep_by, key=lambda k: rep_by[k]["acted"] / rep_by[k]["n"])
+    year = {r["slug"]: r["rep"]["published"][:4] for r in reports}
+    return f'''<section class="slide s-asks" id="asks" data-tone="light" data-name="What gets acted on" aria-labelledby="h-asks">
+<div class="frame">
+<div class="vhead">
+<h2 id="h-asks">What kind of ask gets acted on?</h2>
+<p class="lede">We sorted the {N} answered recommendations by what each mainly asks for. Asks to {best[1][0].lower() + best[1][1:]} fare best: {pct(best[4]["acted"], best[4]["n"])}% saw at least some action, none was turned down, and they include {NUM.get(best[4]["solved"], best[4]["solved"])} of the {NUM.get(tot_solved, tot_solved)} problems solved. Asks to {worst[1][0].lower() + worst[1][1:]} fare worst: {pct(worst[4]["acted"], worst[4]["n"])}% saw any action, and {pct(worst[4]["neg"], worst[4]["n"])}% were turned down or reversed.</p>
+</div>
+<div class="abody">
+<div>
+<h3>By what the recommendation asks for</h3>
+<table class="atab">
+<thead><tr><th scope="col">The ask</th><th scope="col">Number</th><th scope="col">What followed</th></tr></thead>
+<tbody>{rows}</tbody>
+</table>
+<div class="legend">{legend(ask_rows(items)["c"])}</div>
+</div>
+<div>
+<h3>Are they SMART?</h3>
+<p class="anote">Few are. {NUM.get(gn_y["n"], str(gn_y["n"])).capitalize()} name a number to hit: most saw some movement, but none was met in full. {NUM.get(gd_y["n"], str(gd_y["n"])).capitalize()} set a deadline: they were no more likely to see action than the rest, and more likely to be turned down. Only two do both, {bothl}, and neither has been met. Naming who should act made little difference.</p>
+<table class="atab smart">
+<thead><tr><th scope="col"><span class="vh">The recommendation</span></th><th scope="col">Number</th><th scope="col">What followed</th></tr></thead>
+<tbody>{"".join(srows)}</tbody>
+</table>
+<p class="meta">Our own classification, by each recommendation’s main ask; many ask for several things, and small groups move a lot with one or two readings. The report matters at least as much as the kind of ask: {pct(rep_by[hi]["acted"], rep_by[hi]["n"])}% of the {year[hi]} {e(SHORT[hi].lower() if hi != "bleeding-to-death" else SHORT[hi])} report’s recommendations saw some action, against {pct(rep_by[lo]["acted"], rep_by[lo]["n"])}% of the {year[lo]} {e(SHORT[lo].lower())} report’s, which has had less time.</p>
 </div>
 </div>
 </div>
@@ -717,7 +860,11 @@ def build(out):
         for k, v in counts(r["imp"]).items():
             tot[k] += v
     as_of = RUN_DATE
-    slides = [slide_title(reports, tot, as_of), slide_key_changes(reports), slide_overview(reports, tot), slide_solved(reports, tot)]
+    try:
+        asks = slide_asks(reports)
+    except ValueError as x:
+        return None, [str(x)]
+    slides = [slide_title(reports, tot, as_of), slide_key_changes(reports), slide_overview(reports, tot), slide_solved(reports, tot), asks]
     for i, r in enumerate(reports, 1):
         slides.append(slide_opener(r, i, len(reports)))
         if not r["imp"].get("awaiting"):

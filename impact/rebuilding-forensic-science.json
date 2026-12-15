@@ -96,6 +96,9 @@
    "o": {
     "v": "not",
     "t": "No national service exists yet, independent or otherwise, and the bill has no date."
+   },
+   "a": {
+    "k": "body"
    }
   },
   "6": {
@@ -107,6 +110,10 @@
    "o": {
     "v": "not",
     "t": "Responsibility is still split, with no named minister: the problem the committee called an abdication."
+   },
+   "a": {
+    "k": "body",
+    "who": true
    }
   },
   "10": {
@@ -116,14 +123,20 @@
     "gr",
     "lib",
     "debate"
-   ]
+   ],
+   "a": {
+    "k": "policy"
+   }
   },
   "11": {
    "s": "none",
    "w": "We found no measures to help smaller providers win contracts; plans for the market wait on the national service.",
    "src": [
     "gr"
-   ]
+   ],
+   "a": {
+    "k": "policy"
+   }
   },
   "14": {
    "s": "accepted",
@@ -131,12 +144,20 @@
    "src": [
     "gr",
     "lib"
-   ]
+   ],
+   "a": {
+    "k": "publish",
+    "who": true
+   }
   },
   "15": {
    "s": "none",
    "w": "We found no change to how forces commission or submit tests.",
-   "src": []
+   "src": [],
+   "a": {
+    "k": "practice",
+    "who": true
+   }
   },
   "17": {
    "s": "part",
@@ -148,6 +169,9 @@
    "o": {
     "v": "not",
     "t": "Consolidation has started with a Director, but no national service exists and its independence from the police is undecided."
+   },
+   "a": {
+    "k": "body"
    }
   },
   "18": {
@@ -156,7 +180,10 @@
    "src": [
     "gr",
     "debate"
-   ]
+   ],
+   "a": {
+    "k": "body"
+   }
   },
   "19": {
    "s": "part",
@@ -167,6 +194,9 @@
    "o": {
     "v": "partly",
     "t": "The Regulator’s statutory Code applies to police in-house work, but the extra scrutiny and transparency the committee wanted is still to come."
+   },
+   "a": {
+    "k": "policy"
    }
   },
   "22": {
@@ -181,6 +211,11 @@
    "o": {
     "v": "not",
     "t": "Rates have not risen, so the gap between defence and prosecution experts remains."
+   },
+   "a": {
+    "k": "money",
+    "num": true,
+    "who": true
    }
   },
   "23": {
@@ -188,14 +223,21 @@
    "w": "The Government will only “consider” a register of approved experts, with the Forensic Science Regulator.",
    "src": [
     "gr"
-   ]
+   ],
+   "a": {
+    "k": "body"
+   }
   },
   "24": {
    "s": "accepted",
    "w": "The Ministry of Justice and the Legal Aid Agency will review data on defence experts and engage with the market.",
    "src": [
     "gr"
-   ]
+   ],
+   "a": {
+    "k": "research",
+    "who": true
+   }
   },
   "26": {
    "s": "part",
@@ -206,6 +248,10 @@
    "o": {
     "v": "not",
     "t": "Encouraging technical notes falls short of the minimum standards asked for."
+   },
+   "a": {
+    "k": "policy",
+    "who": true
    }
   },
   "29": {
@@ -214,7 +260,10 @@
    "src": [
     "gr",
     "debate"
-   ]
+   ],
+   "a": {
+    "k": "plan"
+   }
   },
   "31": {
    "s": "part",
@@ -227,6 +276,9 @@
    "o": {
     "v": "not",
     "t": "Long-term storage still falls to the police, the problem the committee identified."
+   },
+   "a": {
+    "k": "body"
    }
   },
   "32": {
@@ -234,24 +286,39 @@
    "w": "Forces must keep meeting the Regulator’s standards; we found no move to employ forensic archivists or to binding storage rules.",
    "src": [
     "gr"
-   ]
+   ],
+   "a": {
+    "k": "policy",
+    "who": true
+   }
   },
   "34": {
    "s": "accepted",
    "w": "Coordinating research and development is to fall to the planned national service.",
    "src": [
     "gr"
-   ]
+   ],
+   "a": {
+    "k": "plan"
+   }
   },
   "35": {
    "s": "none",
    "w": "We found no UKRI funding aimed at forensic science.",
-   "src": []
+   "src": [],
+   "a": {
+    "k": "money",
+    "who": true
+   }
   },
   "36": {
    "s": "none",
    "w": "We found no levy or ring-fenced budget for forensic research.",
-   "src": []
+   "src": [],
+   "a": {
+    "k": "money",
+    "who": true
+   }
   },
   "41": {
    "s": "part",
@@ -264,6 +331,9 @@
    "o": {
     "v": "not",
     "t": "There is still no single research programme on digital evidence."
+   },
+   "a": {
+    "k": "research"
    }
   },
   "42": {
@@ -275,6 +345,9 @@
    "o": {
     "v": "not",
     "t": "National capacity, guidance and training for AI in forensics are still to be built."
+   },
+   "a": {
+    "k": "publish"
    }
   },
   "45": {
@@ -282,49 +355,74 @@
    "w": "The response does not address training for future forensic scientists directly.",
    "src": [
     "gr"
-   ]
+   ],
+   "a": {
+    "k": "practice",
+    "who": true
+   }
   },
   "46": {
    "s": "none",
    "w": "The response says only that the national service will make sure training reflects operational needs.",
    "src": [
     "gr"
-   ]
+   ],
+   "a": {
+    "k": "practice"
+   }
   },
   "48": {
    "s": "none",
    "w": "Accreditation stays with the Regulator, and we found no extra resources for it.",
    "src": [
     "gr"
-   ]
+   ],
+   "a": {
+    "k": "money",
+    "who": true
+   }
   },
   "49": {
    "s": "none",
    "w": "The response does not mention the framework agreement with the Regulator.",
    "src": [
     "gr"
-   ]
+   ],
+   "a": {
+    "k": "body",
+    "who": true
+   }
   },
   "51": {
    "s": "accepted",
    "w": "Data on in-house provision is to be standardised. We found no publication of forces’ accreditation status.",
    "src": [
     "gr"
-   ]
+   ],
+   "a": {
+    "k": "publish",
+    "who": true
+   }
   },
   "52": {
    "s": "accepted",
    "w": "The national service is to work with the Regulator; measures to stabilise the market wait on it.",
    "src": [
     "gr"
-   ]
+   ],
+   "a": {
+    "k": "practice"
+   }
   },
   "54": {
    "s": "rejected",
    "w": "The Government declined to review the cost of accreditation, saying requirements are a matter for the Forensic Science Regulator, and expects consolidation to cut compliance costs.",
    "src": [
     "gr"
-   ]
+   ],
+   "a": {
+    "k": "research"
+   }
   },
   "56": {
    "s": "rejected",
@@ -333,14 +431,20 @@
     "gr",
     "lib",
     "debate"
-   ]
+   ],
+   "a": {
+    "k": "body"
+   }
   },
   "57": {
    "s": "rejected",
    "w": "Assessing capacity and keeping rare specialisms is also left to the national service, which does not yet exist.",
    "src": [
     "gr"
-   ]
+   ],
+   "a": {
+    "k": "body"
+   }
   },
   "58": {
    "s": "part",
@@ -352,6 +456,9 @@
    "o": {
     "v": "not",
     "t": "Each role has an owner on paper, but delivery waits on legislation with no date."
+   },
+   "a": {
+    "k": "publish"
    }
   }
  },

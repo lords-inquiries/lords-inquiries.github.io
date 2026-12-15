@@ -277,6 +277,10 @@
    "o": {
     "v": "partly",
     "t": "Targets now exist, and Ofgem approved 7.65 GW of projects in December 2026, but they still have to be built, so whether the targets will be met is still open."
+   },
+   "a": {
+    "k": "plan",
+    "due": true
    }
   },
   "8": {
@@ -288,6 +292,9 @@
    "o": {
     "v": "not",
     "t": "Hydrogen targets are still set only in GW, so they still say nothing about how much energy would be stored."
+   },
+   "a": {
+    "k": "plan"
    }
   },
   "10": {
@@ -300,6 +307,11 @@
    "o": {
     "v": "partly",
     "t": "Definitions are settled and support reaches well beyond batteries, but the assessment of how much storage is needed, due by the end of 2024, was never published."
+   },
+   "a": {
+    "k": "publish",
+    "due": true,
+    "who": true
    }
   },
   "12": {
@@ -313,6 +325,9 @@
    "o": {
     "v": "not",
     "t": "Pace was not put first: the first projects were approved more than two and a half years after the report."
+   },
+   "a": {
+    "k": "practice"
    }
   },
   "14": {
@@ -328,6 +343,9 @@
     "v": "solved",
     "t": "The business model the committee wanted finalised is in place and working: its first window approved 16 projects in December 2026. Hydrogen storage was given its own model rather than made eligible.",
     "k": "A storage business model, finalised and working"
+   },
+   "a": {
+    "k": "policy"
    }
   },
   "15": {
@@ -341,6 +359,9 @@
    "o": {
     "v": "partly",
     "t": "Ofgem approved 16 projects, 7.65 GW, at the top of the scheme’s range, though later than ministers expected. Approval is not construction, so deployment at scale is still to come."
+   },
+   "a": {
+    "k": "money"
    }
   },
   "17": {
@@ -350,7 +371,11 @@
     "gascons",
     "gasint",
     "debate"
-   ]
+   ],
+   "a": {
+    "k": "policy",
+    "num": true
+   }
   },
   "18": {
    "s": "done",
@@ -362,6 +387,9 @@
     "v": "solved",
     "t": "The Government has set out gas’s shrinking role and how the system will cope with long spells of low wind and sun, the explanation the committee asked for.",
     "k": "Gas’s role in a clean grid explained"
+   },
+   "a": {
+    "k": "publish"
    }
   },
   "20": {
@@ -374,6 +402,10 @@
    "o": {
     "v": "not",
     "t": "No pilot of the kind asked has been commissioned and hydrogen storage support has slipped, so the no-regrets investments are still waiting."
+   },
+   "a": {
+    "k": "money",
+    "num": true
    }
   },
   "22": {
@@ -381,7 +413,11 @@
    "w": "No decision two years after the end-2024 date the committee set. In November 2026 the Government turned down a short-term deal for Rough, which Centrica says will close when its consent runs out in April 2027 unless there is support.",
    "src": [
     "rough"
-   ]
+   ],
+   "a": {
+    "k": "policy",
+    "due": true
+   }
   },
   "24": {
    "s": "part",
@@ -392,6 +428,9 @@
    "o": {
     "v": "partly",
     "t": "The Government now says hydrogen is unproven for home heating and any role would be limited, as the committee advised, but the formal decision is still to come."
+   },
+   "a": {
+    "k": "publish"
    }
   },
   "26": {
@@ -404,6 +443,10 @@
    "o": {
     "v": "not",
     "t": "Contracts so far are small, 125 MW in the first round, and we found no plan to make electrolysers in the UK."
+   },
+   "a": {
+    "k": "publish",
+    "due": true
    }
   },
   "29": {
@@ -411,7 +454,12 @@
    "w": "We found no study of public acceptability in host communities commissioned within six months, and no public information campaign. DESNZ’s annual Public Attitudes Tracker still asks about hydrogen.",
    "src": [
     "pat"
-   ]
+   ],
+   "a": {
+    "k": "research",
+    "due": true,
+    "who": true
+   }
   },
   "31": {
    "s": "part",
@@ -423,6 +471,10 @@
    "o": {
     "v": "partly",
     "t": "The research asked for is under way, on safe underground storage and on public attitudes; results are still to come."
+   },
+   "a": {
+    "k": "research",
+    "who": true
    }
   },
   "33": {
@@ -435,6 +487,9 @@
     "v": "solved",
     "t": "Pumped storage projects now have the support the committee asked for, and were among those approved in December 2026.",
     "k": "Pumped storage hydro supported"
+   },
+   "a": {
+    "k": "policy"
    }
   },
   "35": {
@@ -448,6 +503,10 @@
     "v": "solved",
     "t": "Compressed air storage is now supported through the scheme and among the projects approved, two years later than the committee hoped.",
     "k": "Compressed air storage supported"
+   },
+   "a": {
+    "k": "research",
+    "due": true
    }
   },
   "37": {
@@ -459,6 +518,10 @@
    "o": {
     "v": "partly",
     "t": "Dedicated funding for grid-scale chemistries such as iron-air now exists, but industrial battery policy still sets out no role for them."
+   },
+   "a": {
+    "k": "money",
+    "who": true
    }
   },
   "38": {
@@ -470,6 +533,9 @@
    "o": {
     "v": "partly",
     "t": "One first-of-a-kind plant, Highview Power’s liquid air project, got public backing, but there is no programme of demonstrations for the other technologies the committee named."
+   },
+   "a": {
+    "k": "money"
    }
   },
   "40": {
@@ -482,6 +548,10 @@
    "o": {
     "v": "not",
     "t": "Without a published list of services and payment levels, developers still cannot forecast revenues as the committee wanted."
+   },
+   "a": {
+    "k": "policy",
+    "who": true
    }
   },
   "42": {
@@ -498,6 +568,10 @@
      "g2a",
      "g2b"
     ]
+   },
+   "a": {
+    "k": "policy",
+    "who": true
    }
   },
   "44": {
@@ -509,6 +583,11 @@
    "o": {
     "v": "partly",
     "t": "Planning has been reformed, which should help, but the account of regulatory barriers to storage the committee asked for has not been published."
+   },
+   "a": {
+    "k": "policy",
+    "due": true,
+    "who": true
    }
   },
   "46": {
@@ -521,6 +600,9 @@
    "o": {
     "v": "not",
     "t": "Without a government estimate of the skilled people needed, training cannot be planned to match, the committee’s concern."
+   },
+   "a": {
+    "k": "research"
    }
   },
   "49": {
@@ -533,6 +615,10 @@
    "o": {
     "v": "partly",
     "t": "Demand flexibility is now permanent and growing, and half-hourly settlement is rolling out. How much flexibility households provide is still to be seen."
+   },
+   "a": {
+    "k": "policy",
+    "who": true
    }
   },
   "51": {
@@ -545,6 +631,9 @@
    "o": {
     "v": "not",
     "t": "The Government turned down the further-afield link the committee had in mind, so the seasonal weather risk it raised is not being met that way."
+   },
+   "a": {
+    "k": "policy"
    }
   },
   "53": {
@@ -557,6 +646,10 @@
    "o": {
     "v": "not",
     "t": "Heat batteries still get no grant, so flexible heating is not being rewarded as the committee asked."
+   },
+   "a": {
+    "k": "policy",
+    "who": true
    }
   },
   "55": {
@@ -569,6 +662,10 @@
     "v": "solved",
     "t": "The system operator now exists in public ownership with duties on security of supply, as the committee wanted.",
     "k": "A system operator with duties on security of supply"
+   },
+   "a": {
+    "k": "body",
+    "who": true
    }
   },
   "57": {
@@ -582,6 +679,9 @@
    "o": {
     "v": "not",
     "t": "Network decisions are still waiting on a plan now due at the end of 2027."
+   },
+   "a": {
+    "k": "plan"
    }
   },
   "59": {
@@ -594,6 +694,10 @@
    "o": {
     "v": "not",
     "t": "The plan is a year late, so where storage should go is still undecided."
+   },
+   "a": {
+    "k": "plan",
+    "who": true
    }
   },
   "60": {
@@ -606,6 +710,10 @@
    "o": {
     "v": "not",
     "t": "The plan is a year late, so the swift decisions it was meant to prompt have not been made."
+   },
+   "a": {
+    "k": "body",
+    "who": true
    }
   },
   "61": {
@@ -618,6 +726,9 @@
    "o": {
     "v": "not",
     "t": "The timeline slipped and the plan has no statutory basis."
+   },
+   "a": {
+    "k": "publish"
    }
   }
  },

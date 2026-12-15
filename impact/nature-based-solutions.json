@@ -56,7 +56,8 @@
    "recs": [
     24
    ],
-   "key": "The Sustainable Farming Incentive closes suddenly"
+   "key": "The Sustainable Farming Incentive closes suddenly",
+   "dir": "back"
   },
   {
    "d": "2025-12-01",
@@ -321,6 +322,10 @@
    "o": {
     "v": "not",
     "t": "The core ask, a Government life-cycle analysis that follows carbon beyond harvest, has not been done, so the gap the committee pointed to is still there."
+   },
+   "a": {
+    "k": "research",
+    "who": true
    }
   },
   "3": {
@@ -336,6 +341,9 @@
     "src": [
      "ccc26"
     ]
+   },
+   "a": {
+    "k": "plan"
    }
   },
   "4": {
@@ -347,6 +355,10 @@
    "o": {
     "v": "not",
     "t": "Research is funded, but not the monitored programme on farm emissions, the tax credits or the regulatory fixes the committee asked for, and we found no sign that the evidence gap on farm emissions has closed."
+   },
+   "a": {
+    "k": "research",
+    "who": true
    }
   },
   "5": {
@@ -360,6 +372,10 @@
     "v": "solved",
     "t": "The policy was reviewed and is now clear: no new woodland on peat deeper than 30cm. That deals with the risk the committee raised.",
     "k": "No new woodland on deep peat"
+   },
+   "a": {
+    "k": "research",
+    "who": true
    }
   },
   "7": {
@@ -375,6 +391,10 @@
     "src": [
      "ceh"
     ]
+   },
+   "a": {
+    "k": "research",
+    "who": true
    }
   },
   "8": {
@@ -388,6 +408,10 @@
     "v": "solved",
     "t": "The gap has been filled, though not by Government: since 2024 there has been a UK-wide map of carbon stored in the seabed, alongside the 2022 maps of England’s saltmarsh and seagrass.",
     "k": "Seabed carbon mapped across the UK, by charities"
+   },
+   "a": {
+    "k": "research",
+    "who": true
    }
   },
   "9": {
@@ -403,6 +427,10 @@
     "src": [
      "oceana"
     ]
+   },
+   "a": {
+    "k": "research",
+    "who": true
    }
   },
   "11": {
@@ -414,6 +442,9 @@
    "o": {
     "v": "not",
     "t": "The precautionary principle now has to be considered, but it is not weighted towards nature as asked, so the committee’s concern about acting on incomplete evidence stands."
+   },
+   "a": {
+    "k": "practice"
    }
   },
   "14": {
@@ -425,6 +456,10 @@
    "o": {
     "v": "not",
     "t": "The assessment will give a baseline of habitats, but not the measurements of greenhouse gas flows across habitats that the committee said were needed to know how long carbon stays stored."
+   },
+   "a": {
+    "k": "research",
+    "who": true
    }
   },
   "16": {
@@ -437,6 +472,9 @@
    "o": {
     "v": "not",
     "t": "Paying for hedgerows and agroforestry is not the same as knowing their effect on soil carbon, and that research gap remains."
+   },
+   "a": {
+    "k": "research"
    }
   },
   "18": {
@@ -452,6 +490,9 @@
     "src": [
      "neKPI26"
     ]
+   },
+   "a": {
+    "k": "policy"
    }
   },
   "20": {
@@ -468,6 +509,9 @@
      "confor26",
      "ccc26"
     ]
+   },
+   "a": {
+    "k": "plan"
    }
   },
   "22": {
@@ -476,7 +520,11 @@
    "src": [
     "neMay25",
     "neMar26"
-   ]
+   ],
+   "a": {
+    "k": "money",
+    "who": true
+   }
   },
   "24": {
    "s": "part",
@@ -494,6 +542,10 @@
      "tfa",
      "sfiW2"
     ]
+   },
+   "a": {
+    "k": "publish",
+    "who": true
    }
   },
   "26": {
@@ -511,6 +563,9 @@
      "sfiSep26",
      "tfa"
     ]
+   },
+   "a": {
+    "k": "policy"
    }
   },
   "28": {
@@ -522,6 +577,10 @@
    "o": {
     "v": "not",
     "t": "With no programme on the scale asked for, there is no sign that the shortage of trained people the committee warned of has eased."
+   },
+   "a": {
+    "k": "money",
+    "who": true
    }
   },
   "30": {
@@ -535,6 +594,9 @@
    "o": {
     "v": "not",
     "t": "Without a dedicated advisory service, land managers still rely on webinars and a limited number of visits, so the barrier the committee described is still there."
+   },
+   "a": {
+    "k": "body"
    }
   },
   "32": {
@@ -551,6 +613,9 @@
     "src": [
      "fg26"
     ]
+   },
+   "a": {
+    "k": "policy"
    }
   },
   "33": {
@@ -566,6 +631,10 @@
      "imports",
      "tsr26"
     ]
+   },
+   "a": {
+    "k": "policy",
+    "who": true
    }
   },
   "35": {
@@ -578,6 +647,10 @@
    "o": {
     "v": "not",
     "t": "Benefits can now be sold together, but the carbon codes still do not measure co-benefits as the committee asked."
+   },
+   "a": {
+    "k": "policy",
+    "who": true
    }
   },
   "37": {
@@ -589,6 +662,9 @@
    "o": {
     "v": "not",
     "t": "Beyond the Peatland Code, greenhouse gas rules still do not reward restoration that only stops emissions."
+   },
+   "a": {
+    "k": "policy"
    }
   },
   "39": {
@@ -601,6 +677,11 @@
    "o": {
     "v": "not",
     "t": "Companies can still make net zero claims with no limit on offsets, the risk the committee identified."
+   },
+   "a": {
+    "k": "policy",
+    "num": true,
+    "who": true
    }
   },
   "41": {
@@ -612,6 +693,9 @@
    "o": {
     "v": "partly",
     "t": "Standards for nature markets now exist, which goes some way to making offsets genuine, but the one for nature-based carbon is still being written and there is no central broker."
+   },
+   "a": {
+    "k": "policy"
    }
   },
   "43": {
@@ -625,6 +709,9 @@
    "o": {
     "v": "partly",
     "t": "The strategy now exists, three years later than promised. It is too early to see whether it settles the trade-offs in land use it was meant to."
+   },
+   "a": {
+    "k": "plan"
    }
   }
  },

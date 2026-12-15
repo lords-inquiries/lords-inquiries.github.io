@@ -283,6 +283,36 @@ h3{font:650 15px var(--sans);margin:26px 0 8px}
 .vlist li a:hover{text-decoration:underline}
 .vlist li span{flex:none;color:var(--mute);font-size:13px;white-space:nowrap}
 
+/* what kind of ask gets acted on */
+.abody{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px clamp(36px,4vw,72px);align-items:start}
+.abody h3{font:650 15px var(--sans);margin:0 0 10px}
+.atab{width:100%;border-collapse:collapse;font-size:14px}
+.atab thead th{font:600 12.5px var(--sans);color:var(--mute);text-align:left;padding:0 12px 6px 0;border-bottom:2px solid var(--fg)}
+.atab td,.atab tbody th{padding:6px 12px 6px 0;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.atab tbody th{font-weight:400;width:40%}
+.atab.smart tbody th{width:30%}
+.atab .ak{display:block;font:600 14.5px/1.25 var(--sans)}
+.atab .ax{display:block;font:13px/1.3 var(--serif);color:var(--mute);margin-top:2px}
+.atab .an{font:700 19px/1 var(--sans);font-stretch:80%;font-variant-numeric:tabular-nums;width:3.2em}
+.atab .ab .bar{margin-top:3px}
+.atab .ow{display:inline;font-size:12.5px;color:var(--mute)}
+.atab .ab .bar{margin-bottom:4px}
+.atab.smart tr.p1 td,.atab.smart tr.p1 th{border-bottom-style:dotted}
+.atab.smart tr.p2 th .ak{font-weight:400;color:var(--mute)}
+.which{display:inline-block;vertical-align:top;margin-left:10px;font-size:12.5px}
+.which summary{cursor:pointer;color:var(--mute);width:max-content}
+.which ul{list-style:none;margin:4px 0 0;padding:0}
+.which li{margin:2px 0}.which li span{color:var(--mute);margin-right:4px}
+.which a{margin-right:3px}
+.s-asks .legend{margin-top:12px}
+.anote{font:400 15px/1.42 var(--serif);margin:0 0 10px;max-width:62ch}
+.s-asks .meta{margin-top:12px;max-width:70ch}
+.s-asks .vhead{margin-bottom:14px}
+/* backward moves on the biggest changes */
+.yr li.back::before{display:none}
+.yr .dir{display:flex;align-items:center;gap:4px;font:650 12.5px var(--sans);color:#FF9C8F;margin-bottom:1px}
+.yr .dir svg{width:12px;height:12px;position:absolute;left:-2px;top:.15em}
+
 /* how to read this */
 .s-end .frame{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px clamp(36px,5vw,90px);align-items:start}
 .defs{margin:0;display:grid;gap:12px}
@@ -307,7 +337,7 @@ h3{font:650 15px var(--sans);margin:26px 0 8px}
   .over td,.over tbody th{padding:8px 14px 8px 0}
 }
 @media (max-width:1100px){
-  .s-title .frame,.s-since .frame,.s-end .frame,.ohead,.dhead,.vhead,.vbody{grid-template-columns:1fr}
+  .s-title .frame,.s-since .frame,.s-end .frame,.ohead,.dhead,.vhead,.vbody,.abody{grid-template-columns:1fr}
   .years{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
   .yr.wide ol{grid-template-columns:1fr}
   .rhead{grid-template-columns:1fr}

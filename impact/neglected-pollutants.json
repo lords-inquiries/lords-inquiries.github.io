@@ -176,6 +176,10 @@
    "o": {
     "v": "partly",
     "t": "Work is under way, including research Defra commissioned on valuing noise’s effects on annoyance and sleep. We found no updated estimate of the burden of disease, or a published view on whether emerging effects such as those on metabolism justify action."
+   },
+   "a": {
+    "k": "research",
+    "who": true
    }
   },
   "4": {
@@ -187,6 +191,10 @@
    "o": {
     "v": "not",
     "t": "Some studies were commissioned, but not a programme of the breadth asked, so the gaps in evidence on noise and health remain."
+   },
+   "a": {
+    "k": "research",
+    "who": true
    }
   },
   "6": {
@@ -195,7 +203,10 @@
    "src": [
     "gr",
     "ies26"
-   ]
+   ],
+   "a": {
+    "k": "body"
+   }
   },
   "8": {
    "s": "none",
@@ -204,7 +215,10 @@
     "gr",
     "comare",
     "debate"
-   ]
+   ],
+   "a": {
+    "k": "research"
+   }
   },
   "10": {
    "s": "done",
@@ -218,6 +232,9 @@
     "v": "solved",
     "t": "The research asked for was done: TRL’s 2025 study found brighter headlamps are more likely to cause glare, and more work is planned to inform lighting rules.",
     "k": "The risk from headlamp glare researched"
+   },
+   "a": {
+    "k": "research"
    }
   },
   "12": {
@@ -227,7 +244,12 @@
     "gr",
     "debate",
     "cpre"
-   ]
+   ],
+   "a": {
+    "k": "research",
+    "due": true,
+    "who": true
+   }
   },
   "13": {
    "s": "part",
@@ -240,6 +262,10 @@
    "o": {
     "v": "partly",
     "t": "An independent expert group now looks at light and health, as the committee suggested might be needed, but UKHSA has no dedicated team."
+   },
+   "a": {
+    "k": "body",
+    "who": true
    }
   },
   "14": {
@@ -247,7 +273,11 @@
    "w": "Not taken up: the response pointed to NICE’s 2022 guideline on depression, which says the evidence for light therapy is uncertain, and to NICE’s routine surveillance of new evidence. We found no review since.",
    "src": [
     "gr"
-   ]
+   ],
+   "a": {
+    "k": "research",
+    "who": true
+   }
   },
   "15": {
    "s": "part",
@@ -260,6 +290,10 @@
    "o": {
     "v": "not",
     "t": "The research funded tests whether green prescribing works, not how it affects health, which was the question the committee asked."
+   },
+   "a": {
+    "k": "research",
+    "who": true
    }
   },
   "17": {
@@ -268,7 +302,10 @@
    "src": [
     "gr",
     "ies26"
-   ]
+   ],
+   "a": {
+    "k": "research"
+   }
   },
   "18": {
    "s": "rejected",
@@ -277,7 +314,11 @@
     "gr",
     "ies26",
     "debate"
-   ]
+   ],
+   "a": {
+    "k": "plan",
+    "due": true
+   }
   },
   "20": {
    "s": "part",
@@ -290,6 +331,9 @@
    "o": {
     "v": "not",
     "t": "The maps are public, but we found no national funding or interventions to reduce noise."
+   },
+   "a": {
+    "k": "research"
    }
   },
   "21": {
@@ -302,6 +346,9 @@
    "o": {
     "v": "partly",
     "t": "Pitch is now mapped and published; peak volume and intermittency, which the committee called essential, are not."
+   },
+   "a": {
+    "k": "research"
    }
   },
   "23": {
@@ -314,6 +361,9 @@
    "o": {
     "v": "not",
     "t": "No national work identifies the most cost-effective ways to reduce noise, so the opportunity the committee saw is not being taken."
+   },
+   "a": {
+    "k": "research"
    }
   },
   "24": {
@@ -322,7 +372,10 @@
    "src": [
     "gr",
     "moore"
-   ]
+   ],
+   "a": {
+    "k": "plan"
+   }
   },
   "26": {
    "s": "none",
@@ -330,7 +383,10 @@
    "src": [
     "gr",
     "ppglight"
-   ]
+   ],
+   "a": {
+    "k": "policy"
+   }
   },
   "27": {
    "s": "part",
@@ -341,6 +397,9 @@
    "o": {
     "v": "not",
     "t": "We found no step to make existing exempt facilities follow lighting guidance."
+   },
+   "a": {
+    "k": "publish"
    }
   },
   "28": {
@@ -349,7 +408,11 @@
    "src": [
     "gr",
     "cieh"
-   ]
+   ],
+   "a": {
+    "k": "research",
+    "who": true
+   }
   },
   "29": {
    "s": "part",
@@ -362,6 +425,9 @@
    "o": {
     "v": "partly",
     "t": "Two big sources of net zero noise are now covered: heat pumps have a noise standard and guidance on wind turbine noise has been replaced. Light and other technologies have not been looked at."
+   },
+   "a": {
+    "k": "research"
    }
   },
   "31": {
@@ -375,6 +441,10 @@
    "o": {
     "v": "not",
     "t": "Responsibility is still spread across departments with no change to Defra’s role, the problem the committee identified."
+   },
+   "a": {
+    "k": "practice",
+    "who": true
    }
   },
   "33": {
@@ -384,7 +454,11 @@
     "gr",
     "ies26",
     "debate"
-   ]
+   ],
+   "a": {
+    "k": "money",
+    "who": true
+   }
   }
  },
  "debate": {

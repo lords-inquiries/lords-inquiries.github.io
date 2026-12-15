@@ -1,7 +1,7 @@
 {
  "as_of": "2026-12-15",
- "headline": "Much of the machinery arrived: a science department in the cabinet, a framework of priorities and a return to Horizon Europe. But the department lasted three years, and no one measures progress towards being a superpower.",
- "summary": "The committee wanted clear priorities, a minister at the cabinet table and an honest measure of progress. A Department for Science, Innovation and Technology was created in February 2023, the UK rejoined Horizon Europe and the Science and Technology Framework named five critical technologies, carried into the 2025 Industrial Strategy. But no metrics define a “science and tech superpower”, the aid budget that pays for some R&D is being cut, and in July 2026 the science department was merged into a business department.",
+ "headline": "Much of the machinery arrived, then some of it went: a science department with a seat in the cabinet, a framework of priorities and a return to Horizon Europe. In July 2026 the department was abolished and science lost its cabinet seat, and no one measures progress towards being a superpower.",
+ "summary": "The committee wanted clear priorities, a minister at the cabinet table and an honest measure of progress. A Department for Science, Innovation and Technology was created in February 2023, the UK rejoined Horizon Europe and the Science and Technology Framework named five critical technologies, carried into the 2025 Industrial Strategy. But no metrics define a “science and tech superpower”, the aid budget that pays for some R&D is being cut, and in July 2026 the science department was abolished: science is now one of many briefs for the Business Secretary, its minister does not attend cabinet, and a new minister for AI does.",
  "changes": [
   {
    "d": "2022-11-01",
@@ -83,20 +83,21 @@
    ]
   },
   {
-   "d": "2026-07-01",
+   "d": "2026-07-20",
    "when": "July 2026",
-   "what": "The science department is merged into a new Department for Business, Innovation, Science and Trade.",
-   "src": "dbist",
+   "what": "The science department is abolished and its science work moves to a new Department for Business, Innovation, Science and Trade. The science minister does not attend cabinet; a new minister for AI does.",
+   "src": "reg26",
    "recs": [
     9,
     23,
     27
    ],
-   "key": "The science department is merged into a business department"
+   "key": "Science loses its department and its seat in the cabinet; a minister for AI attends instead",
+   "dir": "back"
   }
  ],
  "watch": [
-  "Whether the merged department keeps science’s voice in the cabinet",
+  "Whether science regains a voice in the cabinet, where only the minister for AI now attends",
   "Any published metrics for the Industrial Strategy’s science ambitions",
   "R&D funded from the shrinking aid budget"
  ],
@@ -264,6 +265,14 @@
   "ukpc26": [
    "UK Private Capital, May 2026",
    "https://www.ukprivatecapital.co.uk/resource/vc-funds-still-waiting-for-mansion-house-commitments-to-materialise.html"
+  ],
+  "reg26": [
+   "The Register, September 2026",
+   "https://www.theregister.com/a/5296913"
+  ],
+  "sifted26": [
+   "Sifted, July 2026",
+   "https://sifted.eu/articles/andy-burnham-reshuffle-liz-kendall-peter-kyle/"
   ]
  },
  "recs": {
@@ -277,6 +286,9 @@
    "o": {
     "v": "not",
     "t": "Without measurable targets for each technology there is still no way to judge progress, the problem the committee identified."
+   },
+   "a": {
+    "k": "plan"
    }
   },
   "5": {
@@ -285,7 +297,11 @@
    "src": [
     "fw24",
     "debate"
-   ]
+   ],
+   "a": {
+    "k": "publish",
+    "due": true
+   }
   },
   "7": {
    "s": "part",
@@ -297,6 +313,9 @@
    "o": {
     "v": "partly",
     "t": "The Industrial Strategy has pulled sector strategies together into eight sector plans. It is too early to say whether that has ended the mixed messages the committee described."
+   },
+   "a": {
+    "k": "plan"
    }
   },
   "9": {
@@ -310,6 +329,9 @@
    "o": {
     "v": "partly",
     "t": "Policy survived the 2024 change of government: the new government kept the Framework’s ten levers and critical technologies and published a ten-year Industrial Strategy. But the science department set up in 2023 was abolished in July 2026, the kind of churn the committee warned against."
+   },
+   "a": {
+    "k": "practice"
    }
   },
   "11": {
@@ -321,6 +343,9 @@
    "o": {
     "v": "not",
     "t": "Without the list it is still unclear where the UK aims to lead and where it will rely on others."
+   },
+   "a": {
+    "k": "publish"
    }
   },
   "13": {
@@ -337,6 +362,9 @@
     "src": [
      "hstats"
     ]
+   },
+   "a": {
+    "k": "practice"
    }
   },
   "15": {
@@ -350,6 +378,11 @@
    "o": {
     "v": "not",
     "t": "How often it meets is not published, so there is no evidence the problem has been fixed."
+   },
+   "a": {
+    "k": "practice",
+    "num": true,
+    "who": true
    }
   },
   "17": {
@@ -365,6 +398,10 @@
     "src": [
      "debate"
     ]
+   },
+   "a": {
+    "k": "publish",
+    "who": true
    }
   },
   "19": {
@@ -378,12 +415,20 @@
     "v": "solved",
     "t": "Skills is a core part of the strategy, as asked: “talent and skills” is one of the Framework’s levers.",
     "k": "Skills made a core lever of science strategy"
+   },
+   "a": {
+    "k": "plan",
+    "who": true
    }
   },
   "21": {
    "s": "none",
    "w": "We found no sign that the Department for Environment, Food and Rural Affairs or the Department for Education became full members.",
-   "src": []
+   "src": [],
+   "a": {
+    "k": "body",
+    "who": true
+   }
   },
   "23": {
    "s": "part",
@@ -395,6 +440,9 @@
    "o": {
     "v": "partly",
     "t": "The landscape is simpler: strategy and the main funder, UKRI, have sat in one department since 2023. But that department was merged into another in July 2026, so the arrangements are still moving."
+   },
+   "a": {
+    "k": "publish"
    }
   },
   "25": {
@@ -406,19 +454,22 @@
    "o": {
     "v": "not",
     "t": "No named individuals are accountable for each part, so accountability is still diffuse."
+   },
+   "a": {
+    "k": "practice",
+    "who": true
    }
   },
   "27": {
-   "s": "done",
-   "w": "From February 2023 a Secretary of State for Science, Innovation and Technology sat in the cabinet. Since July 2026 science has sat with the Secretary of State for Business, Innovation, Science and Trade.",
+   "s": "back",
+   "w": "From February 2023 a Secretary of State for Science, Innovation and Technology sat in the cabinet. In July 2026 the department was abolished: science is now one of the Business Secretary’s many briefs, the science minister has no cabinet role, and a new minister for AI attends the cabinet instead.",
    "src": [
     "dsit",
-    "dbist"
+    "reg26",
+    "sifted26"
    ],
-   "o": {
-    "v": "solved",
-    "t": "Science has had a seat at the cabinet table since 2023 and still does, though since July 2026 it shares a Secretary of State with business and trade.",
-    "k": "Science kept a seat at the cabinet table"
+   "a": {
+    "k": "body"
    }
   },
   "29": {
@@ -433,6 +484,10 @@
     "src": [
      "caseSR"
     ]
+   },
+   "a": {
+    "k": "publish",
+    "who": true
    }
   },
   "31": {
@@ -445,6 +500,9 @@
    "o": {
     "v": "partly",
     "t": "A four-year budget, to 2029–30, gives UKRI more certainty than before. But its department changed again in July 2026."
+   },
+   "a": {
+    "k": "practice"
    }
   },
   "33": {
@@ -457,6 +515,11 @@
    "o": {
     "v": "not",
     "t": "Research interests are updated every three years or so rather than every year, and we found no sign that duplication has been tackled."
+   },
+   "a": {
+    "k": "practice",
+    "due": true,
+    "who": true
    }
   },
   "35": {
@@ -468,12 +531,19 @@
    "o": {
     "v": "not",
     "t": "We found nothing showing that every department now has an independent chief scientific adviser who approves its R&D spending."
+   },
+   "a": {
+    "k": "body"
    }
   },
   "37": {
    "s": "none",
    "w": "We found no published monitoring of science graduates on the fast stream, or count of scientists and engineers in departments.",
-   "src": []
+   "src": [],
+   "a": {
+    "k": "research",
+    "who": true
+   }
   },
   "40": {
    "s": "part",
@@ -486,6 +556,9 @@
    "o": {
     "v": "partly",
     "t": "Setting budgets years ahead guards against boom and bust. But the money is broadly flat in real terms, and the £22 billion once planned for 2024–25 has slipped to 2029–30."
+   },
+   "a": {
+    "k": "money"
    }
   },
   "42": {
@@ -500,6 +573,9 @@
     "src": [
      "ai26"
     ]
+   },
+   "a": {
+    "k": "plan"
    }
   },
   "44": {
@@ -514,6 +590,9 @@
     "src": [
      "rio1"
     ]
+   },
+   "a": {
+    "k": "body"
    }
   },
   "46": {
@@ -526,6 +605,9 @@
    "o": {
     "v": "not",
     "t": "Beyond defence, no share of procurement is set aside for priority technologies, so public buying still does little to pull them through."
+   },
+   "a": {
+    "k": "policy"
    }
   },
   "48": {
@@ -538,6 +620,9 @@
    "o": {
     "v": "not",
     "t": "There are bolder pockets, such as ARIA and UKRI’s stated appetite for risk, but we found no change in how government as a whole treats risk with public money."
+   },
+   "a": {
+    "k": "practice"
    }
   },
   "50": {
@@ -554,12 +639,18 @@
     "src": [
      "rd26"
     ]
+   },
+   "a": {
+    "k": "policy"
    }
   },
   "51": {
    "s": "none",
    "w": "We found no taskforces of this kind for tax credits, intellectual property and procurement.",
-   "src": []
+   "src": [],
+   "a": {
+    "k": "body"
+   }
   },
   "53": {
    "s": "part",
@@ -572,6 +663,11 @@
     "v": "solved",
     "t": "No longer a problem, though not because of new effort: revised statistics in 2022 showed the UK already spent more than 2.4% of GDP on R&D.",
     "k": "R&D above 2.4% of GDP, on revised figures"
+   },
+   "a": {
+    "k": "plan",
+    "num": true,
+    "who": true
    }
   },
   "55": {
@@ -583,6 +679,9 @@
    "o": {
     "v": "not",
     "t": "The services sector’s role in R&D, and how the target fits the economy, has still not been explained."
+   },
+   "a": {
+    "k": "publish"
    }
   },
   "57": {
@@ -599,6 +698,9 @@
      "pp26",
      "ukpc26"
     ]
+   },
+   "a": {
+    "k": "policy"
    }
   },
   "59": {
@@ -612,6 +714,9 @@
     "v": "solved",
     "t": "The Industrial Strategy now sets out the sectors, technologies and funding routes the committee asked about.",
     "k": "The Industrial Strategy names its sectors and funding routes"
+   },
+   "a": {
+    "k": "publish"
    }
   }
  },
@@ -677,15 +782,15 @@
    {
     "ask": "Have the National Science and Technology Council meet more often, with science at the cabinet table.",
     "reply": "The Council would stay a cabinet committee chaired by the Prime Minister; how often it meets would not be published.",
-    "since": "A cabinet committee chaired by the Prime Minister continues; science lost its own department in July 2026.",
-    "s": "part",
+    "since": "Science lost its own department and its seat in the cabinet in July 2026; the minister for AI attends the cabinet instead.",
+    "s": "back",
     "recs": [
      15,
      27
     ],
     "src": [
      "cabcom",
-     "dbist"
+     "reg26"
     ]
    }
   ],

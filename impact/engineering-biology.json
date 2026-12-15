@@ -243,6 +243,9 @@
    "o": {
     "v": "partly",
     "t": "Engineering biology now has a place and money in the Industrial Strategy, but no targets of its own (see recommendation 6), so the plan is general rather than clear."
+   },
+   "a": {
+    "k": "plan"
    }
   },
   "5": {
@@ -255,6 +258,9 @@
    "o": {
     "v": "partly",
     "t": "Most of the policy areas are covered by the sector plan, but visas and incentives, two the committee named, are not."
+   },
+   "a": {
+    "k": "practice"
    }
   },
   "6": {
@@ -266,6 +272,9 @@
    "o": {
     "v": "not",
     "t": "Without specific metrics, progress cannot be tracked, the problem the committee identified."
+   },
+   "a": {
+    "k": "plan"
    }
   },
   "8": {
@@ -278,6 +287,11 @@
    "o": {
     "v": "partly",
     "t": "Funding has risen: UKRI has committed £643 million, £263 million more than first planned. But there is no ten-year commitment, so the long-term certainty the committee wanted is missing."
+   },
+   "a": {
+    "k": "money",
+    "due": true,
+    "num": true
    }
   },
   "10": {
@@ -289,6 +303,10 @@
    "o": {
     "v": "partly",
     "t": "A College of Experts gives access to outside specialists, but DSIT’s ability to hire them, on flexible pay or on secondment, has not changed."
+   },
+   "a": {
+    "k": "practice",
+    "who": true
    }
   },
   "12": {
@@ -296,7 +314,11 @@
    "w": "We found no regular ministerial meetings on engineering biology across departments. In July 2026 DSIT’s work was spread across other departments.",
    "src": [
     "mog"
-   ]
+   ],
+   "a": {
+    "k": "practice",
+    "who": true
+   }
   },
   "13": {
    "s": "none",
@@ -305,7 +327,10 @@
     "debate",
     "yr1",
     "dec26"
-   ]
+   ],
+   "a": {
+    "k": "body"
+   }
   },
   "16": {
    "s": "part",
@@ -317,6 +342,9 @@
    "o": {
     "v": "not",
     "t": "No procurement budget is set aside, so public buying still does little for engineering biology firms."
+   },
+   "a": {
+    "k": "policy"
    }
   },
   "17": {
@@ -328,6 +356,10 @@
    "o": {
     "v": "not",
     "t": "One department and one agency have tried it; the cross-government approach the committee asked for is not in place."
+   },
+   "a": {
+    "k": "practice",
+    "who": true
    }
   },
   "19": {
@@ -340,12 +372,20 @@
    "o": {
     "v": "partly",
     "t": "More training has been funded, but we cannot tell whether it includes time in industry, the link the committee stressed."
+   },
+   "a": {
+    "k": "money",
+    "who": true
    }
   },
   "21": {
    "s": "none",
    "w": "We found no new apprenticeship routes into engineering biology.",
-   "src": []
+   "src": [],
+   "a": {
+    "k": "money",
+    "who": true
+   }
   },
   "23": {
    "s": "part",
@@ -361,6 +401,9 @@
      "gtv26",
      "the26"
     ]
+   },
+   "a": {
+    "k": "policy"
    }
   },
   "24": {
@@ -369,7 +412,10 @@
    "src": [
     "fees25",
     "fees26"
-   ]
+   ],
+   "a": {
+    "k": "policy"
+   }
   },
   "26": {
    "s": "part",
@@ -381,6 +427,11 @@
    "o": {
     "v": "not",
     "t": "Companies still have no single map of which regulator covers what, the gap the committee identified."
+   },
+   "a": {
+    "k": "publish",
+    "due": true,
+    "who": true
    }
   },
   "27": {
@@ -393,6 +444,10 @@
     "v": "solved",
     "t": "The network’s membership and contacts are public, as asked.",
     "k": "The regulators’ network made public"
+   },
+   "a": {
+    "k": "publish",
+    "who": true
    }
   },
   "29": {
@@ -408,6 +463,9 @@
     "src": [
      "rio1"
     ]
+   },
+   "a": {
+    "k": "money"
    }
   },
   "31": {
@@ -422,6 +480,9 @@
     "src": [
      "pbg"
     ]
+   },
+   "a": {
+    "k": "policy"
    }
   },
   "33": {
@@ -433,6 +494,10 @@
    "o": {
     "v": "partly",
     "t": "Funding for standards runs to 2029; it is too early to see the standards themselves."
+   },
+   "a": {
+    "k": "policy",
+    "who": true
    }
   },
   "35": {
@@ -444,6 +509,9 @@
    "o": {
     "v": "not",
     "t": "We found no stepped-up presence in international standards bodies."
+   },
+   "a": {
+    "k": "practice"
    }
   },
   "38": {
@@ -455,6 +523,10 @@
    "o": {
     "v": "not",
     "t": "Small companies still get no help to gather the data that patents need."
+   },
+   "a": {
+    "k": "practice",
+    "who": true
    }
   },
   "40": {
@@ -468,6 +540,9 @@
    "o": {
     "v": "partly",
     "t": "Budgets are now set years ahead, which eases stop-start funding. But the National Audit Office found in March 2026 that some existing infrastructure can no longer be used for its intended purpose, and that university maintenance lags."
+   },
+   "a": {
+    "k": "money"
    }
   },
   "41": {
@@ -481,6 +556,9 @@
    "o": {
     "v": "partly",
     "t": "Money for engineering biology infrastructure and a pilot of grants for using it are in place; it is too early to see whether access has become cheaper."
+   },
+   "a": {
+    "k": "money"
    }
   },
   "43": {
@@ -492,6 +570,10 @@
    "o": {
     "v": "not",
     "t": "We found no map of facilities and their terms of use, so barriers to access are not being identified."
+   },
+   "a": {
+    "k": "research",
+    "who": true
    }
   },
   "45": {
@@ -503,6 +585,9 @@
    "o": {
     "v": "partly",
     "t": "A dedicated scale-up fund opened in December 2026; it is too early to see facilities built."
+   },
+   "a": {
+    "k": "money"
    }
   },
   "47": {
@@ -515,6 +600,9 @@
    "o": {
     "v": "not",
     "t": "The coordinated push on every front has not happened: adoption by larger firms and procurement have seen least action, and we found no sign that the failure to scale has turned round."
+   },
+   "a": {
+    "k": "practice"
    }
   },
   "49": {
@@ -526,6 +614,10 @@
    "o": {
     "v": "partly",
     "t": "The Fund can now invest in technologies like engineering biology, but has no team or target for it."
+   },
+   "a": {
+    "k": "body",
+    "who": true
    }
   },
   "51": {
@@ -537,6 +629,10 @@
    "o": {
     "v": "not",
     "t": "The funding pipeline is still not joined up between the public investors."
+   },
+   "a": {
+    "k": "practice",
+    "who": true
    }
   },
   "53": {
@@ -551,6 +647,9 @@
     "src": [
      "pp26"
     ]
+   },
+   "a": {
+    "k": "policy"
    }
   },
   "55": {
@@ -562,22 +661,35 @@
    "o": {
     "v": "not",
     "t": "The Government has not said which parts of the supply chain it wants at home, so companies still lack that direction."
+   },
+   "a": {
+    "k": "plan"
    }
   },
   "57": {
    "s": "none",
    "w": "We found no new taxes or mandates aimed at moving manufacturers to biological processes.",
-   "src": []
+   "src": [],
+   "a": {
+    "k": "policy"
+   }
   },
   "58": {
    "s": "none",
    "w": "We found no mandate for a share of bio-based production.",
-   "src": []
+   "src": [],
+   "a": {
+    "k": "policy"
+   }
   },
   "60": {
    "s": "none",
    "w": "We found no published map of domestic feedstocks.",
-   "src": []
+   "src": [],
+   "a": {
+    "k": "research",
+    "who": true
+   }
   },
   "61": {
    "s": "part",
@@ -588,6 +700,9 @@
    "o": {
     "v": "not",
     "t": "There is still no waste valorisation strategy; only sustainable aviation fuel has a price guarantee."
+   },
+   "a": {
+    "k": "plan"
    }
   },
   "63": {
@@ -599,6 +714,10 @@
    "o": {
     "v": "partly",
     "t": "The public dialogue has begun; its findings are still to come."
+   },
+   "a": {
+    "k": "practice",
+    "who": true
    }
   },
   "65": {
@@ -612,6 +731,11 @@
     "v": "solved",
     "t": "Implementation reports are now published every year, as asked.",
     "k": "Yearly reports on the Biological Security Strategy"
+   },
+   "a": {
+    "k": "publish",
+    "due": true,
+    "who": true
    }
   },
   "67": {
@@ -623,6 +747,10 @@
    "o": {
     "v": "partly",
     "t": "A national approach to biosurveillance and new money for pandemic preparedness are in place, but population-level testing is not."
+   },
+   "a": {
+    "k": "policy",
+    "who": true
    }
   },
   "69": {
@@ -635,6 +763,9 @@
    "o": {
     "v": "not",
     "t": "The UK has aligned its guidance with the US, but we found no international rules it has led."
+   },
+   "a": {
+    "k": "practice"
    }
   },
   "71": {
@@ -647,17 +778,28 @@
    "o": {
     "v": "not",
     "t": "Screening is still voluntary."
+   },
+   "a": {
+    "k": "policy"
    }
   },
   "73": {
    "s": "none",
    "w": "We found no change to the Health and Safety Executive’s powers or reporting of laboratory accidents.",
-   "src": []
+   "src": [],
+   "a": {
+    "k": "publish",
+    "who": true
+   }
   },
   "75": {
    "s": "none",
    "w": "We found no role for Natural England in the new precision breeding rules.",
-   "src": []
+   "src": [],
+   "a": {
+    "k": "policy",
+    "who": true
+   }
   }
  },
  "debate": {
