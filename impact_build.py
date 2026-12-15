@@ -1,0 +1,580 @@
+#!/usr/bin/env python3
+"""Build the unlisted review of what followed the committee's reports, at /science-and-tech-impact/.
+
+Each report with a presentation (reports/<slug>.json) can have a reading in impact/<slug>.json:
+
+  as_of     the date the reading was last checked (YYYY-MM-DD)
+  headline  one or two sentences for the report's opening slide
+  summary   a short paragraph on what changed
+  credit    optional {quote, who, src}: someone in government or Parliament crediting the report
+  awaiting  optional true: no government response yet (every recommendation is "awaiting")
+  changes   [{d, when, what, src, recs, key?}]: dated policy changes; "key" is a short line for
+            the cross-report slide of the biggest changes
+  watch     things to watch next
+  src       {key: [label, url]}: the sources that readings and changes cite by key
+  recs      {n: {s, w, src}}: a status, a note and source keys for every recommendation
+
+Statuses: done, part, accepted (shown as "Promised"), none, rejected, back, awaiting.
+
+The page is unlisted: nothing on the site links to it, it asks search engines not to index it,
+and it is not named in robots.txt (which would advertise the address). Words are in
+impact_template.html; the fonts come from /recommendations/fonts/ (written by recs_build.py).
+Standard library only.
+
+  python3 impact_build.py --out site/science-and-tech-impact
+  python3 impact_build.py --check
+"""
+import argparse
+import datetime as dt
+import glob
+import html
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TEMPLATE = os.path.join(HERE, "impact_template.html")
+e = html.escape
+
+# status code, label, colour (checked with the dataviz palette validator against #F3F5F4), meaning
+STATUS = [
+    ("done", "Done", "#13734F", "The change the committee asked for has happened."),
+    ("part", "In part", "#56A86F", "Some of it has happened, or something close to it. This covers a wide range, from a first step to most of what was asked: the note beside each recommendation says which."),
+    ("accepted", "Promised", "#3B7DD8", "The Government has committed to it, but it has not happened yet."),
+    ("none", "No sign found", "#9AA5AD", "We found no action on it, and no clear refusal."),
+    ("rejected", "Turned down", "#E2843F", "The Government said no, or chose a different course."),
+    ("back", "Gone backwards", "#B42F2F", "Policy has moved the other way since the report."),
+    ("awaiting", "Awaiting a response", None, "The Government has not responded yet."),
+]
+CODES = [s[0] for s in STATUS]
+LABEL = {s[0]: s[1] for s in STATUS}
+LOWER = {"done": "done", "part": "in part", "accepted": "promised", "none": "with no sign found",
+         "rejected": "turned down", "back": "gone backwards", "awaiting": "awaiting a response"}
+ICON = {
+    "done": '<path d="M2.6 6.4l2.2 2.2 4.6-4.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+    "part": '<circle cx="6" cy="6" r="3.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 2.4a3.6 3.6 0 0 1 0 7.2z" fill="currentColor"/>',
+    "accepted": '<circle cx="6" cy="6" r="3.7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 3.9V6l1.5 1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
+    "none": '<path d="M3 6h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+    "rejected": '<path d="M3.4 3.4l5.2 5.2M8.6 3.4l-5.2 5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+    "back": '<path d="M6 2.6v6.6M3.3 6.6L6 9.3l2.7-2.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+    "awaiting": '<circle cx="3" cy="6" r="1" fill="currentColor"/><circle cx="6" cy="6" r="1" fill="currentColor"/><circle cx="9" cy="6" r="1" fill="currentColor"/>',
+}
+# short names for the mosaic, the overview and the cross-report timeline
+SHORT = {
+    "nature-based-solutions": "Nature-based solutions",
+    "science-and-technology-superpower": "Science superpower",
+    "neglected-pollutants": "Light and noise",
+    "long-duration-energy-storage": "Energy storage",
+    "engineering-biology": "Engineering biology",
+    "bleeding-to-death": "Bleeding to death",
+    "rebuilding-forensic-science": "Forensic science",
+    "innovation-in-the-nhs": "NHS innovation",
+}
+NUM = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
+
+
+def log(msg):
+    print(msg, file=sys.stderr)
+
+
+def month(iso):
+    d = dt.date.fromisoformat(iso[:10])
+    return d.strftime("%B %Y")
+
+
+def day(iso):
+    d = dt.date.fromisoformat(iso[:10])
+    return f"{d.day} {d.strftime('%B %Y')}"
+
+
+def plain(t):
+    return re.sub(r"\s+", " ", (t or "").replace("•", " ")).strip()
+
+
+def clip(t, lim=200):
+    """The heart of a recommendation for the scorecard: its first sentence if that asks for
+    something, otherwise the first sentence that does (the full text is a click away)."""
+    t = re.sub(r"\s*•\s*", "; ", (t or "").replace("\n", " "))
+    t = re.sub(r"\s+", " ", re.sub(r"[:;]\s*;\s*", lambda m: m.group(0)[0] + " ", t)).strip(" ;")
+    sents = [x for x in re.split(r"(?<=[.;?])\s+(?=[A-Z“‘\"])", t) if x]
+    asks = re.compile(r"\b(should|must|need to|needs to|recommend)", re.I)
+    pick = 0
+    if sents and not asks.search(sents[0]):
+        for pat in (r"\bshould\b", r"\bmust\b", r"\b(need to|needs to|recommend)"):
+            hit = next((i for i, x in enumerate(sents) if re.search(pat, x, re.I)), None)
+            if hit is not None:
+                pick = hit
+                break
+    s = sents[pick] if sents else t
+    if s.endswith(":") or len(s) < 50:  # a list follows: show the start of it
+        s = " ".join(sents[pick:pick + 3])
+    lead = re.match(r"([^:]{0,40}):\s+(?=[A-Z])", s)
+    if pick and lead and not asks.search(lead.group(1)):  # "As part of this: The Office should…"
+        s = s[lead.end():]
+    if len(s) > lim:
+        s = s[:lim].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+    return s
+
+
+def paras(t):
+    """A recommendation's full text as paragraphs and bullet lists."""
+    out, items = [], []
+    for line in (t or "").split("\n"):
+        line = line.strip()
+        if not line:
+            continue
+        if line.startswith(("•", "o ")):
+            items.append(line.lstrip("•o ").strip())
+            continue
+        if items:
+            out.append("<ul>" + "".join(f"<li>{e(i)}</li>" for i in items) + "</ul>")
+            items = []
+        out.append(f"<p>{e(line)}</p>")
+    if items:
+        out.append("<ul>" + "".join(f"<li>{e(i)}</li>" for i in items) + "</ul>")
+    return "".join(out)
+
+
+def use(code):
+    return f'<use href="#i-{code}"/>'
+
+
+def symbols():
+    """The status icons, once; chips and legends point at them."""
+    return ('<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">' +
+            "".join(f'<symbol id="i-{k}" viewBox="0 0 12 12">{v}</symbol>' for k, v in ICON.items()) + "</svg>")
+
+
+def chip(code, extra=""):
+    return (f'<span class="st s-{code}"{extra}><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false">{use(code)}</svg>'
+            f'{e(LABEL[code])}</span>')
+
+
+def link(url, label):
+    return f'<a href="{e(url)}" target="_blank" rel="noopener">{e(label)}</a>'
+
+
+def motif_svg(rep):
+    """The report's tile artwork, as drawn on the committee and career pages (st_build.MOTIFS)."""
+    try:
+        sys.path.insert(0, HERE)
+        import st_build
+        c = {**st_build.CARD_DEFAULT, **(rep.get("card") or {})}
+        return st_build.MOTIFS.get(c["motif"], st_build.motif_bars)(rep["recs"], c), c
+    except Exception as ex:  # the page still works without the art
+        log(f"no tile art for {rep.get('title')}: {ex}")
+        return "", None
+
+
+# ---------------------------------------------------------------------------------------- data
+
+def load_all():
+    """Every report with a reading, oldest first, checked. Returns (reports, errors)."""
+    reports, errs = [], []
+    for path in sorted(glob.glob(os.path.join(HERE, "impact", "*.json"))):
+        slug = os.path.splitext(os.path.basename(path))[0]
+        rp = os.path.join(HERE, "reports", slug + ".json")
+        if not os.path.exists(rp):
+            errs.append(f"{slug}: no reports/{slug}.json")
+            continue
+        with open(rp, encoding="utf-8") as f:
+            rep = json.load(f)
+        with open(path, encoding="utf-8") as f:
+            imp = json.load(f)
+        errs += check(slug, rep, imp)
+        reports.append({"slug": slug, "rep": rep, "imp": imp})
+    reports.sort(key=lambda r: r["rep"]["published"])
+    return reports, errs
+
+
+def check(slug, rep, imp):
+    errs = []
+    for k in ("as_of", "headline", "summary", "changes", "watch", "src", "recs"):
+        if k not in imp:
+            errs.append(f"{slug}: missing {k}")
+    if errs:
+        return errs
+    src = imp["src"]
+    for k, v in src.items():
+        if not (isinstance(v, list) and len(v) == 2 and str(v[1]).startswith("https://")):
+            errs.append(f"{slug}: source {k} should be [label, https URL]")
+    nums = sorted(r["n"] for r in rep["recs"] if r["kind"] == "rec")
+    got = sorted(int(n) for n in imp["recs"])
+    if nums != got:
+        errs.append(f"{slug}: readings for {sorted(set(got) - set(nums))} have no recommendation; "
+                    f"recommendations {sorted(set(nums) - set(got))} have no reading")
+    for n, r in imp["recs"].items():
+        if r.get("s") not in CODES:
+            errs.append(f"{slug} rec {n}: unknown status {r.get('s')!r}")
+        if r.get("s") != "awaiting" and not r.get("w"):
+            errs.append(f"{slug} rec {n}: no note")
+        for k in r.get("src", []):
+            if k not in src:
+                errs.append(f"{slug} rec {n}: unknown source {k}")
+        if imp.get("awaiting") and r.get("s") != "awaiting":
+            errs.append(f"{slug} rec {n}: the report awaits a response, so every reading should be 'awaiting'")
+    for c in imp["changes"]:
+        if c.get("src") not in src:
+            errs.append(f"{slug}: change {c.get('when')} cites unknown source {c.get('src')}")
+        for n in c.get("recs", []):
+            if str(n) not in imp["recs"]:
+                errs.append(f"{slug}: change {c.get('when')} names recommendation {n}, which has no reading")
+        try:
+            dt.date.fromisoformat((c["d"] + "-01")[:10] if len(c["d"]) == 7 else c["d"])
+        except Exception:
+            errs.append(f"{slug}: change has a bad date {c.get('d')!r}")
+    if imp.get("credit") and imp["credit"].get("src") not in src:
+        errs.append(f"{slug}: credit cites unknown source")
+    try:
+        dt.date.fromisoformat(imp["as_of"])
+    except Exception:
+        errs.append(f"{slug}: bad as_of")
+    return errs
+
+
+def counts(imp):
+    c = {k: 0 for k in CODES}
+    for r in imp["recs"].values():
+        c[r["s"]] += 1
+    return c
+
+
+def tally_words(c):
+    """'5 done, 18 in part and 1 gone backwards'"""
+    bits = [f"{c[k]} {LOWER[k]}" for k in CODES if c[k]]
+    return bits[0] if len(bits) == 1 else ", ".join(bits[:-1]) + " and " + bits[-1]
+
+
+def bar(c, cls="bar"):
+    total = sum(c.values()) or 1
+    segs = "".join(f'<span class="seg s-{k}" style="flex-grow:{c[k]}" title="{e(LABEL[k])}: {c[k]}"></span>'
+                   for k in CODES if c[k])
+    return f'<div class="{cls}" role="img" aria-label="{e(tally_words(c))}">{segs}</div>'
+
+
+def legend(c, slug=None):
+    """Status counts as a legend; on a scorecard they are buttons that filter the table."""
+    out = []
+    for k in CODES:
+        if not c[k]:
+            continue
+        inner = (f'<span class="sw s-{k}" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false">{use(k)}</svg></span>'
+                 f'<span class="ll">{e(LABEL[k])}</span> <b>{c[k]}</b>')
+        if slug:
+            out.append(f'<button type="button" class="lg" data-f="{k}" aria-pressed="false">{inner}</button>')
+        else:
+            out.append(f'<span class="lg">{inner}</span>')
+    return "".join(out)
+
+
+# ---------------------------------------------------------------------------------------- slides
+
+def slide_title(reports, tot, as_of):
+    rows = []
+    for r in reports:
+        slug, rep, imp = r["slug"], r["rep"], r["imp"]
+        c = counts(imp)
+        cells = []
+        for n in sorted(int(k) for k in imp["recs"]):
+            s = imp["recs"][str(n)]["s"]
+            cells.append(f'<a class="c s-{s}" href="#{slug}-r{n}" data-k="{slug}:{n}" tabindex="-1"></a>')
+        year = rep["published"][:4]
+        rows.append(f'<div class="mrow"><a class="mlab" href="#{slug}">{e(SHORT.get(slug, rep["title"]))} <span>{year}</span>'
+                    f'<span class="vh">: {e(tally_words(c))}</span></a>'
+                    f'<div class="cells" aria-hidden="true">{"".join(cells)}</div></div>')
+    n_reports = len(reports)
+    first, last = reports[0]["rep"]["published"][:4], reports[-1]["rep"]["published"][:4]
+    return f'''<section class="slide s-title" id="start" data-tone="light" data-name="Start" aria-labelledby="h-start">
+<div class="frame">
+<div class="intro">
+<h1 id="h-start">What followed</h1>
+<p class="sub">{NUM.get(n_reports, n_reports).capitalize()} reports from the House of Lords Science and Technology Committee, {first} to {last}, and what has changed in policy since.</p>
+<p class="caveat">This is a reading of the public record. When policy moves the way a report recommended, that does not show the report caused it: government, other committees, campaigners and events all play a part. What it shows is where the recommendations have, and have not, been acted on.</p>
+<p class="meta">Checked against government responses, policy papers and announcements up to {day(as_of)}. A working page, not a Parliament publication.</p>
+<div class="acts"><button type="button" class="btn primary" data-next>Start</button><a class="btn" href="#overview">Report by report</a></div>
+</div>
+<figure class="mosaic" id="mosaic" style="--cols:{max(len(r["imp"]["recs"]) for r in reports)}">
+<figcaption class="mcap">Every recommendation, one square each, in the order the reports made them</figcaption>
+{"".join(rows)}
+<div class="legend">{legend(tot)}</div>
+<p class="hint">Point at a square to read the recommendation and what followed; select it to open the report’s scorecard. <a href="#method">What the colours mean</a></p>
+</figure>
+</div>
+</section>'''
+
+
+def slide_key_changes(reports):
+    by_year = {}
+    for r in reports:
+        for c in r["imp"]["changes"]:
+            if c.get("key"):
+                by_year.setdefault(c["d"][:4], []).append((c["d"], r, c))
+    cols, weights = [], []
+    for y in sorted(by_year):
+        items = []
+        for d, r, c in sorted(by_year[y], key=lambda x: x[0]):
+            card = r["rep"].get("card") or {}
+            items.append(f'<li style="--rh:{e(card.get("hi", "#fff"))}"><span class="when">{e(c["when"].replace(" " + y, ""))}</span>'
+                         f'<span class="what">{e(c["key"])}</span>'
+                         f'<a class="who" href="#{r["slug"]}-since">{e(SHORT.get(r["slug"], r["rep"]["title"]))}</a></li>')
+        wide = len(items) > 4
+        cols.append(f'<div class="yr{" wide" if wide else ""}"><h3>{y}</h3><ol>{"".join(items)}</ol></div>')
+        weights.append("2fr" if wide else "1fr")
+    return f'''<section class="slide s-key" id="key" data-tone="dark" data-name="The biggest changes" aria-labelledby="h-key">
+<div class="frame">
+<h2 id="h-key">The biggest changes</h2>
+<p class="lede">The moves in policy that most closely match what the committee asked for, and two that went the other way.</p>
+<div class="years" style="--yc:{" ".join(f"minmax(0,{w})" for w in weights)}">{"".join(cols)}</div>
+</div>
+</section>'''
+
+
+def slide_overview(reports, tot):
+    rows = []
+    for r in reports:
+        slug, rep, imp = r["slug"], r["rep"], r["imp"]
+        c = counts(imp)
+        n = sum(c.values())
+        if imp.get("awaiting"):
+            resp = f'Response due {day(rep["gr_due"])}' if rep.get("gr_due") else "Response awaited"
+        else:
+            gr = rep.get("gr") or {}
+            lab = re.sub(r"^on\s+", "", gr.get("label", "")) if isinstance(gr, dict) else ""
+            resp = f"Response {lab}" if lab else ""
+        rows.append(f'''<tr>
+<th scope="row"><a href="#{slug}">{e(SHORT.get(slug, rep["title"]))}</a><span class="ot">{e(rep["title"])}</span></th>
+<td class="od">{month(rep["published"])}<span>{e(resp)}</span></td>
+<td class="on">{n}</td>
+<td class="ob">{bar(c)}<span class="ow">{e(tally_words(c))}</span></td>
+</tr>''')
+    n_all = sum(v for k, v in tot.items() if k != "awaiting")
+    moved = tot["done"] + tot["part"]
+    return f'''<section class="slide s-over" id="overview" data-tone="light" data-name="Report by report" aria-labelledby="h-over">
+<div class="frame">
+<div class="ohead">
+<h2 id="h-over">Report by report</h2>
+<p class="lede">Of {n_all} recommendations in the reports the Government has answered, {tot["done"]} have been done and {tot["part"]} done in part; {tot["accepted"]} are promised, {tot["rejected"]} were turned down and {tot["back"]} have gone backwards, and for {tot["none"]} we found no sign of action.</p>
+</div>
+<table class="over">
+<thead><tr><th scope="col">Report</th><th scope="col">Published</th><th scope="col">Recommendations</th><th scope="col">What followed</th></tr></thead>
+<tbody>{"".join(rows)}</tbody>
+</table>
+</div>
+</section>'''
+
+
+def slide_opener(r, i, n_reports):
+    slug, rep, imp = r["slug"], r["rep"], r["imp"]
+    card = {**{"bg": "#16232E", "fg": "#E8EEF1", "mute": "#9FB0BC", "hi": "#FF4FA3"}, **(rep.get("card") or {})}
+    svg, _ = motif_svg(rep)
+    c = counts(imp)
+    n = sum(c.values())
+    nall = len(rep["recs"])
+    gr = rep.get("gr") or {}
+    if imp.get("awaiting"):
+        due = day(rep["gr_due"]) if rep.get("gr_due") else "soon"
+        resp = f"The Government’s response is due by {due}."
+    else:
+        lab = gr.get("label", "") if isinstance(gr, dict) else ""
+        resp = f"The Government responded {e(lab)}." if lab else ""
+    credit = ""
+    if imp.get("credit"):
+        cr = imp["credit"]
+        url = imp["src"][cr["src"]][1]
+        credit = (f'<blockquote class="credit"><p>“{e(cr["quote"])}”</p>'
+                  f'<footer>{link(url, cr["who"])}</footer></blockquote>')
+    tally = (f'{n} recommendations: {e(tally_words(c))}.' if not imp.get("awaiting")
+             else f'{n} recommendations, all awaiting a response.')
+    style = (f'--bg:{card["bg"]};--fg:{card["fg"]};--mute:{card["mute"]};--hi:{card.get("link", card["hi"])};'
+             f'--line:color-mix(in srgb,{card["fg"]} 18%,{card["bg"]})')
+    art = (f'<figure class="art"><svg viewBox="0 0 480 212" aria-hidden="true" focusable="false">{svg}</svg>'
+           f'<figcaption>The report’s tile from the rest of the site: one mark for each of its {nall} numbered conclusions and recommendations.</figcaption></figure>') if svg else ""
+    deck = f"../recommendations/{slug}/"
+    more = ""
+    if imp.get("awaiting"):
+        themes = []
+        for p in rep["priorities"]:
+            k = sum(1 for x in rep["recs"] if x["kind"] == "rec" and x.get("pri") == p["id"])
+            if k:
+                themes.append(f'<li><b>{k}</b> {e(p["title"])}</li>')
+        watch = "".join(f"<li>{e(w)}</li>" for w in imp["watch"])
+        more = (f'<div class="await"><h3>Its recommendations, by theme</h3><ul class="themes">{"".join(themes)}</ul>'
+                f'<h3>What to watch for in the response</h3><ul class="watch">{watch}</ul></div>')
+    return f'''<section class="slide s-open{" s-await" if imp.get("awaiting") else ""}" id="{slug}" data-tone="report" style="{style}" data-name="{e(SHORT.get(slug, rep["title"]))}" aria-labelledby="h-{slug}">
+<div class="frame">
+<div class="otext">
+<p class="kicker">Report {i} of {n_reports}, {month(rep["published"])}</p>
+<h2 id="h-{slug}">{e(rep["title"])}</h2>
+<p class="head">{e(imp["headline"])}</p>
+<p class="meta">{e(rep.get("paper", ""))}. {"" if imp.get("awaiting") else resp + " "}{tally}</p>
+{credit}
+<div class="acts">{'<button type="button" class="btn primary" data-next>What changed</button>' if not imp.get("awaiting") else ""}<a class="btn" href="{deck}">The report in brief</a></div>
+</div>
+{art}
+{more}
+</div>
+</section>'''
+
+
+def slide_since(r):
+    slug, rep, imp = r["slug"], r["rep"], r["imp"]
+    c = counts(imp)
+    src = imp["src"]
+    items = []
+    for ch in sorted(imp["changes"], key=lambda x: x["d"]):
+        lab, url = src[ch["src"]]
+        recs = "".join(f'<a class="rn" href="#{slug}-r{n}" data-row="{slug}-r{n}">{n}</a>' for n in ch.get("recs", []))
+        rl = f'<span class="rl"><span class="vh">Recommendations</span>{recs}</span>' if recs else ""
+        items.append(f'<li><p class="wh"><span class="when">{e(ch["when"])}</span>{rl}</p>'
+                     f'<p class="what">{e(ch["what"])} <span class="sl">{link(url, lab)}</span></p></li>')
+    watch = "".join(f"<li>{e(w)}</li>" for w in imp["watch"])
+    short = SHORT.get(slug, rep["title"])
+    return f'''<section class="slide s-since" id="{slug}-since" data-tone="light" data-name="{e(short)}: what changed" aria-labelledby="h-{slug}-since">
+<div class="frame">
+<div class="left">
+<p class="kicker">{e(short)}</p>
+<h2 id="h-{slug}-since">What changed</h2>
+<p class="lede">{e(imp["summary"])}</p>
+<div class="tallies">{bar(c, "bar big")}<div class="legend">{legend(c)}</div></div>
+<h3>What to watch</h3>
+<ul class="watch">{watch}</ul>
+<p class="acts"><a class="btn" href="#{slug}-recs">Every recommendation</a></p>
+</div>
+<ol class="tl{" dense" if len(items) > 7 else ""}">{"".join(items)}</ol>
+</div>
+</section>'''
+
+
+def slide_recs(r):
+    slug, rep, imp = r["slug"], r["rep"], r["imp"]
+    c = counts(imp)
+    src = imp["src"]
+    recs = {x["n"]: x for x in rep["recs"] if x["kind"] == "rec"}
+    pri = [p for p in rep["priorities"]]
+    known = {p["id"] for p in pri}
+    groups = []
+    for p in pri + [{"id": None, "title": "Other recommendations"}]:
+        ns = sorted(n for n, x in recs.items() if (x.get("pri") == p["id"] if p["id"] else x.get("pri") not in known))
+        if not ns:
+            continue
+        gc = {k: 0 for k in CODES}
+        rows = []
+        for n in ns:
+            rd = imp["recs"][str(n)]
+            gc[rd["s"]] += 1
+            full = plain(recs[n]["text"])
+            short = clip(recs[n]["text"])
+            more = (f'<details><summary>Read it in full</summary>{paras(recs[n]["text"])}</details>'
+                    if short != full else "")
+            sl = ", ".join(link(src[k][1], src[k][0]) for k in rd.get("src", []))
+            rows.append(f'''<tr id="{slug}-r{n}" class="r s-{rd["s"]}" data-s="{rd["s"]}">
+<td class="n">{n}</td>
+<td class="t"><p>{e(short)}</p>{more}</td>
+<td class="s">{chip(rd["s"])}</td>
+<td class="w"><p>{e(rd["w"])}</p>{f'<p class="src">{sl}</p>' if sl else ""}</td>
+</tr>''')
+        groups.append(f'''<tbody class="grp" data-pri="{e(p["id"] or "other")}">
+<tr class="gh"><th colspan="4" scope="colgroup"><span class="gt">{e(p["title"])}</span>{bar(gc, "bar mini")}<span class="gn">{len(ns)}</span></th></tr>
+{"".join(rows)}
+</tbody>''')
+    short = SHORT.get(slug, rep["title"])
+    n = sum(c.values())
+    return f'''<section class="slide s-recs" id="{slug}-recs" data-tone="light" data-name="{e(short)}: every recommendation" aria-labelledby="h-{slug}-recs">
+<div class="frame">
+<div class="rhead">
+<div><p class="kicker">{e(short)}</p>
+<h2 id="h-{slug}-recs">Every recommendation</h2>
+<p class="lede">All {n} of the report’s recommendations, by theme, with what we found and where.</p></div>
+<div class="filters" role="group" aria-label="Show only">{legend(c, slug)}<button type="button" class="lg clear" data-f="" hidden>Show all</button></div>
+</div>
+<table class="sc">
+<colgroup><col class="cn"><col class="ct"><col class="cs"><col class="cw"></colgroup>
+<thead><tr><th scope="col"><span class="vh">Number</span></th><th scope="col">The recommendation</th><th scope="col">Status</th><th scope="col">What we found</th></tr></thead>
+{"".join(groups)}
+</table>
+<p class="none-shown" hidden>No recommendations match. <button type="button" class="lnk" data-f="">Show all</button></p>
+</div>
+</section>'''
+
+
+def slide_end(as_of):
+    defs = "".join(f'<div><dt>{chip(k)}</dt><dd>{e(d)}</dd></div>' for k, _, _, d in STATUS)
+    return f'''<section class="slide s-end" id="method" data-tone="light" data-name="How to read this" aria-labelledby="h-method">
+<div class="frame">
+<div>
+<h2 id="h-method">How to read this</h2>
+<p class="lede">Each reading starts from the Government’s response, then follows the recommendation through later policy papers, legislation, budgets, regulators’ decisions and announcements. Sources are linked beside every reading.</p>
+<p class="meta">Readings are as of {day(as_of)}. Recommendations are numbered as in each report; conclusions are not scored.</p>
+</div>
+<dl class="defs">{defs}</dl>
+</div>
+</section>'''
+
+
+# ---------------------------------------------------------------------------------------- page
+
+def tip_data(reports):
+    """For the mosaic's tooltips: the start of each recommendation, its status and note."""
+    out = {}
+    for r in reports:
+        slug, rep, imp = r["slug"], r["rep"], r["imp"]
+        recs = {x["n"]: x for x in rep["recs"] if x["kind"] == "rec"}
+        for n, rd in imp["recs"].items():
+            out[f"{slug}:{n}"] = [SHORT.get(slug, rep["title"]), int(n), rd["s"], clip(recs[int(n)]["text"], 150), rd.get("w", "")]
+    return out
+
+
+def build(out):
+    reports, errs = load_all()
+    if errs:
+        return None, errs
+    if not reports:
+        return None, ["no readings in impact/"]
+    tot = {k: 0 for k in CODES}
+    for r in reports:
+        for k, v in counts(r["imp"]).items():
+            tot[k] += v
+    as_of = max(r["imp"]["as_of"] for r in reports)
+    slides = [slide_title(reports, tot, as_of), slide_key_changes(reports), slide_overview(reports, tot)]
+    for i, r in enumerate(reports, 1):
+        slides.append(slide_opener(r, i, len(reports)))
+        if not r["imp"].get("awaiting"):
+            slides += [slide_since(r), slide_recs(r)]
+    slides.append(slide_end(as_of))
+    status_css = "".join(f".s-{k}{{--sc:{col}}}" for k, _, col, _ in STATUS if col)
+    data = {"tips": tip_data(reports), "labels": LABEL}
+    with open(TEMPLATE, encoding="utf-8") as f:
+        page = f.read()
+    fills = {"<!--SLIDES-->": symbols() + "\n" + "\n\n".join(slides), "/*__STATUSCSS__*/": status_css,
+             "__DATA__": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
+             "__FONTS__": "../recommendations/fonts/"}
+    for k, v in fills.items():
+        if k not in page:
+            return None, [f"template has no {k}"]
+        page = page.replace(k, v)
+    if re.search(r"__[A-Z]+__|<!--[A-Z]+-->", page):
+        return None, ["unfilled placeholders: " + ", ".join(sorted(set(re.findall(r"__[A-Z]+__|<!--[A-Z]+-->", page))))]
+    if out:
+        os.makedirs(out, exist_ok=True)
+        with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
+            f.write(page)
+    return {"reports": len(reports), "slides": len(slides), **tot}, []
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="site/science-and-tech-impact")
+    ap.add_argument("--check", action="store_true", help="validate only, write nothing")
+    a = ap.parse_args()
+    res, errs = build(None if a.check else a.out)
+    if errs:
+        for x in errs:
+            log("impact: " + x)
+        sys.exit(1)
+    log(f"impact: {res['reports']} reports, {res['slides']} slides; " +
+        ", ".join(f"{LABEL[k].lower()} {res[k]}" for k in CODES) + ("" if a.check else f"; written to {a.out}"))
+
+
+if __name__ == "__main__":
+    main()

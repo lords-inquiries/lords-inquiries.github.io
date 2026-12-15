@@ -1,0 +1,342 @@
+{
+ "as_of": "2026-12-15",
+ "headline": "Noise has been mapped and the evidence on light is under review, but the Government turned down the report’s structural asks: a noise target, an expert body and resources for councils.",
+ "summary": "Every road and railway in England has now been mapped for noise, the Government’s radiation advisers began a review of light and health in 2025, and a study for the Department for Transport confirmed that brighter headlights cause more glare. But the response turned down an expert body, a noise reduction target, a light policy statement and new duties and resources for councils. Three years on, acoustics bodies describe a shocking lack of resource for noise.",
+ "changes": [
+  {
+   "d": "2023-12-01",
+   "when": "December 2023",
+   "what": "The Government responds, turning down a noise target, an expert body and new duties for councils.",
+   "src": "gr",
+   "recs": [
+    6,
+    18,
+    28,
+    33
+   ]
+  },
+  {
+   "d": "2024-04-01",
+   "when": "April 2024",
+   "what": "UKHSA has a working group considering what a UK lighting strategy might look like.",
+   "src": "moore",
+   "recs": [
+    13,
+    24
+   ]
+  },
+  {
+   "d": "2024-05-09",
+   "when": "May 2024",
+   "what": "Peers debate the report in Grand Committee.",
+   "src": "debate",
+   "recs": []
+  },
+  {
+   "d": "2024-10-01",
+   "when": "October 2024",
+   "what": "Defra publishes noise maps covering every public road and railway in England.",
+   "src": "maps",
+   "recs": [
+    20,
+    23
+   ],
+   "key": "Every road and railway in England mapped for noise"
+  },
+  {
+   "d": "2025-05-01",
+   "when": "May 2025",
+   "what": "Heat pumps get relaxed planning rules, with a noise standard.",
+   "src": "hp25",
+   "recs": [
+    29
+   ]
+  },
+  {
+   "d": "2025-07-01",
+   "when": "2025",
+   "what": "The Government’s radiation advisers set up a subcommittee on light and health.",
+   "src": "comare",
+   "recs": [
+    8,
+    13
+   ]
+  },
+  {
+   "d": "2025-11-01",
+   "when": "November 2025",
+   "what": "A study for the Department for Transport finds brighter headlights cause more glare.",
+   "src": "trl",
+   "recs": [
+    10
+   ]
+  },
+  {
+   "d": "2026-06-01",
+   "when": "June 2026",
+   "what": "New guidance on wind turbine noise replaces guidance from 1996.",
+   "src": "wind",
+   "recs": [
+    29
+   ]
+  }
+ ],
+ "watch": [
+  "COMARE’s review of light and health",
+  "Further research on headlight glare and international lighting rules",
+  "Whether UKHSA updates the burden of disease from noise",
+  "Planning guidance on light pollution"
+ ],
+ "src": {
+  "gr": [
+   "the Government’s response",
+   "https://committees.parliament.uk/publications/42401/documents/210714/default/"
+  ],
+  "moore": [
+   "the minister’s 2024 letter",
+   "https://committees.parliament.uk/publications/44620/documents/221633/default/"
+  ],
+  "debate": [
+   "the 2024 debate",
+   "https://parallelparliament.co.uk/debate/2024-05-09/lords/grand-committee/artificial-light-and-noise-effects-on-human-health-science-and-technology-committee-report"
+  ],
+  "ies26": [
+   "the IES on the third anniversary",
+   "https://www.the-ies.org/node/8481"
+  ],
+  "igcb": [
+   "the contract notice",
+   "https://www.contractsfinder.service.gov.uk/Notice/93dbd750-9055-436f-8469-779e5d69a798"
+  ],
+  "comare": [
+   "COMARE’s subcommittees",
+   "https://assets.publishing.service.gov.uk/media/6890bc2325ba7325501b09cb/COMARE_Subcommittees_and_working_groups_-_July_2025.pdf"
+  ],
+  "trl": [
+   "TRL’s glare study",
+   "https://www.trl.co.uk/publications/glare-from-road-vehicle-lighting-on-uk-roads"
+  ],
+  "trlae": [
+   "Auto Express",
+   "https://www.autoexpress.co.uk/news/368170/are-car-headlights-too-bright-uk-launch-review-stop-drivers-being-dazzled"
+  ],
+  "cpre": [
+   "CPRE on the Environmental Improvement Plan",
+   "https://www.cpre.org.uk/news/cpre-responds-to-the-environmental-improvement-plan/"
+  ],
+  "greengage": [
+   "the green prescribing trial",
+   "https://www.ecehh.org/research/greengage-pilot-rct/"
+  ],
+  "nihr": [
+   "NIHR’s green space call",
+   "https://www.nihr.ac.uk/funding/greenspace-and-natural-environments/2025269"
+  ],
+  "maps": [
+   "GOV.UK on the 2022 noise maps",
+   "https://gov.uk/government/publications/strategic-noise-mapping-2022/explaining-the-2022-noise-maps"
+  ],
+  "h5": [
+   "Defra’s indicator",
+   "https://www.gov.uk/government/publications/environmental-indicator-framework-theme-h-biosecurity-chemical-and-noise/environmental-indicator-framework-theme-h-biosecurity-chemical-and-noise"
+  ],
+  "octave": [
+   "data.gov.uk noise data",
+   "https://www.data.gov.uk/dataset/road-noise-octave-band-data-england-round-4"
+  ],
+  "hp25": [
+   "the 2025 heat pump order",
+   "https://www.legislation.gov.uk/uksi/2025/560/contents/made"
+  ],
+  "epps": [
+   "GOV.UK on the environmental principles duty",
+   "https://www.gov.uk/government/news/environmental-principles-duty-comes-into-force"
+  ],
+  "wind": [
+   "GOV.UK guidance on wind turbine noise",
+   "https://www.gov.uk/government/publications/assessment-and-rating-of-noise-from-wind-turbines-guidance"
+  ],
+  "cieh": [
+   "CIEH noise survey, 2026",
+   "https://www.cieh.org/noise-data-2026"
+  ],
+  "ppglight": [
+   "planning guidance on light pollution",
+   "https://www.gov.uk/guidance/light-pollution"
+  ]
+ },
+ "recs": {
+  "2": {
+   "s": "done",
+   "w": "Already under way, the response said: its officials’ group on costs and benefits was assessing the latest research with UKHSA and reviewing evidence on diabetes and stroke, and UKHSA would use the new noise model to update the burden of disease. In 2024 Defra commissioned work on valuing noise’s effects on annoyance and sleep.",
+   "src": [
+    "gr",
+    "igcb"
+   ]
+  },
+  "4": {
+   "s": "part",
+   "w": "Much of this was already under way, the response said, pointing to research on annoyance, sleep and the heart and to two Department for Transport studies of aviation noise, and it promised round tables to find the biggest gaps. We found no research programme of the breadth the committee set out, and no published account of the round tables.",
+   "src": [
+    "gr"
+   ]
+  },
+  "6": {
+   "s": "rejected",
+   "w": "Turned down: the response did not agree that a formal expert body on noise or light was “necessarily the most effective approach”, though it would consider widening existing bodies’ remits. In 2026 speakers marking the anniversary said no independent expert committee on noise had been set up.",
+   "src": [
+    "gr",
+    "ies26"
+   ]
+  },
+  "8": {
+   "s": "none",
+   "w": "The response promised round tables to find the most significant gaps in evidence, and said developing the evidence base would depend on government priorities. We found no research programme of this kind; COMARE’s Light and Health Subcommittee, set up in 2025, is reviewing what is known.",
+   "src": [
+    "gr",
+    "comare"
+   ]
+  },
+  "10": {
+   "s": "done",
+   "w": "The Department for Transport was “considering potential research” on glare and dazzle, the response said. It commissioned TRL, whose 2025 report found brighter headlamps more likely to cause glare, and plans more research to inform international lighting rules.",
+   "src": [
+    "gr",
+    "trl",
+    "trlae"
+   ]
+  },
+  "12": {
+   "s": "rejected",
+   "w": "Not feasible yet, the response said: “major technical and data issues need to be resolved”, and satellite monitoring of LED light is “in its infancy”. In 2024 the minister could not commit to a timeframe, and CPRE said the 2025 Environmental Improvement Plan left a critical gap on monitoring light.",
+   "src": [
+    "gr",
+    "debate",
+    "cpre"
+   ]
+  },
+  "13": {
+   "s": "part",
+   "w": "UKHSA would consider a dedicated team on light and health, the response said, and COMARE had said it might review the evidence. COMARE set up a subcommittee on light and health in 2025, and by 2024 UKHSA had a working group on a UK lighting strategy. We found no dedicated UKHSA team.",
+   "src": [
+    "gr",
+    "moore",
+    "comare"
+   ]
+  },
+  "14": {
+   "s": "rejected",
+   "w": "Not taken up: the response pointed to NICE’s 2022 guideline on depression, which says the evidence for light therapy is uncertain, and to NICE’s routine surveillance of new evidence. We found no review since.",
+   "src": [
+    "gr"
+   ]
+  },
+  "15": {
+   "s": "part",
+   "w": "NIHR would keep funding research on green social prescribing through open competition, the response said, and four social prescribing studies had just been commissioned. NIHR has since funded a pilot trial of nature on prescription and opened a call on green and blue space and health; these test effects more than mechanisms.",
+   "src": [
+    "gr",
+    "greengage",
+    "nihr"
+   ]
+  },
+  "17": {
+   "s": "none",
+   "w": "The response promised a one-off exercise, ahead of the review of the planning framework, to see how far planning authorities use the statement. We found no published results; in 2026 speakers marking the anniversary said its implementation had not improved.",
+   "src": [
+    "gr",
+    "ies26"
+   ]
+  },
+  "18": {
+   "s": "rejected",
+   "w": "Turned down: a target was “not feasible without a significant amount of work”, the response said, though UKHSA could first explore hypothetical intervention scenarios. In 2026 there was still no national plan with measurable targets, speakers marking the anniversary said.",
+   "src": [
+    "gr",
+    "ies26"
+   ]
+  },
+  "20": {
+   "s": "part",
+   "w": "The response said the noise model would be opened to all public bodies and used to let UKHSA update the burden of disease. The 2022 maps were published in October 2024 and now feed a national indicator of exposure to road noise. We found no national funding to cut noise.",
+   "src": [
+    "gr",
+    "maps",
+    "h5"
+   ]
+  },
+  "21": {
+   "s": "part",
+   "w": "Pitch is already in Defra’s model, the response said, and data by frequency band from the 2022 maps is published. But the evidence was not advanced enough to commit to peak volume and intermittency, for which there are no agreed modelling standards.",
+   "src": [
+    "gr",
+    "octave"
+   ]
+  },
+  "23": {
+   "s": "part",
+   "w": "Opening the model to all public bodies would let noise be assessed early in planning and cost-effective interventions be found, the response said. The maps are public; we found no national work to identify the most cost-effective interventions.",
+   "src": [
+    "gr",
+    "maps"
+   ]
+  },
+  "24": {
+   "s": "rejected",
+   "w": "Not now: “significant gaps in our understanding of the effects of artificial light” would need to be addressed first, the response said. By 2024 a UKHSA working group was considering what a UK lighting strategy might look like.",
+   "src": [
+    "gr",
+    "moore"
+   ]
+  },
+  "26": {
+   "s": "none",
+   "w": "Planning guidance on light pollution already cites several lighting guides, the response said, and gaps could be explored in the review of the planning framework. The framework was revised in 2026; we found no update to the guidance on light pollution, last revised in 2019.",
+   "src": [
+    "gr",
+    "ppglight"
+   ]
+  },
+  "27": {
+   "s": "part",
+   "w": "The response made clear that new facilities are still expected to follow best-practice lighting under planning guidance, and said it would explore how to make this clear to existing ones. We found nothing further.",
+   "src": [
+    "gr"
+   ]
+  },
+  "28": {
+   "s": "rejected",
+   "w": "Turned down: a requirement would add “a new burden on stretched local authorities”. The response said it would consider extending the voluntary survey of noise complaints, run by the Chartered Institute of Environmental Health, to light; the 2026 survey was still of noise complaints.",
+   "src": [
+    "gr",
+    "cieh"
+   ]
+  },
+  "29": {
+   "s": "part",
+   "w": "The response pointed to work on the noise of heat pumps and onshore wind. Planning rules for heat pumps were relaxed in 2025, with a noise standard, and in June 2026 new guidance on wind turbine noise replaced guidance from 1996. We found no wider look at the light and noise of net zero.",
+   "src": [
+    "gr",
+    "hp25",
+    "wind"
+   ]
+  },
+  "31": {
+   "s": "part",
+   "w": "Existing routes make sure “neither policy area is considered in a vacuum”, the response said, and since November 2023 ministers must have due regard to the environmental principles. It did not review Defra’s role; Defra can bring noise and light “to the table”, the minister said in 2024, but other departments must assess the issues.",
+   "src": [
+    "gr",
+    "epps",
+    "debate"
+   ]
+  },
+  "33": {
+   "s": "rejected",
+   "w": "Turned down: setting out the resources councils should have would restrict their own choices on staffing and funding, “which is not current government policy”, the response said. In 2026 the Institute of Acoustics described a “shocking lack of resource” in central and local government.",
+   "src": [
+    "gr",
+    "ies26"
+   ]
+  }
+ }
+}

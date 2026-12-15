@@ -79,6 +79,13 @@ jobs:
         continue-on-error: true
         run: python cv_build.py --out site/thomas-hornigold
 
+      # An unlisted review of what followed the committee's reports, at
+      # /science-and-tech-impact/ (readings in impact/, report data in reports/;
+      # fonts from the recommendations step). No page links to it.
+      - name: Build the unlisted impact review
+        continue-on-error: true
+        run: python impact_build.py --out site/science-and-tech-impact
+
       # The career page as a PDF: the runner's Chrome prints the page's print
       # edition (/thomas-hornigold/print/, served locally so its fonts load).
       # If this fails, the page keeps the copy committed in cv/.

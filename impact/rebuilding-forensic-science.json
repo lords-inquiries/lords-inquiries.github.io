@@ -1,0 +1,302 @@
+{
+ "as_of": "2026-12-15",
+ "headline": "The Government agreed forensic science needs national leadership but routed everything through a future National Police Service: no institute, no sterile corridor and no new money for defence experts.",
+ "summary": "The response accepted the diagnosis and promised a national forensic service inside the planned National Police Service, and a Director of Forensic Services was appointed in April 2026. It declined the report’s central proposal, a National Institute for Forensic Science set up this year, and committed no new money: changes to defence expert rates are to be cost-neutral. Most of the recommendations on the market, storage and research now wait on police reform legislation promised for the next session.",
+ "changes": [
+  {
+   "d": "2026-04-01",
+   "when": "April 2026",
+   "what": "The Home Office appoints its first Director of Forensic Services to lead the move to a national service.",
+   "src": "lib",
+   "recs": [
+    17
+   ],
+   "key": "A first Director of Forensic Services is appointed"
+  },
+  {
+   "d": "2026-04-21",
+   "when": "April 2026",
+   "what": "The Government responds, choosing a national service in the National Police Service over an independent institute.",
+   "src": "gr",
+   "recs": [
+    56,
+    18
+   ]
+  },
+  {
+   "d": "2026-10-12",
+   "when": "October 2026",
+   "what": "The Government accepts in principle Lord Leveson’s call for more investment in digital forensics.",
+   "src": "leveson",
+   "recs": [
+    41
+   ]
+  },
+  {
+   "d": "2026-10-20",
+   "when": "October 2026",
+   "what": "Ministers say work has started on a new delivery model with police chiefs and forensic leaders.",
+   "src": "wq",
+   "recs": [
+    17
+   ]
+  },
+  {
+   "d": "2026-11-11",
+   "when": "November 2026",
+   "what": "Peers debate the report in Grand Committee.",
+   "src": "debate",
+   "recs": []
+  }
+ ],
+ "watch": [
+  "Police reform legislation and where the national forensic service sits",
+  "The review of the Forensic Archive’s remit",
+  "The review of defence expert rates",
+  "Investment in digital forensics after the Leveson review"
+ ],
+ "src": {
+  "gr": [
+   "the Government’s response, April 2026",
+   "https://committees.parliament.uk/publications/52720/documents/293826/default/"
+  ],
+  "lib": [
+   "Lords Library briefing, November 2026",
+   "https://lordslibrary.parliament.uk/?p=29458"
+  ],
+  "leveson": [
+   "response to the Leveson review, October 2026",
+   "https://assets.publishing.service.gov.uk/media/6ac7a7b1e8ef5609e7c933e2/Government_Response_to_the_Independent_Review_of_the_Criminal_Courts__web_.pdf"
+  ],
+  "wq": [
+   "written question 31166, October 2026",
+   "https://questions-statements.parliament.uk/written-questions/detail/2026-10-09/31166"
+  ],
+  "debate": [
+   "Lords business, 11 November 2026",
+   "https://parallelparliament.co.uk/debate/2026-11-11/lords"
+  ]
+ },
+ "recs": {
+  "5": {
+   "s": "part",
+   "w": "The Government agreed on the need for national leadership and safeguards. A national forensic service will sit inside the planned National Police Service, with legislation promised for the next session.",
+   "src": [
+    "gr",
+    "lib"
+   ]
+  },
+  "6": {
+   "s": "none",
+   "w": "The response sets out the roles of the Home Office and the Ministry of Justice but names no minister responsible for forensic science.",
+   "src": [
+    "gr"
+   ]
+  },
+  "10": {
+   "s": "accepted",
+   "w": "The Government promised national governance that will set a commercial strategy and assess the market’s resilience. We found no action on the market since.",
+   "src": [
+    "gr",
+    "lib"
+   ]
+  },
+  "11": {
+   "s": "none",
+   "w": "We found no measures to help smaller providers win contracts; plans for the market wait on the national service.",
+   "src": [
+    "gr"
+   ]
+  },
+  "14": {
+   "s": "accepted",
+   "w": "The Government agreed that in-house provision needs more transparency and said data on it will be standardised.",
+   "src": [
+    "gr",
+    "lib"
+   ]
+  },
+  "15": {
+   "s": "none",
+   "w": "We found no change to how forces commission or submit tests.",
+   "src": []
+  },
+  "17": {
+   "s": "part",
+   "w": "The Government is consolidating forensic services into a national service. A Director of Forensic Services was appointed in April 2026, and in October it said work had started on a new delivery model.",
+   "src": [
+    "lib",
+    "wq"
+   ]
+  },
+  "18": {
+   "s": "rejected",
+   "w": "The Government called Scotland’s model “well-regarded” but did not adopt it: the national service will sit within the National Police Service.",
+   "src": [
+    "gr"
+   ]
+  },
+  "19": {
+   "s": "part",
+   "w": "The Forensic Science Regulator keeps enforcing its statutory Code, and the Government agreed in-house provision needs more transparency.",
+   "src": [
+    "gr"
+   ]
+  },
+  "22": {
+   "s": "part",
+   "w": "The Ministry of Justice will review the structure of expert rates, but immediate changes are to be cost-neutral and no increase was committed.",
+   "src": [
+    "gr",
+    "lib"
+   ]
+  },
+  "23": {
+   "s": "none",
+   "w": "The Government will only “consider” a register of approved experts, with the Forensic Science Regulator.",
+   "src": [
+    "gr"
+   ]
+  },
+  "24": {
+   "s": "accepted",
+   "w": "The Ministry of Justice and the Legal Aid Agency will review data on defence experts and engage with the market.",
+   "src": [
+    "gr"
+   ]
+  },
+  "26": {
+   "s": "part",
+   "w": "The Forensic Capability Network, which runs streamlined reporting, will encourage supplementary technical notes, and the Ministry of Justice will sit on its board.",
+   "src": [
+    "gr"
+   ]
+  },
+  "29": {
+   "s": "accepted",
+   "w": "The planned national service is to hold specialist expertise. Nothing is in place yet.",
+   "src": [
+    "gr"
+   ]
+  },
+  "31": {
+   "s": "part",
+   "w": "The Director of Forensic Services will review the Forensic Archive’s remit. The Government did not commit to an independent national store.",
+   "src": [
+    "gr",
+    "lib"
+   ]
+  },
+  "32": {
+   "s": "none",
+   "w": "Forces must keep meeting the Regulator’s standards; we found no move to employ forensic archivists or to binding storage rules.",
+   "src": [
+    "gr"
+   ]
+  },
+  "34": {
+   "s": "accepted",
+   "w": "Coordinating research and development is to fall to the planned national service.",
+   "src": [
+    "gr"
+   ]
+  },
+  "35": {
+   "s": "none",
+   "w": "We found no UKRI funding aimed at forensic science.",
+   "src": []
+  },
+  "36": {
+   "s": "none",
+   "w": "We found no levy or ring-fenced budget for forensic research.",
+   "src": []
+  },
+  "41": {
+   "s": "part",
+   "w": "There is no single programme, but the Home Office is investing in AI redaction tools and drawing up a plan for deepfake evidence. In October 2026 the Government accepted in principle Lord Leveson’s call to invest more in digital forensics.",
+   "src": [
+    "gr",
+    "leveson"
+   ]
+  },
+  "42": {
+   "s": "part",
+   "w": "The Government said the £115 million is not specific to forensics. A joint procedure with the CPS now governs approval of AI tools.",
+   "src": [
+    "gr"
+   ]
+  },
+  "45": {
+   "s": "none",
+   "w": "The response does not address training for future forensic scientists directly.",
+   "src": [
+    "gr"
+   ]
+  },
+  "46": {
+   "s": "none",
+   "w": "The response says only that the national service will make sure training reflects operational needs.",
+   "src": [
+    "gr"
+   ]
+  },
+  "48": {
+   "s": "none",
+   "w": "Accreditation stays with the Regulator, and we found no extra resources for it.",
+   "src": [
+    "gr"
+   ]
+  },
+  "49": {
+   "s": "none",
+   "w": "The response does not mention the framework agreement with the Regulator.",
+   "src": [
+    "gr"
+   ]
+  },
+  "51": {
+   "s": "accepted",
+   "w": "Data on in-house provision is to be standardised. We found no publication of forces’ accreditation status.",
+   "src": [
+    "gr"
+   ]
+  },
+  "52": {
+   "s": "accepted",
+   "w": "The national service is to work with the Regulator; measures to stabilise the market wait on it.",
+   "src": [
+    "gr"
+   ]
+  },
+  "54": {
+   "s": "none",
+   "w": "We found no review of the cost of accreditation for small providers.",
+   "src": [
+    "gr"
+   ]
+  },
+  "56": {
+   "s": "rejected",
+   "w": "The Government did not create a National Institute for Forensic Science; its roles go to the planned national service.",
+   "src": [
+    "gr",
+    "lib"
+   ]
+  },
+  "57": {
+   "s": "rejected",
+   "w": "Assessing capacity and keeping rare specialisms is also left to the national service, which does not yet exist.",
+   "src": [
+    "gr"
+   ]
+  },
+  "58": {
+   "s": "part",
+   "w": "The response says which body will take on each role, but delivery waits on police reform legislation.",
+   "src": [
+    "gr",
+    "lib"
+   ]
+  }
+ }
+}

@@ -1,0 +1,460 @@
+{
+ "as_of": "2026-12-15",
+ "headline": "England now has a Land Use Framework, rules keeping trees off deep peat and farm schemes that pay for land sharing. Delivery has lagged its targets, and Natural England’s core budget has been cut.",
+ "summary": "Nearly five years on, most of the 24 recommendations have seen some movement. England got a Land Use Framework in March 2026, criteria for what counts as protected land and farm schemes that pay for hedgerows and land sharing, all things the committee asked for. But tree planting and peat restoration have fallen short of their targets, the Sustainable Farming Incentive closed suddenly in March 2025, and Natural England has recorded cuts to its core budget.",
+ "changes": [
+  {
+   "d": "2022-04-21",
+   "when": "April 2022",
+   "what": "The Government responds to the report.",
+   "src": "gr",
+   "recs": []
+  },
+  {
+   "d": "2023-03-01",
+   "when": "March 2023",
+   "what": "Version 2 of the Peatland Code extends it to fens and covers bundling and stacking credits.",
+   "src": "pc2",
+   "recs": [
+    35,
+    37
+   ]
+  },
+  {
+   "d": "2023-11-01",
+   "when": "November 2023",
+   "what": "Ministers must now have due regard to five environmental principles, including precaution.",
+   "src": "epps",
+   "recs": [
+    11
+   ]
+  },
+  {
+   "d": "2023-12-01",
+   "when": "December 2023",
+   "what": "Natural England and the Forestry Commission rule out new woodland on deep peat.",
+   "src": "peatpos",
+   "recs": [
+    5
+   ]
+  },
+  {
+   "d": "2024-10-01",
+   "when": "October 2024",
+   "what": "Criteria define what counts as protected land under 30by30.",
+   "src": "crit30",
+   "recs": [
+    18,
+    20
+   ]
+  },
+  {
+   "d": "2025-03-11",
+   "when": "March 2025",
+   "what": "The Sustainable Farming Incentive closes suddenly to new applicants, its budget allocated.",
+   "src": "sfiShut",
+   "recs": [
+    24
+   ],
+   "key": "The Sustainable Farming Incentive closes suddenly"
+  },
+  {
+   "d": "2025-12-01",
+   "when": "December 2025",
+   "what": "The Environmental Improvement Plan aims to restore or create 250,000 hectares of habitat by 2030.",
+   "src": "eip",
+   "recs": [
+    18
+   ]
+  },
+  {
+   "d": "2026-03-01",
+   "when": "March 2026",
+   "what": "A Land Use Framework for England is published, four years after the committee asked for one.",
+   "src": "luf",
+   "recs": [
+    43
+   ],
+   "key": "A Land Use Framework for England"
+  },
+  {
+   "d": "2026-06-01",
+   "when": "June 2026",
+   "what": "A simpler Sustainable Farming Incentive reopens, with 71 actions to choose from.",
+   "src": "sfi26",
+   "recs": [
+    24,
+    26
+   ]
+  },
+  {
+   "d": "2026-10-01",
+   "when": "October 2026",
+   "what": "Defra ties its target for land-use emissions to the Sixth Carbon Budget.",
+   "src": "fseo",
+   "recs": [
+    3,
+    20
+   ]
+  }
+ ],
+ "watch": [
+  "Whether tree planting and peat restoration reach the 2030 aims",
+  "BSI’s standard for nature-based carbon, still being written",
+  "Saltmarsh in the greenhouse gas inventory",
+  "Natural England’s budget"
+ ],
+ "src": {
+  "ukfs": [
+   "the Forestry Commission on the new standard",
+   "https://forestrycommission.blog.gov.uk/2023/10/03/the-uk-forestry-standard-review/"
+  ],
+  "ukfs24": [
+   "the standard in England",
+   "https://forestrycommission.blog.gov.uk/2024/10/07/using-the-5th-edition-of-the-uk-forestry-standard-in-england/"
+  ],
+  "fseo": [
+   "Defra’s farming objectives",
+   "https://www.gov.uk/government/publications/farming-sector-environmental-objectives/farming-sector-environmental-objectives-agricultural-decarbonisation"
+  ],
+  "cbgdp": [
+   "the Carbon Budget and Growth Delivery Plan",
+   "https://www.gov.uk/government/publications/carbon-budget-and-growth-delivery-plan/carbon-budget-and-growth-delivery-plan-section-14-report-accessible-webpage"
+  ],
+  "fip": [
+   "Defra’s Farming Blog",
+   "https://defrafarming.blog.gov.uk/2026/06/24/new-53-million-investment-for-farming-innovation/"
+  ],
+  "dsf": [
+   "the decision framework",
+   "https://www.gov.uk/government/publications/decision-support-framework-for-peatland-protection-the-establishment-of-new-woodland-and-re-establishment-of-existing-woodland-on-peatland-in-england"
+  ],
+  "peatpos": [
+   "the joint position",
+   "https://gov.uk/government/publications/our-position-on-woodland-creation-in-england/natural-england-and-forestry-commission-our-position-on-woodland-creation"
+  ],
+  "debate": [
+   "the 2023 debate",
+   "https://parallelparliament.co.uk/debate/2023-02-09/lords/grand-committee/climate-change-nature-based-solutions-stc-report"
+  ],
+  "saltq": [
+   "a parliamentary answer",
+   "https://parallelparliament.co.uk/question/HL12690/saltmarshes"
+  ],
+  "maps22": [
+   "GOV.UK on saltmarsh and seagrass maps",
+   "https://gov.uk/government/news/seagrass-and-saltmarsh-habitat-expansion"
+  ],
+  "bcmp": [
+   "the RSPB on the charities’ map",
+   "https://www.rspb.org.uk/helping-nature/what-we-do/influence-government-and-business/policies-and-briefings/world-first-project-reveals-urgent-need-to-protect-the-uks-seabed"
+  ],
+  "trawl24": [
+   "the 2024 ban on bottom trawling",
+   "https://gov.uk/government/news/bottom-towed-fishing-gear-prohibited-over-reef-habitats-in-13-marine-protected-areas"
+  ],
+  "trawl25": [
+   "the 2025 proposals for more bans",
+   "https://www.gov.uk/government/news/consultation-on-new-measures-to-protect-sensitive-habitats-and-species-in-30000-km-of-our-seas"
+  ],
+  "epps": [
+   "GOV.UK on the environmental principles duty",
+   "https://www.gov.uk/government/news/environmental-principles-duty-comes-into-force"
+  ],
+  "ncea": [
+   "the Natural Capital and Ecosystem Assessment",
+   "https://www.gov.uk/government/publications/natural-capital-and-ecosystem-assessment-ncea-programme/natural-capital-and-ecosystem-assessment-ncea-programme"
+  ],
+  "hedge": [
+   "Defra’s hedgerow objective",
+   "https://www.gov.uk/government/publications/farming-sector-environmental-objectives/farming-sector-environmental-objectives-hedgerows"
+  ],
+  "ahdb": [
+   "AHDB on the Sustainable Farming Incentive",
+   "https://ahdb.org.uk/trade-and-policy/sustainable-farming-incentive"
+  ],
+  "eip": [
+   "the Environmental Improvement Plan",
+   "https://www.gov.uk/government/news/a-greener-and-more-prosperous-future-with-new-environmentalimprovementplan"
+  ],
+  "crit30": [
+   "the 30by30 criteria",
+   "https://www.gov.uk/government/publications/criteria-for-30by30-on-land-in-england/30by30-on-land-in-england-confirmed-criteria-and-next-steps"
+  ],
+  "pct30": [
+   "GOV.UK on protected land",
+   "https://www.gov.uk/government/news/reed-britain-back-on-global-stage-to-support-natures-recovery"
+  ],
+  "neMay25": [
+   "Natural England’s board minutes",
+   "https://assets.publishing.service.gov.uk/media/689cac9487bf475940723f4b/board-meeting-minutes-28-may-2025.pdf"
+  ],
+  "neMar26": [
+   "Natural England board minutes, March 2026",
+   "https://assets.publishing.service.gov.uk/media/6a350c680bea238415c9a2be/board-meeting-minutes-4-march-2026.pdf"
+  ],
+  "elm23": [
+   "the 2023 update",
+   "https://defrafarming.blog.gov.uk/2023/01/26/environmental-land-management-schemes-details-of-actions-and-payments"
+  ],
+  "sr25": [
+   "the Spending Review",
+   "https://defrafarming.blog.gov.uk/2025/06/16/spending-review-2025-a-commitment-to-farming/"
+  ],
+  "sfiShut": [
+   "Defra on closing the scheme",
+   "https://defrafarming.blog.gov.uk/2025/03/12/update-on-the-farming-budget/"
+  ],
+  "sfi26": [
+   "GOV.UK on the 2026 scheme",
+   "https://www.gov.uk/government/news/first-application-window-for-simpler-fairer-and-more-accessible-sfi-opens"
+  ],
+  "fas": [
+   "Defra’s Farming Blog",
+   "https://defrafarming.blog.gov.uk/tag/elms/"
+  ],
+  "neKPI": [
+   "Natural England",
+   "https://www.gov.uk/government/publications/natural-england-key-performance-indicator-information/natural-england-key-performance-indicator-information-2024-to-2025"
+  ],
+  "rock": [
+   "the Rock Review",
+   "https://www.gov.uk/government/publications/the-rock-review-working-together-for-a-thriving-agricultural-tenanted-sector"
+  ],
+  "code": [
+   "Farmers Weekly on the code",
+   "https://www.fwi.co.uk/business/business-management/tenancies-rents/new-landlord-tenant-code-of-practice-whats-changed"
+  ],
+  "ctfs": [
+   "the Commissioner",
+   "https://www.gov.uk/government/news/new-commissioner-to-champion-tenant-farmers-across-england"
+  ],
+  "tpcg": [
+   "GOV.UK on the Tree Production Capital Grant",
+   "https://www.gov.uk/government/news/new-grant-to-boost-domestic-tree-production-opens"
+  ],
+  "nmf": [
+   "the Nature Markets Framework",
+   "https://www.gov.uk/government/publications/nature-markets"
+  ],
+  "pc2": [
+   "the Peatland Code",
+   "https://www.iucn-uk-peatlandprogramme.org/news/launch-peatland-code-version-20"
+  ],
+  "vcm24": [
+   "the integrity principles",
+   "https://www.gov.uk/government/publications/voluntary-carbon-and-nature-market-integrity-uk-government-principles/principles-for-voluntary-carbon-and-nature-market-integrity"
+  ],
+  "vcm26": [
+   "the 2026 response",
+   "https://www.gov.uk/government/consultations/voluntary-carbon-and-nature-markets-raising-integrity/outcome/voluntary-carbon-and-nature-markets-raising-integrity-government-response-accessible-webpage"
+  ],
+  "nis": [
+   "the BSI standards",
+   "https://www.gov.uk/government/publications/nature-investment-standards/the-bsi-nature-investment-standards"
+  ],
+  "luf": [
+   "the Land Use Framework",
+   "https://www.gov.uk/government/publications/land-use-framework"
+  ],
+  "lucons": [
+   "the 2025 land use consultation",
+   "https://www.gov.uk/government/news/government-launches-national-conversation-on-land-use"
+  ],
+  "gr": [
+   "the Government’s response",
+   "https://committees.parliament.uk/publications/21945/documents/163133/default/"
+  ]
+ },
+ "recs": {
+  "2": {
+   "s": "part",
+   "w": "The fifth UK Forestry Standard (2023, applied from October 2024) aims to make forests more resilient to climate change, pests and disease, and covers carbon across planning, management and harvesting. We found no Government life-cycle analysis of tree planting’s carbon benefits.",
+   "src": [
+    "ukfs",
+    "ukfs24"
+   ]
+  },
+  "3": {
+   "s": "part",
+   "w": "In October 2026 Defra set an objective for England: by 2037, cut annual net emissions from agriculture, forestry and other land use by 4.9 million tonnes of carbon dioxide equivalent, “in line with the Sixth Carbon Budget”.",
+   "src": [
+    "fseo",
+    "cbgdp"
+   ]
+  },
+  "4": {
+   "s": "part",
+   "w": "Defra’s Farming Innovation Programme, run with Innovate UK, funds farmers and businesses to develop and test new ideas on farms: £123 million in 2026–27. We found no use of tax credits, or work on regulatory barriers, of the kind the committee suggested.",
+   "src": [
+    "fip"
+   ]
+  },
+  "5": {
+   "s": "done",
+   "w": "New woodland in England must not be planted on peat more than 30cm deep. The decision framework behind the rule was refreshed in 2022 and 2023, and the Forestry Commission and Natural England set it out in a joint position in December 2023.",
+   "src": [
+    "dsf",
+    "peatpos"
+   ]
+  },
+  "7": {
+   "s": "part",
+   "w": "A UK Blue Carbon Evidence Partnership was set up and, by 2023, £1.2 million committed to blue carbon research. Saltmarsh is still not counted in the UK’s greenhouse gas inventory; flux towers are being funded to measure it.",
+   "src": [
+    "debate",
+    "saltq"
+   ]
+  },
+  "8": {
+   "s": "part",
+   "w": "The Environment Agency and Natural England mapped England’s saltmarsh and seagrass in 2022. A UK-wide map of the carbon in the seabed came in 2024, from conservation charities rather than the public bodies the committee named.",
+   "src": [
+    "maps22",
+    "bcmp"
+   ]
+  },
+  "9": {
+   "s": "part",
+   "w": "Bottom-towed fishing gear was banned over reefs in 13 offshore protected areas in 2024, and bans across about 30,000 km² more were proposed in 2025. We did not find a research programme of the kind recommended.",
+   "src": [
+    "trawl24",
+    "trawl25"
+   ]
+  },
+  "11": {
+   "s": "part",
+   "w": "Since November 2023 ministers must have due regard to five environmental principles when making policy, one of them the precautionary principle. It is not weighted in favour of nature, as the committee asked.",
+   "src": [
+    "epps"
+   ]
+  },
+  "14": {
+   "s": "part",
+   "w": "The Natural Capital and Ecosystem Assessment, the £140 million programme the report mentions, is to give a baseline for England’s land and sea by 2029. We found no network measuring greenhouse gases across habitats of the kind the committee described.",
+   "src": [
+    "ncea"
+   ]
+  },
+  "16": {
+   "s": "part",
+   "w": "Farm schemes now pay for land sharing such as hedgerows and agroforestry, and Defra aims for 48,000km of hedgerows to be created or restored by 2037. We found no dedicated research programme on land sharing and soil carbon.",
+   "src": [
+    "hedge",
+    "ahdb"
+   ]
+  },
+  "18": {
+   "s": "part",
+   "w": "The December 2025 Environmental Improvement Plan aims to restore or create 250,000 hectares of wildlife-rich habitat by 2030. But in 2024 only about 7% of England’s land met the criteria for protecting nature.",
+   "src": [
+    "eip",
+    "pct30"
+   ]
+  },
+  "20": {
+   "s": "part",
+   "w": "The 30by30 criteria (October 2024) define what counts as protected land in England, and Defra’s farming objectives now tie emissions targets to the Sixth Carbon Budget. We found no published explanation of where targets differ from the Climate Change Committee’s advice.",
+   "src": [
+    "crit30",
+    "fseo"
+   ]
+  },
+  "22": {
+   "s": "back",
+   "w": "We found no general increase in the delivery bodies’ budgets. Natural England’s board has recorded “increasing core budget reductions” and is planning efficiency savings to 2029.",
+   "src": [
+    "neMay25",
+    "neMar26"
+   ]
+  },
+  "24": {
+   "s": "part",
+   "w": "Details of actions and payments came in 2023, and the 2025 Spending Review set budgets to 2029. But the Sustainable Farming Incentive closed suddenly in March 2025, its budget allocated, and reopened in a simpler form only in June 2026.",
+   "src": [
+    "elm23",
+    "sr25",
+    "sfiShut",
+    "sfi26"
+   ]
+  },
+  "26": {
+   "s": "done",
+   "w": "The Sustainable Farming Incentive pays farmers for land sharing actions such as managing hedgerows, alongside large land sparing projects under Landscape Recovery; its 2026 version has 71 actions to choose from.",
+   "src": [
+    "ahdb",
+    "hedge"
+   ]
+  },
+  "28": {
+   "s": "part",
+   "w": "By 2023 the Forestry Commission had launched a woodland officer apprenticeship. We found no skills programme on the scale the committee asked for, funded by the education and business departments.",
+   "src": [
+    "debate"
+   ]
+  },
+  "30": {
+   "s": "part",
+   "w": "The Government stopped short of a new advisory service, the committee’s chair said in 2023. Defra’s existing Farming Advice Service runs webinars on the schemes, and Natural England offers advice visits for Countryside Stewardship Higher Tier.",
+   "src": [
+    "debate",
+    "fas",
+    "neKPI"
+   ]
+  },
+  "32": {
+   "s": "done",
+   "w": "The Rock Review of tenant farming (2022) led to a Code of Practice for landlords and tenants (April 2024) and England’s first Commissioner for the Tenant Farming Sector (September 2025).",
+   "src": [
+    "rock",
+    "code",
+    "ctfs"
+   ]
+  },
+  "33": {
+   "s": "done",
+   "w": "The Tree Production Capital Grant, first opened in May 2022 with £8.8 million, helps nurseries in England grow more young trees at home.",
+   "src": [
+    "tpcg"
+   ]
+  },
+  "35": {
+   "s": "part",
+   "w": "The Nature Markets Framework (2023) set out how to sell several benefits from the same land, and the Peatland Code’s 2023 guidance covers bundling and stacking credits.",
+   "src": [
+    "nmf",
+    "pc2"
+   ]
+  },
+  "37": {
+   "s": "part",
+   "w": "Version 2 of the Peatland Code (March 2023) extended it to fens, among the biggest emitters when drained. We found no change to greenhouse gas rules to reward restoration that only stops emissions.",
+   "src": [
+    "pc2"
+   ]
+  },
+  "39": {
+   "s": "part",
+   "w": "The Government published principles for voluntary carbon and nature market integrity in November 2024 and, after consulting, said in 2026 that it would use the Integrity Council’s Core Carbon Principles as the benchmark for credits. We found no rule limiting the role of offsets in net zero claims.",
+   "src": [
+    "vcm24",
+    "vcm26"
+   ]
+  },
+  "41": {
+   "s": "part",
+   "w": "BSI’s nature investment standards (2024–26) set rules for nature markets; one for nature-based carbon is still being written. We found no central broker.",
+   "src": [
+    "nis"
+   ]
+  },
+  "43": {
+   "s": "done",
+   "w": "A Land Use Framework for England was published in March 2026, after a 2025 consultation suggesting that about 9% of farmland might need to change use by 2050.",
+   "src": [
+    "luf",
+    "lucons"
+   ]
+  }
+ }
+}

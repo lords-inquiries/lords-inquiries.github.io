@@ -1,0 +1,439 @@
+{
+ "as_of": "2026-12-15",
+ "headline": "Its capital-market ideas landed within weeks, and Innovate UK became the due diligence body the report asked for. The National Council and the procurement target were turned down.",
+ "summary": "The November 2025 Budget adopted two of the report’s ideas for capital markets, and in March 2026 Innovate UK recast itself as a due diligence engine for investors. The Government said it agreed with most recommendations, but it declined the headline proposals: a National Council modelled on the National Security Council, a US-style procurement target and merged public investment bodies. Visa costs went on rising.",
+ "credit": {
+  "quote": "timely in its recommendations",
+  "who": "Lords Liaison Committee, June 2026",
+  "src": "liaison"
+ },
+ "changes": [
+  {
+   "d": "2025-11-26",
+   "when": "November 2025",
+   "what": "The Budget exempts newly listed companies from stamp duty for three years and cuts the cash ISA limit.",
+   "src": "budget25",
+   "recs": [
+    20
+   ],
+   "key": "Stamp duty relief for new listings and a lower cash ISA limit"
+  },
+  {
+   "d": "2026-01-16",
+   "when": "January 2026",
+   "what": "The Regulatory Innovation Office opens a Front Door pilot for businesses to report regulatory barriers.",
+   "src": "riopilot",
+   "recs": [
+    59
+   ]
+  },
+  {
+   "d": "2026-01-20",
+   "when": "January 2026",
+   "what": "The Government says it will reimburse visa fees for some AI and quantum researchers.",
+   "src": "visa26",
+   "recs": [
+    44
+   ]
+  },
+  {
+   "d": "2026-01-28",
+   "when": "January 2026",
+   "what": "The National Wealth Fund’s five-year plan adds AI, semiconductors, quantum and life sciences.",
+   "src": "nwf26",
+   "recs": [
+    41
+   ]
+  },
+  {
+   "d": "2026-02-03",
+   "when": "February 2026",
+   "what": "The Government responds, agreeing with most recommendations but not the National Council.",
+   "src": "gr",
+   "recs": [
+    5,
+    68,
+    69
+   ]
+  },
+  {
+   "d": "2026-03-19",
+   "when": "March 2026",
+   "what": "Innovate UK’s reset makes it a “trusted due diligence engine” focused on six sectors.",
+   "src": "iuk26",
+   "recs": [
+    33,
+    35
+   ],
+   "key": "Innovate UK recast as a due diligence engine for investors"
+  },
+  {
+   "d": "2026-04-29",
+   "when": "April 2026",
+   "what": "The Pension Schemes Act 2026 forces consolidation and gives a capped reserve power over pension investment.",
+   "src": "psa26",
+   "recs": [
+    16
+   ],
+   "key": "The Pension Schemes Act forces schemes to consolidate"
+  },
+  {
+   "d": "2026-07-01",
+   "when": "July 2026",
+   "what": "DSIT’s work is spread across departments, and Business and Trade becomes the Department for Business, Innovation, Science and Trade.",
+   "src": "mog",
+   "recs": []
+  },
+  {
+   "d": "2026-11-04",
+   "when": "November 2026",
+   "what": "DSIT publishes research towards Green Book guidance for appraising R&D.",
+   "src": "appr",
+   "recs": [
+    8,
+    9
+   ]
+  }
+ ],
+ "watch": [
+  "Whether the pension reserve power is used from 2028",
+  "How the Front Door copes with demand, given the office’s limited capacity",
+  "The international student levy from August 2028",
+  "Civil service pay reform promised for this Parliament"
+ ],
+ "src": {
+  "gr": [
+   "the Government’s response, February 2026",
+   "https://committees.parliament.uk/publications/51379/documents/285273/default/"
+  ],
+  "liaison": [
+   "Lords Liaison Committee, June 2026",
+   "https://publications.parliament.uk/pa/ld5902/ldselect/ldliaison/26/26.pdf"
+  ],
+  "budget25": [
+   "Budget speech, November 2025",
+   "https://www.gov.uk/government/speeches/budget-2025-speech"
+  ],
+  "isa": [
+   "HMRC on the cash ISA limit",
+   "https://www.gov.uk/government/publications/tax-free-savings-newsletter-19/tax-free-savings-newsletter-19-november-2025"
+  ],
+  "iuk26": [
+   "Innovate UK’s reset, March 2026",
+   "https://www.ukri.org/news/new-plan-to-help-the-next-generation-of-tech-businesses-thrive/"
+  ],
+  "bm": [
+   "Business Matters on the reset",
+   "https://bmmagazine.co.uk/news/innovate-uk-funding-high-growth-startups-strategy/"
+  ],
+  "sb": [
+   "Science|Business on the reset",
+   "https://sciencebusiness.net/network-updates/innovate-uk-announces-new-plan-help-tech-businesses-thrive"
+  ],
+  "psa26": [
+   "Linklaters on the Pension Schemes Act 2026",
+   "https://www.linklaters.com/insights/blogs/pensionlinks/2026/may/pension-schemes-act-2026"
+  ],
+  "isl": [
+   "Universities UK on the levy",
+   "https://www.universitiesuk.ac.uk/topics/international/understanding-uks-new-levy-universities"
+  ],
+  "riofd": [
+   "RIO Front Door",
+   "https://www.gov.uk/guidance/regulatory-innovation-office-front-door"
+  ],
+  "riopilot": [
+   "techUK, January 2026",
+   "https://www.techuk.org/insights/news/regulatory-innovation-office-announces-two-new-priority-areas-and-front-door-pilot"
+  ],
+  "nwf26": [
+   "National Wealth Fund strategy",
+   "https://www.nationalwealthfund.org.uk/about-us/our-strategy"
+  ],
+  "visa26": [
+   "Times Higher Education, January 2026",
+   "https://timeshighereducation.com/news/uk-reimburse-visa-fees-ai-and-quantum-researchers"
+  ],
+  "fees26": [
+   "Lewis Silkin on the April 2026 fees",
+   "https://www.lewissilkin.com/passle/102mnez"
+  ],
+  "appr": [
+   "DSIT research on appraising R&D",
+   "https://www.gov.uk/government/publications/appraisal-methods-for-research-and-development-spending"
+  ],
+  "greenbook": [
+   "Green Book Review: one year on",
+   "https://www.gov.uk/government/publications/green-book-review-2025-one-year-on/green-book-review-2025-one-year-on"
+  ],
+  "mog": [
+   "machinery of government changes",
+   "https://www.gov.uk/government/news/machinery-of-government-changes-fact-sheet"
+  ],
+  "coe": [
+   "University of Manchester, July 2026",
+   "https://www.manchester.ac.uk/about/news/neil-dixon-appointed-to-dsit-college-of-experts/"
+  ],
+  "bbb26": [
+   "Government letter to the British Business Bank",
+   "https://www.gov.uk/government/publications/government-letter-to-the-british-business-bank"
+  ],
+  "yr1": [
+   "the sector plan’s year-one update",
+   "https://www.gov.uk/government/publications/digital-and-technologies-sector-plan-year-one-update/digital-and-technologies-sector-plan-year-one-update"
+  ]
+ },
+ "recs": {
+  "5": {
+   "s": "rejected",
+   "w": "The Government partly agreed but set up no new council. It pointed instead to a Cabinet committee on digital and technology chaired by the Prime Minister, advised by the Council for Science and Technology.",
+   "src": [
+    "gr"
+   ]
+  },
+  "7": {
+   "s": "part",
+   "w": "The Government agreed, pointing to AI teams in Whitehall and plans to double its digital experts. We found no new incentives for officials who take risks.",
+   "src": [
+    "gr"
+   ]
+  },
+  "8": {
+   "s": "part",
+   "w": "DSIT commissioned research on appraising R&D in December 2025 and in November 2026 published a suggested value-for-money framework, towards supplementary Green Book guidance.",
+   "src": [
+    "appr"
+   ]
+  },
+  "9": {
+   "s": "part",
+   "w": "The Treasury published a shorter Green Book in February 2026 that no longer rests decisions on single measures such as benefit-cost ratios. Guidance specific to R&D is still being developed.",
+   "src": [
+    "greenbook",
+    "appr"
+   ]
+  },
+  "12": {
+   "s": "part",
+   "w": "The Government partly agreed. It said overseas listings are not always harmful and pointed to the new stamp duty relief for UK listings. We found no change to how foreign investment is reported.",
+   "src": [
+    "gr",
+    "budget25"
+   ]
+  },
+  "16": {
+   "s": "part",
+   "w": "The Pension Schemes Act 2026 requires defined contribution schemes to consolidate and reforms local government pension pools. It also gives ministers a reserve power, capped at the Mansion House Accord’s levels, to direct investment from 2028. We found no tracking of investment in science and technology companies.",
+   "src": [
+    "psa26",
+    "gr"
+   ]
+  },
+  "17": {
+   "s": "part",
+   "w": "The Government agreed, citing the British Growth Partnership fund to bring in pension money, the VentureLink service and a second cohort of Venture Capital Fellowships.",
+   "src": [
+    "gr"
+   ]
+  },
+  "20": {
+   "s": "done",
+   "w": "Both ideas were adopted in the November 2025 Budget: a three-year stamp duty exemption for newly listed companies, and a cut in the cash ISA limit to £12,000 for under-65s from April 2027.",
+   "src": [
+    "budget25",
+    "isa"
+   ]
+  },
+  "22": {
+   "s": "part",
+   "w": "Relief rates were kept and an advance assurance pilot was promised for spring 2026. The Government only partly agreed, and we found no plan to put money recovered from fraud into scale-up support.",
+   "src": [
+    "gr"
+   ]
+  },
+  "25": {
+   "s": "part",
+   "w": "The Government rejected a US-style mandatory target. Defence will spend 10% of its equipment budget on novel technologies and £400 million a year through UK Defence Innovation.",
+   "src": [
+    "gr"
+   ]
+  },
+  "27": {
+   "s": "part",
+   "w": "The Government agreed. A Public Investment Roundtable replaced the Strategic Public Investment Forum, and Innovate UK and the British Business Bank work under a 2024 agreement.",
+   "src": [
+    "gr"
+   ]
+  },
+  "29": {
+   "s": "rejected",
+   "w": "The Government disagreed with consolidating the public investment bodies. Both were scaled up: the British Business Bank to £25.6 billion of capacity, with a further £2 billion at the 2026 Budget.",
+   "src": [
+    "gr",
+    "bbb26"
+   ]
+  },
+  "30": {
+   "s": "accepted",
+   "w": "The Government agreed and is exploring venture debt and lending against intellectual property using the British Business Bank’s guarantees.",
+   "src": [
+    "gr"
+   ]
+  },
+  "33": {
+   "s": "part",
+   "w": "Innovate UK’s March 2026 reset narrows it to six priority sectors and drops broad schemes such as Smart grants in favour of fewer, larger programmes.",
+   "src": [
+    "iuk26",
+    "bm"
+   ]
+  },
+  "35": {
+   "s": "done",
+   "w": "Innovate UK’s March 2026 prospectus sets out to make it a “trusted due diligence engine”, so that its backing tells investors the technical checks have been done.",
+   "src": [
+    "iuk26"
+   ]
+  },
+  "37": {
+   "s": "accepted",
+   "w": "The Government agreed that future British Growth Partnership funds should be larger and manage more pension money.",
+   "src": [
+    "gr"
+   ]
+  },
+  "39": {
+   "s": "rejected",
+   "w": "The Government declined to set a target for late-stage rounds or to ring-fence funds for them.",
+   "src": [
+    "gr"
+   ]
+  },
+  "41": {
+   "s": "part",
+   "w": "The National Wealth Fund’s January 2026 plan adds AI, semiconductors, quantum and life sciences to the sectors where it will lend, guarantee and, as capacity allows, take equity.",
+   "src": [
+    "nwf26"
+   ]
+  },
+  "44": {
+   "s": "part",
+   "w": "The Global Talent Fund has recruited researchers, and in January 2026 the Government said it would reimburse visa fees for some AI and quantum researchers. Fees were not abolished.",
+   "src": [
+    "visa26",
+    "gr"
+   ]
+  },
+  "45": {
+   "s": "rejected",
+   "w": "The Government rejected paying the Immigration Health Surcharge in instalments as too complex, and visa fees rose again in April 2026.",
+   "src": [
+    "gr",
+    "fees26"
+   ]
+  },
+  "47": {
+   "s": "part",
+   "w": "The Government agreed, citing TechFirst, which aims to train 7.5 million workers in AI skills by 2030, and new apprenticeship units from April 2026.",
+   "src": [
+    "gr"
+   ]
+  },
+  "48": {
+   "s": "part",
+   "w": "The Government agreed, citing Enterprise Fellowships for up to 100 researchers and up to £25 million for entrepreneurship in doctoral training.",
+   "src": [
+    "gr"
+   ]
+  },
+  "50": {
+   "s": "part",
+   "w": "DSIT has brought in 131 outside experts since 2023 and in June 2026 launched a College of Experts. We found no targets for secondments.",
+   "src": [
+    "gr",
+    "coe"
+   ]
+  },
+  "51": {
+   "s": "accepted",
+   "w": "The Government partly agreed and aims to reform civil service pay during this Parliament.",
+   "src": [
+    "gr"
+   ]
+  },
+  "54": {
+   "s": "part",
+   "w": "A scale-up offer was in development, and Innovate UK now promises “no wrong door” navigation and account management for its highest-potential companies. We found no body with the power to intervene that the committee wanted.",
+   "src": [
+    "gr",
+    "sb"
+   ]
+  },
+  "55": {
+   "s": "part",
+   "w": "The Government agreed, citing a £500 million Local Innovation Partnerships Fund, AI Growth Zones and investment in the Oxford–Cambridge corridor. We found no start-up campus on the Station F model.",
+   "src": [
+    "gr"
+   ]
+  },
+  "58": {
+   "s": "part",
+   "w": "The Government partly agreed, pointing to the Regulatory Innovation Office’s first-year report and a fourth round of the Regulators’ Pioneer Fund. We found no new powers for the office.",
+   "src": [
+    "gr"
+   ]
+  },
+  "59": {
+   "s": "done",
+   "w": "The Regulatory Innovation Office piloted a Front Door from January 2026 and now runs one for science and technology businesses to raise regulatory barriers.",
+   "src": [
+    "riopilot",
+    "riofd"
+   ]
+  },
+  "61": {
+   "s": "rejected",
+   "w": "The Government partly agreed and let tuition fees rise with inflation, but went ahead with the £925-a-student levy on international students from August 2028 that the committee warned against.",
+   "src": [
+    "gr",
+    "isl"
+   ]
+  },
+  "63": {
+   "s": "part",
+   "w": "The Government agreed and said UKRI already tracks the patents its funding supports. We found no new incentives.",
+   "src": [
+    "gr"
+   ]
+  },
+  "66": {
+   "s": "part",
+   "w": "The Government partly agreed. The sector plan sets initial metrics, reported in quarterly Industrial Strategy updates, and annual reporting on the sector is being developed.",
+   "src": [
+    "gr",
+    "yr1"
+   ]
+  },
+  "67": {
+   "s": "part",
+   "w": "Progress is reported quarterly, but the Government did not commit to the committee’s metrics or to using them to trigger action.",
+   "src": [
+    "gr"
+   ]
+  },
+  "68": {
+   "s": "rejected",
+   "w": "No new structure was created; the Government relies on existing Cabinet committees.",
+   "src": [
+    "gr"
+   ]
+  },
+  "69": {
+   "s": "rejected",
+   "w": "No council with the standing of the National Security Council was set up.",
+   "src": [
+    "gr"
+   ]
+  }
+ }
+}

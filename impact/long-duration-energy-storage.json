@@ -1,0 +1,488 @@
+{
+ "as_of": "2026-12-15",
+ "headline": "The business model the committee asked for exists and has picked its first projects; a strategic reserve, hydrogen storage and the spatial plan lag behind.",
+ "summary": "The report’s most concrete ask, a support scheme for long-duration storage, was finalised within a year, put in law in 2025 and approved 7.65 GW of projects in December 2026. Clean Power 2030 set the targets for each kind of flexibility that the committee wanted. Hydrogen, the report’s answer to weeks-long shortages, has moved much more slowly, and the UK’s largest gas store may close in 2027.",
+ "changes": [
+  {
+   "d": "2024-05-16",
+   "when": "May 2024",
+   "what": "The Government responds, agreeing to finalise the business models but not to set a minimum target yet.",
+   "src": "gr",
+   "recs": [
+    6,
+    14
+   ]
+  },
+  {
+   "d": "2024-06",
+   "when": "June 2024",
+   "what": "The UK Infrastructure Bank puts £165 million into Highview Power’s first commercial liquid air plant.",
+   "src": "nwf",
+   "recs": [
+    38
+   ]
+  },
+  {
+   "d": "2024-10",
+   "when": "October 2024",
+   "what": "NESO takes over in public ownership; the cap and floor scheme is confirmed; NESO is asked for a Strategic Spatial Energy Plan.",
+   "src": "ldesgr",
+   "recs": [
+    14,
+    55,
+    59
+   ]
+  },
+  {
+   "d": "2024-12",
+   "when": "December 2024",
+   "what": "Clean Power 2030 sets 4–6 GW of long-duration storage for 2030 and ranges for every other source of flexibility.",
+   "src": "cp30",
+   "recs": [
+    6,
+    18
+   ],
+   "key": "Clean Power 2030 sets 4–6 GW of long-duration storage"
+  },
+  {
+   "d": "2025-03",
+   "when": "March 2025",
+   "what": "The scheme’s design is final: at least eight hours of storage, aiming for 2.7–7.7 GW by 2035.",
+   "src": "tdd",
+   "recs": [
+    8,
+    10,
+    15
+   ]
+  },
+  {
+   "d": "2025-04",
+   "when": "April 2025",
+   "what": "Connections reform is approved, and Ofgem opens the first window: 171 projects apply.",
+   "src": "conn",
+   "recs": [
+    42
+   ]
+  },
+  {
+   "d": "2025-12",
+   "when": "December 2025",
+   "what": "The Planning and Infrastructure Act puts the storage scheme in law.",
+   "src": "pia",
+   "recs": [
+    14,
+    44
+   ],
+   "key": "The storage support scheme is put in law"
+  },
+  {
+   "d": "2026-03",
+   "when": "March 2026",
+   "what": "Hydrogen for home heating would come later “and likely be limited”, the Government says.",
+   "src": "h2heat",
+   "recs": [
+    24
+   ]
+  },
+  {
+   "d": "2026-11",
+   "when": "November 2026",
+   "what": "The Government turns down a short-term deal for Rough, the UK’s largest gas store.",
+   "src": "rough",
+   "recs": [
+    22
+   ]
+  },
+  {
+   "d": "2026-12-04",
+   "when": "December 2026",
+   "what": "Ofgem approves 16 projects, 7.65 GW: pumped hydro, compressed air, lithium-ion and flow batteries.",
+   "src": "ofgem26",
+   "recs": [
+    15,
+    33,
+    35
+   ],
+   "key": "Ofgem approves 7.65 GW of long-duration storage"
+  }
+ ],
+ "watch": [
+  "The first Strategic Spatial Energy Plan, due by the end of 2027",
+  "Whether Rough keeps operating after April 2027",
+  "The first hydrogen storage and transport allocation rounds",
+  "The Government’s full response on gas security of supply"
+ ],
+ "src": {
+  "cp30": [
+   "Clean Power 2030 Action Plan",
+   "https://www.gov.uk/government/publications/clean-power-2030-action-plan/clean-power-2030-action-plan-a-new-era-of-clean-electricity-main-report"
+  ],
+  "tdd": [
+   "the scheme’s final design (Solar Power Portal)",
+   "https://www.solarpowerportal.co.uk/solar-projects/ofgem-ups-duration-to-eight-hours-for-ldes-cap-and-floor-scheme-targets-up-to-61gwh-by-2035"
+  ],
+  "ldesgr": [
+   "the October 2024 policy decision",
+   "https://assets.publishing.service.gov.uk/media/670660eb366f494ab2e7b57a/LDES-consultation-government-response.pdf"
+  ],
+  "ofgem26": [
+   "Ofgem, December 2026",
+   "https://ofgem.gov.uk/press-release/ofgem-gives-green-light-first-wave-long-duration-electricity-storage-projects"
+  ],
+  "elig": [
+   "Ofgem’s eligibility outcome",
+   "https://www.ofgem.gov.uk/decision/long-duration-electricity-storage-ldes-window-1-eligibility-assessment-outcome"
+  ],
+  "pia": [
+   "Planning and Infrastructure Act 2025",
+   "https://www.legislation.gov.uk/ukpga/2025/34"
+  ],
+  "gascons": [
+   "the gas security consultation",
+   "https://www.gov.uk/government/consultations/gas-system-in-transition-security-of-supply"
+  ],
+  "gasint": [
+   "the interim response, August 2026",
+   "https://assets.publishing.service.gov.uk/media/6a83250792ec93e1e0329ab1/gas-system-in-transition-security-of-supply-interim-response.pdf"
+  ],
+  "rough": [
+   "Energy Connects, November 2026",
+   "https://www.energyconnects.com/news/gas-lng/2026/november/centrica-issues-jobs-warning-as-uk-rejects-gas-storage-deal/"
+  ],
+  "h2mkt": [
+   "Hydrogen update to the market, July 2025",
+   "https://assets.publishing.service.gov.uk/media/6880b2139fab8e2e86160efe/hydrogen-update-to-the-market-2025.pdf"
+  ],
+  "h2cms": [
+   "CMS on the 2025 update",
+   "https://cms.law/en/gbr/legal-updates/uk-hydrogen-sector-updates-update-to-market-and-blending-into-the-gb-gas-transmission-network"
+  ],
+  "h2heat": [
+   "Hydrogen heating: overview (March 2026)",
+   "https://www.gov.uk/government/publications/hydrogen-heating-overview/hydrogen-heating-overview--2"
+  ],
+  "har2": [
+   "the HAR2 shortlist",
+   "https://www.gov.uk/government/publications/hydrogen-allocation-round-2-har2-projects/hydrogen-allocation-round-2-har2-shortlisted-projects"
+  ],
+  "har1": [
+   "the HAR1 projects",
+   "https://gov.uk/government/publications/hydrogen-production-business-model-net-zero-hydrogen-fund-shortlisted-projects/hydrogen-production-business-model-net-zero-hydrogen-fund-har1-successful-projects"
+  ],
+  "pat": [
+   "DESNZ Public Attitudes Tracker",
+   "https://www.gov.uk/government/statistics/desnz-public-attitudes-tracker-spring-2026/desnz-public-attitudes-tracker-energy-infrastructure-and-energy-security-spring-2026-uk"
+  ],
+  "uhs": [
+   "UKRI competition, 2026",
+   "https://www.ukri.org/opportunity/testing-and-validating-underground-hydrogen-storage-components/"
+  ],
+  "emstor": [
+   "British Geological Survey on EMStor",
+   "https://www.bgs.ac.uk/?p=114665"
+  ],
+  "ultra": [
+   "Faraday Institution UltraStore call",
+   "https://www.faraday.ac.uk/wp-content/uploads/2026/03/UltraStore-Aluminium-call-document.pdf"
+  ],
+  "nwf": [
+   "National Wealth Fund",
+   "https://nationalwealthfund.org.uk/private-sector-case-studies/highview-investment"
+  ],
+  "conn": [
+   "NESO on connections reform",
+   "https://www.neso.energy/industry-information/connections-reform/about-connections-reform"
+  ],
+  "connletter": [
+   "DESNZ and Ofgem, April 2026",
+   "https://www.gov.uk/government/publications/connections-reform-delivery-update-and-battery-capacity/open-letter-from-desnz-and-ofgem-on-connections-reform-delivery"
+  ],
+  "h2skills": [
+   "Hydrogen Skills Alliance plan",
+   "https://www.nccuk.com/insight-impact/hsa-strategic-plan-launch/"
+  ],
+  "h2acc": [
+   "the skills accelerator",
+   "https://cogentskills.com/?p=9113"
+  ],
+  "flex26": [
+   "Clean Flexibility Roadmap, July 2026",
+   "https://www.gov.uk/government/publications/clean-flexibility-roadmap/clean-flexibility-roadmap-july-2026-update-accessible-webpage"
+  ],
+  "dfs": [
+   "NESO, March 2026",
+   "https://www.neso.energy/neso-announces-shakeup-new-look-demand-flexibility-service"
+  ],
+  "w3": [
+   "Ofgem’s Window 3 decision",
+   "https://www.ofgem.gov.uk/decision/initial-project-assessment-window-3-interconnectors-decision"
+  ],
+  "xlinks": [
+   "the written statement, June 2025",
+   "https://questions-statements.parliament.uk/written-statements/1816828"
+  ],
+  "whp": [
+   "Warm Homes Plan, January 2026",
+   "https://www.gov.uk/government/publications/warm-homes-plan/warm-homes-plan-html"
+  ],
+  "neso": [
+   "NESO’s launch",
+   "https://www.neso.energy/news/national-energy-system-operator-launches-today"
+  ],
+  "ssep": [
+   "the plan’s commission",
+   "https://www.gov.uk/government/publications/strategic-spatial-energy-plan-commission-to-neso"
+  ],
+  "ssepx": [
+   "the deadline extension",
+   "https://www.gov.uk/government/publications/strategic-spatial-energy-plan-deadline-extension"
+  ],
+  "ssepm": [
+   "Ofgem’s approval of the method",
+   "https://www.ofgem.gov.uk/decision/strategic-spatial-energy-plan-ofgem-approval-methodology"
+  ],
+  "h2plan": [
+   "hydrogen infrastructure planning statement",
+   "https://www.gov.uk/government/publications/hydrogen-infrastructure-strategic-planning-policy-statement/hydrogen-infrastructure-strategic-planning-policy-statement-accessible-webpage"
+  ],
+  "gr": [
+   "the Government’s response",
+   "https://committees.parliament.uk/publications/44802/documents/222500/default/"
+  ]
+ },
+ "recs": {
+  "6": {
+   "s": "done",
+   "w": "Clean Power 2030 (December 2024) set 2030 ranges for every source of flexibility, including 4–6 GW of long-duration storage, 23–27 GW of batteries and 10–12 GW of consumer flexibility. The cap and floor scheme aims for 2.7–7.7 GW of long-duration storage by 2035.",
+   "src": [
+    "cp30",
+    "tdd"
+   ]
+  },
+  "8": {
+   "s": "part",
+   "w": "The cap and floor requires at least eight hours of storage, so its 2.7–7.7 GW aim is also about 22–62 GWh of energy. Hydrogen targets are still set only in GW.",
+   "src": [
+    "tdd"
+   ]
+  },
+  "10": {
+   "s": "part",
+   "w": "The scheme defines long-duration storage as at least eight hours, at 100 MW for established technologies and 50 MW for newer ones, and is open to pumped hydro, compressed and liquid air and flow batteries as well as lithium-ion. We found no Assessment of Likely Need published by the end of 2024.",
+   "src": [
+    "tdd",
+    "elig"
+   ]
+  },
+  "12": {
+   "s": "part",
+   "w": "Support came on the timetable the Government set rather than sooner: the cap and floor was confirmed in October 2024, opened in April 2025 and approved its first projects in December 2026.",
+   "src": [
+    "ldesgr",
+    "elig",
+    "ofgem26"
+   ]
+  },
+  "14": {
+   "s": "done",
+   "w": "The cap and floor was confirmed in October 2024 and its design finalised in March 2025, with separate streams for established and newer technologies. The Planning and Infrastructure Act 2025 puts the scheme in law. Hydrogen storage has its own business model rather than being eligible.",
+   "src": [
+    "ldesgr",
+    "tdd",
+    "pia"
+   ]
+  },
+  "15": {
+   "s": "done",
+   "w": "The scheme aims to support 2.7–7.7 GW by 2035, and Ofgem’s first window approved 16 projects, 7.65 GW, in December 2026.",
+   "src": [
+    "tdd",
+    "ofgem26"
+   ]
+  },
+  "17": {
+   "s": "none",
+   "w": "No reserve of stored energy has been committed to. The Government consulted on gas security, including strategic gas storage, from November 2025; its interim response (August 2026) set out no reserve.",
+   "src": [
+    "gascons",
+    "gasint"
+   ]
+  },
+  "18": {
+   "s": "done",
+   "w": "Clean Power 2030 explains gas’s role: about 4% of generation in 2030, with 35 GW kept in reserve for security. It says 40–50 GW of long-duration flexibility will be needed for long periods of low wind and sun, from pumped hydro, gas with carbon capture, hydrogen and liquid air.",
+   "src": [
+    "cp30"
+   ]
+  },
+  "20": {
+   "s": "part",
+   "w": "Hydrogen storage and transport business models are designed, but their first allocation rounds slipped to 2026, and a hydrogen-to-power business model is to follow. We found no pilot combining electrolysis, salt-cavern storage and power generation.",
+   "src": [
+    "h2mkt",
+    "h2cms"
+   ]
+  },
+  "22": {
+   "s": "none",
+   "w": "No decision two years after the end-2024 date the committee set. In November 2026 the Government turned down a short-term deal for Rough, which Centrica says will close when its consent runs out in April 2027 unless there is support.",
+   "src": [
+    "rough"
+   ]
+  },
+  "24": {
+   "s": "part",
+   "w": "The 2026 decision has not been taken, but in March 2026 the Government said hydrogen “is not yet a proven technology for home heating” and any role “would come later and likely be limited”, with heat pumps and heat networks the main route, as the committee advised.",
+   "src": [
+    "h2heat"
+   ]
+  },
+  "26": {
+   "s": "part",
+   "w": "Allocation rounds are under way: 11 projects, 125 MW, won contracts in the first round, and a second round was shortlisted in April 2025. We found no plan to build domestic electrolyser manufacturing.",
+   "src": [
+    "har1",
+    "har2"
+   ]
+  },
+  "29": {
+   "s": "none",
+   "w": "We found no study of public acceptability in host communities commissioned within six months, and no public information campaign. DESNZ’s annual Public Attitudes Tracker still asks about hydrogen.",
+   "src": [
+    "pat"
+   ]
+  },
+  "31": {
+   "s": "part",
+   "w": "UKRI funded work on safe underground hydrogen storage, including a competition of up to £5 million in 2026, and an Ofgem-funded consortium in the East Midlands is studying public perceptions of storage.",
+   "src": [
+    "uhs",
+    "emstor"
+   ]
+  },
+  "33": {
+   "s": "done",
+   "w": "Pumped storage hydro was supported through the cap and floor scheme, and was among the technologies Ofgem approved in December 2026.",
+   "src": [
+    "ofgem26"
+   ]
+  },
+  "35": {
+   "s": "done",
+   "w": "Compressed air storage was eligible for the cap and floor as a newer technology and was among those Ofgem approved in December 2026, two years later than the committee hoped.",
+   "src": [
+    "elig",
+    "ofgem26"
+   ]
+  },
+  "37": {
+   "s": "part",
+   "w": "The Faraday Institution’s UltraStore programme now funds iron-air and aluminium batteries for low-cost long-duration grid storage. We found no change to industrial battery policy on flow or iron-air batteries.",
+   "src": [
+    "ultra"
+   ]
+  },
+  "38": {
+   "s": "part",
+   "w": "The state-owned UK Infrastructure Bank (now the National Wealth Fund) put £165 million into Highview Power’s first commercial liquid air plant in June 2024. We found no programme of large demonstrations for compressed air, flow batteries or thermal storage.",
+   "src": [
+    "nwf"
+   ]
+  },
+  "40": {
+   "s": "part",
+   "w": "The cap and floor lets projects earn above the floor up to the cap, and Clean Power 2030 sets out the capacities needed. We found no published list of the system services and payment levels the Government wants.",
+   "src": [
+    "tdd",
+    "cp30"
+   ]
+  },
+  "42": {
+   "s": "done",
+   "w": "Connections reform, approved in April 2025, cleared 221 GW of projects from the queue and put those needed for 2030 first; storage projects with cap and floor agreements are to be priorities for connection.",
+   "src": [
+    "conn",
+    "connletter"
+   ]
+  },
+  "44": {
+   "s": "part",
+   "w": "The Planning and Infrastructure Act 2025 speeds up consent for major infrastructure and puts the storage scheme in law. We found no published account of the regulatory barriers to storage of the kind asked for.",
+   "src": [
+    "pia"
+   ]
+  },
+  "46": {
+   "s": "part",
+   "w": "An industry-led Hydrogen Skills Alliance published a skills plan in February 2025, and DESNZ gave £400,000 of seed funding to a hydrogen and carbon capture skills accelerator. We found no government estimate of the numbers needed.",
+   "src": [
+    "h2skills",
+    "h2acc"
+   ]
+  },
+  "49": {
+   "s": "done",
+   "w": "The Demand Flexibility Service became a year-round tool and was widened in 2026; more than 11.3 million smart meters had moved to half-hourly settlement by June 2026.",
+   "src": [
+    "dfs",
+    "flex26"
+   ]
+  },
+  "51": {
+   "s": "part",
+   "w": "Ofgem backed three more interconnectors in principle in November 2024, but the Government declined in June 2025 to support Xlinks’ Morocco–UK link, the kind of further-afield connection the committee suggested.",
+   "src": [
+    "w3",
+    "xlinks"
+   ]
+  },
+  "53": {
+   "s": "part",
+   "w": "The Warm Homes Plan (January 2026) backs home batteries and consumer flexibility, and energy performance certificates are being reformed. Heat batteries still get no Boiler Upgrade Scheme grant.",
+   "src": [
+    "whp",
+    "flex26"
+   ]
+  },
+  "55": {
+   "s": "done",
+   "w": "The National Energy System Operator took over in public ownership on 1 October 2024, with duties on security of supply for electricity and gas.",
+   "src": [
+    "neso"
+   ]
+  },
+  "57": {
+   "s": "part",
+   "w": "Network decisions are to flow from the Strategic Spatial Energy Plan, now due at the end of 2027, and a hydrogen infrastructure planning statement sets out how NESO’s plans will guide hydrogen support. Hydrogen network decisions have not yet been taken.",
+   "src": [
+    "ssep",
+    "ssepx",
+    "h2plan"
+   ]
+  },
+  "59": {
+   "s": "part",
+   "w": "The plan commissioned in October 2024 covers electricity and hydrogen generation and storage, but the first plan has been put back a year, to the end of 2027.",
+   "src": [
+    "ssep",
+    "ssepx"
+   ]
+  },
+  "60": {
+   "s": "part",
+   "w": "NESO’s method for the plan was approved by Ofgem and DESNZ in 2025; the plan itself is a year late.",
+   "src": [
+    "ssepm",
+    "ssepx"
+   ]
+  },
+  "61": {
+   "s": "part",
+   "w": "A timeline and scope came with the commission in October 2024 and were later extended. We found no move to put the plan on a statutory basis.",
+   "src": [
+    "ssep",
+    "ssepx"
+   ]
+  }
+ }
+}

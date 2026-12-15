@@ -1,0 +1,462 @@
+{
+ "as_of": "2026-12-15",
+ "headline": "Much of the machinery arrived: a science department in the cabinet, a framework of priorities and a return to Horizon Europe. But the department lasted three years, and no one measures progress towards being a superpower.",
+ "summary": "The committee wanted clear priorities, a minister at the cabinet table and an honest measure of progress. A Department for Science, Innovation and Technology was created in February 2023, the UK rejoined Horizon Europe and the Science and Technology Framework named five critical technologies, carried into the 2025 Industrial Strategy. But no metrics define a “science and tech superpower”, the aid budget that pays for some R&D is being cut, and in July 2026 the science department was merged into a business department.",
+ "changes": [
+  {
+   "d": "2022-11-01",
+   "when": "November 2022",
+   "what": "The National Science and Technology Council is restored, chaired by the Prime Minister.",
+   "src": "nstcBack",
+   "recs": [
+    15
+   ]
+  },
+  {
+   "d": "2023-02-07",
+   "when": "February 2023",
+   "what": "A Department for Science, Innovation and Technology gives science a Secretary of State in the cabinet.",
+   "src": "dsit",
+   "recs": [
+    27,
+    17,
+    23
+   ],
+   "key": "A science department, with a Secretary of State in the cabinet"
+  },
+  {
+   "d": "2023-03-06",
+   "when": "March 2023",
+   "what": "The Government responds; the Science and Technology Framework names five critical technologies.",
+   "src": "fw23",
+   "recs": [
+    3,
+    19
+   ]
+  },
+  {
+   "d": "2023-11-01",
+   "when": "November 2023",
+   "what": "The UK hosts the first global AI Safety Summit at Bletchley Park.",
+   "src": "ai",
+   "recs": [
+    42
+   ]
+  },
+  {
+   "d": "2024-01-01",
+   "when": "January 2024",
+   "what": "The UK rejoins Horizon Europe.",
+   "src": "horizon",
+   "recs": [
+    13
+   ],
+   "key": "The UK rejoins Horizon Europe"
+  },
+  {
+   "d": "2024-10-08",
+   "when": "October 2024",
+   "what": "The Regulatory Innovation Office is launched.",
+   "src": "rio",
+   "recs": [
+    44
+   ]
+  },
+  {
+   "d": "2025-02-25",
+   "when": "February 2025",
+   "what": "Aid is to fall to 0.3% of national income by 2027, squeezing R&D funded from it.",
+   "src": "oda",
+   "recs": [
+    13
+   ]
+  },
+  {
+   "d": "2025-06-23",
+   "when": "June 2025",
+   "what": "The Industrial Strategy picks eight sectors for ten years of investment.",
+   "src": "is25",
+   "recs": [
+    3,
+    7,
+    59
+   ]
+  },
+  {
+   "d": "2026-07-01",
+   "when": "July 2026",
+   "what": "The science department is merged into a new Department for Business, Innovation, Science and Trade.",
+   "src": "dbist",
+   "recs": [
+    9,
+    23,
+    27
+   ],
+   "key": "The science department is merged into a business department"
+  }
+ ],
+ "watch": [
+  "Whether the merged department keeps science’s voice in the cabinet",
+  "Any published metrics for the Industrial Strategy’s science ambitions",
+  "R&D funded from the shrinking aid budget"
+ ],
+ "src": {
+  "fw23": [
+   "the Science and Technology Framework",
+   "https://www.gov.uk/government/publications/uk-science-and-technology-framework/the-uk-science-and-technology-framework"
+  ],
+  "fw24": [
+   "the progress update",
+   "https://www.gov.uk/government/publications/uk-science-and-technology-framework/the-uk-science-and-technology-framework-update-on-progress-9-february-2024"
+  ],
+  "fw25": [
+   "the 2025 Science and Technology Framework",
+   "https://www.gov.uk/government/publications/science-and-technology-framework/science-and-technology-framework"
+  ],
+  "case25": [
+   "CaSE on what changed",
+   "https://www.sciencecampaign.org.uk/analysis-and-publications/detail/what-has-changed-in-the-new-science-and-technology-framework/"
+  ],
+  "is25": [
+   "the Industrial Strategy",
+   "https://www.gov.uk/government/publications/industrial-strategy"
+  ],
+  "sectors": [
+   "the sector plans",
+   "https://www.gov.uk/government/publications/industrial-strategy-sector-plans/sector-plans"
+  ],
+  "wales": [
+   "the eight sectors",
+   "https://www.gov.wales/node/69248"
+  ],
+  "isann": [
+   "the technical annex",
+   "https://assets.publishing.service.gov.uk/media/68585f10c9b3bb1663ab9072/industrial_strategy_technical_annex.pdf"
+  ],
+  "dsit": [
+   "GOV.UK on the new department",
+   "https://www.gov.uk/government/news/science-innovation-and-technology-takes-top-seat-at-cabinet-table"
+  ],
+  "osts": [
+   "GOV.UK on the Office for Science and Technology Strategy",
+   "https://www.gov.uk/government/groups/office-for-science-and-technology-strategy"
+  ],
+  "dbist": [
+   "Research Professional News",
+   "https://www.researchprofessionalnews.com/rr-news-uk-politics-2026-7-reynolds-named-science-secretary-as-dsit-abolished/"
+  ],
+  "its": [
+   "the International Technology Strategy",
+   "https://www.gov.uk/government/publications/uk-international-technology-strategy/the-uks-international-technology-strategy"
+  ],
+  "horizon": [
+   "the Horizon deal",
+   "https://www.gov.uk/government/news/uk-joins-horizon-europe-under-a-new-bespoke-deal"
+  ],
+  "oda": [
+   "the Prime Minister on the aid cut",
+   "https://www.gov.uk/government/news/prime-minister-sets-out-biggest-sustained-increase-in-defence-spending-since-the-cold-war-protecting-british-people-in-new-era-for-national-security"
+  ],
+  "wellcome": [
+   "Wellcome on the Spending Review",
+   "https://wellcome.org/insights/articles/spending-review-2025-why-headline-ps86-billion-research-figure-isnt-ambitious-it-sounds"
+  ],
+  "nstcBack": [
+   "Research Professional News",
+   "https://www.researchprofessionalnews.com/?p=448222"
+  ],
+  "cabcom": [
+   "the 2024 list of cabinet committees",
+   "https://assets.publishing.service.gov.uk/media/670d00183b919067bb4830d3/2024-10-14_Cabinet_Committee_List.pdf"
+  ],
+  "ukri": [
+   "UKRI budget allocations",
+   "https://www.ukri.org/publications/explainer-ukri-budget-allocations/budget-allocations-for-uk-research-and-innovation/"
+  ],
+  "nurse": [
+   "the Nurse review",
+   "https://www.gov.uk/government/publications/research-development-and-innovation-organisational-landscape-an-independent-review"
+  ],
+  "ari": [
+   "Wonkhe on the database",
+   "https://wonkhe.com/blogs/behind-the-scenes-of-the-governments-areas-for-research-interest"
+  ],
+  "arig": [
+   "the Institute for Government",
+   "https://www.instituteforgovernment.org.uk/publication/government-and-academia-areas-research-interest"
+  ],
+  "scr": [
+   "the progress update",
+   "https://www.gov.uk/government/publications/government-science-capability-review/a-review-of-government-science-capability-progress-update-9-january-2024"
+  ],
+  "sr25": [
+   "the Spending Review",
+   "https://www.gov.uk/government/news/transformative-86-billion-boost-to-science-and-tech-to-turbocharge-economy-with-regions-backed-to-take-cutting-edge-research-into-own-hands"
+  ],
+  "caseSR": [
+   "CaSE on the Spending Review",
+   "https://www.sciencecampaign.org.uk/analysis-and-publications/detail/rd-in-the-2025-spending-review/"
+  ],
+  "ons": [
+   "CaSE on the revision",
+   "https://www.sciencecampaign.org.uk/?p=8273"
+  ],
+  "ai": [
+   "the AI Safety Summit chair’s statement",
+   "https://www.gov.uk/government/publications/ai-safety-summit-2023-chairs-statement-2-november/b4ce6e54-47f0-4fa5-b159-71f7eef1788c"
+  ],
+  "rio": [
+   "GOV.UK on the Regulatory Innovation Office",
+   "https://www.gov.uk/government/news/game-changing-tech-to-reach-the-public-faster-as-dedicated-new-unit-launched-to-curb-red-tape"
+  ],
+  "proc": [
+   "the Procurement Act",
+   "https://www.gov.uk/government/collections/transforming-public-procurement"
+  ],
+  "sdr": [
+   "the Strategic Defence Review",
+   "https://assets.publishing.service.gov.uk/media/683d89f181deb72cce2680a5/The_Strategic_Defence_Review_2025_-_Making_Britain_Safer_-_secure_at_home__strong_abroad.pdf"
+  ],
+  "nao": [
+   "the National Audit Office",
+   "https://www.nao.org.uk/wp-content/uploads/2025/05/uk-research-and-innovation-providing-support-through-grants-summary.pdf"
+  ],
+  "aria": [
+   "Times Higher Education",
+   "https://www.timeshighereducation.com/news/reeves-uplifts-aria-budget-ps1-billion-and-funds-ai-courses"
+  ],
+  "rdtax": [
+   "the merged scheme",
+   "https://www.gov.uk/guidance/research-and-development-rd-tax-relief-the-merged-scheme-and-enhanced-rd-intensive-support"
+  ],
+  "accord": [
+   "GOV.UK on the Mansion House Accord",
+   "https://www.gov.uk/government/news/pension-schemes-back-british-growth"
+  ],
+  "bbb": [
+   "GOV.UK on the Industrial Strategy",
+   "https://www.gov.uk/government/news/making-the-uk-the-best-place-to-do-business-modern-industrial-strategy-set-to-deepen-global-collaboration"
+  ]
+ },
+ "recs": {
+  "3": {
+   "s": "part",
+   "w": "The Science and Technology Framework (March 2023) chose five critical technologies and promised an action plan for each of its strands; the Industrial Strategy (June 2025) set ten-year investment ambitions for eight sectors.",
+   "src": [
+    "fw23",
+    "is25"
+   ]
+  },
+  "5": {
+   "s": "none",
+   "w": "We found no published metrics defining a “science and tech superpower”, and no independent body reporting on progress. DSIT published its own update on the Framework in February 2024.",
+   "src": [
+    "fw24"
+   ]
+  },
+  "7": {
+   "s": "part",
+   "w": "The 2023 Framework was meant to anchor policy across government. Its 2025 version is a tool to put science at the heart of the Industrial Strategy, whose sector plans set out the support for each of eight sectors.",
+   "src": [
+    "fw25",
+    "sectors"
+   ]
+  },
+  "9": {
+   "s": "part",
+   "w": "After the 2024 election the new government kept the Framework’s ten levers and critical technologies, and published a ten-year Industrial Strategy. But DSIT, created in 2023, was merged into a business department in July 2026.",
+   "src": [
+    "case25",
+    "is25",
+    "dbist"
+   ]
+  },
+  "11": {
+   "s": "part",
+   "w": "The International Technology Strategy (March 2023) set priorities for working with allies on five critical technologies. We found no published list of what the UK aims to own, collaborate on or access.",
+   "src": [
+    "its"
+   ]
+  },
+  "13": {
+   "s": "part",
+   "w": "The UK rejoined Horizon Europe from 1 January 2024. But aid is being cut from 0.5% to 0.3% of national income by 2027, and R&D funded from aid halves by 2029–30.",
+   "src": [
+    "horizon",
+    "oda",
+    "wellcome"
+   ]
+  },
+  "15": {
+   "s": "part",
+   "w": "The Council was dropped in September 2022 and restored under the Prime Minister that November; Labour kept a Science and Technology cabinet committee chaired by the Prime Minister. How often it meets is not published.",
+   "src": [
+    "nstcBack",
+    "cabcom"
+   ]
+  },
+  "17": {
+   "s": "part",
+   "w": "The Office was folded into DSIT in February 2023, which published the Framework in March 2023 and a progress update in February 2024.",
+   "src": [
+    "osts",
+    "fw24"
+   ]
+  },
+  "19": {
+   "s": "done",
+   "w": "“Talent and skills” is one of the ten strands of the 2023 Framework, and one of the ten levers in its 2025 version.",
+   "src": [
+    "fw23",
+    "fw25"
+   ]
+  },
+  "21": {
+   "s": "none",
+   "w": "We found no sign that the Department for Environment, Food and Rural Affairs or the Department for Education became full members.",
+   "src": []
+  },
+  "23": {
+   "s": "part",
+   "w": "In February 2023 the Office moved into the new DSIT, which also took on UKRI, bringing strategy and the main funder into one department. In July 2026 both moved to the new business department.",
+   "src": [
+    "osts",
+    "dbist"
+   ]
+  },
+  "25": {
+   "s": "part",
+   "w": "The February 2024 progress update describes each strand of the Framework as led by a department. We found no named individuals accountable for each element.",
+   "src": [
+    "fw24"
+   ]
+  },
+  "27": {
+   "s": "done",
+   "w": "From February 2023 a Secretary of State for Science, Innovation and Technology sat in the cabinet. Since July 2026 science has sat with the Secretary of State for Business, Innovation, Science and Trade.",
+   "src": [
+    "dsit",
+    "dbist"
+   ]
+  },
+  "29": {
+   "s": "part",
+   "w": "UKRI’s budget for the four years from 2026–27 is split into ‘buckets’, with £14.5 billion for curiosity-driven research alongside government priorities and support for innovative companies.",
+   "src": [
+    "ukri"
+   ]
+  },
+  "31": {
+   "s": "part",
+   "w": "The Nurse review reported in March 2023 and the Government responded that November. In late 2025 UKRI was given £38.6 billion for the four years to 2029–30.",
+   "src": [
+    "nurse",
+    "ukri"
+   ]
+  },
+  "33": {
+   "s": "part",
+   "w": "A single database of departments’ areas of research interest opened in September 2023. Guidance suggests updating them about every three years, not every year.",
+   "src": [
+    "ari",
+    "arig"
+   ]
+  },
+  "35": {
+   "s": "part",
+   "w": "The Government Office for Science published a progress update on the 2019 science capability review in January 2024.",
+   "src": [
+    "scr"
+   ]
+  },
+  "37": {
+   "s": "none",
+   "w": "We found no published monitoring of science graduates on the fast stream, or count of scientists and engineers in departments.",
+   "src": []
+  },
+  "40": {
+   "s": "part",
+   "w": "Later budgets protected R&D: £86 billion for 2026–27 to 2029–30. But it is broadly flat in real terms, and the £22 billion first planned for 2024–25 will be reached in 2029–30.",
+   "src": [
+    "sr25",
+    "caseSR",
+    "wellcome"
+   ]
+  },
+  "42": {
+   "s": "done",
+   "w": "The UK convened the first global AI Safety Summit, at Bletchley Park in November 2023, and launched an AI Safety Institute.",
+   "src": [
+    "ai"
+   ]
+  },
+  "44": {
+   "s": "done",
+   "w": "The Regulatory Innovation Office, launched in October 2024, works with regulators sector by sector to speed up approvals for new technologies.",
+   "src": [
+    "rio"
+   ]
+  },
+  "46": {
+   "s": "part",
+   "w": "The Procurement Act 2023, in force from February 2025, made buying rules more flexible, and the Strategic Defence Review (June 2025) set aside at least 10% of the defence equipment budget for novel technologies. We found no wider set-aside.",
+   "src": [
+    "proc",
+    "sdr"
+   ]
+  },
+  "48": {
+   "s": "part",
+   "w": "UKRI describes its risk appetite for grants as “open to bold” (National Audit Office, 2025), and ARIA, the high-risk research agency, gets at least £1 billion over the four years to 2030.",
+   "src": [
+    "nao",
+    "aria"
+   ]
+  },
+  "50": {
+   "s": "done",
+   "w": "R&D tax reliefs merged into one scheme from April 2024; pension providers signed the Mansion House Compact (2023) and Accord (2025); and the Procurement Act passed in 2023.",
+   "src": [
+    "rdtax",
+    "accord",
+    "proc"
+   ]
+  },
+  "51": {
+   "s": "none",
+   "w": "We found no taskforces of this kind for tax credits, intellectual property and procurement.",
+   "src": []
+  },
+  "53": {
+   "s": "part",
+   "w": "Revised statistics overtook the 2.4% target in November 2022. The 2025 Industrial Strategy was developed with an advisory council and industry-led taskforces for its sectors.",
+   "src": [
+    "ons",
+    "isann"
+   ]
+  },
+  "55": {
+   "s": "part",
+   "w": "Three of the Industrial Strategy’s eight growth sectors are services: financial services, professional and business services, and the creative industries.",
+   "src": [
+    "wales"
+   ]
+  },
+  "57": {
+   "s": "part",
+   "w": "Pension reforms aim to move more savings into private markets, including UK growth companies, and the Industrial Strategy gave the British Business Bank more to invest. We found no scheme to recoup public money from firms that move abroad.",
+   "src": [
+    "accord",
+    "bbb"
+   ]
+  },
+  "59": {
+   "s": "done",
+   "w": "The Industrial Strategy (June 2025) names eight sectors and the frontier industries within them, with a sector plan for each setting out the support on offer.",
+   "src": [
+    "is25",
+    "sectors"
+   ]
+  }
+ }
+}

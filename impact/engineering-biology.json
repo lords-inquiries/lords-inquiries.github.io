@@ -1,0 +1,501 @@
+{
+ "as_of": "2026-12-15",
+ "headline": "Engineering biology became a named frontier technology, with more funding, a scale-up fund and gene-editing rules in force. There is still no champion, and talent costs went up.",
+ "summary": "The Government took up the report’s central argument, that the UK fails to scale, and in December 2026 a minister called the report “an important contribution” to policy making. UKRI’s commitment rose to £643 million, a £131 million scale-up infrastructure fund opened and the precision breeding rules came into force. But no national champion was appointed, procurement has barely moved, and visas for scientists cost more.",
+ "credit": {
+  "quote": "an important contribution",
+  "who": "Chris McDonald MP, Minister for Science, Innovation and Investment, December 2026",
+  "src": "dec26"
+ },
+ "changes": [
+  {
+   "d": "2025-03-17",
+   "when": "March 2025",
+   "what": "The Government responds, leaving much of the detail to the Spending Review and the Industrial Strategy.",
+   "src": "gr",
+   "recs": [
+    4,
+    13
+   ]
+  },
+  {
+   "d": "2025-05-13",
+   "when": "May 2025",
+   "what": "Precision breeding rules are signed into law; seventeen pension providers sign the Mansion House Accord.",
+   "src": "accord",
+   "recs": [
+    31,
+    53
+   ]
+  },
+  {
+   "d": "2025-06-23",
+   "when": "June 2025",
+   "what": "The Industrial Strategy names engineering biology one of six frontier technologies, with £380 million.",
+   "src": "is25",
+   "recs": [
+    4,
+    5
+   ],
+   "key": "Engineering biology named a frontier technology, with £380 million"
+  },
+  {
+   "d": "2025-07-08",
+   "when": "July 2025",
+   "what": "The first report on implementing the Biological Security Strategy is published.",
+   "src": "bss25",
+   "recs": [
+    65
+   ]
+  },
+  {
+   "d": "2025-11-13",
+   "when": "November 2025",
+   "what": "Gene-edited crops can be authorised in England as the precision breeding rules come into force.",
+   "src": "pb",
+   "recs": [
+    31
+   ],
+   "key": "Gene-edited crops can be authorised in England"
+  },
+  {
+   "d": "2026-06-10",
+   "when": "June 2026",
+   "what": "UKRI’s engineering biology commitment reaches £643 million, and a public dialogue with Sciencewise is under way.",
+   "src": "yr1",
+   "recs": [
+    8,
+    19,
+    63
+   ]
+  },
+  {
+   "d": "2026-09-01",
+   "when": "September 2026",
+   "what": "Innovate UK opens Contracts for Innovation for Defra and the Food Standards Agency.",
+   "src": "cfi",
+   "recs": [
+    16,
+    17
+   ]
+  },
+  {
+   "d": "2026-12-01",
+   "when": "December 2026",
+   "what": "A £131 million scale-up infrastructure fund opens, alongside a £45 million value chain fund and sandboxes extended to 2030.",
+   "src": "dec26",
+   "recs": [
+    29,
+    33,
+    45,
+    55
+   ],
+   "key": "A £131 million scale-up infrastructure fund opens"
+  }
+ ],
+ "watch": [
+  "Whether the £131 million fund leads to UK pilot-scale plants",
+  "A decision on making DNA synthesis screening mandatory",
+  "Any national champion, and whether more departments buy through Contracts for Innovation",
+  "Results of the public dialogue"
+ ],
+ "src": {
+  "gr": [
+   "the Government’s response",
+   "https://committees.parliament.uk/publications/47093/documents/243806/default/"
+  ],
+  "is25": [
+   "Industrial Strategy news, June 2025",
+   "https://www.gov.uk/government/news/tech-innovators-backed-to-set-up-and-scale-up-in-britain-through-industrial-strategy"
+  ],
+  "yr1": [
+   "the sector plan’s year-one update",
+   "https://www.gov.uk/government/publications/digital-and-technologies-sector-plan-year-one-update/digital-and-technologies-sector-plan-year-one-update"
+  ],
+  "dec26": [
+   "the minister’s letter, 1 December 2026",
+   "https://committees.parliament.uk/publications/56261/documents/317147/default/"
+  ],
+  "coe": [
+   "University of Manchester, July 2026",
+   "https://www.manchester.ac.uk/about/news/neil-dixon-appointed-to-dsit-college-of-experts/"
+  ],
+  "debate": [
+   "the April 2025 debate",
+   "https://parallelparliament.co.uk/debate/2025-04-28/lords/grand-committee/engineering-biology-science-and-technology-committee-report"
+  ],
+  "mog": [
+   "machinery of government changes",
+   "https://www.gov.uk/government/news/machinery-of-government-changes-fact-sheet"
+  ],
+  "cfi": [
+   "Contracts for Innovation for Defra and the FSA",
+   "https://iuk-business-connect.org.uk/opportunities/contracts-for-innovation-engineering-biology-for-defra-and-food-standards-agency-phase-1/"
+  ],
+  "inv": [
+   "Engineering Biology Investor Partnerships",
+   "https://iuk-business-connect.org.uk/opportunities/engineering-biology-investor-partnerships-round-1/"
+  ],
+  "infra": [
+   "Access to Infrastructure Pilot",
+   "https://www.find-government-grants.service.gov.uk/grants/engineering-biology-access-to-infrastructure-pilot-1"
+  ],
+  "wp25": [
+   "the Immigration White Paper (Penningtons)",
+   "https://www.penningtonslaw.com/news-publications/latest-news/2025/immigration-white-paper-2025-restoring-control-over-the-immigration-system"
+  ],
+  "gtf": [
+   "the Global Talent Fund",
+   "https://www.gov.uk/government/news/uk-launches-global-talent-drive-to-attract-world-leading-researchers-and-innovators"
+  ],
+  "fees25": [
+   "Home Office fees, April 2025",
+   "https://www.gov.uk/government/publications/visa-regulations-revised-table/home-office-immigration-and-nationality-fees-9-april-2025"
+  ],
+  "fees26": [
+   "Lewis Silkin on the April 2026 fees",
+   "https://www.lewissilkin.com/passle/102mnez"
+  ],
+  "ebrn": [
+   "the network’s page",
+   "https://www.gov.uk/government/groups/engineering-biology-regulators-network"
+  ],
+  "rio1": [
+   "Regulatory Innovation Office: One Year On",
+   "https://www.gov.uk/government/publications/regulatory-innovation-office-report-one-year-on/regulatory-innovation-office-one-year-on-html"
+  ],
+  "pb": [
+   "the precision breeding register",
+   "https://www.gov.uk/government/collections/precision-breeding-register-notices-and-decisions"
+  ],
+  "nao26": [
+   "National Audit Office, March 2026",
+   "https://www.nao.org.uk/reports/dsits-investment-in-research-infrastructure/"
+  ],
+  "ukri": [
+   "UKRI budget allocations",
+   "https://www.ukri.org/publications/explainer-ukri-budget-allocations/budget-allocations-for-uk-research-and-innovation/"
+  ],
+  "tenyr": [
+   "ten-year R&D budgets",
+   "https://www.gov.uk/government/news/government-to-set-new-ten-year-budgets-for-rd-funding"
+  ],
+  "nwf": [
+   "the National Wealth Fund’s priorities",
+   "https://www.gov.uk/government/publications/statement-of-strategic-priorities-to-the-national-wealth-fund"
+  ],
+  "accord": [
+   "Mansion House Accord",
+   "https://www.theglobalcity.uk/insights/mansion-house-accord"
+  ],
+  "saf": [
+   "Sustainable Aviation Fuel Act 2026 (Watson Farley & Williams)",
+   "https://www.wfw.com/articles/the-uk-sustainable-aviation-fuel-act-2026-enhancing-revenue-certainty-for-clean-aviation-investment/"
+  ],
+  "bss25": [
+   "first implementation report",
+   "https://www.gov.uk/government/publications/uk-biological-security-strategy-implementation-report-june-2023-june-2025"
+  ],
+  "bss26": [
+   "second implementation report",
+   "https://www.gov.uk/government/publications/uk-biological-security-strategy-implementation-report-july-2025-july-2026/uk-biological-security-strategy-implementation-report-july-2025-july-2026"
+  ],
+  "dna24": [
+   "DSIT screening guidance",
+   "https://www.gov.uk/government/publications/uk-screening-guidance-on-synthetic-nucleic-acids"
+  ],
+  "dna26": [
+   "TechRepublic, August 2026",
+   "https://www.techrepublic.com/article/news-uk-ai-bioweapon-dna-screening-emea/"
+  ],
+  "transat": [
+   "DSIT and Edinburgh symposium, 2026",
+   "https://files.edinburgh-innovations.ed.ac.uk/ei-web/production/images/26IND06_DSIT_Digital_brochure_A5_V9_090326.pdf"
+  ]
+ },
+ "recs": {
+  "4": {
+   "s": "done",
+   "w": "The Industrial Strategy (June 2025) made engineering biology one of six frontier technologies in its Digital and Technologies Sector Plan, with £380 million for research, building on the National Vision.",
+   "src": [
+    "is25"
+   ]
+  },
+  "5": {
+   "s": "part",
+   "w": "The sector plan covers research funding, regulation, infrastructure and investment for engineering biology. Visas and incentives get nothing specific to the sector.",
+   "src": [
+    "is25",
+    "yr1"
+   ]
+  },
+  "6": {
+   "s": "part",
+   "w": "A year-one update (June 2026) reported progress, but set no targets specific to engineering biology; only the sector plan’s general measures apply.",
+   "src": [
+    "yr1"
+   ]
+  },
+  "8": {
+   "s": "part",
+   "w": "UKRI has committed £643 million to engineering biology, £263 million more than first planned. We found no renewed commitment to the National Vision’s £2 billion over ten years.",
+   "src": [
+    "yr1"
+   ]
+  },
+  "10": {
+   "s": "part",
+   "w": "DSIT launched a College of Experts in June 2026 to draw on outside specialists, with a University of Manchester professor as its engineering biology lead. We found no change to pay scales or secondments from industry.",
+   "src": [
+    "coe"
+   ]
+  },
+  "12": {
+   "s": "none",
+   "w": "We found no regular ministerial meetings on engineering biology across departments. In July 2026 DSIT’s work was spread across other departments.",
+   "src": [
+    "mog"
+   ]
+  },
+  "13": {
+   "s": "none",
+   "w": "No champion has been appointed. The response promised to “explore the feasibility of a national EB champion”; neither the 2026 update nor the December 2026 package mentions one.",
+   "src": [
+    "debate",
+    "yr1",
+    "dec26"
+   ]
+  },
+  "16": {
+   "s": "part",
+   "w": "A £45 million Value Chain Growth Fund (December 2026) is meant to get large customers buying engineering biology, and Innovate UK ran a £3 million procurement competition for Defra and the Food Standards Agency. We found no set-aside of procurement budgets.",
+   "src": [
+    "dec26",
+    "cfi"
+   ]
+  },
+  "17": {
+   "s": "part",
+   "w": "In September 2026 Innovate UK opened Contracts for Innovation in engineering biology, up to £200,000 a project, to meet challenges set by Defra and the Food Standards Agency. Other departments have not followed so far.",
+   "src": [
+    "cfi"
+   ]
+  },
+  "19": {
+   "s": "part",
+   "w": "Over £12 million more for engineering biology doctoral training was announced, with industrial doctoral awards to follow in 2026. We could not tell how many places include a year in industry.",
+   "src": [
+    "yr1"
+   ]
+  },
+  "21": {
+   "s": "none",
+   "w": "We found no new apprenticeship routes into engineering biology.",
+   "src": []
+  },
+  "23": {
+   "s": "part",
+   "w": "The May 2025 Immigration White Paper promised a simpler Global Talent visa and doubled the universities whose graduates qualify for the High Potential Individual route, and a £54 million Global Talent Fund opened in 2025. Most other work routes were tightened.",
+   "src": [
+    "wp25",
+    "gtf"
+   ]
+  },
+  "24": {
+   "s": "back",
+   "w": "Up-front costs went up, not down: visa fees rose in April 2025 (the Global Talent visa from £716 to £766) and again in April 2026, and the Immigration Health Surcharge is still paid in full in advance.",
+   "src": [
+    "fees25",
+    "fees26"
+   ]
+  },
+  "26": {
+   "s": "part",
+   "w": "The regulators’ network now publishes each member’s remit and contact details, and the Regulatory Innovation Office made engineering biology one of its first four priorities. We found no single map of regulatory pathways.",
+   "src": [
+    "ebrn",
+    "rio1"
+   ]
+  },
+  "27": {
+   "s": "done",
+   "w": "The network’s twelve members, from the Food Standards Agency to the Civil Aviation Authority, are listed on GOV.UK with a contact for each.",
+   "src": [
+    "ebrn"
+   ]
+  },
+  "29": {
+   "s": "part",
+   "w": "The Engineering Biology Sandbox Fund was extended to 2030 and the Food Standards Agency’s sandbox to 2028; projects funded by the Regulatory Innovation Office are expected to halve approval times for novel foods.",
+   "src": [
+    "dec26",
+    "rio1"
+   ]
+  },
+  "31": {
+   "s": "done",
+   "w": "The Precision Breeding Regulations were approved in May 2025 and came into force on 13 November 2025.",
+   "src": [
+    "pb"
+   ]
+  },
+  "33": {
+   "s": "part",
+   "w": "The Ricardo Fund will support engineering biology standards to 2029, working with the British Standards Institution, the MHRA and the National Physical Laboratory.",
+   "src": [
+    "dec26"
+   ]
+  },
+  "35": {
+   "s": "part",
+   "w": "DSIT hosted a transatlantic symposium in 2026 on data, models and standards for AI in engineering biology. We found no sign of a step up at the International Organization for Standardization.",
+   "src": [
+    "transat"
+   ]
+  },
+  "38": {
+   "s": "part",
+   "w": "Innovate UK’s 2026 Access to Infrastructure Pilot offers up to £5 million for pilot-scale and validation work in existing facilities. We found no help aimed at patent data.",
+   "src": [
+    "infra"
+   ]
+  },
+  "40": {
+   "s": "part",
+   "w": "The 2025 Spending Review set R&D budgets to 2029–30, with ten-year budgets for some programmes, and UKRI has published a refreshed infrastructure roadmap.",
+   "src": [
+    "ukri",
+    "tenyr",
+    "nao26"
+   ]
+  },
+  "41": {
+   "s": "part",
+   "w": "£184 million is planned for engineering biology infrastructure, and Innovate UK piloted grants for using existing facilities in 2026.",
+   "src": [
+    "yr1",
+    "infra"
+   ]
+  },
+  "43": {
+   "s": "part",
+   "w": "UKRI’s refreshed roadmap maps the research and innovation infrastructure landscape. We found no map of engineering biology facilities and their terms of use.",
+   "src": [
+    "nao26"
+   ]
+  },
+  "45": {
+   "s": "part",
+   "w": "A £131 million Engineering Biology Scale-Up Infrastructure Fund opened its first phase in December 2026, for pilot and demonstration facilities and large-scale bioreactors.",
+   "src": [
+    "dec26"
+   ]
+  },
+  "47": {
+   "s": "part",
+   "w": "The Government has acted on infrastructure, regulation and investment. Adoption by larger companies and public procurement have seen least.",
+   "src": [
+    "yr1",
+    "dec26"
+   ]
+  },
+  "49": {
+   "s": "part",
+   "w": "The National Wealth Fund’s mandate now reaches beyond infrastructure, with digital and technologies one of four priority sectors. We found no team or target for engineering biology.",
+   "src": [
+    "nwf"
+   ]
+  },
+  "51": {
+   "s": "part",
+   "w": "Innovate UK’s Engineering Biology Investor Partnerships (2026) pair grants with private investment. We found no joined-up pipeline between the National Wealth Fund and British Patient Capital.",
+   "src": [
+    "inv"
+   ]
+  },
+  "53": {
+   "s": "done",
+   "w": "Seventeen pension providers signed the Mansion House Accord in May 2025, committing to put more of their default funds into private markets, including in the UK.",
+   "src": [
+    "accord"
+   ]
+  },
+  "55": {
+   "s": "part",
+   "w": "The scale-up fund pays for pilot and demonstration plants and the value chain fund covers biomanufacturing. We found no statement of which parts of the supply chain the UK wants at home.",
+   "src": [
+    "dec26"
+   ]
+  },
+  "57": {
+   "s": "none",
+   "w": "We found no new taxes or mandates aimed at moving manufacturers to biological processes.",
+   "src": []
+  },
+  "58": {
+   "s": "none",
+   "w": "We found no mandate for a share of bio-based production.",
+   "src": []
+  },
+  "60": {
+   "s": "none",
+   "w": "We found no published map of domestic feedstocks.",
+   "src": []
+  },
+  "61": {
+   "s": "part",
+   "w": "The Sustainable Aviation Fuel Act 2026 guarantees UK producers of sustainable aviation fuel a price for their fuel. We found no waste valorisation strategy.",
+   "src": [
+    "saf"
+   ]
+  },
+  "63": {
+   "s": "done",
+   "w": "A UK-wide public dialogue on engineering biology began in 2026, run with Sciencewise.",
+   "src": [
+    "yr1"
+   ]
+  },
+  "65": {
+   "s": "done",
+   "w": "The first implementation report on the Biological Security Strategy came out on 8 July 2025, a few weeks after the second anniversary; a second followed in July 2026.",
+   "src": [
+    "bss25",
+    "bss26"
+   ]
+  },
+  "67": {
+   "s": "part",
+   "w": "The July 2026 report launched a national approach to biosurveillance, alongside a Pandemic Preparedness Strategy backed by around £1 billion and a new network of national biosecurity centres. Population-level testing is not yet in place.",
+   "src": [
+    "bss26"
+   ]
+  },
+  "69": {
+   "s": "part",
+   "w": "The UK’s 2024 screening guidance was aligned with US standards, and DSIT has hosted transatlantic work on standards in 2026.",
+   "src": [
+    "dna24",
+    "transat"
+   ]
+  },
+  "71": {
+   "s": "part",
+   "w": "Screening is still voluntary under 2024 guidance, but in August 2026 ministers were reported to be considering making it a legal requirement.",
+   "src": [
+    "dna24",
+    "dna26"
+   ]
+  },
+  "73": {
+   "s": "none",
+   "w": "We found no change to the Health and Safety Executive’s powers or reporting of laboratory accidents.",
+   "src": []
+  },
+  "75": {
+   "s": "none",
+   "w": "We found no role for Natural England in the new precision breeding rules.",
+   "src": []
+  }
+ }
+}
