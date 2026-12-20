@@ -78,3 +78,7 @@ Coded from the recommendation text alone, before looking at what happened.
 ### How the 25 done in full were delivered (`coding/done_routes.json`)
 
 `named_in_response` (vehicle named in the response), `later_or_unnamed_vehicle` (a strategy or scheme the response did not name, often one that came later) or `small_and_direct` (small enough to do directly).
+
+### When later action came (`coding/timing_2022_2024.json`)
+
+For the 85 recommendations done or done in part in Nature-based solutions, Superpower, Neglected pollutants and Long-duration energy storage, months after the Government response of: `first`, the first concrete step after the response that the impact review's notes record; and `current`, the step that brought the recommendation to its current status. `B` means the step was already in hand at or before the response. Dates come from the notes and are approximate (a bare year counts as mid-year). Used to test whether the two-month response window comes too soon for action.

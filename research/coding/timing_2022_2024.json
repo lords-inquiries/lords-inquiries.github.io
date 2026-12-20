@@ -1,0 +1,345 @@
+{
+"definition": "Months after the Government response. first: first concrete step after the response recorded in the impact review notes. current: the step that brought the recommendation to its current status. B: already in hand at or before the response.",
+"codes": {
+"NBS2": {
+"first": "15",
+"current": "15"
+},
+"NBS3": {
+"first": "54",
+"current": "54"
+},
+"NBS4": {
+"first": "B",
+"current": "B"
+},
+"NBS5": {
+"first": "3",
+"current": "20"
+},
+"NBS7": {
+"first": "3",
+"current": "15"
+},
+"NBS8": {
+"first": "3",
+"current": "3"
+},
+"NBS9": {
+"first": "23",
+"current": "23"
+},
+"NBS11": {
+"first": "19",
+"current": "19"
+},
+"NBS14": {
+"first": "B",
+"current": "B"
+},
+"NBS16": {
+"first": "9",
+"current": "9"
+},
+"NBS18": {
+"first": "44",
+"current": "44"
+},
+"NBS20": {
+"first": "30",
+"current": "30"
+},
+"NBS24": {
+"first": "14",
+"current": "50"
+},
+"NBS26": {
+"first": "14",
+"current": "50"
+},
+"NBS28": {
+"first": "9",
+"current": "9"
+},
+"NBS30": {
+"first": "B",
+"current": "B"
+},
+"NBS32": {
+"first": "6",
+"current": "41"
+},
+"NBS33": {
+"first": "1",
+"current": "55"
+},
+"NBS35": {
+"first": "11",
+"current": "11"
+},
+"NBS37": {
+"first": "11",
+"current": "11"
+},
+"NBS39": {
+"first": "31",
+"current": "51"
+},
+"NBS41": {
+"first": "27",
+"current": "51"
+},
+"NBS43": {
+"first": "33",
+"current": "47"
+},
+"SUP3": {
+"first": "B",
+"current": "27"
+},
+"SUP7": {
+"first": "B",
+"current": "27"
+},
+"SUP9": {
+"first": "16",
+"current": "27"
+},
+"SUP11": {
+"first": "B",
+"current": "B"
+},
+"SUP13": {
+"first": "6",
+"current": "10"
+},
+"SUP15": {
+"first": "B",
+"current": "B"
+},
+"SUP17": {
+"first": "11",
+"current": "11"
+},
+"SUP19": {
+"first": "B",
+"current": "B"
+},
+"SUP23": {
+"first": "B",
+"current": "B"
+},
+"SUP25": {
+"first": "11",
+"current": "11"
+},
+"SUP29": {
+"first": "34",
+"current": "34"
+},
+"SUP31": {
+"first": "8",
+"current": "33"
+},
+"SUP33": {
+"first": "6",
+"current": "6"
+},
+"SUP35": {
+"first": "10",
+"current": "10"
+},
+"SUP40": {
+"first": "27",
+"current": "27"
+},
+"SUP42": {
+"first": "8",
+"current": "8"
+},
+"SUP44": {
+"first": "19",
+"current": "19"
+},
+"SUP46": {
+"first": "7",
+"current": "27"
+},
+"SUP48": {
+"first": "B",
+"current": "B"
+},
+"SUP50": {
+"first": "4",
+"current": "13"
+},
+"SUP53": {
+"first": "B",
+"current": "27"
+},
+"SUP55": {
+"first": "27",
+"current": "27"
+},
+"SUP57": {
+"first": "4",
+"current": "27"
+},
+"SUP59": {
+"first": "27",
+"current": "27"
+},
+"POL2": {
+"first": "B",
+"current": "B"
+},
+"POL4": {
+"first": "B",
+"current": "B"
+},
+"POL10": {
+"first": "7",
+"current": "19"
+},
+"POL13": {
+"first": "7",
+"current": "19"
+},
+"POL15": {
+"first": "B",
+"current": "B"
+},
+"POL20": {
+"first": "10",
+"current": "10"
+},
+"POL21": {
+"first": "26",
+"current": "26"
+},
+"POL23": {
+"first": "10",
+"current": "10"
+},
+"POL27": {
+"first": "B",
+"current": "B"
+},
+"POL29": {
+"first": "17",
+"current": "30"
+},
+"POL31": {
+"first": "B",
+"current": "B"
+},
+"LDES6": {
+"first": "7",
+"current": "7"
+},
+"LDES8": {
+"first": "5",
+"current": "5"
+},
+"LDES10": {
+"first": "5",
+"current": "5"
+},
+"LDES12": {
+"first": "5",
+"current": "31"
+},
+"LDES14": {
+"first": "5",
+"current": "10"
+},
+"LDES15": {
+"first": "5",
+"current": "31"
+},
+"LDES18": {
+"first": "7",
+"current": "7"
+},
+"LDES20": {
+"first": "8",
+"current": "26"
+},
+"LDES24": {
+"first": "22",
+"current": "22"
+},
+"LDES26": {
+"first": "11",
+"current": "11"
+},
+"LDES31": {
+"first": "20",
+"current": "20"
+},
+"LDES33": {
+"first": "5",
+"current": "31"
+},
+"LDES35": {
+"first": "11",
+"current": "31"
+},
+"LDES37": {
+"first": "8",
+"current": "8"
+},
+"LDES38": {
+"first": "1",
+"current": "1"
+},
+"LDES40": {
+"first": "5",
+"current": "7"
+},
+"LDES42": {
+"first": "6",
+"current": "19"
+},
+"LDES44": {
+"first": "19",
+"current": "19"
+},
+"LDES46": {
+"first": "9",
+"current": "9"
+},
+"LDES49": {
+"first": "6",
+"current": "26"
+},
+"LDES51": {
+"first": "6",
+"current": "6"
+},
+"LDES53": {
+"first": "20",
+"current": "20"
+},
+"LDES55": {
+"first": "4",
+"current": "4"
+},
+"LDES57": {
+"first": "13",
+"current": "13"
+},
+"LDES59": {
+"first": "5",
+"current": "5"
+},
+"LDES60": {
+"first": "5",
+"current": "14"
+},
+"LDES61": {
+"first": "5",
+"current": "5"
+}
+}
+}
