@@ -1,18 +1,8 @@
 {
  "as_of": "2026-12-15",
  "headline": "The Government agreed forensic science needs national leadership but routed everything through a future National Police Service: no institute, no sterile corridor and no new money for defence experts.",
- "summary": "The response accepted the diagnosis and promised a national forensic service inside the planned National Police Service, and a Director of Forensic Services was appointed in April 2026. It declined the report’s central proposal, a National Institute for Forensic Science set up this year, and committed no new money: changes to defence expert rates are to be cost-neutral. Most of the recommendations on the market, storage and research now wait on police reform legislation promised for the next session. In the November 2026 debate the Minister still gave no date for the police reform bill.",
+ "summary": "The response accepted the diagnosis and promised a national forensic service inside the planned National Police Service, led by a Director of Forensic Services the Home Office had named in September 2025. It declined the report’s central proposal, a National Institute for Forensic Science set up this year, and committed no new money: changes to defence expert rates are to be cost-neutral. Most of the recommendations on the market, storage and research now wait on police reform legislation promised for the next session. In the November 2026 debate the Minister still gave no date for the police reform bill.",
  "changes": [
-  {
-   "d": "2026-04-01",
-   "when": "April 2026",
-   "what": "The Home Office appoints its first Director of Forensic Services to lead the move to a national service.",
-   "src": "lib",
-   "recs": [
-    17
-   ],
-   "key": "A first Director of Forensic Services is appointed"
-  },
   {
    "d": "2026-04-21",
    "when": "April 2026",
@@ -82,6 +72,10 @@
   "laa26": [
    "Legal Aid Agency guidance, July 2026",
    "https://www.gov.uk/government/news/new-guidance-published-on-expert-witness-costs-in-criminal-cases"
+  ],
+  "fcn25": [
+   "Forensic Capability Network, September 2025",
+   "https://fcn.police.uk/news/2025-09/new-senior-appointments-uk-forensic-science"
   ]
  },
  "recs": {
@@ -161,8 +155,9 @@
   },
   "17": {
    "s": "part",
-   "w": "The Government is consolidating forensic services into a national service. A Director of Forensic Services was appointed in April 2026, and in October it said work had started on a new delivery model.",
+   "w": "The Government is consolidating forensic services into a national service, led by the Home Office’s first Director of Forensic Services, named in September 2025. In October 2026 it said work had started on a new delivery model.",
    "src": [
+    "fcn25",
     "lib",
     "wq"
    ],
@@ -472,14 +467,13 @@
    {
     "ask": "When will the police reform bill be introduced, and when will the national forensic service start?",
     "reply": "No date: the bill would come “at some point in the near future”, while the Government looked through a report on the size of police forces.",
-    "since": "A Director of Forensic Services was appointed in April 2026, but we found no bill introduced by mid-December 2026.",
+    "since": "Work on a new delivery model began in October 2026, but we found no bill introduced by mid-December 2026.",
     "s": "part",
     "recs": [
      5,
      17
     ],
     "src": [
-     "lib",
      "wq"
     ]
    },
