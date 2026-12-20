@@ -133,6 +133,8 @@ def fetch_publication(p):
 
 
 def main():
+    os.makedirs(os.path.join(HERE, "data"), exist_ok=True)
+    os.makedirs(os.path.join(HERE, "text"), exist_ok=True)
     pubs = all_items("Publications", CommitteeId=CID, PublicationTypeIds=[1, 2, 12], SortOrder="PublicationDateAscending")
     business = all_items("CommitteeBusiness", CommitteeId=CID)
     keep = ("id", "description", "publicationStartDate", "hlPaper", "hcNumber", "businesses", "governmentResponses",
