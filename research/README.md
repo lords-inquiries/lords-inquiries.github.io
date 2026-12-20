@@ -25,3 +25,7 @@ Run in this order (Python 3 with pandas, scipy and statsmodels):
 4. `build_dataset.py` joins everything into `data/recs.csv` (one row per recommendation answered).
 5. `analyse.py` runs the tests and writes `data/results.json`; `check_coding.py` compares the hand
    codes with a simple keyword rule (`data/coding_check.json`).
+6. `analyse_recent.py` takes a closer look at the six reports since 2022: what "done in part" meant,
+   the size of each ask, whether it needed new money, and whether the response named a vehicle for it
+   (`coding/part_patterns.json`, `size_2022on.json`, `vehicle_2022on.json`, `done_routes.json`), and
+   writes `data/results_recent.json`.
