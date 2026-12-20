@@ -6,6 +6,7 @@ import fitz  # PyMuPDF
 
 API = "https://committees-api.parliament.uk/api"
 HERE = os.path.dirname(os.path.abspath(__file__))
+DEBUG = 0
 UA = {"User-Agent": "Mozilla/5.0 (compatible; lords-inquiries research)"}
 
 
@@ -28,8 +29,9 @@ def italic_by_item(pdf):
                 spans = line["spans"]
                 text = "".join(s["text"] for s in spans).strip()
                 if not started:
-                    if text.upper() == "SUMMARY OF CONCLUSIONS AND RECOMMENDATIONS":
+                    if "SUMMARY OF CONCLUSIONS" in text:  # the capitalised heading, not the contents entry
                         started = True
+                        print("  summary starts on page", page.number + 1, file=sys.stderr)
                     continue
                 if text.upper().startswith("APPENDIX 1"):
                     return items
@@ -41,6 +43,9 @@ def italic_by_item(pdf):
                     spans = [dict(s, text=s["text"][len(m.group(0)):] if i == 0 else s["text"]) for i, s in enumerate(spans)]
                 if cur is None:
                     continue
+                if cur and cur <= 3 and DEBUG < 12:
+                    print("  ", cur, [(sp["font"], sp["flags"], sp["text"][:40]) for sp in spans][:3], file=sys.stderr)
+                    globals()["DEBUG"] += 1
                 for s in spans:
                     n = len(s["text"].strip())
                     if not n or re.fullmatch(r"\(Paragraphs? [^)]*\)?", s["text"].strip()):
