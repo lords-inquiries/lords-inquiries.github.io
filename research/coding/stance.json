@@ -1,0 +1,1355 @@
+{
+ "ageing": {
+  "2": {
+   "st": "partial",
+   "dt": false,
+   "why": "Says it already acts and agencies will prioritise inequalities; no plan set out"
+  },
+  "5": {
+   "st": "already",
+   "dt": false,
+   "why": "Says a named accountable GP for over-75s already meets it"
+  },
+  "6": {
+   "st": "reject",
+   "dt": false,
+   "why": "Does not support CGA as a core part of medical training"
+  },
+  "8": {
+   "st": "note",
+   "dt": false,
+   "why": "Report to go to the Secretary of State; no commitment to publish"
+  },
+  "12": {
+   "st": "already",
+   "dt": false,
+   "why": "MHRA Innovation Office already supports novel designs and endpoints"
+  },
+  "14": {
+   "st": "already",
+   "dt": false,
+   "why": "Trial sponsors' responsibility; MHRA already questions it at assessment"
+  },
+  "17": {
+   "st": "note",
+   "dt": false,
+   "why": "NIHR welcomes applications; nothing on UKRI prioritising ageing biology"
+  },
+  "18": {
+   "st": "already",
+   "dt": false,
+   "why": "NIHR already funds such research through open calls"
+  },
+  "19": {
+   "st": "accept",
+   "dt": false,
+   "why": "OSCHR will take on a specific focus on coordinating ageing research"
+  },
+  "20": {
+   "st": "alt",
+   "dt": false,
+   "why": "Coordination to be overseen by OSCHR, not the Chief Medical Officer"
+  },
+  "22": {
+   "st": "already",
+   "dt": false,
+   "why": "Points to existing life sciences programmes and investment schemes"
+  },
+  "31": {
+   "st": "partial",
+   "dt": false,
+   "why": "Will look at better messages for older people and consider targeting"
+  },
+  "33": {
+   "st": "already",
+   "dt": false,
+   "why": "NIHR public health research already funds such studies"
+  },
+  "36": {
+   "st": "note",
+   "dt": false,
+   "why": "Public health reforms described; no commitment to define roles"
+  },
+  "37": {
+   "st": "note",
+   "dt": false,
+   "why": "Health Check review commissioned; will consider its findings"
+  },
+  "38": {
+   "st": "note",
+   "dt": false,
+   "why": "Part M review and Disabled Facilities Grant described; will consider changes"
+  },
+  "41": {
+   "st": "already",
+   "dt": false,
+   "why": "Already acting through the NHS AI Lab"
+  },
+  "48": {
+   "st": "already",
+   "dt": false,
+   "why": "Existing digital entitlement and social tariffs; will monitor"
+  },
+  "52": {
+   "st": "already",
+   "dt": false,
+   "why": "Healthy Ageing Challenge already funds deployment"
+  },
+  "54": {
+   "st": "partial",
+   "dt": false,
+   "why": "Will review the Grand Challenges and missions; nothing on annual reporting"
+  },
+  "57": {
+   "st": "none",
+   "dt": false,
+   "why": "Grouped reply does not mention a senior responsible officer"
+  },
+  "60": {
+   "st": "note",
+   "dt": false,
+   "why": "Mission to be reviewed; no commitment to a cross-government strategy"
+  },
+  "61": {
+   "st": "note",
+   "dt": false,
+   "why": "General commitment to tackling inequalities"
+  }
+ },
+ "catapults": {
+  "2": {
+   "st": "partial",
+   "dt": true,
+   "why": "Points to an Innovation Strategy due in the summer and budget breakdowns to come"
+  },
+  "3": {
+   "st": "partial",
+   "dt": false,
+   "why": "Has asked UKRI to review whether Catapults could bid for Research Council funds"
+  },
+  "4": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees the cap is a constraint; asks Innovate UK to review its funding rules"
+  },
+  "5": {
+   "st": "note",
+   "dt": false,
+   "why": "Describes UKRI commercialisation work; nothing on match funding"
+  },
+  "6": {
+   "st": "accept",
+   "dt": false,
+   "why": "Will agree bespoke KPIs with each Catapult, including local impact"
+  },
+  "7": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees on the aim; REF impact weighting already raised; will consider options"
+  },
+  "9": {
+   "st": "accept",
+   "dt": false,
+   "why": "Agrees; funding rules to be reviewed and connections actively promoted"
+  },
+  "10": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees on closer links; nothing on supporting roles for academics"
+  },
+  "11": {
+   "st": "accept",
+   "dt": false,
+   "why": "Agrees to stop reviewing whether Catapults should exist; five-year cycle"
+  },
+  "13": {
+   "st": "partial",
+   "dt": true,
+   "why": "R&D Places Strategy due later this year; nothing on Strength in Places"
+  },
+  "15": {
+   "st": "note",
+   "dt": false,
+   "why": "Says expansion must be balanced against funding the existing network"
+  },
+  "17": {
+   "st": "note",
+   "dt": true,
+   "why": "No plan in the response; points to the Innovation Strategy due summer 2021"
+  }
+ },
+ "nature-based-solutions": {
+  "2": {
+   "st": "already",
+   "dt": true,
+   "why": "A forestry carbon-cycle report commissioned in 2021, due early summer 2022"
+  },
+  "3": {
+   "st": "already",
+   "dt": false,
+   "why": "Points to the Net Zero Strategy's indicative pathway range, not a target"
+  },
+  "4": {
+   "st": "already",
+   "dt": false,
+   "why": "Existing on-farm trials and the Farming Innovation Programme"
+  },
+  "5": {
+   "st": "already",
+   "dt": false,
+   "why": "Interim framework and peat guidance already in hand"
+  },
+  "7": {
+   "st": "partial",
+   "dt": false,
+   "why": "Accepts the research areas matter; new blue carbon evidence partnership"
+  },
+  "8": {
+   "st": "partial",
+   "dt": false,
+   "why": "England saltmarsh and seagrass maps, not a UK-wide EEZ mapping exercise"
+  },
+  "9": {
+   "st": "note",
+   "dt": false,
+   "why": "No specific commitment on MMO research into habitat decline"
+  },
+  "11": {
+   "st": "accept",
+   "dt": true,
+   "why": "Accepts and agrees; benthic habitats working group in spring 2022"
+  },
+  "14": {
+   "st": "already",
+   "dt": false,
+   "why": "Natural capital monitoring programmes planned or under way"
+  },
+  "16": {
+   "st": "already",
+   "dt": false,
+   "why": "Systems research programme already planned; agroforestry test"
+  },
+  "18": {
+   "st": "already",
+   "dt": false,
+   "why": "Existing 2030 nature commitments and targets"
+  },
+  "20": {
+   "st": "note",
+   "dt": false,
+   "why": "Describes Environment Act targets; silent on following the CCC or explaining gaps"
+  },
+  "22": {
+   "st": "note",
+   "dt": false,
+   "why": "Budgets reviewed each year; no increase offered"
+  },
+  "24": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees clarity matters; points to scheme details published Dec 2021 and Jan 2022"
+  },
+  "26": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees information matters; points to scheme publications"
+  },
+  "28": {
+   "st": "partial",
+   "dt": false,
+   "why": "Some new support for Local Nature Recovery Strategy authorities; skills to feature in EIP review"
+  },
+  "30": {
+   "st": "alt",
+   "dt": false,
+   "why": "A self-service scheme with resilience-fund advice instead of a dedicated advisory service"
+  },
+  "32": {
+   "st": "accept",
+   "dt": true,
+   "why": "Independent tenancy review; working group to report later this year"
+  },
+  "33": {
+   "st": "already",
+   "dt": false,
+   "why": "England Trees Action Plan funding and Sector Capacity Project already in place"
+  },
+  "35": {
+   "st": "accept",
+   "dt": true,
+   "why": "Agrees; plans for an investment standards framework before the Green Finance Strategy update"
+  },
+  "37": {
+   "st": "already",
+   "dt": false,
+   "why": "Woodland Carbon Code already supports natural colonisation; Peatland Code revision"
+  },
+  "39": {
+   "st": "note",
+   "dt": false,
+   "why": "Companies should cut emissions first; no commitment to rules on claims"
+  },
+  "41": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees on aggregating projects; will set out principles; considering intervention"
+  },
+  "43": {
+   "st": "note",
+   "dt": false,
+   "why": "Need for a land use strategy to be kept under review"
+  }
+ },
+ "science-and-technology-superpower": {
+  "3": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees coherence matters; delivery plans being developed; no targets set out"
+  },
+  "5": {
+   "st": "note",
+   "dt": false,
+   "why": "Considering how to monitor progress; nothing on an update or an independent monitor"
+  },
+  "7": {
+   "st": "partial",
+   "dt": false,
+   "why": "Implementation plans to be set for critical areas; no consolidation"
+  },
+  "9": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees on coherence; nothing on cross-party support"
+  },
+  "11": {
+   "st": "accept",
+   "dt": false,
+   "why": "Agrees priorities should be public; will set them out in the near future"
+  },
+  "13": {
+   "st": "partial",
+   "dt": false,
+   "why": "Recognises the benefits; new international governance; no word on Horizon"
+  },
+  "15": {
+   "st": "reject",
+   "dt": false,
+   "why": "Ministers decide how often Cabinet committees meet"
+  },
+  "17": {
+   "st": "reject",
+   "dt": false,
+   "why": "Cabinet committee discussions are not normally published"
+  },
+  "19": {
+   "st": "accept",
+   "dt": false,
+   "why": "Agrees skills and talent should be a core part of the work"
+  },
+  "21": {
+   "st": "reject",
+   "dt": false,
+   "why": "The Prime Minister decides membership; others invited as needed"
+  },
+  "23": {
+   "st": "partial",
+   "dt": false,
+   "why": "Describes the Council's role under DSIT; no fuller statement of remits"
+  },
+  "25": {
+   "st": "already",
+   "dt": false,
+   "why": "The Council will continue to identify cross-cutting work and hold leads to account"
+  },
+  "27": {
+   "st": "already",
+   "dt": false,
+   "why": "A DSIT Secretary of State now sits in Cabinet"
+  },
+  "29": {
+   "st": "accept",
+   "dt": false,
+   "why": "Welcomes it; implementing the Grant review on governance"
+  },
+  "31": {
+   "st": "already",
+   "dt": false,
+   "why": "Says three-year budgets already give certainty"
+  },
+  "33": {
+   "st": "reject",
+   "dt": false,
+   "why": "Does not accept there is a risk of duplicating UKRI funding"
+  },
+  "35": {
+   "st": "accept",
+   "dt": false,
+   "why": "Agrees with this recommendation"
+  },
+  "37": {
+   "st": "already",
+   "dt": false,
+   "why": "STEM degrees of fast streamers already recorded and monitored"
+  },
+  "40": {
+   "st": "note",
+   "dt": false,
+   "why": "Defends its record on R&D funding; no statement of intended benefits"
+  },
+  "42": {
+   "st": "already",
+   "dt": false,
+   "why": "Points to the Vallance review of pro-innovation regulation"
+  },
+  "44": {
+   "st": "alt",
+   "dt": false,
+   "why": "A new DSIT regulatory innovation directorate, not sector taskforces"
+  },
+  "46": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees procurement is an opportunity; will consider its role"
+  },
+  "48": {
+   "st": "already",
+   "dt": false,
+   "why": "Points to ARIA as its high-risk funder"
+  },
+  "50": {
+   "st": "already",
+   "dt": false,
+   "why": "Existing R&D tax, pensions and procurement reforms"
+  },
+  "51": {
+   "st": "already",
+   "dt": false,
+   "why": "Existing IPO and tax relief reviews; no taskforces"
+  },
+  "53": {
+   "st": "already",
+   "dt": false,
+   "why": "Intensifying engagement with the private sector"
+  },
+  "55": {
+   "st": "partial",
+   "dt": false,
+   "why": "Gives a short explanation of services R&D"
+  },
+  "57": {
+   "st": "already",
+   "dt": false,
+   "why": "Existing scale-up funds; silent on publishing the taskforce advice"
+  },
+  "59": {
+   "st": "already",
+   "dt": false,
+   "why": "Describes UKRI, Innovate UK and British Business Bank funding"
+  }
+ },
+ "engineering-biology": {
+  "4": {
+   "st": "partial",
+   "dt": true,
+   "why": "Agrees on the importance of EB; Industrial Strategy due spring 2025"
+  },
+  "5": {
+   "st": "partial",
+   "dt": true,
+   "why": "Agrees a range of measures is needed; points to the Industrial Strategy"
+  },
+  "6": {
+   "st": "partial",
+   "dt": true,
+   "why": "Industrial Strategy to set direction for eight sectors; no EB metrics"
+  },
+  "8": {
+   "st": "note",
+   "dt": false,
+   "why": "No recommitment to £2 billion; defers to the Spending Review"
+  },
+  "10": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees expertise matters but says a range of skills is needed; nothing on pay"
+  },
+  "12": {
+   "st": "accept",
+   "dt": false,
+   "why": "Agrees a joined-up approach is needed; DSIT to coordinate"
+  },
+  "13": {
+   "st": "partial",
+   "dt": false,
+   "why": "Welcomes it; will explore the feasibility of a national champion"
+  },
+  "16": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees procurement matters; existing Contracts for Innovation"
+  },
+  "17": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees procurement matters; existing Contracts for Innovation"
+  },
+  "19": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees on more training; points to one new doctoral centre"
+  },
+  "21": {
+   "st": "partial",
+   "dt": false,
+   "why": "Skills England to develop standards where needed, including EB"
+  },
+  "23": {
+   "st": "reject",
+   "dt": false,
+   "why": "Global Talent route not meant to be mainstream; no plans for a new route"
+  },
+  "24": {
+   "st": "reject",
+   "dt": false,
+   "why": "Not currently in a position to accept this recommendation"
+  },
+  "26": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees regulation is a priority; describes the Regulatory Innovation Office"
+  },
+  "27": {
+   "st": "accept",
+   "dt": false,
+   "why": "Welcomes it and has published the network's membership"
+  },
+  "29": {
+   "st": "accept",
+   "dt": true,
+   "why": "Agrees; response to the RHC report in spring 2025"
+  },
+  "31": {
+   "st": "accept",
+   "dt": true,
+   "why": "Agrees on urgency; regulations laid, in force in the autumn"
+  },
+  "33": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees on standards; NPL and the measurement system will continue"
+  },
+  "35": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees it is important; already working with partners"
+  },
+  "38": {
+   "st": "partial",
+   "dt": false,
+   "why": "Broadly agrees; existing patent support; will consider an indicator"
+  },
+  "40": {
+   "st": "note",
+   "dt": false,
+   "why": "No timeline for an infrastructure plan; sector plan to look at barriers"
+  },
+  "41": {
+   "st": "note",
+   "dt": false,
+   "why": "Nothing on more funding for existing facilities"
+  },
+  "43": {
+   "st": "note",
+   "dt": false,
+   "why": "Studying infrastructure models; no commitment to map capabilities"
+  },
+  "45": {
+   "st": "partial",
+   "dt": false,
+   "why": "Supports the view on scale-up infrastructure; studying options"
+  },
+  "47": {
+   "st": "accept",
+   "dt": false,
+   "why": "Agrees with this recommendation"
+  },
+  "49": {
+   "st": "already",
+   "dt": false,
+   "why": "National Wealth Fund's mandate already being widened"
+  },
+  "51": {
+   "st": "partial",
+   "dt": false,
+   "why": "Accepts in principle; joining up Innovate UK, BBB and NWF"
+  },
+  "53": {
+   "st": "partial",
+   "dt": true,
+   "why": "Agrees on reforms; pensions review final report in spring 2025"
+  },
+  "55": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees a plan has value; analysing the value chain"
+  },
+  "57": {
+   "st": "note",
+   "dt": false,
+   "why": "Will explore this recommendation in more detail"
+  },
+  "58": {
+   "st": "note",
+   "dt": false,
+   "why": "Will explore this recommendation in more detail"
+  },
+  "60": {
+   "st": "accept",
+   "dt": false,
+   "why": "Agrees; feedstocks to be part of DSIT's value chain work"
+  },
+  "61": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees in principle; cannot prioritise a sector before the circular economy strategy"
+  },
+  "63": {
+   "st": "accept",
+   "dt": false,
+   "why": "Supports and agrees the public should be engaged"
+  },
+  "65": {
+   "st": "accept",
+   "dt": false,
+   "why": "Has adopted the 2023 Biological Security Strategy"
+  },
+  "67": {
+   "st": "accept",
+   "dt": false,
+   "why": "Agrees; expanding metagenomics surveillance to 30 sites"
+  },
+  "69": {
+   "st": "accept",
+   "dt": false,
+   "why": "Agrees with the view of the committee"
+  },
+  "71": {
+   "st": "partial",
+   "dt": false,
+   "why": "Will collaborate; screening stays voluntary for now"
+  },
+  "73": {
+   "st": "partial",
+   "dt": false,
+   "why": "Accepts, but says HSE already has enough resource and powers"
+  },
+  "75": {
+   "st": "reject",
+   "dt": false,
+   "why": "Precision-bred organisms need no environmental impact assessment"
+  }
+ },
+ "bleeding-to-death": {
+  "5": {
+   "st": "reject",
+   "dt": false,
+   "why": "Will not adopt the proposed National Council structure; existing committee continues",
+   "lab": "partial"
+  },
+  "7": {
+   "st": "accept",
+   "dt": false,
+   "why": "Agrees; departments to plan managed risks in buying innovation",
+   "lab": "agree"
+  },
+  "8": {
+   "st": "none",
+   "dt": false,
+   "why": "Not quoted or answered; the reply to 9 covers R&D appraisal guidance"
+  },
+  "9": {
+   "st": "accept",
+   "dt": false,
+   "why": "Agrees on wider work on R&D and growth; new appraisal guidance",
+   "lab": "agree"
+  },
+  "12": {
+   "st": "partial",
+   "dt": false,
+   "why": "Partially agrees; will talk to the ONS about FDI data",
+   "lab": "partial"
+  },
+  "16": {
+   "st": "partial",
+   "dt": false,
+   "why": "Partially agrees; points to pension reforms and the Mansion House Accord",
+   "lab": "partial"
+  },
+  "17": {
+   "st": "accept",
+   "dt": false,
+   "why": "Agrees; says coordinated action is already being taken",
+   "lab": "agree"
+  },
+  "20": {
+   "st": "accept",
+   "dt": false,
+   "why": "Agrees; cash ISA limit cut to £12,000 at the Budget",
+   "lab": "agree"
+  },
+  "22": {
+   "st": "partial",
+   "dt": true,
+   "why": "Agrees reliefs stay at current levels; no hypothecation; advance assurance pilot spring 2026",
+   "lab": "partial"
+  },
+  "25": {
+   "st": "partial",
+   "dt": false,
+   "why": "Partially agrees; will keep exploring; SBIR not easily copied",
+   "lab": "partial"
+  },
+  "27": {
+   "st": "accept",
+   "dt": false,
+   "why": "Agrees; aligning public financial institutions to the eight sectors",
+   "lab": "agree"
+  },
+  "29": {
+   "st": "reject",
+   "dt": false,
+   "why": "Disagrees; review found the institutions effective, merging risky",
+   "lab": "disagree"
+  },
+  "30": {
+   "st": "accept",
+   "dt": false,
+   "why": "Agrees; roundtable to look at international approaches",
+   "lab": "agree"
+  },
+  "33": {
+   "st": "accept",
+   "dt": false,
+   "why": "Agrees; Innovate UK refocus and a £130m Growth Catalyst",
+   "lab": "agree"
+  },
+  "35": {
+   "st": "accept",
+   "dt": false,
+   "why": "Agrees; Innovate UK to become an early due diligence body",
+   "lab": "agree"
+  },
+  "37": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees on convening; the growth fund is not subject to BBB reporting; no follow-on targets",
+   "lab": "agree"
+  },
+  "39": {
+   "st": "reject",
+   "dt": false,
+   "why": "NWF does not set targets based on the number of deals",
+   "lab": "partial"
+  },
+  "41": {
+   "st": "partial",
+   "dt": true,
+   "why": "Partially agrees; NWF strategic plan early in 2026",
+   "lab": "partial"
+  },
+  "44": {
+   "st": "partial",
+   "dt": true,
+   "why": "Will evaluate the Global Talent Fund from spring 2026 before expanding it",
+   "lab": "partial"
+  },
+  "45": {
+   "st": "reject",
+   "dt": false,
+   "why": "IHS instalments would be too complex; fees kept under review",
+   "lab": "partial"
+  },
+  "47": {
+   "st": "accept",
+   "dt": false,
+   "why": "Agrees; sector workforce plans with Skills England",
+   "lab": "agree"
+  },
+  "48": {
+   "st": "accept",
+   "dt": false,
+   "why": "Agrees; up to £25m for entrepreneurship-focused doctoral training",
+   "lab": "agree"
+  },
+  "50": {
+   "st": "accept",
+   "dt": false,
+   "why": "Agrees; fellowships to require secondment and entrepreneurial leave",
+   "lab": "agree"
+  },
+  "51": {
+   "st": "partial",
+   "dt": true,
+   "why": "Partially agrees; pay reform options to be delivered mid-2026",
+   "lab": "partial"
+  },
+  "54": {
+   "st": "partial",
+   "dt": false,
+   "why": "Partially agrees; a scale-up offer is being developed",
+   "lab": "partial"
+  },
+  "55": {
+   "st": "accept",
+   "dt": false,
+   "why": "Agrees; new UKRI objective and the Local Innovation Partnerships Fund",
+   "lab": "agree"
+  },
+  "58": {
+   "st": "partial",
+   "dt": false,
+   "why": "Says RIO's role is already set out; nothing on more resources",
+   "lab": "partial"
+  },
+  "59": {
+   "st": "accept",
+   "dt": false,
+   "why": "Says it has already acted: RIO launching a front door very shortly",
+   "lab": "already"
+  },
+  "61": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees a long-term plan is needed; no plan or levy decision",
+   "lab": "partial"
+  },
+  "63": {
+   "st": "accept",
+   "dt": false,
+   "why": "Agrees with this recommendation",
+   "lab": "agree"
+  },
+  "66": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees on monitoring; initial metrics in the sector plan",
+   "lab": "partial"
+  },
+  "67": {
+   "st": "already",
+   "dt": false,
+   "why": "Says the quarterly Industrial Strategy update already reports progress",
+   "lab": "partial"
+  },
+  "68": {
+   "st": "reject",
+   "dt": false,
+   "why": "Will not adopt the proposed structure",
+   "lab": "partial"
+  },
+  "69": {
+   "st": "reject",
+   "dt": false,
+   "why": "Will not adopt the proposed structure",
+   "lab": "partial"
+  }
+ },
+ "battery-strategy": {
+  "2": {
+   "st": "accept",
+   "dt": false,
+   "why": "Consulted on 2035 and 2040 phase-outs; will announce dates as soon as possible"
+  },
+  "4": {
+   "st": "none",
+   "dt": false,
+   "why": "Rail electrification not mentioned"
+  },
+  "7": {
+   "st": "none",
+   "dt": false,
+   "why": "Network regulation and Ofgem not mentioned"
+  },
+  "11": {
+   "st": "partial",
+   "dt": true,
+   "why": "Recognises the need to accelerate; £1.3bn; EV infrastructure strategy later this year; no 325,000 target"
+  },
+  "13": {
+   "st": "none",
+   "dt": false,
+   "why": "Battery and hydrogen safety not mentioned"
+  },
+  "16": {
+   "st": "note",
+   "dt": false,
+   "why": "Funding decisions subject to the 2021 Spending Review"
+  },
+  "17": {
+   "st": "note",
+   "dt": false,
+   "why": "Funding decisions subject to the 2021 Spending Review"
+  },
+  "18": {
+   "st": "already",
+   "dt": false,
+   "why": "Stationary storage already within UKBIC's remit"
+  },
+  "19": {
+   "st": "already",
+   "dt": false,
+   "why": "UKRI already funds next-generation battery research"
+  },
+  "22": {
+   "st": "already",
+   "dt": false,
+   "why": "Points to the existing fuel cell research hub and hydrogen transport programmes"
+  },
+  "27": {
+   "st": "already",
+   "dt": false,
+   "why": "Hydrogen Strategy published in August 2021"
+  },
+  "28": {
+   "st": "already",
+   "dt": false,
+   "why": "Lists existing skills initiatives; will consider further action"
+  },
+  "29": {
+   "st": "note",
+   "dt": false,
+   "why": "Committed to securing critical minerals; no strategy promised"
+  },
+  "30": {
+   "st": "note",
+   "dt": false,
+   "why": "Mentions circular economy research centres only"
+  },
+  "31": {
+   "st": "none",
+   "dt": false,
+   "why": "What replaces the industrial strategy not addressed"
+  },
+  "34": {
+   "st": "partial",
+   "dt": true,
+   "why": "Hydrogen Strategy out and Net Zero Strategy due before COP26; deadlines not explained"
+  }
+ },
+ "neglected-pollutants": {
+  "2": {
+   "st": "already",
+   "dt": false,
+   "why": "Much of the noise work already under way; burden estimates led by UKHSA"
+  },
+  "4": {
+   "st": "already",
+   "dt": false,
+   "why": "Existing DfT studies and international links; no Defra research programme"
+  },
+  "6": {
+   "st": "reject",
+   "dt": false,
+   "why": "Does not agree a formal expert body is the most effective approach"
+  },
+  "8": {
+   "st": "note",
+   "dt": false,
+   "why": "COMARE may review light evidence; round tables to find gaps"
+  },
+  "10": {
+   "st": "note",
+   "dt": false,
+   "why": "DfT considering potential research on glare and dazzle"
+  },
+  "12": {
+   "st": "reject",
+   "dt": false,
+   "why": "Technical and data issues must be resolved before it is feasible"
+  },
+  "13": {
+   "st": "note",
+   "dt": false,
+   "why": "UKHSA will consider a dedicated light and health team"
+  },
+  "14": {
+   "st": "already",
+   "dt": false,
+   "why": "NICE's surveillance already well placed to review light therapy"
+  },
+  "15": {
+   "st": "already",
+   "dt": false,
+   "why": "NIHR open competition and four commissioned studies"
+  },
+  "17": {
+   "st": "accept",
+   "dt": false,
+   "why": "Will run a one-off exercise on use of the Noise Policy Statement"
+  },
+  "18": {
+   "st": "reject",
+   "dt": false,
+   "why": "A noise reduction target is not feasible without significant work"
+  },
+  "20": {
+   "st": "partial",
+   "dt": false,
+   "why": "Model to go to public bodies, not the public; burden estimates to be updated"
+  },
+  "21": {
+   "st": "reject",
+   "dt": false,
+   "why": "Evidence not advanced enough to commit to peak volume and intermittency"
+  },
+  "23": {
+   "st": "accept",
+   "dt": false,
+   "why": "Noise model to be made available to all public bodies for planning"
+  },
+  "24": {
+   "st": "note",
+   "dt": false,
+   "why": "Evidence gaps to be identified first; no Light Policy Statement promised"
+  },
+  "26": {
+   "st": "already",
+   "dt": false,
+   "why": "Lighting guides already referenced in planning guidance"
+  },
+  "27": {
+   "st": "partial",
+   "dt": false,
+   "why": "Will explore how to clarify messaging to exempt facilities"
+  },
+  "28": {
+   "st": "reject",
+   "dt": false,
+   "why": "Would burden stretched councils; may extend a voluntary survey instead"
+  },
+  "29": {
+   "st": "already",
+   "dt": false,
+   "why": "Ongoing work on heat pump and wind turbine noise"
+  },
+  "31": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees cross-government communication is essential; no review"
+  },
+  "33": {
+   "st": "reject",
+   "dt": false,
+   "why": "Would restrict councils' own choices; not government policy"
+  }
+ },
+ "long-duration-energy-storage": {
+  "6": {
+   "st": "note",
+   "dt": false,
+   "why": "Notes the calls for targets; keeps the benefits of targets under review"
+  },
+  "8": {
+   "st": "already",
+   "dt": false,
+   "why": "Roadmap already gives an illustrative 60 TWh a year for 10 GW"
+  },
+  "10": {
+   "st": "partial",
+   "dt": false,
+   "why": "Scheme eligibility sets power and duration; will review needs with the ESO"
+  },
+  "12": {
+   "st": "accept",
+   "dt": true,
+   "why": "Working at pace; hydrogen storage round in Q3 2024, LDES round in 2025"
+  },
+  "14": {
+   "st": "accept",
+   "dt": true,
+   "why": "Agrees; cap and floor design to be complete by the end of 2024"
+  },
+  "15": {
+   "st": "note",
+   "dt": false,
+   "why": "No scale of funding given; capacity ranges anticipated before allocation rounds"
+  },
+  "17": {
+   "st": "note",
+   "dt": false,
+   "why": "Welcomes analysis of strategic reserves; will consider further"
+  },
+  "18": {
+   "st": "partial",
+   "dt": false,
+   "why": "Explains a small peaking role for unabated gas; nothing on prolonged shortfalls"
+  },
+  "20": {
+   "st": "partial",
+   "dt": false,
+   "why": "Up to two hydrogen storage projects in the first round; no integrated pilot"
+  },
+  "22": {
+   "st": "partial",
+   "dt": false,
+   "why": "Engaging with Centrica, but Rough is not eligible for the first round"
+  },
+  "24": {
+   "st": "already",
+   "dt": false,
+   "why": "Points to the hydrogen networks pathway; heating decision stays in 2026"
+  },
+  "26": {
+   "st": "accept",
+   "dt": false,
+   "why": "Sets out its route to electrolyser capacity and supply chain funding"
+  },
+  "29": {
+   "st": "note",
+   "dt": false,
+   "why": "Will consider research into public acceptability; perhaps once sites are known"
+  },
+  "31": {
+   "st": "already",
+   "dt": false,
+   "why": "Points to existing UKRI-funded hydrogen storage safety research"
+  },
+  "33": {
+   "st": "already",
+   "dt": false,
+   "why": "Cap and floor scheme under consultation already covers pumped hydro"
+  },
+  "35": {
+   "st": "note",
+   "dt": false,
+   "why": "Compressed air storage mentioned only as a possible emerging technology"
+  },
+  "37": {
+   "st": "already",
+   "dt": false,
+   "why": "Existing innovation programme already funds flow batteries"
+  },
+  "38": {
+   "st": "already",
+   "dt": false,
+   "why": "Existing competitions already co-fund large-scale pilots"
+  },
+  "40": {
+   "st": "note",
+   "dt": false,
+   "why": "Will review storage needs with the ESO; no specification of services"
+  },
+  "42": {
+   "st": "partial",
+   "dt": false,
+   "why": "Connections reforms and published progress; will not favour storage"
+  },
+  "44": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees planning needs improving and resourcing; points to existing reforms"
+  },
+  "46": {
+   "st": "accept",
+   "dt": true,
+   "why": "A hydrogen skills strategy is a key priority in 2024"
+  },
+  "49": {
+   "st": "note",
+   "dt": false,
+   "why": "Supportive, but the Demand Flexibility Service's return is for the ESO and Ofgem"
+  },
+  "51": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees efficient EU trading arrangements are needed"
+  },
+  "53": {
+   "st": "partial",
+   "dt": false,
+   "why": "Some steps to bring thermal storage into existing policy"
+  },
+  "55": {
+   "st": "already",
+   "dt": false,
+   "why": "New system operator and policy statement already set out roles"
+  },
+  "57": {
+   "st": "already",
+   "dt": false,
+   "why": "Network planning by the new operator from 2026 already planned"
+  },
+  "59": {
+   "st": "partial",
+   "dt": false,
+   "why": "Spatial plan's first iteration covers power incl. hydrogen; no reserve"
+  },
+  "60": {
+   "st": "partial",
+   "dt": false,
+   "why": "Operator's licence to give it the duty and funding; nothing on swift decisions"
+  },
+  "61": {
+   "st": "accept",
+   "dt": true,
+   "why": "Methodology due summer 2024 and the plan by 2026; will explore a statutory link"
+  }
+ },
+ "rebuilding-forensic-science": {
+  "5": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees independence matters, but the national service will sit inside the National Police Service"
+  },
+  "6": {
+   "st": "partial",
+   "dt": false,
+   "why": "Confirms departmental responsibilities; no named ministerial remits"
+  },
+  "10": {
+   "st": "partial",
+   "dt": false,
+   "why": "New national governance to support a strategic look at market resilience"
+  },
+  "11": {
+   "st": "note",
+   "dt": false,
+   "why": "No specific response on contract design for SMEs"
+  },
+  "14": {
+   "st": "accept",
+   "dt": false,
+   "why": "Agrees on transparency; the national service to support consistent reporting"
+  },
+  "15": {
+   "st": "note",
+   "dt": false,
+   "why": "Commoditisation summarised but not answered beyond a future commercial strategy"
+  },
+  "17": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees on national governance; to be hosted within policing"
+  },
+  "18": {
+   "st": "partial",
+   "dt": false,
+   "why": "Recognises the sterile corridor model; no commitment to separation"
+  },
+  "19": {
+   "st": "already",
+   "dt": false,
+   "why": "Regulator's statutory code and enforcement already apply"
+  },
+  "22": {
+   "st": "partial",
+   "dt": false,
+   "why": "Will review the structure of expert rates, but changes to be cost-neutral"
+  },
+  "23": {
+   "st": "note",
+   "dt": false,
+   "why": "Notes the request for an expert register and will consider it"
+  },
+  "24": {
+   "st": "accept",
+   "dt": false,
+   "why": "MoJ and the Legal Aid Agency will monitor expert availability and payment"
+  },
+  "26": {
+   "st": "partial",
+   "dt": false,
+   "why": "Network looking at improvements; MoJ to attend its board; nothing on countersigning"
+  },
+  "29": {
+   "st": "partial",
+   "dt": false,
+   "why": "Agrees specialisms matter; national oversight to judge when to manage them nationally"
+  },
+  "31": {
+   "st": "partial",
+   "dt": false,
+   "why": "Director to review the Forensic Archive's remit; no reopening"
+  },
+  "32": {
+   "st": "already",
+   "dt": false,
+   "why": "Forces must continue to keep proper storage; code already applies"
+  },
+  "34": {
+   "st": "partial",
+   "dt": false,
+   "why": "Recognises past underinvestment; coordination through the national service; no funding plan"
+  },
+  "35": {
+   "st": "none",
+   "dt": false,
+   "why": "UKRI support not addressed"
+  },
+  "36": {
+   "st": "note",
+   "dt": false,
+   "why": "Underinvestment acknowledged; no levy or ring-fenced funding"
+  },
+  "41": {
+   "st": "reject",
+   "dt": false,
+   "why": "No plans for a single digital evidence programme"
+  },
+  "42": {
+   "st": "partial",
+   "dt": false,
+   "why": "Says the £115m is not specific to forensics; national service to standardise tools"
+  },
+  "45": {
+   "st": "note",
+   "dt": false,
+   "why": "Training mentioned only generally"
+  },
+  "46": {
+   "st": "note",
+   "dt": false,
+   "why": "Training mentioned only generally"
+  },
+  "48": {
+   "st": "note",
+   "dt": false,
+   "why": "Expects consolidation to cut compliance costs; nothing on the Regulator's resources"
+  },
+  "49": {
+   "st": "none",
+   "dt": false,
+   "why": "Framework agreement with the Regulator not addressed"
+  },
+  "51": {
+   "st": "partial",
+   "dt": false,
+   "why": "National service to support reporting; nothing on forces declaring intentions"
+  },
+  "52": {
+   "st": "already",
+   "dt": false,
+   "why": "Director will continue to work with the Regulator"
+  },
+  "54": {
+   "st": "note",
+   "dt": false,
+   "why": "Accreditation is for the Regulator; expects costs to fall"
+  },
+  "56": {
+   "st": "alt",
+   "dt": false,
+   "why": "Functions to sit in the national forensic service, not a new institute"
+  },
+  "57": {
+   "st": "alt",
+   "dt": false,
+   "why": "Functions to sit in the national forensic service"
+  },
+  "58": {
+   "st": "partial",
+   "dt": false,
+   "why": "Says the national service and its Director will take on these areas; no detail by area"
+  }
+ }
+}
