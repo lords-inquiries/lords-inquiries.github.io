@@ -47,6 +47,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 .chrome a{pointer-events:auto}
 .chrome .pill{border:1.5px solid currentColor;border-radius:999px;padding:7px 15px;text-decoration:none;font-weight:600;white-space:nowrap}
 .chrome .pill:hover{background:var(--fg);color:var(--bg)}
+.chrome .pills{display:flex;gap:8px}
 .pager{position:fixed;left:var(--padX);bottom:16px;z-index:40;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--fg);transition:color .4s}
 .pager button{width:38px;height:38px;border-radius:50%;border:1.5px solid currentColor;background:var(--bg);color:inherit;cursor:pointer;font:400 18px/1 var(--sans);transition:background-color .4s}
 .pager button:hover:not(:disabled){background:var(--fg);color:var(--bg)}
@@ -265,6 +266,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
 @media (max-width:820px){
   .chrome{position:absolute}
   .chrome .home{display:none}
+  .chrome .pill[href="summary/"]{display:none}
   .pager{display:none}
   .bed{display:block;position:fixed;left:0;right:0;bottom:0;height:60px;background:var(--bg);border-top:1px solid var(--line);z-index:19;transition:background-color .4s}
   .slide{padding:76px 20px 96px;min-height:auto}
@@ -284,8 +286,8 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
 </style>
 </head>
 <body data-tone="dark">
-<a class="skiplink" href="explore/">Skip to all 58 recommendations</a>
-<header class="chrome"><a class="home" href="__ROOT__science-and-technology/">Lords Science and Technology Committee reports</a><a class="pill" href="explore/">All 58 recommendations</a></header>
+<a class="skiplink" href="explore/">Skip to all 58 conclusions and recommendations</a>
+<header class="chrome"><a class="home" href="__ROOT__science-and-technology/">Lords Science and Technology Committee reports</a><span class="pills"><a class="pill" href="summary/">One-slide summary</a><a class="pill" href="explore/">All 58 conclusions and recommendations</a></span></header>
 
 <main id="deck">
 
@@ -295,7 +297,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
 <div class="side">
 <p class="sub">The House of Lords Science and Technology Committee’s report in twelve slides: what it found, six themes and its main recommendations.</p>
 <p class="meta">3rd Report of Session 2024–26 (HL Paper 256), published 17 February 2026. An unofficial guide, not a Parliament publication.</p>
-<div class="acts"><button type="button" class="btn primary" data-next>Start</button><a class="btn" href="explore/">Go straight to all 58 recommendations</a></div>
+<div class="acts"><button type="button" class="btn primary" data-next>Start</button><a class="btn" href="explore/">See all 58 conclusions and recommendations</a><a class="btn" href="summary/">One-slide summary</a></div>
 <p class="hint">Scroll, swipe or use the arrow keys. The trace is the report itself, drawn like a DNA profile: each peak is one of its 58 numbered paragraphs, taller for longer ones. The stronger peaks are recommendations; the fainter ones are conclusions.</p>
 </div>
 </div>
@@ -513,7 +515,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
 <li class="done"><span class="when">April 2026</span><span class="what">The Government responds. <a href="https://committees.parliament.uk/publications/52720/documents/293826/default/">Read the response</a></span></li>
 <li class="done"><span class="when">11 November 2026</span><span class="what">Peers debate the report in Grand Committee.</span></li>
 </ol>
-<div class="acts"><a class="btn primary" href="explore/">Explore all 58 conclusions and recommendations</a><a class="btn" data-pdf href="#">Read the full report (PDF)</a><button type="button" class="btn" data-go="0">Back to the start</button></div>
+<div class="acts"><a class="btn primary" href="explore/">Explore all 58 conclusions and recommendations</a><a class="btn" href="summary.pdf" download="rebuilding-forensic-science-summary.pdf">One-slide summary (PDF)</a><a class="btn" data-pdf href="#">Read the full report (PDF)</a><button type="button" class="btn" data-go="0">Back to the start</button></div>
 <p class="small">An unofficial guide, not a Parliament service. Quotes and figures come from the report, with paragraph numbers; the summaries of recommendations are ours, so check the report for the exact wording. Contains Parliamentary information licensed under the <a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/">Open Parliament Licence v3.0</a>. Typefaces: Archivo and Newsreader (SIL Open Font License).</p>
 <p class="small" style="margin-top:6px">A personal project maintained by Thomas Hornigold, Lords Science &amp; Technology Committee Policy Analyst. Built with generative AI, which may introduce mistakes: always check the underlying report or website for complete accuracy. Contact: <a href="mailto:hornigoldt@parliament.uk">hornigoldt@parliament.uk</a></p>
 </div>

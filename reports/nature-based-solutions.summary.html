@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nature-based solutions: rhetoric or reality?, on one slide</title>
+<meta name="description" content="The House of Lords Science and Technology Committee’s 2022 report on nature-based solutions for climate change, on one slide: why it matters, what the committee wants, and nearly five years of what followed. An unofficial summary.">
+<link rel="canonical" href="__URL__">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nature-based solutions: rhetoric or reality?, on one slide">
+<meta property="og:description" content="The committee’s 2022 report on one slide: why it matters, its six themes and what followed.">
+<meta property="og:url" content="__URL__">
+<meta property="og:image" content="__OG__">
+<meta name="twitter:card" content="summary_large_image">
+<!--
+ONE-SLIDE SUMMARY, on the pattern of the long-duration energy storage one. The slide is a 16:9 page: at the top, the
+report, three figures from it, and a dated list of what followed; below, what the committee wants, a column per theme, with its
+paragraphs drawn as the presentation draws them: a sprig of hedgerow with a leaf for each paragraph, green for recommendations and dry for conclusions. The same page prints to a one-page PDF at 13.333 × 7.5
+inches (a widescreen slide). Sizes are in cqw (hundredths of the slide's width), so the slide scales as one; below
+900px it reflows into a column.
+-->
+<style>
+@font-face{font-family:"Archivo";src:url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2-variations"),url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@page{size:13.333in 7.5in;margin:0}
+:root{--sans:"Archivo",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;
+  --paper:#EDF0E6;--ink:#211B14;--mute:#59524A;--line:#CDD2C4;--hi:#356F26;
+  --under:#251D16;--uink:#F3EEE3;--umute:#BEB3A1;--uline:#43382C;--link:#9FCB63;--linkline:rgba(159,203,99,.5);
+  --desk:#CDD2C2;--btnhover:#43382C}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--sans)}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+.nw{white-space:nowrap}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+
+/* the viewer: a bar, then the slide as large as the window allows */
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:min(calc(100% - 32px), calc((100vh - 86px) * 16 / 9));margin:0 auto;padding:14px 0 12px;font:500 14px/1.3 var(--sans)}
+.tools .back{margin-right:auto;font-weight:600;text-decoration:none}
+.tools .back:hover{text-decoration:underline}
+.tools .btn{display:inline-flex;align-items:center;min-height:40px;padding:9px 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
+.tools .btn:hover{background:var(--btnhover)}
+.stage{padding:0 16px 22px}
+
+.slide{position:relative;container-type:inline-size;width:min(100%, calc((100vh - 86px) * 16 / 9));aspect-ratio:16/9;margin:0 auto;background:var(--paper);overflow:hidden;
+  display:grid;grid-template-rows:auto auto minmax(0,1fr);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.above{padding:2.5cqw 4cqw 0;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);column-gap:3.4cqw;align-items:start}
+.left{display:flex;flex-direction:column}
+.kick{grid-column:1/-1;margin:0;font:500 .86cqw/1.3 var(--sans);color:var(--mute)}
+h1{grid-column:1/-1;margin:.55cqw 0 0;font:820 4.35cqw/.98 var(--sans);font-stretch:74%;letter-spacing:-.012em;color:var(--ink)}
+h1 .sub{font-size:.5em;font-weight:620;font-stretch:80%;letter-spacing:0}
+.lede{margin:1.35cqw 0 0;font:400 1.36cqw/1.42 var(--serif);color:var(--ink)}
+.lede q{quotes:"“" "”" "‘" "’"}
+.col{margin-top:1.7cqw;border-top:.16cqw solid var(--ink);padding-top:.7cqw}
+h2{margin:0;font:700 .98cqw/1.25 var(--sans);color:var(--ink)}
+
+/* three figures from the report */
+.figs{list-style:none;margin:.45cqw 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw}
+.figs b{display:block;font:800 2.55cqw/1 var(--sans);font-stretch:68%;letter-spacing:-.005em;color:var(--ink)}
+.figs span{display:block;margin-top:.22cqw;font:400 .93cqw/1.36 var(--serif);color:var(--ink)}
+.figs cite{font-style:normal;color:var(--mute)}
+
+/* a dated list, and sometimes what to watch */
+.since,.watch{list-style:none;margin:.45cqw 0 0;padding:0}
+.since li{display:grid;grid-template-columns:6.2cqw minmax(0,1fr);gap:.8cqw;padding:.28cqw 0;border-top:1px solid var(--line);font:400 .9cqw/1.3 var(--serif)}
+.since li:first-child{border-top:0}
+.since time,.since .when{font:600 .78cqw/1.5 var(--sans);color:var(--mute)}
+.since .new time,.since .next time,.since .next .when{color:var(--hi)}
+.since .next{border-top-style:dashed}
+.since .next span:last-child{font-style:italic}
+h3.w{margin:1.1cqw 0 0;font:700 .86cqw/1.25 var(--sans);color:var(--ink)}
+.watch li{padding:.28cqw 0 .28cqw 1cqw;border-top:1px solid var(--line);font:400 .9cqw/1.3 var(--serif);position:relative}
+.watch li:first-child{border-top:0}
+.watch li::before{content:"";position:absolute;left:0;top:.72cqw;width:.42cqw;height:.16cqw;background:var(--hi)}
+.watch a{color:var(--mute)}
+
+/* what the committee wants: a column per theme */
+.wants-h{display:flex;align-items:baseline;gap:1.4cqw;padding:1.3cqw 4cqw .6cqw;flex-wrap:wrap}
+.wants-h h2{font-size:1.22cqw}
+.wants-h p{margin:0;font:400 .86cqw/1.3 var(--sans);color:var(--mute)}
+.keys{display:flex;gap:1.1cqw}
+.key{display:inline-flex;align-items:center;gap:.4cqw}
+.key svg{width:1.15cqw;height:.75cqw;overflow:visible}
+.under{background:var(--under);color:var(--uink);padding:1cqw 4cqw 1.3cqw}
+.themes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:1.7cqw}
+.themes li{display:flex;flex-direction:column}
+.pic{display:block;width:100%;height:auto;overflow:visible}
+.pic a:focus-visible{outline:none}
+.pic a:focus-visible .m{stroke:#fff;stroke-width:1.6}
+.tally{margin:.35cqw 0 0;font:500 .72cqw/1.3 var(--sans);color:var(--umute)}
+.themes h3{margin:.75cqw 0 0;font:700 1.08cqw/1.12 var(--sans);font-stretch:84%;color:#fff;text-wrap:balance}
+.themes p.ask{margin:.4cqw 0 0;font:400 .93cqw/1.34 var(--serif);color:var(--uink)}
+.themes p.refs{margin:.45cqw 0 0;font:500 .74cqw/1.35 var(--sans);color:var(--umute)}
+.themes p.refs a{color:var(--link);text-decoration-color:var(--linkline)}
+.foot{display:flex;gap:2cqw;align-items:flex-end;justify-content:space-between;margin-top:1.1cqw;padding-top:.75cqw;border-top:1px solid var(--uline);font:400 .72cqw/1.4 var(--sans);color:var(--umute)}
+.foot p{margin:0;max-width:76em}
+.foot .url{white-space:nowrap;text-align:right;color:var(--uink)}
+.foot .url a{color:var(--link);font-weight:600}
+.key path.r{fill:#356F26}.key path.c{fill:#D5CDBA;stroke:#ADA28A;stroke-width:.8}
+
+/* a phone or a tablet held upright: one column, ordinary sizes (screens only: Chrome tests print media queries against its
+   default paper, not this page's @page size, so an unqualified query would catch the PDF too) */
+@media screen and (max-width:900px){
+  .tools{max-width:none;padding:12px 16px}
+  .stage{padding:0}
+  .slide{width:auto;aspect-ratio:auto;container-type:normal;overflow:visible}
+  .above{display:block;padding:24px 20px 0}
+  .kick{font-size:13px}
+  h1{margin-top:8px;font-size:40px}
+  h1 .sub{display:block;margin-top:6px;font-size:24px;line-height:1.1}
+  .lede{margin-top:16px;font-size:19px}
+  .col{margin-top:24px;padding-top:10px;border-top-width:2px}
+  h2{font-size:16px}
+  .figs{gap:14px;margin-top:8px;grid-template-columns:1fr}
+  .figs b{font-size:36px}
+  .figs span{font-size:16px}
+  .since li{grid-template-columns:96px minmax(0,1fr);gap:12px;padding:8px 0;font-size:16px}
+  .since time,.since .when{font-size:13px}
+  h3.w{margin-top:18px;font-size:14px}
+  .watch li{padding:8px 0 8px 16px;font-size:16px}
+  .watch li::before{top:17px;width:7px;height:2px}
+  .wants-h{padding:28px 20px 10px;gap:8px}
+  .wants-h h2{font-size:19px}
+  .wants-h p{font-size:13.5px}
+  .keys{gap:16px;width:100%}
+  .key{gap:6px}
+  .key svg{width:17px;height:11px}
+  .under{padding:16px 20px 24px}
+  .themes{display:block}
+  .themes li{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:16px;padding:12px 0 18px}
+  .themes li+li{border-top:1px solid var(--uline)}
+  .themes li .pic,.themes li .tally{grid-column:1}
+  .themes li .pic{grid-row:1/span 2;margin-top:12px}
+  .themes li .tally{grid-row:3;margin-top:6px;font-size:12px}
+  .themes h3{grid-column:2;grid-row:1;margin-top:12px;font-size:18px}
+  .themes p.ask{grid-column:2;grid-row:2;font-size:16px}
+  .themes p.refs{grid-column:2;grid-row:3;font-size:12.5px}
+  .foot{display:block;margin-top:8px;padding-top:12px;font-size:12px}
+  .foot .url{white-space:normal;text-align:left;margin-top:8px}
+}
+@media print{
+  body{background:none}
+  .tools{display:none}
+  .stage{padding:0}
+  .slide{width:13.333in;height:7.5in;aspect-ratio:auto}
+}
+</style>
+</head>
+<body>
+<nav class="tools" aria-label="This summary">
+<a class="back" href="__DECK__">Back to the presentation</a>
+<a class="btn" href="__DECK__summary.pdf" download="nature-based-solutions-summary.pdf">Download as a PDF</a>
+</nav>
+<div class="stage">
+<main class="slide" aria-labelledby="t">
+<div class="above">
+<p class="kick">House of Lords Science and Technology Committee, 2nd Report of Session 2021–22 (HL Paper 147), published 27 January 2022</p>
+<h1 id="t">Nature-based solutions: <span class="sub">rhetoric or reality?</span></h1>
+<div class="left">
+<p class="lede">Planting trees and restoring peat bogs and seagrass can take carbon out of the air or keep it locked away, but they <q>are not a get out of jail free card</q>: cutting emissions comes first. The Government’s ambitions were admirable, the committee found, but there was <q>a clear and present danger that they will not be achieved</q>.</p>
+
+<section class="col" aria-labelledby="h-why">
+<h2 id="h-why">Why it matters</h2>
+<ul class="figs">
+<li><b>21.3m</b><span>tonnes of carbon dioxide equivalent a year from the UK’s damaged peat, 3.5% of UK emissions <cite>(paragraph 32)</cite></span></li>
+<li><b>72%</b><span>of the UK’s land is farmed, so farmers decide much of what can be done <cite>(summary)</cite></span></li>
+<li><b>About 5%</b><span>of England’s land might be effectively protected, though the Government counted 26% <cite>(paragraph 90)</cite></span></li>
+</ul>
+</section>
+</div>
+
+<section class="col" aria-labelledby="h-since">
+<h2 id="h-since">What has happened since</h2>
+<ol class="since">
+<li><time datetime="2022-04-21">21 Apr 2022</time><span><a href="https://committees.parliament.uk/publications/21945/documents/163133/default/">The Government responds</a> to the report.</span></li>
+<li><time datetime="2023-12">Dec 2023</time><span>Natural England and the Forestry Commission <a href="https://gov.uk/government/publications/our-position-on-woodland-creation-in-england/natural-england-and-forestry-commission-our-position-on-woodland-creation">rule out new woodland on deep peat</a>.</span></li>
+<li><time datetime="2024-10">Oct 2024</time><span><a href="https://www.gov.uk/government/publications/criteria-for-30by30-on-land-in-england/30by30-on-land-in-england-confirmed-criteria-and-next-steps">Criteria define</a> what counts as protected land under the 30by30 target.</span></li>
+<li><time datetime="2025-03">Mar 2025</time><span><a href="https://defrafarming.blog.gov.uk/2025/03/12/update-on-the-farming-budget/">The Sustainable Farming Incentive closes</a> suddenly to new applicants.</span></li>
+<li><time datetime="2026-03">Mar 2026</time><span><a href="https://www.gov.uk/government/publications/land-use-framework">A Land Use Framework</a> for England is published, four years after the committee asked for one.</span></li>
+<li><time datetime="2026-06">June 2026</time><span><a href="https://www.gov.uk/government/news/first-application-window-for-simpler-fairer-and-more-accessible-sfi-opens">A simpler Sustainable Farming Incentive</a> reopens, with 71 actions to choose from.</span></li>
+<li class="new"><time datetime="2026-11-26">26 Nov 2026</time><span><a href="https://www.gov.uk/government/publications/trees-action-plan-for-england-2026-to-2030/trees-action-plan-for-england-2026-to-2030-html-version">A Trees Action Plan</a> commits over £1 billion this parliament to tree planting and forestry.</span></li>
+</ol>
+</section>
+</div>
+
+<div class="wants-h">
+<h2>What the committee wants</h2>
+<p>Its 44 conclusions and recommendations, in six themes: a leaf for each paragraph.</p>
+<p class="keys"><span class="key"><svg viewBox="0 0 17 11" aria-hidden="true"><path class="r" d="M1,5.5C4,1 10,.6 16,5.5C10,10.4 4,10 1,5.5Z"/></svg>recommendation</span><span class="key"><svg viewBox="0 0 17 11" aria-hidden="true"><path class="c" d="M1,5.5C4,1 10,.6 16,5.5C10,10.4 4,10 1,5.5Z"/></svg>conclusion</span></p>
+</div>
+
+<section class="under" aria-label="What the committee wants, by theme">
+<ol class="themes">
+<li data-pri="science"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>How much carbon, for how long?</h3><p class="ask">Fill the gaps in the evidence, with a blue carbon map and long-term monitoring on the ground.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=8">8</a> and <a href="__DECK__explore/#r=14">14</a></p></li>
+<li data-pri="protect"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>Protect what is left</h3><p class="ask">Protect the ecosystems that remain, take a precautionary approach, and keep trees off peat where planting would release carbon.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=18">18</a>, <a href="__DECK__explore/#r=11">11</a> and <a href="__DECK__explore/#r=5">5</a></p></li>
+<li data-pri="targets"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>Targets that add up</h3><p class="ask">Follow the Climate Change Committee’s advice on targets, and draw up a land use strategy.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=20">20</a> and <a href="__DECK__explore/#r=43">43</a></p></li>
+<li data-pri="farming"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>Public money for public goods</h3><p class="ask">Give farmers clarity and long-term funding in the new schemes, with an advisory service.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=24">24</a> and <a href="__DECK__explore/#r=30">30</a></p></li>
+<li data-pri="capacity"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>Who will do the work?</h3><p class="ask">Fund the delivery bodies properly, and train the skills that nature-based solutions need.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=22">22</a> and <a href="__DECK__explore/#r=28">28</a></p></li>
+<li data-pri="finance"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>Markets that deliver</h3><p class="ask">Set clear standards so carbon offsets are genuine, and say what a net zero claim requires.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=41">41</a> and <a href="__DECK__explore/#r=39">39</a></p></li>
+</ol>
+<div class="foot">
+<p>An unofficial summary, not a Parliament publication: the themes and summaries are ours, so check <a href="https://committees.parliament.uk/publications/8646/documents/87644/default/">the report</a> for the exact wording. 19 of the 24 recommendations are addressed to the Government or its departments; the rest to its delivery bodies and the carbon codes. Events are to 20 December 2026; we do not claim the report caused them.</p>
+<p class="url">The full guide, in 18 slides:<br><a href="__DECK__">lords-inquiries.github.io/recommendations/nature-based-solutions</a></p>
+</div>
+</section>
+</main>
+</div>
+<script>
+(()=>{
+const D=/*__DATA__*/null;
+if(!D)return;
+const NS='http://www.w3.org/2000/svg',R=D.recs,TOP=Math.max(...R.map(r=>r.words));
+const PRI=D.priorities.filter(p=>p.id!=='other').map(p=>p.id);
+const MAXN=Math.max(...PRI.map(id=>R.filter(r=>r.pri===id).length));
+const f=v=>(+v).toFixed(2);
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const deck=document.querySelector('.back').getAttribute('href');
+/* a link for each paragraph, to its place in the explorer, with a hit area larger than the mark */
+const link=(svg,r,x,y,w,h)=>{const a=el('a',{href:deck+'explore/#r='+r.n},svg);el('title',{},a).textContent=(r.kind==='rec'?'Recommendation ':'Conclusion ')+r.n;
+  el('rect',{x:f(x),y:f(y),width:f(w),height:f(h),fill:'transparent'},a);return a};
+/* the presentation's hedgerow: a sprig for each theme, a leaf for each paragraph, alternating either side of the stem */
+const LEAF='M.15,0C.33,-.27 .7,-.24 1,0C.7,.24 .33,.27 .15,0Z';
+function draw(svg,rs){
+  const W=200,H=50,CY=25,SP=W/MAXN,LL=Math.min(19,SP*1.25);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const pts=rs.map((r,i)=>[SP*(i+.5),CY+Math.sin(i*.62)*1.4]);
+  if(pts.length){let d=`M0,${f(pts[0][1])}`;pts.forEach(([x,y],i)=>{const nx=i+1<pts.length?pts[i+1]:[x+SP*.5,y];d+=`Q${f(x)},${f(y)} ${f((x+nx[0])/2)},${f((y+nx[1])/2)}`});
+    el('path',{d,fill:'none',stroke:'#8C7D68','stroke-width':1.3,'stroke-linecap':'round'},svg)}
+  rs.forEach((r,i)=>{
+    const [x,y]=pts[i],th=(i%2?1:-1)*(44+((i*37)%9-4)),rec=r.kind==='rec',a=link(svg,r,x-SP/2,0,SP,H);
+    const g=el('g',{transform:`translate(${f(x)},${f(y)}) rotate(${th}) scale(${f(LL)})`},a);
+    el('path',{d:'M0,0L.16,0',fill:'none',stroke:'#8C7D68','stroke-width':1.2,'vector-effect':'non-scaling-stroke'},g);
+    el('path',{class:'m',d:LEAF,fill:rec?'#9FCB63':'#5E5142',stroke:rec?'none':'#8C7D68','stroke-width':.8,'vector-effect':'non-scaling-stroke'},g);
+    el('path',{d:'M.18,0L.9,0',fill:'none',stroke:'rgba(29,23,15,.42)','stroke-width':.8,'vector-effect':'non-scaling-stroke'},g);
+  });
+}
+document.querySelectorAll('.themes li').forEach(li=>{
+  const rs=R.filter(r=>r.pri===li.dataset.pri),svg=li.querySelector('svg');
+  draw(svg,rs);
+  const n=rs.filter(r=>r.kind==='rec').length;
+  li.querySelector('.tally').textContent=`${n} recommendation${n===1?'':'s'}, ${rs.length-n} conclusion${rs.length-n===1?'':'s'}`;
+});
+})();
+</script>
+</body>
+</html>

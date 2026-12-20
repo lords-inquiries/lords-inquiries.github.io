@@ -12,7 +12,7 @@ the paragraphs in its body. For each report this writes:
     <out>/<slug>/data.json           the data
     <out>/<slug>/og.png              link-preview image, from reports/<slug>.og.png
     <out>/<slug>/summary/index.html  the report on one slide, from reports/<slug>.summary.html
-                                     if there is one (so far for three reports)
+                                     if there is one (so far for seven of the eight reports)
     <out>/<slug>/summary.pdf         that slide as a PDF: the workflow prints it afresh with
                                      Chrome; reports/<slug>.summary.pdf is the fallback copy
 

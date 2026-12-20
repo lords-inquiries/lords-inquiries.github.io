@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>“Science and technology superpower”: more than a slogan?, on one slide</title>
+<meta name="description" content="The House of Lords Science and Technology Committee’s 2022 report on the Government’s science superpower ambition, on one slide: what it found, what the committee wants, and four years of what followed. An unofficial summary.">
+<link rel="canonical" href="__URL__">
+<meta property="og:type" content="website">
+<meta property="og:title" content="“Science and technology superpower”: more than a slogan?, on one slide">
+<meta property="og:description" content="The committee’s 2022 report on one slide: what it found, its six themes and what followed.">
+<meta property="og:url" content="__URL__">
+<meta property="og:image" content="__OG__">
+<meta name="twitter:card" content="summary_large_image">
+<!--
+ONE-SLIDE SUMMARY, on the pattern of the long-duration energy storage one. The slide is a 16:9 page: at the top, the
+report, three findings, and a dated list of what followed; below, what the committee wants, a column per theme, with its
+paragraphs drawn as the presentation draws them: flaps of a departure board, numbered as in the report, lit for recommendations. The same page prints to a one-page PDF at 13.333 × 7.5
+inches (a widescreen slide). Sizes are in cqw (hundredths of the slide's width), so the slide scales as one; below
+900px it reflows into a column.
+-->
+<style>
+@font-face{font-family:"Archivo";src:url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2-variations"),url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@page{size:13.333in 7.5in;margin:0}
+:root{--sans:"Archivo",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;
+  --paper:#EDF0F3;--ink:#2A1217;--mute:#5F4C52;--line:#CDD3DA;--hi:#0B5FA5;
+  --under:#2A1217;--uink:#F6EDEF;--umute:#C4A9B0;--uline:#4A2830;--link:#8FD3FF;--linkline:rgba(143,211,255,.5);
+  --desk:#C9CFD6;--btnhover:#4A2830}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--sans)}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+.nw{white-space:nowrap}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+
+/* the viewer: a bar, then the slide as large as the window allows */
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:min(calc(100% - 32px), calc((100vh - 86px) * 16 / 9));margin:0 auto;padding:14px 0 12px;font:500 14px/1.3 var(--sans)}
+.tools .back{margin-right:auto;font-weight:600;text-decoration:none}
+.tools .back:hover{text-decoration:underline}
+.tools .btn{display:inline-flex;align-items:center;min-height:40px;padding:9px 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
+.tools .btn:hover{background:var(--btnhover)}
+.stage{padding:0 16px 22px}
+
+.slide{position:relative;container-type:inline-size;width:min(100%, calc((100vh - 86px) * 16 / 9));aspect-ratio:16/9;margin:0 auto;background:var(--paper);overflow:hidden;
+  display:grid;grid-template-rows:auto auto minmax(0,1fr);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.above{padding:2.5cqw 4cqw 0;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);column-gap:3.4cqw;align-items:start}
+.left{display:flex;flex-direction:column}
+.kick{grid-column:1/-1;margin:0;font:500 .86cqw/1.3 var(--sans);color:var(--mute)}
+h1{grid-column:1/-1;margin:.55cqw 0 0;font:820 4.35cqw/.98 var(--sans);font-stretch:74%;letter-spacing:-.012em;color:var(--ink)}
+h1 .sub{font-size:.5em;font-weight:620;font-stretch:80%;letter-spacing:0}
+.lede{margin:1.35cqw 0 0;font:400 1.36cqw/1.42 var(--serif);color:var(--ink)}
+.lede q{quotes:"“" "”" "‘" "’"}
+.col{margin-top:1.7cqw;border-top:.16cqw solid var(--ink);padding-top:.7cqw}
+h2{margin:0;font:700 .98cqw/1.25 var(--sans);color:var(--ink)}
+
+/* three figures from the report */
+.figs{list-style:none;margin:.45cqw 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw}
+.figs b{display:block;font:800 2.55cqw/1 var(--sans);font-stretch:68%;letter-spacing:-.005em;color:var(--ink)}
+.figs span{display:block;margin-top:.22cqw;font:400 .93cqw/1.36 var(--serif);color:var(--ink)}
+.figs cite{font-style:normal;color:var(--mute)}
+
+/* a dated list, and sometimes what to watch */
+.since,.watch{list-style:none;margin:.45cqw 0 0;padding:0}
+.since li{display:grid;grid-template-columns:6.2cqw minmax(0,1fr);gap:.8cqw;padding:.28cqw 0;border-top:1px solid var(--line);font:400 .9cqw/1.3 var(--serif)}
+.since li:first-child{border-top:0}
+.since time,.since .when{font:600 .78cqw/1.5 var(--sans);color:var(--mute)}
+.since .new time,.since .next time,.since .next .when{color:var(--hi)}
+.since .next{border-top-style:dashed}
+.since .next span:last-child{font-style:italic}
+h3.w{margin:1.1cqw 0 0;font:700 .86cqw/1.25 var(--sans);color:var(--ink)}
+.watch li{padding:.28cqw 0 .28cqw 1cqw;border-top:1px solid var(--line);font:400 .9cqw/1.3 var(--serif);position:relative}
+.watch li:first-child{border-top:0}
+.watch li::before{content:"";position:absolute;left:0;top:.72cqw;width:.42cqw;height:.16cqw;background:var(--hi)}
+.watch a{color:var(--mute)}
+
+/* what the committee wants: a column per theme */
+.wants-h{display:flex;align-items:baseline;gap:1.4cqw;padding:1.3cqw 4cqw .6cqw;flex-wrap:wrap}
+.wants-h h2{font-size:1.22cqw}
+.wants-h p{margin:0;font:400 .86cqw/1.3 var(--sans);color:var(--mute)}
+.keys{display:flex;gap:1.1cqw}
+.key{display:inline-flex;align-items:center;gap:.4cqw}
+.key svg{width:.62cqw;height:.9cqw;overflow:visible}
+.under{background:var(--under);color:var(--uink);padding:1.2cqw 4cqw 1.3cqw}
+.themes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:1.7cqw}
+.themes li{display:flex;flex-direction:column}
+.pic{display:block;width:100%;height:auto;overflow:visible}
+.pic a:focus-visible{outline:none}
+.pic a:focus-visible .m{stroke:#fff;stroke-width:1.6}
+.tally{margin:.35cqw 0 0;font:500 .72cqw/1.3 var(--sans);color:var(--umute)}
+.themes h3{margin:.75cqw 0 0;font:700 1.08cqw/1.12 var(--sans);font-stretch:84%;color:#fff;text-wrap:balance}
+.themes p.ask{margin:.4cqw 0 0;font:400 .93cqw/1.34 var(--serif);color:var(--uink)}
+.themes p.refs{margin:.45cqw 0 0;font:500 .74cqw/1.35 var(--sans);color:var(--umute)}
+.themes p.refs a{color:var(--link);text-decoration-color:var(--linkline)}
+.foot{display:flex;gap:2cqw;align-items:flex-end;justify-content:space-between;margin-top:1.1cqw;padding-top:.75cqw;border-top:1px solid var(--uline);font:400 .72cqw/1.4 var(--sans);color:var(--umute)}
+.foot p{margin:0;max-width:76em}
+.foot .url{white-space:nowrap;text-align:right;color:var(--uink)}
+.foot .url a{color:var(--link);font-weight:600}
+.key .r rect{fill:#0B5FA5}.key .c rect{fill:#D6DCE3}.key .c rect.ring{fill:none;stroke:#BAC3CD;stroke-width:.8}.key line{stroke:var(--paper);stroke-width:1}
+
+/* a phone or a tablet held upright: one column, ordinary sizes (screens only: Chrome tests print media queries against its
+   default paper, not this page's @page size, so an unqualified query would catch the PDF too) */
+@media screen and (max-width:900px){
+  .tools{max-width:none;padding:12px 16px}
+  .stage{padding:0}
+  .slide{width:auto;aspect-ratio:auto;container-type:normal;overflow:visible}
+  .above{display:block;padding:24px 20px 0}
+  .kick{font-size:13px}
+  h1{margin-top:8px;font-size:40px}
+  h1 .sub{display:block;margin-top:6px;font-size:24px;line-height:1.1}
+  .lede{margin-top:16px;font-size:19px}
+  .col{margin-top:24px;padding-top:10px;border-top-width:2px}
+  h2{font-size:16px}
+  .figs{gap:14px;margin-top:8px;grid-template-columns:1fr}
+  .figs b{font-size:36px}
+  .figs span{font-size:16px}
+  .since li{grid-template-columns:96px minmax(0,1fr);gap:12px;padding:8px 0;font-size:16px}
+  .since time,.since .when{font-size:13px}
+  h3.w{margin-top:18px;font-size:14px}
+  .watch li{padding:8px 0 8px 16px;font-size:16px}
+  .watch li::before{top:17px;width:7px;height:2px}
+  .wants-h{padding:28px 20px 10px;gap:8px}
+  .wants-h h2{font-size:19px}
+  .wants-h p{font-size:13.5px}
+  .keys{gap:16px;width:100%}
+  .key{gap:6px}
+  .key svg{width:9px;height:13px}
+  .under{padding:16px 20px 24px}
+  .themes{display:block}
+  .themes li{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:16px;padding:12px 0 18px}
+  .themes li+li{border-top:1px solid var(--uline)}
+  .themes li .pic,.themes li .tally{grid-column:1}
+  .themes li .pic{grid-row:1/span 2;margin-top:12px}
+  .themes li .tally{grid-row:3;margin-top:6px;font-size:12px}
+  .themes h3{grid-column:2;grid-row:1;margin-top:12px;font-size:18px}
+  .themes p.ask{grid-column:2;grid-row:2;font-size:16px}
+  .themes p.refs{grid-column:2;grid-row:3;font-size:12.5px}
+  .foot{display:block;margin-top:8px;padding-top:12px;font-size:12px}
+  .foot .url{white-space:normal;text-align:left;margin-top:8px}
+}
+@media print{
+  body{background:none}
+  .tools{display:none}
+  .stage{padding:0}
+  .slide{width:13.333in;height:7.5in;aspect-ratio:auto}
+}
+</style>
+</head>
+<body>
+<nav class="tools" aria-label="This summary">
+<a class="back" href="__DECK__">Back to the presentation</a>
+<a class="btn" href="__DECK__summary.pdf" download="science-and-technology-superpower-summary.pdf">Download as a PDF</a>
+</nav>
+<div class="stage">
+<main class="slide" aria-labelledby="t">
+<div class="above">
+<p class="kick">House of Lords Science and Technology Committee, 1st Report of Session 2022–23 (HL Paper 47), published 4 August 2022</p>
+<h1 id="t">“Science and technology superpower”: <span class="sub">more than a slogan?</span></h1>
+<div class="left">
+<p class="lede">The committee found an exceptional science base, cross-party support and welcome new money and bodies, but no overarching plan, few measurable outcomes and too little evidence of delivery. <q>There must be a laser focus on implementation</q>, it warned, <q>or ‘science and tech superpower’ will become an empty slogan</q>.</p>
+
+<section class="col" aria-labelledby="h-why">
+<h2 id="h-why">What it found</h2>
+<ul class="figs">
+<li><b>1.7%</b><span>of GDP spent on R&amp;D, roughly flat for 25 years, against a target of 2.4% by 2027 <cite>(paragraph 87)</cite></span></li>
+<li><b>3</b><span>meetings of the National Science and Technology Council in its first year <cite>(conclusion 14)</cite></span></li>
+<li><b>Vacant</b><span>the post of science minister when the report was written <cite>(conclusion 26)</cite></span></li>
+</ul>
+</section>
+</div>
+
+<section class="col" aria-labelledby="h-since">
+<h2 id="h-since">What has happened since</h2>
+<ol class="since">
+<li><time datetime="2022-11">Nov 2022</time><span><a href="https://www.researchprofessionalnews.com/?p=448222">The National Science and Technology Council</a> is restored, chaired by the Prime Minister.</span></li>
+<li><time datetime="2023-02">Feb 2023</time><span><a href="https://www.gov.uk/government/news/science-innovation-and-technology-takes-top-seat-at-cabinet-table">A Department for Science, Innovation and Technology</a> gives science a Secretary of State in the cabinet.</span></li>
+<li><time datetime="2023-03">Mar 2023</time><span>The Government responds, and <a href="https://www.gov.uk/government/publications/uk-science-and-technology-framework/the-uk-science-and-technology-framework">the Science and Technology Framework</a> names five critical technologies.</span></li>
+<li><time datetime="2024-01">Jan 2024</time><span><a href="https://www.gov.uk/government/news/uk-joins-horizon-europe-under-a-new-bespoke-deal">The UK rejoins Horizon Europe</a>.</span></li>
+<li><time datetime="2025-02">Feb 2025</time><span><a href="https://www.gov.uk/government/news/prime-minister-sets-out-biggest-sustained-increase-in-defence-spending-since-the-cold-war-protecting-british-people-in-new-era-for-national-security">Aid is to fall</a> to 0.3% of national income by 2027, squeezing the R&amp;D it pays for.</span></li>
+<li><time datetime="2025-06">June 2025</time><span><a href="https://www.gov.uk/government/publications/industrial-strategy">The Industrial Strategy</a> picks eight sectors for ten years of investment.</span></li>
+<li class="new"><time datetime="2026-07">July 2026</time><span><a href="https://www.theregister.com/a/5296913">The science department is abolished</a>. Its minister does not attend cabinet; a new minister for AI does.</span></li>
+</ol>
+</section>
+</div>
+
+<div class="wants-h">
+<h2>What the committee wants</h2>
+<p>Its 59 conclusions and recommendations, in six themes: a flap for each paragraph, numbered as in the report.</p>
+<p class="keys"><span class="key"><svg class="r" viewBox="0 0 10 14" aria-hidden="true"><rect width="10" height="14" rx="1.5"/><line x1="0" y1="7" x2="10" y2="7"/></svg>recommendation</span><span class="key"><svg class="c" viewBox="0 0 10 14" aria-hidden="true"><rect width="10" height="14" rx="1.5"/><rect class="ring" x=".4" y=".4" width="9.2" height="13.2" rx="1.3"/><line x1="0" y1="7" x2="10" y2="7"/></svg>conclusion</span></p>
+</div>
+
+<section class="under" aria-label="What the committee wants, by theme">
+<ol class="themes">
+<li data-pri="strategy"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>Strategy, targets and metrics</h3><p class="ask">Say what being a superpower means, with measurable outcomes, and let an independent body report on progress.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=3">3</a> and <a href="__DECK__explore/#r=5">5</a></p></li>
+<li data-pri="international"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>International collaboration</h3><p class="ask">Explain where the UK will own, collaborate or access technology, and rebuild its reputation as a partner.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=11">11</a> and <a href="__DECK__explore/#r=13">13</a></p></li>
+<li data-pri="machinery"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>The machinery of government</h3><p class="ask">The Council should meet ten to twelve times a year, and a minister in the cabinet should answer for the strategy.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=15">15</a> and <a href="__DECK__explore/#r=27">27</a></p></li>
+<li data-pri="expertise"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>UKRI, departments and science advice</h3><p class="ask">Protect UKRI’s blue-skies research, and give every department an independent Chief Scientific Adviser.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=29">29</a> and <a href="__DECK__explore/#r=35">35</a></p></li>
+<li data-pri="target"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>The 2.4% target</h3><p class="ask">Avoid a boom-and-bust cycle in R&amp;D funding, and say what the extra money should achieve.</p><p class="refs"><a href="__DECK__explore/#r=40">Recommendation 40</a></p></li>
+<li data-pri="levers"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>Levers for private investment</h3><p class="ask">Set aside procurement for priority technologies, and help companies scale up in the UK.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=46">46</a> and <a href="__DECK__explore/#r=57">57</a></p></li>
+</ol>
+<div class="foot">
+<p>An unofficial summary, not a Parliament publication: the themes and summaries are ours, so check <a href="https://committees.parliament.uk/publications/23309/documents/172140/default/">the report</a> for the exact wording. All 29 recommendations are addressed to the Government or its science bodies. Events are to 20 December 2026; we do not claim the report caused them.</p>
+<p class="url">The full guide, in 18 slides:<br><a href="__DECK__">lords-inquiries.github.io/recommendations/science-and-technology-superpower</a></p>
+</div>
+</section>
+</main>
+</div>
+<script>
+(()=>{
+const D=/*__DATA__*/null;
+if(!D)return;
+const NS='http://www.w3.org/2000/svg',R=D.recs,TOP=Math.max(...R.map(r=>r.words));
+const PRI=D.priorities.filter(p=>p.id!=='other').map(p=>p.id);
+const MAXN=Math.max(...PRI.map(id=>R.filter(r=>r.pri===id).length));
+const f=v=>(+v).toFixed(2);
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const deck=document.querySelector('.back').getAttribute('href');
+/* a link for each paragraph, to its place in the explorer, with a hit area larger than the mark */
+const link=(svg,r,x,y,w,h)=>{const a=el('a',{href:deck+'explore/#r='+r.n},svg);el('title',{},a).textContent=(r.kind==='rec'?'Recommendation ':'Conclusion ')+r.n;
+  el('rect',{x:f(x),y:f(y),width:f(w),height:f(h),fill:'transparent'},a);return a};
+/* the presentation's split-flap board: a flap for each paragraph, eight to a row, numbered, lit for recommendations */
+function draw(svg,rs){
+  const W=200,COLS=8,G=3,FW=(W-(COLS-1)*G)/COLS,FH=25,RG=4,H=2*FH+RG;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  rs.forEach((r,i)=>{
+    const x=(i%COLS)*(FW+G),y=Math.floor(i/COLS)*(FH+RG),rec=r.kind==='rec',a=link(svg,r,x-G/2,y-RG/2,FW+G,FH+RG);
+    el('rect',{class:'m',x:f(x),y:f(y),width:f(FW),height:FH,rx:2,fill:rec?'#8FD3FF':'#1B0A0E',stroke:rec?'none':'#5A3440','stroke-width':.8},a);
+    el('line',{x1:f(x),x2:f(x+FW),y1:f(y+FH/2),y2:f(y+FH/2),stroke:'#2A1217','stroke-width':rec?.6:1,opacity:rec?.35:1},a);
+    const t=el('text',{x:f(x+FW/2),y:f(y+FH/2+3.5),'text-anchor':'middle',fill:rec?'#2A1217':'#C4A9B0',
+      style:'font:700 10.5px Archivo,system-ui,sans-serif;font-stretch:72%'},a);t.textContent=r.n;
+  });
+}
+document.querySelectorAll('.themes li').forEach(li=>{
+  const rs=R.filter(r=>r.pri===li.dataset.pri),svg=li.querySelector('svg');
+  draw(svg,rs);
+  const n=rs.filter(r=>r.kind==='rec').length;
+  li.querySelector('.tally').textContent=`${n} recommendation${n===1?'':'s'}, ${rs.length-n} conclusion${rs.length-n===1?'':'s'}`;
+});
+})();
+</script>
+</body>
+</html>

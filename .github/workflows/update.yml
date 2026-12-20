@@ -101,7 +101,7 @@ jobs:
           python cv_build.py --check-pdf /tmp/career.pdf
           cp /tmp/career.pdf site/thomas-hornigold/thomas-hornigold-science-policy.pdf
 
-      # One-slide report summaries as PDFs (so far for three reports): the runner's Chrome
+      # One-slide report summaries as PDFs (so far for seven reports): the runner's Chrome
       # prints each /recommendations/<slug>/summary/ page to <slug>/summary.pdf. If this fails, the
       # copy committed as reports/<slug>.summary.pdf stays in place.
       - name: Print the one-slide report summaries

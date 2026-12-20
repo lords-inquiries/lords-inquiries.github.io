@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rebuilding forensic science for criminal justice: an urgent need, on one slide</title>
+<meta name="description" content="The House of Lords Science and Technology Committee’s 2026 report on forensic science, on one slide: the evidence, what the committee wants, and what has happened since. An unofficial summary.">
+<link rel="canonical" href="__URL__">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rebuilding forensic science for criminal justice: an urgent need, on one slide">
+<meta property="og:description" content="The committee’s 2026 report on one slide: the evidence, its six themes and what has happened since.">
+<meta property="og:url" content="__URL__">
+<meta property="og:image" content="__OG__">
+<meta name="twitter:card" content="summary_large_image">
+<!--
+ONE-SLIDE SUMMARY, on the pattern of the long-duration energy storage one. The slide is a 16:9 page: at the top, the
+report, three figures from it, and a dated list of what has happened since; below, what the committee wants, a column per theme, with its
+paragraphs drawn as the presentation draws them: a stretch of trace like a DNA profile, a peak for each paragraph, taller for longer ones, light for recommendations and dim for conclusions. The same page prints to a one-page PDF at 13.333 × 7.5
+inches (a widescreen slide). Sizes are in cqw (hundredths of the slide's width), so the slide scales as one; below
+900px it reflows into a column.
+-->
+<style>
+@font-face{font-family:"Archivo";src:url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2-variations"),url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@page{size:13.333in 7.5in;margin:0}
+:root{--sans:"Archivo",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;
+  --paper:#F3F5F4;--ink:#16232E;--mute:#586570;--line:#D3DADE;--hi:#C8156F;
+  --under:#16232E;--uink:#E8EEF1;--umute:#9FB0BC;--uline:#2F3E4A;--link:#FF4FA3;--linkline:rgba(255,79,163,.5);
+  --desk:#C8D0D5;--btnhover:#2A3B49}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--sans)}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+.nw{white-space:nowrap}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+
+/* the viewer: a bar, then the slide as large as the window allows */
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:min(calc(100% - 32px), calc((100vh - 86px) * 16 / 9));margin:0 auto;padding:14px 0 12px;font:500 14px/1.3 var(--sans)}
+.tools .back{margin-right:auto;font-weight:600;text-decoration:none}
+.tools .back:hover{text-decoration:underline}
+.tools .btn{display:inline-flex;align-items:center;min-height:40px;padding:9px 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
+.tools .btn:hover{background:var(--btnhover)}
+.stage{padding:0 16px 22px}
+
+.slide{position:relative;container-type:inline-size;width:min(100%, calc((100vh - 86px) * 16 / 9));aspect-ratio:16/9;margin:0 auto;background:var(--paper);overflow:hidden;
+  display:grid;grid-template-rows:auto auto minmax(0,1fr);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.above{padding:2.5cqw 4cqw 0;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);column-gap:3.4cqw;align-items:start}
+.left{display:flex;flex-direction:column}
+.kick{grid-column:1/-1;margin:0;font:500 .86cqw/1.3 var(--sans);color:var(--mute)}
+h1{grid-column:1/-1;margin:.55cqw 0 0;font:820 4.35cqw/.98 var(--sans);font-stretch:74%;letter-spacing:-.012em;color:var(--ink)}
+h1 .sub{font-size:.5em;font-weight:620;font-stretch:80%;letter-spacing:0}
+.lede{margin:1.35cqw 0 0;font:400 1.36cqw/1.42 var(--serif);color:var(--ink)}
+.lede q{quotes:"“" "”" "‘" "’"}
+.col{margin-top:1.7cqw;border-top:.16cqw solid var(--ink);padding-top:.7cqw}
+h2{margin:0;font:700 .98cqw/1.25 var(--sans);color:var(--ink)}
+
+/* three figures from the report */
+.figs{list-style:none;margin:.45cqw 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw}
+.figs b{display:block;font:800 2.55cqw/1 var(--sans);font-stretch:68%;letter-spacing:-.005em;color:var(--ink)}
+.figs span{display:block;margin-top:.22cqw;font:400 .93cqw/1.36 var(--serif);color:var(--ink)}
+.figs cite{font-style:normal;color:var(--mute)}
+
+/* a dated list, and sometimes what to watch */
+.since,.watch{list-style:none;margin:.45cqw 0 0;padding:0}
+.since li{display:grid;grid-template-columns:6.2cqw minmax(0,1fr);gap:.8cqw;padding:.28cqw 0;border-top:1px solid var(--line);font:400 .9cqw/1.3 var(--serif)}
+.since li:first-child{border-top:0}
+.since time,.since .when{font:600 .78cqw/1.5 var(--sans);color:var(--mute)}
+.since .new time,.since .next time,.since .next .when{color:var(--hi)}
+.since .next{border-top-style:dashed}
+.since .next span:last-child{font-style:italic}
+h3.w{margin:1.1cqw 0 0;font:700 .86cqw/1.25 var(--sans);color:var(--ink)}
+.watch li{padding:.28cqw 0 .28cqw 1cqw;border-top:1px solid var(--line);font:400 .9cqw/1.3 var(--serif);position:relative}
+.watch li:first-child{border-top:0}
+.watch li::before{content:"";position:absolute;left:0;top:.72cqw;width:.42cqw;height:.16cqw;background:var(--hi)}
+.watch a{color:var(--mute)}
+
+/* what the committee wants: a column per theme */
+.wants-h{display:flex;align-items:baseline;gap:1.4cqw;padding:1.3cqw 4cqw .6cqw;flex-wrap:wrap}
+.wants-h h2{font-size:1.22cqw}
+.wants-h p{margin:0;font:400 .86cqw/1.3 var(--sans);color:var(--mute)}
+.keys{display:flex;gap:1.1cqw}
+.key{display:inline-flex;align-items:center;gap:.4cqw}
+.key svg{width:.95cqw;height:.8cqw;overflow:visible}
+.under{background:var(--under);color:var(--uink);padding:1cqw 4cqw 1.3cqw}
+.themes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:1.7cqw}
+.themes li{display:flex;flex-direction:column}
+.pic{display:block;width:100%;height:auto;overflow:visible}
+.pic a:focus-visible{outline:none}
+.pic a:focus-visible .m{stroke:#fff;stroke-width:1.6}
+.tally{margin:.35cqw 0 0;font:500 .72cqw/1.3 var(--sans);color:var(--umute)}
+.themes h3{margin:.75cqw 0 0;font:700 1.08cqw/1.12 var(--sans);font-stretch:84%;color:#fff;text-wrap:balance}
+.themes p.ask{margin:.4cqw 0 0;font:400 .93cqw/1.34 var(--serif);color:var(--uink)}
+.themes p.refs{margin:.45cqw 0 0;font:500 .74cqw/1.35 var(--sans);color:var(--umute)}
+.themes p.refs a{color:var(--link);text-decoration-color:var(--linkline)}
+.foot{display:flex;gap:2cqw;align-items:flex-end;justify-content:space-between;margin-top:1.1cqw;padding-top:.75cqw;border-top:1px solid var(--uline);font:400 .72cqw/1.4 var(--sans);color:var(--umute)}
+.foot p{margin:0;max-width:76em}
+.foot .url{white-space:nowrap;text-align:right;color:var(--uink)}
+.foot .url a{color:var(--link);font-weight:600}
+.key path.r{fill:#22313E}.key path.c{fill:#9DAAB4}
+
+/* a phone or a tablet held upright: one column, ordinary sizes (screens only: Chrome tests print media queries against its
+   default paper, not this page's @page size, so an unqualified query would catch the PDF too) */
+@media screen and (max-width:900px){
+  .tools{max-width:none;padding:12px 16px}
+  .stage{padding:0}
+  .slide{width:auto;aspect-ratio:auto;container-type:normal;overflow:visible}
+  .above{display:block;padding:24px 20px 0}
+  .kick{font-size:13px}
+  h1{margin-top:8px;font-size:40px}
+  h1 .sub{display:block;margin-top:6px;font-size:24px;line-height:1.1}
+  .lede{margin-top:16px;font-size:19px}
+  .col{margin-top:24px;padding-top:10px;border-top-width:2px}
+  h2{font-size:16px}
+  .figs{gap:14px;margin-top:8px;grid-template-columns:1fr}
+  .figs b{font-size:36px}
+  .figs span{font-size:16px}
+  .since li{grid-template-columns:96px minmax(0,1fr);gap:12px;padding:8px 0;font-size:16px}
+  .since time,.since .when{font-size:13px}
+  h3.w{margin-top:18px;font-size:14px}
+  .watch li{padding:8px 0 8px 16px;font-size:16px}
+  .watch li::before{top:17px;width:7px;height:2px}
+  .wants-h{padding:28px 20px 10px;gap:8px}
+  .wants-h h2{font-size:19px}
+  .wants-h p{font-size:13.5px}
+  .keys{gap:16px;width:100%}
+  .key{gap:6px}
+  .key svg{width:14px;height:12px}
+  .under{padding:16px 20px 24px}
+  .themes{display:block}
+  .themes li{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:16px;padding:12px 0 18px}
+  .themes li+li{border-top:1px solid var(--uline)}
+  .themes li .pic,.themes li .tally{grid-column:1}
+  .themes li .pic{grid-row:1/span 2;margin-top:12px}
+  .themes li .tally{grid-row:3;margin-top:6px;font-size:12px}
+  .themes h3{grid-column:2;grid-row:1;margin-top:12px;font-size:18px}
+  .themes p.ask{grid-column:2;grid-row:2;font-size:16px}
+  .themes p.refs{grid-column:2;grid-row:3;font-size:12.5px}
+  .foot{display:block;margin-top:8px;padding-top:12px;font-size:12px}
+  .foot .url{white-space:normal;text-align:left;margin-top:8px}
+}
+@media print{
+  body{background:none}
+  .tools{display:none}
+  .stage{padding:0}
+  .slide{width:13.333in;height:7.5in;aspect-ratio:auto}
+}
+</style>
+</head>
+<body>
+<nav class="tools" aria-label="This summary">
+<a class="back" href="__DECK__">Back to the presentation</a>
+<a class="btn" href="__DECK__summary.pdf" download="rebuilding-forensic-science-summary.pdf">Download as a PDF</a>
+</nav>
+<div class="stage">
+<main class="slide" aria-labelledby="t">
+<div class="above">
+<p class="kick">House of Lords Science and Technology Committee, 3rd Report of Session 2024–26 (HL Paper 256), published 17 February 2026</p>
+<h1 id="t">Rebuilding forensic science <span class="sub">for criminal justice: an urgent need</span></h1>
+<div class="left">
+<p class="lede">Forensic science <q>is not working for anyone</q>, the forensic scientist Professor Angela Gallop told the committee, and its inquiry found little to contradict her. Seven years after its last report, the market has collapsed, evidence is going missing and the defence cannot match the prosecution’s experts.</p>
+
+<section class="col" aria-labelledby="h-why">
+<h2 id="h-why">The evidence</h2>
+<ul class="figs">
+<li><b>30,000</b><span>prosecutions collapsed in four years over lost, missing, damaged or insufficient evidence <cite>(paragraph 131)</cite></span></li>
+<li><b>80%+</b><span>of external forensic science services come from one company, Eurofins <cite>(paragraph 55)</cite></span></li>
+<li><b>£83</b><span>an hour from legal aid for a defence expert in London; the prosecution pays over £130 <cite>(paragraphs 93 and 99)</cite></span></li>
+</ul>
+</section>
+</div>
+
+<section class="col" aria-labelledby="h-since">
+<h2 id="h-since">What has happened since</h2>
+<ol class="since">
+<li><time datetime="2026-04-21">21 Apr 2026</time><span><a href="https://committees.parliament.uk/publications/52720/documents/293826/default/">The Government responds</a>, choosing a national forensic service inside a new National Police Service over an independent institute.</span></li>
+<li><time datetime="2026-10">Oct 2026</time><span>The Government <a href="https://assets.publishing.service.gov.uk/media/6ac7a7b1e8ef5609e7c933e2/Government_Response_to_the_Independent_Review_of_the_Criminal_Courts__web_.pdf">accepts in principle</a> more investment in digital forensics, and <a href="https://questions-statements.parliament.uk/written-questions/detail/2026-10-09/31166">says work has started</a> on a new delivery model.</span></li>
+<li class="new"><time datetime="2026-11-11">11 Nov 2026</time><span><a href="https://hansard.parliament.uk/Lords/2026-11-11/debates/8D5B9E43-DEA4-4575-BD1C-52BDF52FEE48/RebuildingForensicScienceForCriminalJusticeScienceAndTechnologyCommitteeReport">Peers debate the report</a>. The Minister gives no date for the police reform bill and rules out a separate institute.</span></li>
+<li class="next"><span class="when">Next</span><span>A police reform bill, which the Minister said would come in the near future.</span></li>
+</ol>
+<h3 class="w">Worth watching</h3>
+<ul class="watch">
+<li>The review of the Forensic Archive’s remit <a href="__DECK__explore/#r=31">(recommendation 31)</a></li>
+<li>The review of defence expert rates <a href="__DECK__explore/#r=22">(recommendation 22)</a></li>
+</ul>
+</section>
+</div>
+
+<div class="wants-h">
+<h2>What the committee wants</h2>
+<p>Its 58 conclusions and recommendations: three on who is responsible for the system, the rest in six themes. A peak for each paragraph, taller for longer ones.</p>
+<p class="keys"><span class="key"><svg viewBox="0 0 14 12" aria-hidden="true"><path class="r" d="M0,12C4,12 5,.5 7,.5C9,.5 10,12 14,12Z"/></svg>recommendation</span><span class="key"><svg viewBox="0 0 14 12" aria-hidden="true"><path class="c" d="M0,12C4,12 5,.5 7,.5C9,.5 10,12 14,12Z"/></svg>conclusion</span></p>
+</div>
+
+<section class="under" aria-label="What the committee wants, by theme">
+<ol class="themes">
+<li data-pri="service"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>An independent national forensic service</h3><p class="ask">Keep the planned national service independent of the police and set it up now; open police labs to scrutiny.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=18">18</a> and <a href="__DECK__explore/#r=14">14</a></p></li>
+<li data-pri="access"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>Equality of arms, and saving at-risk specialisms</h3><p class="ask">Pay defence experts at least what the prosecution pays, and save dying specialisms.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=22">22</a> and <a href="__DECK__explore/#r=29">29</a></p></li>
+<li data-pri="market"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>A stable, competitive market</h3><p class="ask">Stabilise a near-monopoly market, pay a fair price and bring in smaller firms.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=10">10</a> and <a href="__DECK__explore/#r=11">11</a></p></li>
+<li data-pri="archive"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>A national archive for evidence</h3><p class="ask">Take long-term evidence storage away from the police, and reopen the Forensic Archive for new cases.</p><p class="refs"><a href="__DECK__explore/#r=31">Recommendation 31</a></p></li>
+<li data-pri="institute"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>A National Institute for Forensic Science</h3><p class="ask">Set one up now, to coordinate research, give impartial advice and keep rare expertise alive.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=56">56</a> and <a href="__DECK__explore/#r=34">34</a></p></li>
+<li data-pri="digital"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>Digital forensics and AI</h3><p class="ask">Fund research on digital evidence and deepfakes, and approved AI tools that courts can trust.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=41">41</a> and <a href="__DECK__explore/#r=42">42</a></p></li>
+</ol>
+<div class="foot">
+<p>An unofficial summary, not a Parliament publication: the themes and summaries are ours, so check <a href="https://publications.parliament.uk/pa/ld5901/ldselect/ldsctech/256/256.pdf">the report</a> for the exact wording. 20 of the 31 recommendations are addressed to the Government or its departments; others to police forces, the Legal Aid Agency and the proposed institute. Events are to 20 December 2026; we do not claim the report caused them.</p>
+<p class="url">The full guide, in 12 slides:<br><a href="__DECK__">lords-inquiries.github.io/recommendations/rebuilding-forensic-science</a></p>
+</div>
+</section>
+</main>
+</div>
+<script>
+(()=>{
+const D=/*__DATA__*/null;
+if(!D)return;
+const NS='http://www.w3.org/2000/svg',R=D.recs,TOP=Math.max(...R.map(r=>r.words));
+const PRI=D.priorities.filter(p=>p.id!=='other').map(p=>p.id);
+const MAXN=Math.max(...PRI.map(id=>R.filter(r=>r.pri===id).length));
+const f=v=>(+v).toFixed(2);
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const deck=document.querySelector('.back').getAttribute('href');
+/* a link for each paragraph, to its place in the explorer, with a hit area larger than the mark */
+const link=(svg,r,x,y,w,h)=>{const a=el('a',{href:deck+'explore/#r='+r.n},svg);el('title',{},a).textContent=(r.kind==='rec'?'Recommendation ':'Conclusion ')+r.n;
+  el('rect',{x:f(x),y:f(y),width:f(w),height:f(h),fill:'transparent'},a);return a};
+/* the presentation's trace, like a DNA profile: a peak for each paragraph on a common scale, taller for longer ones */
+function draw(svg,rs){
+  const W=200,H=50,B=H-2,SP=W/MAXN,SIG=SP*.3,L=rs.length*SP;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const hs=rs.map(r=>(B-5)*(.16+.84*Math.sqrt(r.words/TOP))),xs=rs.map((r,i)=>SP*(i+.5));
+  el('line',{x1:0,y1:B,x2:f(L),y2:B,stroke:'#E8EEF1','stroke-width':.8,opacity:.35},svg);
+  rs.forEach((r,i)=>{
+    const a=link(svg,r,xs[i]-SP/2,0,SP,H),x=xs[i],h=hs[i];
+    let d=`M${f(x-3*SIG)},${B}`;
+    for(let k=-12;k<=12;k++){const dx=k/4*SIG;d+=`L${f(x+dx)},${f(B-h*Math.exp(-dx*dx/(2*SIG*SIG)))}`}
+    el('path',{class:'m',d:d+`L${f(x+3*SIG)},${B}Z`,fill:r.kind==='rec'?'#D6DEE4':'#6B7B87'},a);
+  });
+  /* the trace over the peaks, with a little noise along the baseline */
+  let td='';for(let k=0;k<=240;k++){const x=k/240*L;let y=0;xs.forEach((xi,i)=>{const dx=x-xi;if(Math.abs(dx)<4*SIG)y+=hs[i]*Math.exp(-dx*dx/(2*SIG*SIG))});
+    y+=1+.7*Math.sin(x*.9)+.4*Math.sin(x*2.3+1.3);td+=(k?'L':'M')+f(x)+','+f(B-y)}
+  el('path',{d:td,fill:'none',stroke:'#E8EEF1','stroke-width':.7,opacity:.55,'pointer-events':'none'},svg);
+}
+document.querySelectorAll('.themes li').forEach(li=>{
+  const rs=R.filter(r=>r.pri===li.dataset.pri),svg=li.querySelector('svg');
+  draw(svg,rs);
+  const n=rs.filter(r=>r.kind==='rec').length;
+  li.querySelector('.tally').textContent=`${n} recommendation${n===1?'':'s'}, ${rs.length-n} conclusion${rs.length-n===1?'':'s'}`;
+});
+})();
+</script>
+</body>
+</html>

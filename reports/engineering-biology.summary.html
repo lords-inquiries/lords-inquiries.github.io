@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Don’t fail to scale: seizing the opportunity of engineering biology, on one slide</title>
+<meta name="description" content="The House of Lords Science and Technology Committee’s 2025 report on engineering biology, on one slide: why now, what the committee wants, and what has happened since. An unofficial summary.">
+<link rel="canonical" href="__URL__">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Don’t fail to scale: seizing the opportunity of engineering biology, on one slide">
+<meta property="og:description" content="The committee’s 2025 report on one slide: why now, its seven key areas and what has happened since.">
+<meta property="og:url" content="__URL__">
+<meta property="og:image" content="__OG__">
+<meta name="twitter:card" content="summary_large_image">
+<!--
+ONE-SLIDE SUMMARY, on the pattern of the long-duration energy storage one. The slide is a 16:9 page: at the top, the
+report, three figures from it, and a dated list of what has happened since; below, what the committee wants, a column per key area, with its
+paragraphs drawn as the presentation draws them: a short genetic construct, opened by a promoter and closed by a terminator, with a part for each paragraph, longer for longer paragraphs, filled for recommendations and outlined for conclusions. The same page prints to a one-page PDF at 13.333 × 7.5
+inches (a widescreen slide). Sizes are in cqw (hundredths of the slide's width), so the slide scales as one; below
+900px it reflows into a column.
+-->
+<style>
+@font-face{font-family:"Archivo";src:url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2-variations"),url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@page{size:13.333in 7.5in;margin:0}
+:root{--sans:"Archivo",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;
+  --paper:#EFECF5;--ink:#1C1430;--mute:#5A5172;--line:#D3CCE1;--hi:#00784C;
+  --under:#1C1430;--uink:#EFEAF7;--umute:#A79DBF;--uline:#30264A;--link:#6EE6B4;--linkline:rgba(110,230,180,.5);
+  --desk:#CEC8DA;--btnhover:#30264A}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--sans)}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+.nw{white-space:nowrap}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+
+/* the viewer: a bar, then the slide as large as the window allows */
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:min(calc(100% - 32px), calc((100vh - 86px) * 16 / 9));margin:0 auto;padding:14px 0 12px;font:500 14px/1.3 var(--sans)}
+.tools .back{margin-right:auto;font-weight:600;text-decoration:none}
+.tools .back:hover{text-decoration:underline}
+.tools .btn{display:inline-flex;align-items:center;min-height:40px;padding:9px 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
+.tools .btn:hover{background:var(--btnhover)}
+.stage{padding:0 16px 22px}
+
+.slide{position:relative;container-type:inline-size;width:min(100%, calc((100vh - 86px) * 16 / 9));aspect-ratio:16/9;margin:0 auto;background:var(--paper);overflow:hidden;
+  display:grid;grid-template-rows:auto auto minmax(0,1fr);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.above{padding:2.5cqw 4cqw 0;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);column-gap:3.4cqw;align-items:start}
+.left{display:flex;flex-direction:column}
+.kick{grid-column:1/-1;margin:0;font:500 .86cqw/1.3 var(--sans);color:var(--mute)}
+h1{grid-column:1/-1;margin:.55cqw 0 0;font:820 4.35cqw/.98 var(--sans);font-stretch:74%;letter-spacing:-.012em;color:var(--ink)}
+h1 .sub{font-size:.5em;font-weight:620;font-stretch:80%;letter-spacing:0}
+.lede{margin:1.35cqw 0 0;font:400 1.36cqw/1.42 var(--serif);color:var(--ink)}
+.lede q{quotes:"“" "”" "‘" "’"}
+.col{margin-top:1.7cqw;border-top:.16cqw solid var(--ink);padding-top:.7cqw}
+h2{margin:0;font:700 .98cqw/1.25 var(--sans);color:var(--ink)}
+
+/* three figures from the report */
+.figs{list-style:none;margin:.45cqw 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw}
+.figs b{display:block;font:800 2.55cqw/1 var(--sans);font-stretch:68%;letter-spacing:-.005em;color:var(--ink)}
+.figs span{display:block;margin-top:.22cqw;font:400 .93cqw/1.36 var(--serif);color:var(--ink)}
+.figs cite{font-style:normal;color:var(--mute)}
+
+/* a dated list, and sometimes what to watch */
+.since,.watch{list-style:none;margin:.45cqw 0 0;padding:0}
+.since li{display:grid;grid-template-columns:6.2cqw minmax(0,1fr);gap:.8cqw;padding:.28cqw 0;border-top:1px solid var(--line);font:400 .9cqw/1.3 var(--serif)}
+.since li:first-child{border-top:0}
+.since time,.since .when{font:600 .78cqw/1.5 var(--sans);color:var(--mute)}
+.since .new time,.since .next time,.since .next .when{color:var(--hi)}
+.since .next{border-top-style:dashed}
+.since .next span:last-child{font-style:italic}
+h3.w{margin:1.1cqw 0 0;font:700 .86cqw/1.25 var(--sans);color:var(--ink)}
+.watch li{padding:.28cqw 0 .28cqw 1cqw;border-top:1px solid var(--line);font:400 .9cqw/1.3 var(--serif);position:relative}
+.watch li:first-child{border-top:0}
+.watch li::before{content:"";position:absolute;left:0;top:.72cqw;width:.42cqw;height:.16cqw;background:var(--hi)}
+.watch a{color:var(--mute)}
+
+/* what the committee wants: a column per key area */
+.wants-h{display:flex;align-items:baseline;gap:1.4cqw;padding:1.3cqw 4cqw .6cqw;flex-wrap:wrap}
+.wants-h h2{font-size:1.22cqw}
+.wants-h p{margin:0;font:400 .86cqw/1.3 var(--sans);color:var(--mute)}
+.keys{display:flex;gap:1.1cqw}
+.key{display:inline-flex;align-items:center;gap:.4cqw}
+.key svg{width:1.25cqw;height:.72cqw;overflow:visible}
+.under{background:var(--under);color:var(--uink);padding:1.1cqw 4cqw 1.3cqw}
+.themes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:1.55cqw}
+.themes li{display:flex;flex-direction:column}
+.pic{display:block;width:100%;height:auto;overflow:visible}
+.pic a:focus-visible{outline:none}
+.pic a:focus-visible .m{stroke:#fff;stroke-width:1.6}
+.tally{margin:.35cqw 0 0;font:500 .72cqw/1.3 var(--sans);color:var(--umute)}
+.themes h3{margin:.75cqw 0 0;font:700 1.08cqw/1.12 var(--sans);font-stretch:84%;color:#fff;text-wrap:balance}
+.themes p.ask{margin:.4cqw 0 0;font:400 .93cqw/1.34 var(--serif);color:var(--uink)}
+.themes p.refs{margin:.45cqw 0 0;font:500 .74cqw/1.35 var(--sans);color:var(--umute)}
+.themes p.refs a{color:var(--link);text-decoration-color:var(--linkline)}
+.foot{display:flex;gap:2cqw;align-items:flex-end;justify-content:space-between;margin-top:1.1cqw;padding-top:.75cqw;border-top:1px solid var(--uline);font:400 .72cqw/1.4 var(--sans);color:var(--umute)}
+.foot p{margin:0;max-width:76em}
+.foot .url{white-space:nowrap;text-align:right;color:var(--uink)}
+.foot .url a{color:var(--link);font-weight:600}
+.key path.r{fill:#00784C}.key path.c{fill:none;stroke:#00784C;stroke-width:1.2}
+
+/* a phone or a tablet held upright: one column, ordinary sizes (screens only: Chrome tests print media queries against its
+   default paper, not this page's @page size, so an unqualified query would catch the PDF too) */
+@media screen and (max-width:900px){
+  .tools{max-width:none;padding:12px 16px}
+  .stage{padding:0}
+  .slide{width:auto;aspect-ratio:auto;container-type:normal;overflow:visible}
+  .above{display:block;padding:24px 20px 0}
+  .kick{font-size:13px}
+  h1{margin-top:8px;font-size:40px}
+  h1 .sub{display:block;margin-top:6px;font-size:24px;line-height:1.1}
+  .lede{margin-top:16px;font-size:19px}
+  .col{margin-top:24px;padding-top:10px;border-top-width:2px}
+  h2{font-size:16px}
+  .figs{gap:14px;margin-top:8px;grid-template-columns:1fr}
+  .figs b{font-size:36px}
+  .figs span{font-size:16px}
+  .since li{grid-template-columns:96px minmax(0,1fr);gap:12px;padding:8px 0;font-size:16px}
+  .since time,.since .when{font-size:13px}
+  h3.w{margin-top:18px;font-size:14px}
+  .watch li{padding:8px 0 8px 16px;font-size:16px}
+  .watch li::before{top:17px;width:7px;height:2px}
+  .wants-h{padding:28px 20px 10px;gap:8px}
+  .wants-h h2{font-size:19px}
+  .wants-h p{font-size:13.5px}
+  .keys{gap:16px;width:100%}
+  .key{gap:6px}
+  .key svg{width:18px;height:10px}
+  .under{padding:16px 20px 24px}
+  .themes{display:block}
+  .themes li{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:16px;padding:12px 0 18px}
+  .themes li+li{border-top:1px solid var(--uline)}
+  .themes li .pic,.themes li .tally{grid-column:1}
+  .themes li .pic{grid-row:1/span 2;margin-top:12px}
+  .themes li .tally{grid-row:3;margin-top:6px;font-size:12px}
+  .themes h3{grid-column:2;grid-row:1;margin-top:12px;font-size:18px}
+  .themes p.ask{grid-column:2;grid-row:2;font-size:16px}
+  .themes p.refs{grid-column:2;grid-row:3;font-size:12.5px}
+  .foot{display:block;margin-top:8px;padding-top:12px;font-size:12px}
+  .foot .url{white-space:normal;text-align:left;margin-top:8px}
+}
+@media print{
+  body{background:none}
+  .tools{display:none}
+  .stage{padding:0}
+  .slide{width:13.333in;height:7.5in;aspect-ratio:auto}
+}
+</style>
+</head>
+<body>
+<nav class="tools" aria-label="This summary">
+<a class="back" href="__DECK__">Back to the presentation</a>
+<a class="btn" href="__DECK__summary.pdf" download="engineering-biology-summary.pdf">Download as a PDF</a>
+</nav>
+<div class="stage">
+<main class="slide" aria-labelledby="t">
+<div class="above">
+<p class="kick">House of Lords Science and Technology Committee, 1st Report of Session 2024–26 (HL Paper 55), published 14 January 2025</p>
+<h1 id="t">Don’t fail to scale: <span class="sub">seizing the opportunity of engineering biology</span></h1>
+<div class="left">
+<p class="lede">The UK’s early lead in engineering biology has slipped as other countries invest more and plan more strategically. The committee warned that <q>unless we act quickly, the UK is at a severe risk, once again, of seeing the economic and industrial benefits of science and technology developed here exploited overseas</q>.</p>
+
+<section class="col" aria-labelledby="h-why">
+<h2 id="h-why">Why now</h2>
+<ul class="figs">
+<li><b>$1,000</b><span>or less to sequence a human genome, against around $100 million in 2005 <cite>(paragraph 11)</cite></span></li>
+<li><b>£2 billion</b><span>over ten years, promised in 2023; witnesses asked whether it was new money <cite>(paragraph 39)</cite></span></li>
+<li><b>£292 billion</b><span>a year of public procurement, a third of public spending, that could create a market <cite>(paragraph 58)</cite></span></li>
+</ul>
+</section>
+</div>
+
+<section class="col" aria-labelledby="h-since">
+<h2 id="h-since">What has happened since</h2>
+<ol class="since">
+<li><time datetime="2025-03-17">17 Mar 2025</time><span><a href="https://committees.parliament.uk/publications/47093/documents/243806/default/">The Government responds</a>, leaving much of the detail to the Spending Review and the Industrial Strategy.</span></li>
+<li><time datetime="2025-04-28">28 Apr 2025</time><span><a href="https://hansard.parliament.uk/Lords/2025-04-28/debates/0F8D0DE8-25EF-4674-A429-20BBE42E5B26/EngineeringBiologyScienceAndTechnologyCommitteeReport">Peers debate the report</a>.</span></li>
+<li><time datetime="2025-06">June 2025</time><span><a href="https://www.gov.uk/government/news/tech-innovators-backed-to-set-up-and-scale-up-in-britain-through-industrial-strategy">The Industrial Strategy</a> names engineering biology one of six frontier technologies, with £380 million.</span></li>
+<li><time datetime="2025-11">Nov 2025</time><span>Gene-edited crops can be authorised in England as <a href="https://www.gov.uk/government/collections/precision-breeding-register-notices-and-decisions">the precision breeding rules</a> come into force.</span></li>
+<li><time datetime="2026-06">June 2026</time><span><a href="https://www.gov.uk/government/publications/digital-and-technologies-sector-plan-year-one-update/digital-and-technologies-sector-plan-year-one-update">UKRI’s commitment</a> to engineering biology reaches £643 million.</span></li>
+<li><time datetime="2026-09">Sept 2026</time><span>Innovate UK opens <a href="https://iuk-business-connect.org.uk/opportunities/contracts-for-innovation-engineering-biology-for-defra-and-food-standards-agency-phase-1/">Contracts for Innovation</a> for Defra and the Food Standards Agency.</span></li>
+<li class="new"><time datetime="2026-12-01">1 Dec 2026</time><span><a href="https://committees.parliament.uk/publications/56261/documents/317147/default/">A £131 million scale-up infrastructure fund</a> opens, alongside a £45 million value chain fund.</span></li>
+</ol>
+</section>
+</div>
+
+<div class="wants-h">
+<h2>What the committee wants</h2>
+<p>Its 75 conclusions and recommendations, in the committee’s seven key areas: a part for each paragraph, longer for longer ones.</p>
+<p class="keys"><span class="key"><svg viewBox="0 0 18 10" aria-hidden="true"><path class="r" d="M.6,.6H12.6L17.4,5L12.6,9.4H.6Z"/></svg>recommendation</span><span class="key"><svg viewBox="0 0 18 10" aria-hidden="true"><path class="c" d="M.6,.6H12.6L17.4,5L12.6,9.4H.6Z"/></svg>conclusion</span></p>
+</div>
+
+<section class="under" aria-label="What the committee wants, by key area">
+<ol class="themes">
+<li data-pri="strategy"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>Strategy and a champion</h3><p class="ask">Recommit to at least £2 billion over ten years, with clear outcomes, and appoint a national sector champion.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=8">8</a> and <a href="__DECK__explore/#r=13">13</a></p></li>
+<li data-pri="skills"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>Skills and talent</h3><p class="ask">Fund more doctoral training with a year in industry, and widen the Global Talent visa.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=19">19</a> and <a href="__DECK__explore/#r=23">23</a></p></li>
+<li data-pri="regulation"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>Regulation and standards</h3><p class="ask">Map which regulator covers which product, and resource regulators to approve products swiftly.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=26">26</a> and <a href="__DECK__explore/#r=29">29</a></p></li>
+<li data-pri="infrastructure"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>Infrastructure</h3><p class="ask">Open national and university labs to start-ups, and fund wider use of the biofoundries.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=38">38</a> and <a href="__DECK__explore/#r=41">41</a></p></li>
+<li data-pri="investment"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>Investment to scale</h3><p class="ask">Let the National Wealth Fund invest in engineering biology, and join up funding across the valley of death.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=49">49</a> and <a href="__DECK__explore/#r=51">51</a></p></li>
+<li data-pri="adoption"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>Adoption: procurement and incentives</h3><p class="ask">Buy bio-based products through public procurement, and mandate a small, rising share of bio-based production.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=16">16</a> and <a href="__DECK__explore/#r=58">58</a></p></li>
+<li data-pri="governance"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>Governance: trust and biosecurity</h3><p class="ask">Engage the public on products near market, and make screening of DNA synthesis orders mandatory.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=63">63</a> and <a href="__DECK__explore/#r=71">71</a></p></li>
+</ol>
+<div class="foot">
+<p>An unofficial summary, not a Parliament publication: the seven areas are the committee’s, the summaries ours, so check <a href="https://publications.parliament.uk/pa/ld5901/ldselect/ldsctech/55/55.pdf">the report</a> for the exact wording. 36 of the 40 recommendations are addressed to the Government or its departments. Events are to 20 December 2026; we do not claim the report caused them.</p>
+<p class="url">The full guide, in 16 slides:<br><a href="__DECK__">lords-inquiries.github.io/recommendations/engineering-biology</a></p>
+</div>
+</section>
+</main>
+</div>
+<script>
+(()=>{
+const D=/*__DATA__*/null;
+if(!D)return;
+const NS='http://www.w3.org/2000/svg',R=D.recs,TOP=Math.max(...R.map(r=>r.words));
+const PRI=D.priorities.filter(p=>p.id!=='other').map(p=>p.id);
+const MAXN=Math.max(...PRI.map(id=>R.filter(r=>r.pri===id).length));
+const f=v=>(+v).toFixed(2);
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const deck=document.querySelector('.back').getAttribute('href');
+/* a link for each paragraph, to its place in the explorer, with a hit area larger than the mark */
+const link=(svg,r,x,y,w,h)=>{const a=el('a',{href:deck+'explore/#r='+r.n},svg);el('title',{},a).textContent=(r.kind==='rec'?'Recommendation ':'Conclusion ')+r.n;
+  el('rect',{x:f(x),y:f(y),width:f(w),height:f(h),fill:'transparent'},a);return a};
+/* the presentation's genetic construct: a promoter, a part for each paragraph and a terminator, on a common scale,
+   so a part's length is a base width plus its paragraph's word count */
+const AU=18,PU=15,TU=9,UNITS=Math.max(...PRI.map(id=>R.filter(r=>r.pri===id).reduce((s,r)=>s+AU+r.words,0)));
+function draw(svg,rs){
+  const W=200,H=40,Y=26,PH=14,K=(W-PU-TU-3)/UNITS;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  let x=PU;const xs=rs.map(r=>{const x0=x;x+=(AU+r.words)*K;return[x0,x]});
+  const end=x+TU*.55;
+  el('line',{x1:0,y1:Y,x2:f(x+TU),y2:Y,stroke:'#EFEAF7','stroke-width':1.2,'stroke-linecap':'round'},svg);
+  el('path',{d:`M2.5,${Y}V${Y-17}H${PU-4}`,fill:'none',stroke:'#EFEAF7','stroke-width':1.2,'stroke-linecap':'round','stroke-linejoin':'round'},svg);
+  el('path',{d:`M${PU-5.5},${Y-20}L${PU-1.5},${Y-17}L${PU-5.5},${Y-14}Z`,fill:'#EFEAF7'},svg);
+  el('path',{d:`M${f(end)},${Y}V${Y-12}M${f(end-3.5)},${Y-12}H${f(end+3.5)}`,fill:'none',stroke:'#EFEAF7','stroke-width':1.2,'stroke-linecap':'round'},svg);
+  rs.forEach((r,i)=>{
+    const [x0,x1]=xs[i],gap=Math.min(1.4,(x1-x0)*.18),a=link(svg,r,x0,0,x1-x0,H);
+    const xa=x0+gap/2,xb=x1-gap/2,tip=Math.min(PH*.45,(xb-xa)*.45);
+    const d=`M${f(xa)},${f(Y-PH/2)}H${f(xb-tip)}L${f(xb)},${Y}L${f(xb-tip)},${f(Y+PH/2)}H${f(xa)}Z`;
+    el('path',{class:'m',d},a).setAttribute('style',r.kind==='rec'?'fill:#6EE6B4':'fill:#1C1430;stroke:#6EE6B4;stroke-width:1');
+  });
+}
+document.querySelectorAll('.themes li').forEach(li=>{
+  const rs=R.filter(r=>r.pri===li.dataset.pri),svg=li.querySelector('svg');
+  draw(svg,rs);
+  const n=rs.filter(r=>r.kind==='rec').length;
+  li.querySelector('.tally').textContent=`${n} recommendation${n===1?'':'s'}, ${rs.length-n} conclusion${rs.length-n===1?'':'s'}`;
+});
+})();
+</script>
+</body>
+</html>
