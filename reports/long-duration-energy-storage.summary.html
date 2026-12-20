@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if(/[?&]bare(&|$)/.test(location.search))document.documentElement.classList.add("bare")</script>
 <title>Long-duration energy storage: get on with it, on one slide</title>
 <meta name="description" content="The House of Lords Science and Technology Committee’s 2024 report on long-duration energy storage on one slide: why it matters now, what the committee wants, and what has happened since. An unofficial summary.">
 <link rel="canonical" href="__URL__">
@@ -128,6 +129,11 @@ h2{margin:0;font:700 .98cqw/1.25 var(--sans);color:var(--ink)}
   .foot{display:block;margin-top:8px;padding-top:12px;font-size:12px}
   .foot .url{white-space:normal;text-align:left;margin-top:8px}
 }
+/* inside the slideshow of every summary (?bare): no toolbar, the slide fills the frame, and links open in a new tab */
+html.bare .tools{display:none}
+html.bare .stage{padding:0}
+html.bare .slide{width:min(100vw, calc(100vh * 16 / 9))}
+@media screen and (min-width:901px){html.bare,html.bare body{overflow:hidden}}
 @media print{
   body{background:none}
   .tools{display:none}
@@ -190,7 +196,7 @@ h2{margin:0;font:700 .98cqw/1.25 var(--sans);color:var(--ink)}
 <li data-pri="plan"><svg class="cav" aria-hidden="true"></svg><p class="tally"></p><h3>A plan and a guiding mind</h3><p class="ask">Clarify who answers for security of supply, and commit every actor to a plan with storage in it.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=55">55</a>, <a href="__DECK__explore/#r=59">59</a> and <a href="__DECK__explore/#r=60">60</a></p></li>
 </ol>
 <div class="foot">
-<p>An unofficial summary, not a Parliament publication: the themes and summaries are ours, so check <a href="https://publications.parliament.uk/pa/ld5804/ldselect/ldsctech/68/68.pdf">the report</a> for the exact wording. 27 of the 30 recommendations are addressed to the Government. Events are to 7 December 2026; we do not claim the report caused them.</p>
+<p>An unofficial summary, not a Parliament publication: the themes and summaries are ours, so check <a href="https://publications.parliament.uk/pa/ld5804/ldselect/ldsctech/68/68.pdf">the report</a> for the exact wording. 27 of the 30 recommendations are addressed to the Government. Events are to 20 December 2026; we do not claim the report caused them.</p>
 <p class="url">The full guide, in 17 slides:<br><a href="__DECK__">lords-inquiries.github.io/recommendations/long-duration-energy-storage</a></p>
 </div>
 </section>
@@ -222,5 +228,6 @@ document.querySelectorAll('.themes li').forEach(li=>{
 });
 })();
 </script>
+<script>if(document.documentElement.classList.contains("bare"))document.querySelectorAll("a[href]").forEach(a=>{if(!a.hasAttribute("download")){a.setAttribute("target","_blank");a.setAttribute("rel","noopener")}})</script>
 </body>
 </html>

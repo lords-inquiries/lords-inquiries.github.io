@@ -97,6 +97,15 @@
     3,
     20
    ]
+  },
+  {
+   "d": "2026-11-26",
+   "when": "November 2026",
+   "what": "A Trees Action Plan for England commits over £1 billion this parliament to tree planting and forestry.",
+   "src": "tap26",
+   "recs": [
+    33
+   ]
   }
  ],
  "watch": [
@@ -309,6 +318,10 @@
   "tsr26": [
    "the Tree Supply Report 2026",
    "https://www.gov.uk/government/publications/tree-supply-report-2026/tree-supply-report-data-analysis-and-appendix"
+  ],
+  "tap26": [
+   "the Trees Action Plan",
+   "https://www.gov.uk/government/publications/trees-action-plan-for-england-2026-to-2030/trees-action-plan-for-england-2026-to-2030-html-version"
   ]
  },
  "recs": {
@@ -620,9 +633,10 @@
   },
   "33": {
    "s": "done",
-   "w": "The Tree Production Capital Grant, first opened in May 2022 with £8.8 million, helps nurseries in England grow more young trees at home.",
+   "w": "The Tree Production Capital Grant, first opened in May 2022 with £8.8 million, helps nurseries in England grow more young trees at home. The Trees Action Plan of November 2026 funds a £8.97 million Tree Production Innovation Fund and a £2.47 million Seed Sourcing Grant.",
    "src": [
-    "tpcg"
+    "tpcg",
+    "tap26"
    ],
    "o": {
     "v": "partly",

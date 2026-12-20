@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Lords Science and Technology Committee’s reports, one slide each</title>
+<meta name="description" content="__COUNT__ reports of the House of Lords Science and Technology Committee, __SPAN__, each on one slide: what the committee found, what it asked for and what has happened since. An unofficial guide.">
+<link rel="canonical" href="__URL__">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Lords Science and Technology Committee’s reports, one slide each">
+<meta property="og:description" content="__COUNT__ reports, __SPAN__, each on one slide: what the committee found, what it asked for and what has happened since.">
+<meta property="og:url" content="__URL__">
+<!--
+THE SLIDESHOW OF EVERY ONE-SLIDE SUMMARY, oldest report first. recs_build.py writes it to
+/recommendations/summaries/ with the list of reports that have a summary (reports/<slug>.summary.html), in order of
+publication. The first slide, the contents, is this page; each later slide is that report's own summary page, loaded
+into a frame with ?bare, which hides its toolbar and lets the slide fill the frame. So a change to a summary shows
+here without touching this page. The frames load one ahead of the slide on screen. Keys, swipes and the buttons
+move between slides; the address keeps the slide (#<slug>) so a slide can be linked to. Printing this page prints
+the contents slide alone, as the cover of the combined PDF (all.pdf) that the workflow assembles.
+-->
+<style>
+@font-face{font-family:"Archivo";src:url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2-variations"),url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@page{size:13.333in 7.5in;margin:0}
+:root{--sans:"Archivo",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;
+  --desk:#D3D8DC;--paper:#F4F5F2;--ink:#17202A;--mute:#55606B;--line:#CDD3D8;--hi:#1F5E8C;
+  --bar:58px;--ctl:64px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--sans)}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* a bar, the slide as large as the window allows, then the controls */
+.bar{display:flex;align-items:center;gap:12px;height:var(--bar);width:min(calc(100% - 32px), calc((100vh - var(--bar) - var(--ctl)) * 16 / 9));margin:0 auto;font:500 14px/1.3 var(--sans)}
+.bar .home{margin-right:auto;font-weight:600;text-decoration:none}
+.bar .home:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:9px 18px;border-radius:999px;background:var(--ink);color:#fff;font:600 14px/1.2 var(--sans);text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#2E3A46}
+.stage{position:relative;width:min(calc(100% - 32px), calc((100vh - var(--bar) - var(--ctl)) * 16 / 9));aspect-ratio:16/9;margin:0 auto;background:var(--paper);overflow:hidden}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--paper)}
+.stage [hidden]{display:none}
+.ctl{display:flex;align-items:center;gap:10px;height:var(--ctl);width:min(calc(100% - 32px), calc((100vh - var(--bar) - var(--ctl)) * 16 / 9));margin:0 auto;font:500 14px/1.3 var(--sans)}
+.ctl .arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;padding:0}
+.ctl .arrow:hover{background:var(--ink);color:#fff}
+.ctl .arrow:disabled{opacity:.3;cursor:default;background:transparent;color:var(--ink)}
+.ctl .arrow svg{width:18px;height:18px}
+.ctl .count{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctl .name{flex:1;min-width:0;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctl .open{white-space:nowrap;font-weight:600}
+.ctl .open[hidden]{display:none}
+.short{display:none}
+
+/* the first slide: the contents. Sizes in cqw, hundredths of the slide's width, as in the summaries */
+.contents{position:absolute;inset:0;container-type:inline-size;padding:3cqw 4cqw 2.4cqw;display:grid;grid-template-rows:auto auto auto 1fr auto;overflow:hidden}
+.contents .kick{margin:0;font:500 .95cqw/1.3 var(--sans);color:var(--mute)}
+.contents h1{margin:.6cqw 0 0;font:820 5.4cqw/.95 var(--sans);font-stretch:74%;letter-spacing:-.012em}
+.contents .lede{margin:1.4cqw 0 0;max-width:44em;font:400 1.5cqw/1.42 var(--serif)}
+.reps{list-style:none;margin:2.6cqw 0 0;padding:0;align-self:start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(var(--rows),auto);column-gap:3.4cqw;align-content:start;counter-reset:n}
+.reps li{border-top:1px solid var(--line)}
+.reps a{display:grid;grid-template-columns:2.8cqw 6.8cqw minmax(0,1fr);align-items:center;gap:1.2cqw;padding:1.35cqw 0;text-decoration:none}
+.reps a:hover .t{text-decoration:underline}
+.chip{width:2.8cqw;aspect-ratio:1;border-radius:.35cqw;display:grid;place-items:center}
+.chip i{width:38%;aspect-ratio:1;border-radius:.12cqw}
+.reps .d{font:600 1.02cqw/1.25 var(--sans);color:var(--mute)}
+.reps .t{font:400 1.45cqw/1.28 var(--serif)}
+.contents .foot{display:flex;gap:2cqw;align-items:flex-end;justify-content:space-between;border-top:1px solid var(--line);padding-top:.9cqw;font:400 .85cqw/1.4 var(--sans);color:var(--mute)}
+.contents .foot p{margin:0}
+.contents .start{flex:none}
+
+/* a phone or a tablet held upright: the slide takes the screen and scrolls; the controls sit at the foot */
+@media screen and (max-width:900px){
+  :root{--bar:52px;--ctl:60px}
+  .bar{width:auto;padding:0 16px}
+  .bar .pdf{min-height:36px;padding:7px 14px;font-size:13px}
+  .long{display:none}
+  .short{display:inline}
+  .stage{width:100%;aspect-ratio:auto;height:calc(100dvh - var(--bar) - var(--ctl))}
+  .contents{position:absolute;container-type:normal;padding:22px 20px 24px;overflow:auto;display:block}
+  .contents .kick{font-size:13px}
+  .contents h1{margin-top:8px;font-size:40px}
+  .contents .lede{margin-top:14px;font-size:18px}
+  .reps{display:block;margin-top:18px}
+  .reps a{grid-template-columns:28px 76px minmax(0,1fr);gap:12px;padding:10px 0}
+  .chip{width:28px;border-radius:4px}
+  .reps .d{font-size:13px}
+  .reps .t{font-size:16px}
+  .contents .foot{display:block;margin-top:18px;padding-top:12px;font-size:12.5px}
+  .contents .start{margin-top:12px}
+  .ctl{width:auto;padding:0 12px;border-top:1px solid var(--line);background:var(--desk)}
+  .ctl .open{display:none}
+}
+@media print{
+  body{background:none}
+  .bar,.ctl,.stage iframe{display:none}
+  .stage{width:13.333in;height:7.5in;aspect-ratio:auto;margin:0}
+  .contents .start,.contents .screen{display:none}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+<a class="home" href="__ROOT__science-and-technology/"><span class="long">Lords Science and Technology Committee reports</span><span class="short">All committee reports</span></a>
+<a class="btn pdf" href="all.pdf" download="lords-science-and-technology-reports-one-slide-each.pdf"><span class="long">Download all as a PDF</span><span class="short">PDF</span></a>
+</header>
+<main class="stage" id="stage" aria-roledescription="slideshow" aria-label="The reports, one slide each">
+<section class="contents" id="contents" aria-labelledby="t">
+<p class="kick">House of Lords Science and Technology Committee</p>
+<h1 id="t">__WORD__ reports, one slide each</h1>
+<p class="lede">What the committee found, what it asked for and what has happened since, for each of its reports from __SPAN__: a slide for each report, oldest first.</p>
+<ol class="reps" style="--rows:__ROWS__">
+__LIST_HTML__
+</ol>
+<div class="foot">
+<p>An unofficial guide, not a Parliament publication: the summaries are ours, so check each report for the exact wording.<span class="screen"><br>Move between slides with the arrow keys, by swiping, or with the buttons below.</span></p>
+<button type="button" class="btn start" data-go="1">Start</button>
+</div>
+</section>
+</main>
+<nav class="ctl" aria-label="Slides">
+<button type="button" class="arrow" id="prev" aria-label="Previous slide"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3.5 5.5 9l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" class="arrow" id="next" aria-label="Next slide"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3.5 12.5 9 7 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<span class="count" id="count" aria-live="polite">1 of __TOTAL__</span>
+<span class="name" id="name">Contents</span>
+<a class="open" id="open" href="#" hidden>The full presentation</a>
+</nav>
+<script>
+(()=>{
+const L=/*__LIST__*/[];
+const S=[{id:'',title:'Contents'}].concat(L.map(r=>({id:r.slug,title:r.title})));
+const $=id=>document.getElementById(id),stage=$('stage'),contents=$('contents'),prev=$('prev'),next=$('next'),count=$('count'),name=$('name'),open=$('open');
+const frames={};
+let cur=-1,tx=null,ty=null;
+/* each summary is its own page, shown in a frame with its toolbar hidden (?bare); frames are made as they are needed */
+function frame(i){
+  if(i<1||i>=S.length)return null;
+  const s=S[i];
+  if(!frames[s.id]){
+    const f=document.createElement('iframe');
+    f.src=`../${s.id}/summary/?bare`;f.title=`${s.title}, on one slide`;f.hidden=true;
+    f.addEventListener('load',()=>{try{const w=f.contentWindow;w.addEventListener('keydown',key);w.document.addEventListener('touchstart',ts,{passive:true});w.document.addEventListener('touchend',te,{passive:true})}catch(e){}});
+    stage.appendChild(f);frames[s.id]=f;
+  }
+  return frames[s.id];
+}
+function show(i){
+  i=Math.max(0,Math.min(S.length-1,i));
+  if(i===cur)return;cur=i;
+  contents.hidden=i!==0;
+  for(const id in frames)frames[id].hidden=id!==S[i].id;
+  frame(i);frame(i+1);
+  count.textContent=`${i+1} of ${S.length}`;
+  name.textContent=S[i].title;
+  prev.disabled=i===0;next.disabled=i===S.length-1;
+  open.hidden=i===0;if(i)open.href=`../${S[i].id}/`;
+  const h=i?'#'+S[i].id:location.pathname+location.search;
+  if((location.hash||'')!==(i?'#'+S[i].id:''))history.replaceState(null,'',h);
+}
+const go=d=>show(cur+d);
+function key(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  const k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();go(1)}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(-1)}
+  else if(k==='Home'){e.preventDefault();show(0)}
+  else if(k==='End'){e.preventDefault();show(S.length-1)}
+}
+/* a sideways swipe moves between slides; an upright one scrolls a slide on a phone */
+function ts(e){const t=e.changedTouches[0];tx=t.clientX;ty=t.clientY}
+function te(e){if(tx===null)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;tx=null;if(Math.abs(dx)>60&&Math.abs(dx)>1.6*Math.abs(dy))go(dx<0?1:-1)}
+document.addEventListener('keydown',key);
+stage.addEventListener('touchstart',ts,{passive:true});stage.addEventListener('touchend',te,{passive:true});
+prev.addEventListener('click',()=>go(-1));next.addEventListener('click',()=>go(1));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();show(+b.dataset.go)}));
+document.querySelectorAll('.reps a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(S.findIndex(s=>s.id===a.hash.slice(1)))}));
+const fromHash=()=>{const i=S.findIndex(s=>s.id&&'#'+s.id===location.hash);show(i>0?i:0)};
+addEventListener('hashchange',fromHash);
+fromHash();
+})();
+</script>
+</body>
+</html>

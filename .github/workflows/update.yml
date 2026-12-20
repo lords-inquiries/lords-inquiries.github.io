@@ -101,9 +101,11 @@ jobs:
           python cv_build.py --check-pdf /tmp/career.pdf
           cp /tmp/career.pdf site/thomas-hornigold/thomas-hornigold-science-policy.pdf
 
-      # One-slide report summaries as PDFs (so far for seven reports): the runner's Chrome
-      # prints each /recommendations/<slug>/summary/ page to <slug>/summary.pdf. If this fails, the
-      # copy committed as reports/<slug>.summary.pdf stays in place.
+      # One-slide report summaries as PDFs (one for every report): the runner's Chrome prints each
+      # /recommendations/<slug>/summary/ page to <slug>/summary.pdf, then the slideshow's contents slide,
+      # and qpdf joins them, in the slideshow's order, into /recommendations/summaries/all.pdf.
+      # If any of this fails, the copies committed as reports/<slug>.summary.pdf and
+      # reports/summaries.pdf stay in place.
       - name: Print the one-slide report summaries
         continue-on-error: true
         run: |
@@ -119,6 +121,18 @@ jobs:
             python recs_build.py --check-pdf "/tmp/$slug-summary.pdf"
             cp "/tmp/$slug-summary.pdf" "site/recommendations/$slug/summary.pdf"
           done
+          order=site/recommendations/summaries/order.txt
+          if [ -f "$order" ]; then
+            command -v qpdf >/dev/null || timeout 300 sudo apt-get install -y -qq qpdf >/dev/null 2>&1 \
+              || { timeout 300 sudo apt-get update -qq && timeout 300 sudo apt-get install -y -qq qpdf; } >/dev/null 2>&1 || true
+            timeout 120 "$chrome" --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
+              --virtual-time-budget=15000 --print-to-pdf=/tmp/summaries-cover.pdf "http://localhost:8124/recommendations/summaries/"
+            python recs_build.py --check-pdf /tmp/summaries-cover.pdf
+            # qpdf exits 3 when it succeeds with warnings
+            qpdf --empty --pages /tmp/summaries-cover.pdf $(sed 's#.*#site/recommendations/&/summary.pdf#' "$order") -- /tmp/summaries-all.pdf || [ $? -eq 3 ]
+            python recs_build.py --check-pdf /tmp/summaries-all.pdf --pages $(( $(grep -c . "$order") + 1 ))
+            cp /tmp/summaries-all.pdf site/recommendations/summaries/all.pdf
+          fi
 
       # Unlisted working tools for exploring an inquiry's evidence (data in
       # evidence_explorers/; fonts from the step above). No page links to them.

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if(/[?&]bare(&|$)/.test(location.search))document.documentElement.classList.add("bare")</script>
 <title>“Science and technology superpower”: more than a slogan?, on one slide</title>
 <meta name="description" content="The House of Lords Science and Technology Committee’s 2022 report on the Government’s science superpower ambition, on one slide: what it found, what the committee wants, and four years of what followed. An unofficial summary.">
 <link rel="canonical" href="__URL__">
@@ -139,6 +140,11 @@ h3.w{margin:1.1cqw 0 0;font:700 .86cqw/1.25 var(--sans);color:var(--ink)}
   .foot{display:block;margin-top:8px;padding-top:12px;font-size:12px}
   .foot .url{white-space:normal;text-align:left;margin-top:8px}
 }
+/* inside the slideshow of every summary (?bare): no toolbar, the slide fills the frame, and links open in a new tab */
+html.bare .tools{display:none}
+html.bare .stage{padding:0}
+html.bare .slide{width:min(100vw, calc(100vh * 16 / 9))}
+@media screen and (min-width:901px){html.bare,html.bare body{overflow:hidden}}
 @media print{
   body{background:none}
   .tools{display:none}
@@ -239,5 +245,6 @@ document.querySelectorAll('.themes li').forEach(li=>{
 });
 })();
 </script>
+<script>if(document.documentElement.classList.contains("bare"))document.querySelectorAll("a[href]").forEach(a=>{if(!a.hasAttribute("download")){a.setAttribute("target","_blank");a.setAttribute("rel","noopener")}})</script>
 </body>
 </html>

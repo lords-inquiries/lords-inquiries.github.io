@@ -16,6 +16,15 @@ the paragraphs in its body. For each report this writes:
     <out>/<slug>/summary.pdf         that slide as a PDF: the workflow prints it afresh with
                                      Chrome; reports/<slug>.summary.pdf is the fallback copy
 
+and, from every report that has a summary, oldest first:
+
+    <out>/summaries/index.html       a slideshow of all the summaries, from reports/summaries.html:
+                                     a contents slide, then each summary page in a frame
+    <out>/summaries/order.txt        their slugs, one a line, in that order (the workflow joins
+                                     the printed summaries into one PDF in this order)
+    <out>/summaries/all.pdf          the contents slide and every summary in one PDF; the workflow
+                                     rebuilds it, and reports/summaries.pdf is the fallback copy
+
 and the shared typefaces go to <out>/fonts/. Set SITE_URL for absolute links
 in link previews (default https://lords-inquiries.github.io/).
 
@@ -23,6 +32,7 @@ Usage:
     python recs_build.py --out site/recommendations
     python recs_build.py --check            # validate the JSON files only
     python recs_build.py --check-pdf FILE   # is FILE a one-page PDF? (for the printed summaries)
+    python recs_build.py --check-pdf FILE --pages 9   # ... or a PDF of 9 pages (for the slideshow's all.pdf)
 
 Standard library only.
 """
@@ -128,12 +138,14 @@ def main():
     ap.add_argument("--src", default=os.path.join(HERE, "reports"), help="folder of report JSON files")
     ap.add_argument("--check", action="store_true", help="validate only, write nothing")
     ap.add_argument("--check-pdf", metavar="FILE", help="check that FILE is a one-page PDF, then stop")
+    ap.add_argument("--pages", type=int, default=1, help="with --check-pdf: how many pages FILE should have")
     a = ap.parse_args()
     if a.check_pdf:
-        errs = check_pdf(a.check_pdf)
+        errs = check_pdf(a.check_pdf, a.pages)
         if errs:
             sys.exit(f"{a.check_pdf}: " + "; ".join(errs))
-        print(f"{a.check_pdf}: a one-page PDF, {os.path.getsize(a.check_pdf):,} bytes")
+        n = "one" if a.pages == 1 else str(a.pages)
+        print(f"{a.check_pdf}: a {n}-page PDF, {os.path.getsize(a.check_pdf):,} bytes")
         return
 
     reports = load_all(a.src)
@@ -211,10 +223,54 @@ def main():
                 shutil.copy(pdf, os.path.join(dest, "summary.pdf"))
             extra = ", summary/" + (" and summary.pdf" if os.path.exists(pdf) else "")
         print(f"Wrote {dest}/ (" + ("presentation" if os.path.exists(deck_src) else "redirect") + f", explore/{extra})")
+    write_slideshow(a, reports)
 
 
-def check_pdf(path):
-    """A printed one-slide summary is usable if it is a PDF of exactly one page and a reasonable size."""
+MONTHS = ("January February March April May June July August September October November December").split()
+WORDS = {2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten",
+         11: "Eleven", 12: "Twelve"}
+
+
+def write_slideshow(a, reports):
+    """The slideshow of every one-slide summary, oldest report first (see reports/summaries.html)."""
+    tpl_path = os.path.join(a.src, "summaries.html")
+    items = sorted(((d["published"], slug, d) for slug, d, _ in reports
+                    if os.path.exists(os.path.join(a.src, slug + ".summary.html"))))
+    if not items or not os.path.exists(tpl_path):
+        return
+    with open(tpl_path, encoding="utf-8") as f:
+        page = f.read()
+    month = lambda iso, short=False: (MONTHS[int(iso[5:7]) - 1][:3] if short else MONTHS[int(iso[5:7]) - 1]) + " " + iso[:4]
+    rows = []
+    for pub, slug, d in items:
+        card = d.get("card") or {}
+        rows.append(f'<li><a href="#{slug}"><span class="chip" style="background:{html.escape(card.get("bg", "#17202A"))}" aria-hidden="true">'
+                    f'<i style="background:{html.escape(card.get("hi", "#FFFFFF"))}"></i></span>'
+                    f'<span class="d">{month(pub, True)}</span><span class="t">{html.escape(d["title"])}</span></a></li>')
+    n = len(items)
+    span = f"{month(items[0][0])} to {month(items[-1][0])}"
+    lst = json.dumps([{"slug": slug, "title": d["title"], "published": pub} for pub, slug, d in items],
+                     ensure_ascii=False).replace("</", "<\\/")
+    page = (page.replace("__FONTS__", "../fonts/").replace("__ROOT__", "../../")
+                .replace("__URL__", f"{SITE_URL}recommendations/summaries/")
+                .replace("__COUNT__", WORDS.get(n, str(n))).replace("__WORD__", WORDS.get(n, str(n)))
+                .replace("__SPAN__", span).replace("__ROWS__", str((n + 1) // 2)).replace("__TOTAL__", str(n + 1))
+                .replace("__LIST_HTML__", "\n".join(rows)).replace("/*__LIST__*/[]", lst))
+    dest = os.path.join(a.out, "summaries")
+    os.makedirs(dest, exist_ok=True)
+    with open(os.path.join(dest, "index.html"), "w", encoding="utf-8") as f:
+        f.write(page)
+    with open(os.path.join(dest, "order.txt"), "w", encoding="utf-8") as f:
+        f.write("".join(slug + "\n" for _, slug, _ in items))
+    pdf = os.path.join(a.src, "summaries.pdf")
+    if os.path.exists(pdf):
+        shutil.copy(pdf, os.path.join(dest, "all.pdf"))
+    print(f"Wrote {dest}/ (a slideshow of {n} summaries, {span}" + (", and all.pdf" if os.path.exists(pdf) else "") + ")")
+
+
+def check_pdf(path, want=1):
+    """A printed one-slide summary is usable if it is a PDF of exactly one page and a reasonable size
+    (the slideshow's all.pdf: exactly one page per summary, plus its contents page)."""
     try:
         with open(path, "rb") as f:
             b = f.read()
@@ -224,8 +280,8 @@ def check_pdf(path):
     errs = []
     if not b.startswith(b"%PDF"):
         errs.append("not a PDF")
-    if pages != 1:
-        errs.append(f"{pages} pages, not one")
+    if pages != want:
+        errs.append(f"{pages} pages, not {'one' if want == 1 else want}")
     if len(b) < 20_000:
         errs.append(f"only {len(b):,} bytes")
     return errs

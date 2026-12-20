@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if(/[?&]bare(&|$)/.test(location.search))document.documentElement.classList.add("bare")</script>
+<title>The neglected pollutants: the effects of artificial light and noise on human health, on one slide</title>
+<meta name="description" content="The House of Lords Science and Technology Committee’s 2023 report on light and noise pollution and health, on one slide: why it matters, what the committee wants, and what has happened since. An unofficial summary.">
+<link rel="canonical" href="__URL__">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The neglected pollutants: the effects of artificial light and noise on human health, on one slide">
+<meta property="og:description" content="The committee’s 2023 report on one slide: why it matters, its six themes and what has happened since.">
+<meta property="og:url" content="__URL__">
+<meta property="og:image" content="__OG__">
+<meta name="twitter:card" content="summary_large_image">
+<!--
+ONE-SLIDE SUMMARY, on the pattern of the long-duration energy storage one. The slide is a 16:9 page: at the top, the
+report, three figures from it, and a dated list of what has happened since; below, what the committee wants, a column per theme, with its
+paragraphs drawn as the presentation draws them: a street at night, a building for each paragraph, taller for longer ones, with the lights on for recommendations. The same page prints to a one-page PDF at 13.333 × 7.5
+inches (a widescreen slide). Sizes are in cqw (hundredths of the slide's width), so the slide scales as one; below
+900px it reflows into a column.
+-->
+<style>
+@font-face{font-family:"Archivo";src:url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2-variations"),url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@page{size:13.333in 7.5in;margin:0}
+:root{--sans:"Archivo",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;
+  --paper:#E8ECF2;--ink:#151C2B;--mute:#55607A;--line:#C9D0DC;--hi:#9A5203;
+  --under:#111A2C;--uink:#EEF1F6;--umute:#A7B0C0;--uline:#28324A;--link:#F5A83B;--linkline:rgba(245,168,59,.5);
+  --desk:#C7CEDA;--btnhover:#28324A}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--sans)}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+.nw{white-space:nowrap}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+
+/* the viewer: a bar, then the slide as large as the window allows */
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:min(calc(100% - 32px), calc((100vh - 86px) * 16 / 9));margin:0 auto;padding:14px 0 12px;font:500 14px/1.3 var(--sans)}
+.tools .back{margin-right:auto;font-weight:600;text-decoration:none}
+.tools .back:hover{text-decoration:underline}
+.tools .btn{display:inline-flex;align-items:center;min-height:40px;padding:9px 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
+.tools .btn:hover{background:var(--btnhover)}
+.stage{padding:0 16px 22px}
+
+.slide{position:relative;container-type:inline-size;width:min(100%, calc((100vh - 86px) * 16 / 9));aspect-ratio:16/9;margin:0 auto;background:var(--paper);overflow:hidden;
+  display:grid;grid-template-rows:auto auto minmax(0,1fr);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.above{padding:2.5cqw 4cqw 0;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);column-gap:3.4cqw;align-items:start}
+.left{display:flex;flex-direction:column}
+.kick{grid-column:1/-1;margin:0;font:500 .86cqw/1.3 var(--sans);color:var(--mute)}
+h1{grid-column:1/-1;margin:.55cqw 0 0;font:820 4.35cqw/.98 var(--sans);font-stretch:74%;letter-spacing:-.012em;color:var(--ink)}
+h1 .sub{font-size:.5em;font-weight:620;font-stretch:80%;letter-spacing:0}
+.lede{margin:1.35cqw 0 0;font:400 1.36cqw/1.42 var(--serif);color:var(--ink)}
+.lede q{quotes:"“" "”" "‘" "’"}
+.col{margin-top:1.7cqw;border-top:.16cqw solid var(--ink);padding-top:.7cqw}
+h2{margin:0;font:700 .98cqw/1.25 var(--sans);color:var(--ink)}
+
+/* three figures from the report */
+.figs{list-style:none;margin:.45cqw 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw}
+.figs b{display:block;font:800 2.55cqw/1 var(--sans);font-stretch:68%;letter-spacing:-.005em;color:var(--ink)}
+.figs span{display:block;margin-top:.22cqw;font:400 .93cqw/1.36 var(--serif);color:var(--ink)}
+.figs cite{font-style:normal;color:var(--mute)}
+
+/* a dated list, and sometimes what to watch */
+.since,.watch{list-style:none;margin:.45cqw 0 0;padding:0}
+.since li{display:grid;grid-template-columns:6.2cqw minmax(0,1fr);gap:.8cqw;padding:.28cqw 0;border-top:1px solid var(--line);font:400 .9cqw/1.3 var(--serif)}
+.since li:first-child{border-top:0}
+.since time,.since .when{font:600 .78cqw/1.5 var(--sans);color:var(--mute)}
+.since .new time,.since .next time,.since .next .when{color:var(--hi)}
+.since .next{border-top-style:dashed}
+.since .next span:last-child{font-style:italic}
+h3.w{margin:1.1cqw 0 0;font:700 .86cqw/1.25 var(--sans);color:var(--ink)}
+.watch li{padding:.28cqw 0 .28cqw 1cqw;border-top:1px solid var(--line);font:400 .9cqw/1.3 var(--serif);position:relative}
+.watch li:first-child{border-top:0}
+.watch li::before{content:"";position:absolute;left:0;top:.72cqw;width:.42cqw;height:.16cqw;background:var(--hi)}
+.watch a{color:var(--mute)}
+
+/* what the committee wants: a column per theme */
+.wants-h{display:flex;align-items:baseline;gap:1.4cqw;padding:1.3cqw 4cqw .6cqw;flex-wrap:wrap}
+.wants-h h2{font-size:1.22cqw}
+.wants-h p{margin:0;font:400 .86cqw/1.3 var(--sans);color:var(--mute)}
+.keys{display:flex;gap:1.1cqw}
+.key{display:inline-flex;align-items:center;gap:.4cqw}
+.key svg{width:.62cqw;height:.88cqw;overflow:visible}
+.under{background:var(--under);color:var(--uink);padding:1cqw 4cqw 1.3cqw}
+.themes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:1.7cqw}
+.themes li{display:flex;flex-direction:column}
+.pic{display:block;width:100%;height:auto;overflow:visible}
+.pic a:focus-visible{outline:none}
+.pic a:focus-visible .m{stroke:#fff;stroke-width:1.6}
+.tally{margin:.35cqw 0 0;font:500 .72cqw/1.3 var(--sans);color:var(--umute)}
+.themes h3{margin:.75cqw 0 0;font:700 1.08cqw/1.12 var(--sans);font-stretch:84%;color:#fff;text-wrap:balance}
+.themes p.ask{margin:.4cqw 0 0;font:400 .93cqw/1.34 var(--serif);color:var(--uink)}
+.themes p.refs{margin:.45cqw 0 0;font:500 .74cqw/1.35 var(--sans);color:var(--umute)}
+.themes p.refs a{color:var(--link);text-decoration-color:var(--linkline)}
+.foot{display:flex;gap:2cqw;align-items:flex-end;justify-content:space-between;margin-top:1.1cqw;padding-top:.75cqw;border-top:1px solid var(--uline);font:400 .72cqw/1.4 var(--sans);color:var(--umute)}
+.foot p{margin:0;max-width:76em}
+.foot .url{white-space:nowrap;text-align:right;color:var(--uink)}
+.foot .url a{color:var(--link);font-weight:600}
+h1 .sub{display:block;margin-top:.35cqw}
+
+/* a phone or a tablet held upright: one column, ordinary sizes (screens only: Chrome tests print media queries against its
+   default paper, not this page's @page size, so an unqualified query would catch the PDF too) */
+@media screen and (max-width:900px){
+  .tools{max-width:none;padding:12px 16px}
+  .stage{padding:0}
+  .slide{width:auto;aspect-ratio:auto;container-type:normal;overflow:visible}
+  .above{display:block;padding:24px 20px 0}
+  .kick{font-size:13px}
+  h1{margin-top:8px;font-size:40px}
+  h1 .sub{display:block;margin-top:6px;font-size:24px;line-height:1.1}
+  .lede{margin-top:16px;font-size:19px}
+  .col{margin-top:24px;padding-top:10px;border-top-width:2px}
+  h2{font-size:16px}
+  .figs{gap:14px;margin-top:8px;grid-template-columns:1fr}
+  .figs b{font-size:36px}
+  .figs span{font-size:16px}
+  .since li{grid-template-columns:96px minmax(0,1fr);gap:12px;padding:8px 0;font-size:16px}
+  .since time,.since .when{font-size:13px}
+  h3.w{margin-top:18px;font-size:14px}
+  .watch li{padding:8px 0 8px 16px;font-size:16px}
+  .watch li::before{top:17px;width:7px;height:2px}
+  .wants-h{padding:28px 20px 10px;gap:8px}
+  .wants-h h2{font-size:19px}
+  .wants-h p{font-size:13.5px}
+  .keys{gap:16px;width:100%}
+  .key{gap:6px}
+  .key svg{width:9px;height:13px}
+  .under{padding:16px 20px 24px}
+  .themes{display:block}
+  .themes li{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:16px;padding:12px 0 18px}
+  .themes li+li{border-top:1px solid var(--uline)}
+  .themes li .pic,.themes li .tally{grid-column:1}
+  .themes li .pic{grid-row:1/span 2;margin-top:12px}
+  .themes li .tally{grid-row:3;margin-top:6px;font-size:12px}
+  .themes h3{grid-column:2;grid-row:1;margin-top:12px;font-size:18px}
+  .themes p.ask{grid-column:2;grid-row:2;font-size:16px}
+  .themes p.refs{grid-column:2;grid-row:3;font-size:12.5px}
+  .foot{display:block;margin-top:8px;padding-top:12px;font-size:12px}
+  .foot .url{white-space:normal;text-align:left;margin-top:8px}
+}
+/* inside the slideshow of every summary (?bare): no toolbar, the slide fills the frame, and links open in a new tab */
+html.bare .tools{display:none}
+html.bare .stage{padding:0}
+html.bare .slide{width:min(100vw, calc(100vh * 16 / 9))}
+@media screen and (min-width:901px){html.bare,html.bare body{overflow:hidden}}
+@media print{
+  body{background:none}
+  .tools{display:none}
+  .stage{padding:0}
+  .slide{width:13.333in;height:7.5in;aspect-ratio:auto}
+}
+</style>
+</head>
+<body>
+<nav class="tools" aria-label="This summary">
+<a class="back" href="__DECK__">Back to the presentation</a>
+<a class="btn" href="__DECK__summary.pdf" download="neglected-pollutants-summary.pdf">Download as a PDF</a>
+</nav>
+<div class="stage">
+<main class="slide" aria-labelledby="t">
+<div class="above">
+<p class="kick">House of Lords Science and Technology Committee, 2nd Report of Session 2022–23 (HL Paper 232), published 19 July 2023</p>
+<h1 id="t">The neglected pollutants: <span class="sub">the effects of artificial light and noise on human health</span></h1>
+<div class="left">
+<p class="lede">Noise and light at night contribute to health problems including heart disease and premature death, the committee found, and both can disrupt sleep and the body clock. Yet <q>light and noise remain neglected pollutants, poorly understood and poorly regulated</q>, with no targets and the levers spread across departments and councils.</p>
+
+<section class="col" aria-labelledby="h-why">
+<h2 id="h-why">Why it matters</h2>
+<ul class="figs">
+<li><b>40%</b><span>of the population exposed to harmful levels of road traffic noise, on UKHSA’s 2018 estimates <cite>(paragraph 8)</cite></span></li>
+<li><b>130,000</b><span>healthy life years lost to noise in the UK in 2018 <cite>(paragraph 8)</cite></span></li>
+<li><b>2016</b><span>is when the most detailed map of light pollution in England was made, from satellite data <cite>(paragraph 41)</cite></span></li>
+</ul>
+</section>
+</div>
+
+<section class="col" aria-labelledby="h-since">
+<h2 id="h-since">What has happened since</h2>
+<ol class="since">
+<li><time datetime="2023-12-01">1 Dec 2023</time><span><a href="https://committees.parliament.uk/publications/42401/documents/210714/default/">The Government responds</a>, turning down a noise target, an expert body and new duties for councils.</span></li>
+<li><time datetime="2024-05-09">9 May 2024</time><span><a href="https://hansard.parliament.uk/Lords/2024-05-09/debates/5B245C7D-B677-4E68-81B7-543BE0AA4450/ArtificialLightAndNoiseEffectsOnHumanHealthScienceAndTechnologyCommitteeReport">Peers debate the report</a> in Grand Committee.</span></li>
+<li><time datetime="2024-10">Oct 2024</time><span><a href="https://gov.uk/government/publications/strategic-noise-mapping-2022/explaining-the-2022-noise-maps">Defra publishes noise maps</a> covering every public road and railway in England.</span></li>
+<li><time datetime="2025-05">May 2025</time><span><a href="https://www.legislation.gov.uk/uksi/2025/560/contents/made">Heat pumps get relaxed planning rules</a>, with a noise standard.</span></li>
+<li><time datetime="2025">2025</time><span>The Government’s radiation advisers <a href="https://assets.publishing.service.gov.uk/media/6890bc2325ba7325501b09cb/COMARE_Subcommittees_and_working_groups_-_July_2025.pdf">set up a subcommittee</a> on light and health.</span></li>
+<li><time datetime="2025-11">Nov 2025</time><span><a href="https://www.trl.co.uk/publications/glare-from-road-vehicle-lighting-on-uk-roads">A study for the Department for Transport</a> finds brighter headlights cause more glare.</span></li>
+<li class="new"><time datetime="2026-06">June 2026</time><span><a href="https://www.gov.uk/government/publications/assessment-and-rating-of-noise-from-wind-turbines-guidance">New guidance on wind turbine noise</a> replaces guidance from 1996.</span></li>
+</ol>
+</section>
+</div>
+
+<div class="wants-h">
+<h2>What the committee wants</h2>
+<p>Its 33 conclusions and recommendations, in six themes: a building for each paragraph, taller for longer ones.</p>
+<p class="keys"><span class="key"><svg viewBox="0 0 10 14" aria-hidden="true"><rect width="10" height="14" fill="#38435E"/><rect x="2" y="2.5" width="2.2" height="2.2" fill="#F2A33A"/><rect x="5.8" y="2.5" width="2.2" height="2.2" fill="#F2A33A"/><rect x="2" y="6.3" width="2.2" height="2.2" fill="#F2A33A"/><rect x="5.8" y="6.3" width="2.2" height="2.2" fill="#F2A33A"/><rect x="2" y="10.1" width="2.2" height="2.2" fill="#F2A33A"/><rect x="5.8" y="10.1" width="2.2" height="2.2" fill="#F2A33A"/></svg>recommendation</span><span class="key"><svg viewBox="0 0 10 14" aria-hidden="true"><rect width="10" height="14" fill="#38435E"/><rect x="2" y="2.5" width="2.2" height="2.2" fill="#222B42"/><rect x="5.8" y="2.5" width="2.2" height="2.2" fill="#222B42"/><rect x="2" y="6.3" width="2.2" height="2.2" fill="#222B42"/><rect x="5.8" y="6.3" width="2.2" height="2.2" fill="#222B42"/><rect x="2" y="10.1" width="2.2" height="2.2" fill="#222B42"/><rect x="5.8" y="10.1" width="2.2" height="2.2" fill="#222B42"/></svg>conclusion</span></p>
+</div>
+
+<section class="under" aria-label="What the committee wants, by theme">
+<ol class="themes">
+<li data-pri="noise"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>How noise harms health</h3><p class="ask">Assess the growing evidence with UKHSA, fund a research programme, and set up an expert panel on noise.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=2">2</a>, <a href="__DECK__explore/#r=4">4</a> and <a href="__DECK__explore/#r=6">6</a></p></li>
+<li data-pri="light"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>Light and the body clock</h3><p class="ask">Research how light at night affects the body clock, and build a team of experts in UKHSA.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=8">8</a> and <a href="__DECK__explore/#r=13">13</a></p></li>
+<li data-pri="measure"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>Measure and map</h3><p class="ask">Agree a way to monitor light pollution, publish the noise maps, and map peaks as well as averages.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=12">12</a>, <a href="__DECK__explore/#r=20">20</a> and <a href="__DECK__explore/#r=21">21</a></p></li>
+<li data-pri="policy"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>National policies and a target</h3><p class="ask">Set a target to cut exposure to noise, and issue a Light Policy Statement for England.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=18">18</a> and <a href="__DECK__explore/#r=24">24</a></p></li>
+<li data-pri="reduce"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>Reduce at source</h3><p class="ask">Use the maps to find the most cost-effective ways to cut noise, and deal early with the noise of net zero.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=23">23</a> and <a href="__DECK__explore/#r=29">29</a></p></li>
+<li data-pri="who"><svg class="pic" aria-hidden="true"></svg><p class="tally"></p><h3>Who is responsible?</h3><p class="ask">Review Defra’s role, say who is responsible in each department, and fund councils to act.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=31">31</a> and <a href="__DECK__explore/#r=33">33</a></p></li>
+</ol>
+<div class="foot">
+<p>An unofficial summary, not a Parliament publication: the themes and summaries are ours, so check <a href="https://committees.parliament.uk/publications/40937/documents/199438/default/">the report</a> for the exact wording. 19 of the 21 recommendations are addressed to the Government or its departments, the other two to NICE and NIHR. Events are to 20 December 2026; we do not claim the report caused them.</p>
+<p class="url">The full guide, in 19 slides:<br><a href="__DECK__">lords-inquiries.github.io/recommendations/neglected-pollutants</a></p>
+</div>
+</section>
+</main>
+</div>
+<script>
+(()=>{
+const D=/*__DATA__*/null;
+if(!D)return;
+const NS='http://www.w3.org/2000/svg',R=D.recs,TOP=Math.max(...R.map(r=>r.words));
+const PRI=D.priorities.filter(p=>p.id!=='other').map(p=>p.id);
+const MAXN=Math.max(...PRI.map(id=>R.filter(r=>r.pri===id).length));
+const f=v=>(+v).toFixed(2);
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const deck=document.querySelector('.back').getAttribute('href');
+/* a link for each paragraph, to its place in the explorer, with a hit area larger than the mark */
+const link=(svg,r,x,y,w,h)=>{const a=el('a',{href:deck+'explore/#r='+r.n},svg);el('title',{},a).textContent=(r.kind==='rec'?'Recommendation ':'Conclusion ')+r.n;
+  el('rect',{x:f(x),y:f(y),width:f(w),height:f(h),fill:'transparent'},a);return a};
+/* the presentation's street at night: a building for each paragraph on a common scale, taller for longer ones;
+   the recommendations have their lights on */
+function draw(svg,rs){
+  const W=200,H=54,GL=H-1,SP=W/MAXN,BW=SP*.8;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  el('line',{x1:0,y1:GL,x2:f(rs.length*SP),y2:GL,stroke:'#46526E','stroke-width':1},svg);
+  rs.forEach((r,i)=>{
+    const x=SP*i+(SP-BW)/2,h=(GL-3)*(.24+.76*Math.sqrt(r.words/TOP)),y=GL-h,rec=r.kind==='rec',a=link(svg,r,SP*i,0,SP,H);
+    el('rect',{class:'m',x:f(x),y:f(y),width:f(BW),height:f(h),fill:'#232D46',stroke:'#3A4663','stroke-width':.8},a);
+    const cols=BW>20?3:2,ww=3.2,gx=(BW-cols*ww)/(cols+1);
+    for(let yy=y+4;yy+ww<GL-2.5;yy+=6.4)for(let c=0;c<cols;c++)
+      el('rect',{x:f(x+gx+c*(ww+gx)),y:f(yy),width:ww,height:ww,fill:rec?'#F5A83B':'#0C1222'},a);
+  });
+}
+document.querySelectorAll('.themes li').forEach(li=>{
+  const rs=R.filter(r=>r.pri===li.dataset.pri),svg=li.querySelector('svg');
+  draw(svg,rs);
+  const n=rs.filter(r=>r.kind==='rec').length;
+  li.querySelector('.tally').textContent=`${n} recommendation${n===1?'':'s'}, ${rs.length-n} conclusion${rs.length-n===1?'':'s'}`;
+});
+})();
+</script>
+<script>if(document.documentElement.classList.contains("bare"))document.querySelectorAll("a[href]").forEach(a=>{if(!a.hasAttribute("download")){a.setAttribute("target","_blank");a.setAttribute("rel","noopener")}})</script>
+</body>
+</html>
