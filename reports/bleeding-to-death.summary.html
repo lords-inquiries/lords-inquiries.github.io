@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bleeding to death: the science and technology growth emergency, on one slide</title>
+<meta name="description" content="The House of Lords Science and Technology Committee’s 2025 report on scaling up UK science and technology companies, on one slide: the diagnosis, what the committee wants, and what has happened since. An unofficial summary.">
+<link rel="canonical" href="__URL__">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bleeding to death: the science and technology growth emergency, on one slide">
+<meta property="og:description" content="The committee’s 2025 report on one slide: the diagnosis, what it wants and what has happened since.">
+<meta property="og:url" content="__URL__">
+<meta property="og:image" content="__OG__">
+<meta name="twitter:card" content="summary_large_image">
+<!--
+ONE-SLIDE SUMMARY, on the pattern of the long-duration energy storage one. The slide is a 16:9 page: above the cut,
+the report, its diagnosis and what has happened since; below the cut, what the committee wants, a theme to a column,
+each with its paragraphs drawn as the presentation draws them, a drop for each, longer for longer paragraphs,
+solid for recommendations. The same page prints to a one-page PDF at 13.333 × 7.5 inches (a widescreen slide).
+Sizes are in cqw (hundredths of the slide's width), so the slide scales as one; below 900px it reflows into a column.
+-->
+<style>
+@font-face{font-family:"Archivo";src:url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2-variations"),url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@page{size:13.333in 7.5in;margin:0}
+:root{--sans:"Archivo",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;
+  --paper:#E8EFEC;--ink:#0F2420;--mute:#4B5E59;--line:#C2D0CB;--red:#C8102E;
+  --tissue:#0F2A26;--uink:#EAF2EF;--umute:#95AEA8;--uline:#2A4A44;--blood:#FF4155;--link:#FF5A6B;
+  --desk:#C5D1CC}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--sans)}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+.nw{white-space:nowrap}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* the viewer: a bar, then the slide as large as the window allows */
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:min(calc(100% - 32px), calc((100vh - 86px) * 16 / 9));margin:0 auto;padding:14px 0 12px;font:500 14px/1.3 var(--sans)}
+.tools .back{margin-right:auto;font-weight:600;text-decoration:none}
+.tools .back:hover{text-decoration:underline}
+.tools .btn{display:inline-flex;align-items:center;min-height:40px;padding:9px 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
+.tools .btn:hover{background:#21403A}
+.stage{padding:0 16px 22px}
+
+.slide{position:relative;container-type:inline-size;width:min(100%, calc((100vh - 86px) * 16 / 9));aspect-ratio:16/9;margin:0 auto;background:var(--paper);overflow:hidden;
+  display:grid;grid-template-rows:auto auto minmax(0,1fr);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.above{padding:2.5cqw 4cqw 0;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);column-gap:3.4cqw;align-items:start}
+.left{display:flex;flex-direction:column}
+.kick{grid-column:1/-1;margin:0;font:500 .86cqw/1.3 var(--sans);color:var(--mute)}
+h1{grid-column:1/-1;margin:.55cqw 0 0;font:820 4.35cqw/.98 var(--sans);font-stretch:74%;letter-spacing:-.012em;color:var(--ink)}
+h1 .sub{font-size:.5em;font-weight:620;font-stretch:80%;letter-spacing:0}
+.lede{margin:1.35cqw 0 0;font:400 1.36cqw/1.42 var(--serif);color:var(--ink)}
+.lede q{quotes:"“" "”" "‘" "’"}
+.col{margin-top:1.7cqw;border-top:.16cqw solid var(--ink);padding-top:.7cqw}
+h2{margin:0;font:700 .98cqw/1.25 var(--sans);color:var(--ink)}
+
+/* the diagnosis: three figures */
+.figs{list-style:none;margin:.45cqw 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw}
+.figs b{display:block;font:800 2.55cqw/1 var(--sans);font-stretch:68%;letter-spacing:-.005em;color:var(--ink)}
+.figs span{display:block;margin-top:.22cqw;font:400 .93cqw/1.36 var(--serif);color:var(--ink)}
+.figs cite{font-style:normal;color:var(--mute)}
+
+/* since: a dated list */
+.since{list-style:none;margin:.45cqw 0 0;padding:0}
+.since li{display:grid;grid-template-columns:6.2cqw minmax(0,1fr);gap:.8cqw;padding:.28cqw 0;border-top:1px solid var(--line);font:400 .9cqw/1.3 var(--serif)}
+.since li:first-child{border-top:0}
+.since time{font:600 .78cqw/1.5 var(--sans);color:var(--mute)}
+.since .new time,.since .next time{color:var(--red)}
+.since .next{border-top-style:dashed}
+.since .next span{font-style:italic}
+
+/* the cut, and what bleeds from it */
+.wants-h{display:flex;align-items:baseline;gap:1.4cqw;padding:1.3cqw 4cqw .6cqw;flex-wrap:wrap}
+.wants-h h2{font-size:1.22cqw}
+.wants-h p{margin:0;font:400 .86cqw/1.3 var(--sans);color:var(--mute)}
+.keys{display:flex;gap:1.1cqw}
+.key{display:inline-flex;align-items:center;gap:.4cqw}
+.key svg{width:.66cqw;height:1.06cqw;overflow:visible}
+.key path{fill:var(--red)}
+.key .c path{fill:none;stroke:var(--red);stroke-width:1.3}
+.under{background:var(--tissue);color:var(--uink);padding:0 4cqw 1.3cqw;border-top:.2cqw solid var(--blood)}
+.themes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:1.55cqw}
+.themes li{display:flex;flex-direction:column}
+.cut{display:block;width:100%;height:auto;overflow:visible}
+.cut a:focus-visible{outline:none}
+.cut a:focus-visible path{stroke:#fff;stroke-width:2}
+.tally{margin:.35cqw 0 0;font:500 .72cqw/1.3 var(--sans);color:var(--umute)}
+.themes h3{margin:.75cqw 0 0;font:700 1.08cqw/1.12 var(--sans);font-stretch:84%;color:#fff;text-wrap:balance}
+.themes p.ask{margin:.4cqw 0 0;font:400 .93cqw/1.34 var(--serif);color:var(--uink)}
+.themes p.refs{margin:.45cqw 0 0;font:500 .74cqw/1.35 var(--sans);color:var(--umute)}
+.themes p.refs a{color:var(--link);text-decoration-color:rgba(255,90,107,.5)}
+.foot{display:flex;gap:2cqw;align-items:flex-end;justify-content:space-between;margin-top:1.1cqw;padding-top:.75cqw;border-top:1px solid var(--uline);font:400 .72cqw/1.4 var(--sans);color:var(--umute)}
+.foot p{margin:0;max-width:76em}
+.foot .url{white-space:nowrap;text-align:right;color:var(--uink)}
+.foot .url a{color:var(--link);font-weight:600}
+
+/* a phone or a tablet held upright: one column, ordinary sizes (screens only: Chrome tests print media queries against its
+   default paper, not this page's @page size, so an unqualified query would catch the PDF too) */
+@media screen and (max-width:900px){
+  .tools{max-width:none;padding:12px 16px}
+  .stage{padding:0}
+  .slide{width:auto;aspect-ratio:auto;container-type:normal;overflow:visible}
+  .above{display:block;padding:24px 20px 0}
+  .kick{font-size:13px}
+  h1{margin-top:8px;font-size:40px}
+  h1 .sub{display:block;margin-top:6px;font-size:24px;line-height:1.1}
+  .lede{margin-top:16px;font-size:19px}
+  .col{margin-top:24px;padding-top:10px;border-top-width:2px}
+  h2{font-size:16px}
+  .figs{gap:14px;margin-top:8px}
+  .figs b{font-size:36px}
+  .figs span{font-size:16px}
+  .since li{grid-template-columns:96px minmax(0,1fr);gap:12px;padding:8px 0;font-size:16px}
+  .since time{font-size:13px}
+  .figs{grid-template-columns:1fr}
+  .wants-h{padding:28px 20px 10px;gap:8px}
+  .wants-h h2{font-size:19px}
+  .wants-h p{font-size:13.5px}
+  .keys{gap:16px;width:100%}
+  .key{gap:6px}
+  .key svg{width:9px;height:14px}
+  .under{padding:0 20px 24px;border-top-width:3px}
+  .themes{display:block}
+  .themes li{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:16px;padding:0 0 18px}
+  .themes li+li{border-top:1px solid var(--uline);padding-top:0}
+  .themes li .cut,.themes li .tally{grid-column:1}
+  .themes li .cut{grid-row:1/span 2}
+  .themes li .tally{grid-row:3;margin-top:6px;font-size:12px}
+  .themes h3{grid-column:2;grid-row:1;margin-top:12px;font-size:18px}
+  .themes p.ask{grid-column:2;grid-row:2;font-size:16px}
+  .themes p.refs{grid-column:2;grid-row:3;font-size:12.5px}
+  .foot{display:block;margin-top:8px;padding-top:12px;font-size:12px}
+  .foot .url{white-space:normal;text-align:left;margin-top:8px}
+}
+@media print{
+  body{background:none}
+  .tools{display:none}
+  .stage{padding:0}
+  .slide{width:13.333in;height:7.5in;aspect-ratio:auto}
+}
+</style>
+</head>
+<body>
+<nav class="tools" aria-label="This summary">
+<a class="back" href="__DECK__">Back to the presentation</a>
+<a class="btn" href="__DECK__summary.pdf" download="bleeding-to-death-summary.pdf">Download as a PDF</a>
+</nav>
+<div class="stage">
+<main class="slide" aria-labelledby="t">
+<div class="above">
+<p class="kick">House of Lords Science and Technology Committee, 2nd Report of Session 2024–26 (HL Paper 192), published 5 November 2025</p>
+<h1 id="t">Bleeding to death: <span class="sub">the science and technology growth emergency</span></h1>
+<div class="left">
+<p class="lede">The UK economy <q>is bleeding out in a national crisis of growth</q>, the committee warned, and science and technology are where it shows most. The UK starts companies well but struggles to scale them: shallow capital, risk-averse investors and low valuations send promising firms overseas to grow.</p>
+
+<section class="col" aria-labelledby="h-why">
+<h2 id="h-why">The diagnosis</h2>
+<ul class="figs">
+<li><b>13th</b><span>for scaling up companies, against 3rd for start-ups, in the OECD’s 2014 ranking <cite>(paragraph 19)</cite></span></li>
+<li><b>£2 trillion</b><span>in UK workplace pensions, yet their investment in UK companies has collapsed <cite>(paragraph 59)</cite></span></li>
+<li><b>17 times</b><span>the up-front visa costs scientists face in other research-intensive countries <cite>(paragraphs 185 and 189)</cite></span></li>
+</ul>
+</section>
+</div>
+
+<section class="col" aria-labelledby="h-since">
+<h2 id="h-since">What has happened since</h2>
+<ol class="since">
+<li><time datetime="2025-11-26">26 Nov 2025</time><span><a href="https://www.gov.uk/government/speeches/budget-2025-speech">The Budget</a> exempts new listings from stamp duty for three years and cuts the cash ISA limit.</span></li>
+<li><time datetime="2026-02-03">3 Feb 2026</time><span><a href="https://committees.parliament.uk/publications/51379/documents/285273/default/">The Government responds</a>: it agrees with most recommendations, but not the National Council.</span></li>
+<li><time datetime="2026-03">March 2026</time><span><a href="https://www.ukri.org/news/new-plan-to-help-the-next-generation-of-tech-businesses-thrive/">Innovate UK recasts itself</a> as a due diligence engine for investors.</span></li>
+<li><time datetime="2026-04">April 2026</time><span><a href="https://www.linklaters.com/insights/blogs/pensionlinks/2026/may/pension-schemes-act-2026">The Pension Schemes Act</a> forces schemes to consolidate, with a capped reserve power over their investments.</span></li>
+<li><time datetime="2026-07">July 2026</time><span><a href="https://www.gov.uk/government/news/machinery-of-government-changes-fact-sheet">Science moves</a> into a new Department for Business, Innovation, Science and Trade.</span></li>
+<li class="new"><time datetime="2026-12-17">17 Dec 2026</time><span><a href="https://www.gov.uk/government/publications/hope-for-britain">The ten-year plan</a> promises stakes in British AI companies and a <span class="nw">£1bn-plus</span> fund-of-funds for pensions.</span></li>
+<li class="next"><time datetime="2027-01-29">29 Jan 2027</time><span>The House of Lords is due to debate the report.</span></li>
+</ol>
+</section>
+</div>
+
+<div class="wants-h">
+<h2>What the committee wants</h2>
+<p>Its 70 conclusions and recommendations: five set out the diagnosis, the rest fall into seven themes. A drop for each paragraph, longer for longer ones.</p>
+<p class="keys"><span class="key"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M3.8,.5C3.8,4.35 1,5.4 1,11.5A4,4 0 0,0 9,11.5C9,5.4 6.2,4.35 6.2,.5Z"/></svg>recommendation</span><span class="key c"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M3.8,.5C3.8,4.35 1,5.4 1,11.5A4,4 0 0,0 9,11.5C9,5.4 6.2,4.35 6.2,.5Z"/></svg>conclusion</span></p>
+</div>
+
+<section class="under" aria-label="What the committee wants, by theme">
+<ol class="themes">
+<li data-pri="stay"><svg class="cut" aria-hidden="true"></svg><p class="tally"></p><h3>Keep companies in the UK</h3><p class="ask">End the laissez-faire approach to takeovers, and decide which technologies the UK must control.</p><p class="refs"><a href="__DECK__explore/#r=12">Recommendation 12</a></p></li>
+<li data-pri="capital"><svg class="cut" aria-hidden="true"></svg><p class="tally"></p><h3>Put UK capital to work</h3><p class="ask">Make the pension reforms reach UK science and technology, and steer savers towards UK shares.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=16">16</a> and <a href="__DECK__explore/#r=20">20</a></p></li>
+<li data-pri="procure"><svg class="cut" aria-hidden="true"></svg><p class="tally"></p><h3>Buy from innovators</h3><p class="ask">Give every department a share of procurement for innovative UK small firms, rising to 3%.</p><p class="refs"><a href="__DECK__explore/#r=25">Recommendation 25</a></p></li>
+<li data-pri="public"><svg class="cut" aria-hidden="true"></svg><p class="tally"></p><h3>One public investment pipeline, at scale</h3><p class="ask">Scale up and consolidate the public investment bodies, so companies stop falling through the gaps.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=27">27</a>, <a href="__DECK__explore/#r=29">29</a> and <a href="__DECK__explore/#r=39">39</a></p></li>
+<li data-pri="people"><svg class="cut" aria-hidden="true"></svg><p class="tally"></p><h3>Talent, networks and regulation</h3><p class="ask">Cut up-front visa costs, review the Scale-up Worker visa, and give innovators a regulatory front door.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=45">45</a> and <a href="__DECK__explore/#r=59">59</a></p></li>
+<li data-pri="research"><svg class="cut" aria-hidden="true"></svg><p class="tally"></p><h3>Protect the research base</h3><p class="ask">Set out a long-term plan for university finances; a levy on international students is likely to be self-defeating.</p><p class="refs"><a href="__DECK__explore/#r=61">Recommendation 61</a></p></li>
+<li data-pri="council"><svg class="cut" aria-hidden="true"></svg><p class="tally"></p><h3>Leadership from the top</h3><p class="ask">A National Council for Science, Technology and Growth, with the clout of the National Security Council.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=68">68</a> and <a href="__DECK__explore/#r=69">69</a></p></li>
+</ol>
+<div class="foot">
+<p>An unofficial summary, not a Parliament publication: the themes and summaries are ours, so check <a href="https://publications.parliament.uk/pa/ld5901/ldselect/ldsctech/192/192.pdf">the report</a> for the exact wording. 30 of the 34 recommendations are addressed to the Government, its departments or ministers. Events are to 20 December 2026; we do not claim the report caused them.</p>
+<p class="url">The full guide, in 17 slides:<br><a href="__DECK__">lords-inquiries.github.io/recommendations/bleeding-to-death</a></p>
+</div>
+</section>
+</main>
+</div>
+<script>
+(()=>{
+const D=/*__DATA__*/null;
+if(!D)return;
+const NS='http://www.w3.org/2000/svg',R=D.recs,TOP=Math.max(...R.map(r=>r.words));
+const MAXN=Math.max(...D.priorities.filter(p=>p.id!=='other').map(p=>R.filter(r=>r.pri===p.id).length));
+const f=v=>(+v).toFixed(2);
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+/* the presentation's drop: a narrow neck at the cut, swelling to a round end */
+function dropPath(x,y,h,r){
+  if(h<2*r+.6){const rr=Math.max(.3,h/2),cy=y+h-rr;return `M${f(x-rr)},${f(cy)}a${f(rr)},${f(rr)} 0 1,0 ${f(2*rr)},0a${f(rr)},${f(rr)} 0 1,0 ${f(-2*rr)},0Z`}
+  const n=Math.max(.5,r*.3),b=y+h-r,k=h-2*r;
+  return `M${f(x-n)},${f(y)}C${f(x-n)},${f(y+k*.55)} ${f(x-r)},${f(y+k*.7)} ${f(x-r)},${f(b)}A${f(r)},${f(r)} 0 0,0 ${f(x+r)},${f(b)}C${f(x+r)},${f(y+k*.7)} ${f(x+n)},${f(y+k*.55)} ${f(x+n)},${f(y)}Z`;
+}
+/* one row of drops per theme, hanging from the cut, on a common scale, so the columns can be compared */
+document.querySelectorAll('.themes li').forEach(li=>{
+  const rs=R.filter(r=>r.pri===li.dataset.pri),svg=li.querySelector('svg');
+  const W=200,H=74,SP=W/MAXN,RR=Math.min(SP*.34,5.2);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  rs.forEach((r,i)=>{
+    const x=SP*(i+.5),h=Math.max(2*RR+1,(H-2)*(.22+.78*Math.sqrt(r.words/TOP)));
+    const a=el('a',{href:document.querySelector('.back').getAttribute('href')+'explore/#r='+r.n},svg);
+    el('title',{},a).textContent=(r.kind==='rec'?'Recommendation ':'Conclusion ')+r.n;
+    el('rect',{x:f(x-SP/2),y:0,width:f(SP),height:H,fill:'transparent'},a);
+    const d=dropPath(x,0,h,RR);
+    el('path',r.kind==='rec'?{d,fill:'#FF4155'}:{d,fill:'#0F2A26',stroke:'#FF4155','stroke-width':1.3},a);
+  });
+  const n=rs.filter(r=>r.kind==='rec').length;
+  li.querySelector('.tally').textContent=`${n} recommendation${n===1?'':'s'}, ${rs.length-n} conclusion${rs.length-n===1?'':'s'}`;
+});
+})();
+</script>
+</body>
+</html>

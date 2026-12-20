@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Innovation in the NHS: personalised medicine and AI, on one slide</title>
+<meta name="description" content="The House of Lords Science and Technology Committee’s 2026 report on innovation in the NHS, on one slide: why it matters, what the committee wants, and what happens next. An unofficial summary.">
+<link rel="canonical" href="__URL__">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Innovation in the NHS: personalised medicine and AI, on one slide">
+<meta property="og:description" content="The committee’s 2026 report on one slide: why it matters, its six priorities and what happens next.">
+<meta property="og:url" content="__URL__">
+<meta property="og:image" content="__OG__">
+<meta name="twitter:card" content="summary_large_image">
+<!--
+ONE-SLIDE SUMMARY, on the pattern of the long-duration energy storage one. The slide is a 16:9 page: at the top,
+the report, why it matters and what happens next; below, the committee's six priorities, a column each, with its
+paragraphs drawn as the presentation draws them: a stretch of double helix with a rung for each paragraph, in report
+order, strong for recommendations and faint for conclusions. The same page prints to a one-page PDF at
+13.333 × 7.5 inches (a widescreen slide). Sizes are in cqw (hundredths of the slide's width), so the slide scales as
+one; below 900px it reflows into a column.
+-->
+<style>
+@font-face{font-family:"Archivo";src:url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2-variations"),url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@page{size:13.333in 7.5in;margin:0}
+:root{--sans:"Archivo",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;
+  --paper:#F3F5F4;--ink:#16232E;--mute:#586570;--line:#D3DADE;--pink:#C8156F;
+  --slate:#16232E;--uink:#E8EEF1;--umute:#9FB0BC;--uline:#2F3E4A;--rung:#FF4FA3;
+  --desk:#C8D0D5}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--sans)}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+
+/* the viewer: a bar, then the slide as large as the window allows */
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:min(calc(100% - 32px), calc((100vh - 86px) * 16 / 9));margin:0 auto;padding:14px 0 12px;font:500 14px/1.3 var(--sans)}
+.tools .back{margin-right:auto;font-weight:600;text-decoration:none}
+.tools .back:hover{text-decoration:underline}
+.tools .btn{display:inline-flex;align-items:center;min-height:40px;padding:9px 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
+.tools .btn:hover{background:#2A3B49}
+.stage{padding:0 16px 22px}
+
+.slide{position:relative;container-type:inline-size;width:min(100%, calc((100vh - 86px) * 16 / 9));aspect-ratio:16/9;margin:0 auto;background:var(--paper);overflow:hidden;
+  display:grid;grid-template-rows:auto auto minmax(0,1fr);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.above{padding:2.5cqw 4cqw 0;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);column-gap:3.4cqw;align-items:start}
+.left{display:flex;flex-direction:column}
+.kick{grid-column:1/-1;margin:0;font:500 .86cqw/1.3 var(--sans);color:var(--mute)}
+h1{grid-column:1/-1;margin:.55cqw 0 0;font:820 4.35cqw/.98 var(--sans);font-stretch:74%;letter-spacing:-.012em;color:var(--ink)}
+h1 .sub{font-size:.5em;font-weight:620;font-stretch:80%;letter-spacing:0}
+.lede{margin:1.35cqw 0 0;font:400 1.36cqw/1.42 var(--serif);color:var(--ink)}
+.lede q{quotes:"“" "”" "‘" "’"}
+.col{margin-top:1.7cqw;border-top:.16cqw solid var(--ink);padding-top:.7cqw}
+h2{margin:0;font:700 .98cqw/1.25 var(--sans);color:var(--ink)}
+
+/* why it matters: three figures */
+.figs{list-style:none;margin:.45cqw 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw}
+.figs b{display:block;font:800 2.55cqw/1 var(--sans);font-stretch:68%;letter-spacing:-.005em;color:var(--ink)}
+.figs span{display:block;margin-top:.22cqw;font:400 .93cqw/1.36 var(--serif);color:var(--ink)}
+.figs cite{font-style:normal;color:var(--mute)}
+
+/* what happens next: a dated list, then what to watch */
+.since,.watch{list-style:none;margin:.45cqw 0 0;padding:0}
+.since li{display:grid;grid-template-columns:6.2cqw minmax(0,1fr);gap:.8cqw;padding:.28cqw 0;border-top:1px solid var(--line);font:400 .9cqw/1.3 var(--serif)}
+.since li:first-child{border-top:0}
+.since time,.since .when{font:600 .78cqw/1.5 var(--sans);color:var(--mute)}
+.since .new time,.since .next time,.since .next .when{color:var(--pink)}
+.since .next{border-top-style:dashed}
+.since .next span:last-child{font-style:italic}
+h3.w{margin:1.1cqw 0 0;font:700 .86cqw/1.25 var(--sans);color:var(--ink)}
+.watch li{padding:.28cqw 0 .28cqw 1cqw;border-top:1px solid var(--line);font:400 .9cqw/1.3 var(--serif);position:relative}
+.watch li:first-child{border-top:0}
+.watch li::before{content:"";position:absolute;left:0;top:.72cqw;width:.42cqw;height:.16cqw;background:var(--pink)}
+.watch a{color:var(--mute)}
+
+/* the committee's six priorities, each a stretch of the helix */
+.wants-h{display:flex;align-items:baseline;gap:1.4cqw;padding:1.3cqw 4cqw .6cqw;flex-wrap:wrap}
+.wants-h h2{font-size:1.22cqw}
+.wants-h p{margin:0;font:400 .86cqw/1.3 var(--sans);color:var(--mute)}
+.keys{display:flex;gap:1.1cqw}
+.key{display:inline-flex;align-items:center;gap:.4cqw}
+.key i{display:inline-block;width:.24cqw;height:1.05cqw;border-radius:.12cqw;background:var(--pink)}
+.key i.c{width:.1cqw;background:var(--mute)}
+.under{background:var(--slate);color:var(--uink);padding:1.2cqw 4cqw 1.3cqw}
+.themes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:1.7cqw}
+.themes li{display:flex;flex-direction:column}
+.helix{display:block;width:100%;height:auto;overflow:visible}
+.helix a:focus-visible{outline:none}
+.helix a:focus-visible line{stroke:#fff}
+.tally{margin:.35cqw 0 0;font:500 .72cqw/1.3 var(--sans);color:var(--umute)}
+.themes h3{margin:.75cqw 0 0;font:700 1.08cqw/1.12 var(--sans);font-stretch:84%;color:#fff;text-wrap:balance}
+.themes p.ask{margin:.4cqw 0 0;font:400 .93cqw/1.34 var(--serif);color:var(--uink)}
+.themes p.refs{margin:.45cqw 0 0;font:500 .74cqw/1.35 var(--sans);color:var(--umute)}
+.themes p.refs a{color:var(--rung);text-decoration-color:rgba(255,79,163,.5)}
+.foot{display:flex;gap:2cqw;align-items:flex-end;justify-content:space-between;margin-top:1.1cqw;padding-top:.75cqw;border-top:1px solid var(--uline);font:400 .72cqw/1.4 var(--sans);color:var(--umute)}
+.foot p{margin:0;max-width:76em}
+.foot .url{white-space:nowrap;text-align:right;color:var(--uink)}
+.foot .url a{color:var(--rung);font-weight:600}
+
+/* a phone or a tablet held upright: one column, ordinary sizes (screens only: Chrome tests print media queries against its
+   default paper, not this page's @page size, so an unqualified query would catch the PDF too) */
+@media screen and (max-width:900px){
+  .tools{max-width:none;padding:12px 16px}
+  .stage{padding:0}
+  .slide{width:auto;aspect-ratio:auto;container-type:normal;overflow:visible}
+  .above{display:block;padding:24px 20px 0}
+  .kick{font-size:13px}
+  h1{margin-top:8px;font-size:40px}
+  h1 .sub{display:block;margin-top:6px;font-size:24px;line-height:1.1}
+  .lede{margin-top:16px;font-size:19px}
+  .col{margin-top:24px;padding-top:10px;border-top-width:2px}
+  h2{font-size:16px}
+  .figs{gap:14px;margin-top:8px}
+  .figs b{font-size:36px}
+  .figs span{font-size:16px}
+  .since li{grid-template-columns:96px minmax(0,1fr);gap:12px;padding:8px 0;font-size:16px}
+  .since time,.since .when{font-size:13px}
+  h3.w{margin-top:18px;font-size:14px}
+  .watch li{padding:8px 0 8px 16px;font-size:16px}
+  .watch li::before{top:17px;width:7px;height:2px}
+  .figs{grid-template-columns:1fr}
+  .wants-h{padding:28px 20px 10px;gap:8px}
+  .wants-h h2{font-size:19px}
+  .wants-h p{font-size:13.5px}
+  .keys{gap:16px;width:100%}
+  .key{gap:6px}
+  .key i{width:3px;height:14px;border-radius:2px}
+  .key i.c{width:1.5px}
+  .under{padding:16px 20px 24px}
+  .themes{display:block}
+  .themes li{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:16px;padding:12px 0 18px}
+  .themes li+li{border-top:1px solid var(--uline)}
+  .themes li .helix,.themes li .tally{grid-column:1}
+  .themes li .helix{grid-row:1/span 2;margin-top:12px}
+  .themes li .tally{grid-row:3;margin-top:6px;font-size:12px}
+  .themes h3{grid-column:2;grid-row:1;margin-top:12px;font-size:18px}
+  .themes p.ask{grid-column:2;grid-row:2;font-size:16px}
+  .themes p.refs{grid-column:2;grid-row:3;font-size:12.5px}
+  .foot{display:block;margin-top:8px;padding-top:12px;font-size:12px}
+  .foot .url{white-space:normal;text-align:left;margin-top:8px}
+}
+@media print{
+  body{background:none}
+  .tools{display:none}
+  .stage{padding:0}
+  .slide{width:13.333in;height:7.5in;aspect-ratio:auto}
+}
+</style>
+</head>
+<body>
+<nav class="tools" aria-label="This summary">
+<a class="back" href="__DECK__">Back to the presentation</a>
+<a class="btn" href="__DECK__summary.pdf" download="innovation-in-the-nhs-summary.pdf">Download as a PDF</a>
+</nav>
+<div class="stage">
+<main class="slide" aria-labelledby="t">
+<div class="above">
+<p class="kick">House of Lords Science and Technology Committee, 1st Report of Session 2026–27 (HL Paper 93), published 26 November 2026</p>
+<h1 id="t">Innovation in the NHS: <span class="sub">Personalised Medicine and AI—lost opportunities?</span></h1>
+<div class="left">
+<p class="lede">The NHS <q>does not have an innovation problem, but it struggles to adopt proven innovations effectively</q>, the committee found. Unclear accountability, short-term budgets and procurement repeated trust by trust keep personalised medicine and AI from reaching patients at scale.</p>
+
+<section class="col" aria-labelledby="h-why">
+<h2 id="h-why">Why it matters</h2>
+<ul class="figs">
+<li><b>99.5%</b><span>of genomes in the 100,000 Genomes Project had a variant that would make a medicine ineffective or harmful <cite>(paragraph 34)</cite></span></li>
+<li><b>200+</b><span>NHS trusts, each running its own procurement and relying on different evidence <cite>(summary)</cite></span></li>
+<li><b>6% fewer</b><span>clinical academics than in 2012, while the number of consultants grew by half <cite>(paragraph 300)</cite></span></li>
+</ul>
+</section>
+</div>
+
+<section class="col" aria-labelledby="h-next">
+<h2 id="h-next">What happens next</h2>
+<ol class="since">
+<li><time datetime="2026-11-26">26 Nov 2026</time><span><a href="https://publications.parliament.uk/pa/ld5902/ldselect/ldsctech/93/93.pdf">The report is published</a>, with 39 recommendations.</span></li>
+<li class="new"><time datetime="2026-12-11">11 Dec 2026</time><span><a href="https://www.gov.uk/government/consultations/draft-guidance-on-predetermined-change-control-plans-pccps">The MHRA consults</a> on pre-agreed updates to AI medical devices.</span></li>
+<li class="next"><time datetime="2027-02-10">10 Feb 2027</time><span>The Government’s response is due, put back from 26 January.</span></li>
+<li class="next"><span class="when">Then</span><span>The report can be debated in the House of Lords.</span></li>
+</ol>
+<h3 class="w">Worth watching</h3>
+<ul class="watch">
+<li>The ten-year NHS workforce plan <a href="__DECK__explore/#r=75">(recommendation 75)</a></li>
+<li>A strategy for the Health Data Research Service <a href="__DECK__explore/#r=41">(recommendation 41)</a></li>
+<li>New powers for the MHRA over AI as a medical device <a href="__DECK__explore/#r=61">(recommendation 61)</a></li>
+</ul>
+</section>
+</div>
+
+<div class="wants-h">
+<h2>What the committee wants</h2>
+<p>Its six priorities, which take in 70 of its 75 conclusions and recommendations: a rung for each paragraph, in report order.</p>
+<p class="keys"><span class="key"><i aria-hidden="true"></i>recommendation</span><span class="key"><i class="c" aria-hidden="true"></i>conclusion</span></p>
+</div>
+
+<section class="under" aria-label="What the committee wants, by priority">
+<ol class="themes">
+<li data-pri="scale"><svg class="helix" aria-hidden="true"></svg><p class="tally"></p><h3>Fund and commission innovations that work at a national scale</h3><p class="ask">Replace one-trust pilots with proof of value, and buy proven technologies once, nationally or regionally.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=23">23</a> and <a href="__DECK__explore/#r=27">27</a></p></li>
+<li data-pri="data"><svg class="helix" aria-hidden="true"></svg><p class="tally"></p><h3>Build a sovereign health data capability for the UK</h3><p class="ask">Back the Health Data Research Service for the long term, and develop a sovereign AI capability for health.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=41">41</a> and <a href="__DECK__explore/#r=53">53</a></p></li>
+<li data-pri="pm"><svg class="helix" aria-hidden="true"></svg><p class="tally"></p><h3>Roll out personalised medicine with supporting evidence</h3><p class="ask">Publish a pharmacogenomics plan, and build the evidence before screening newborns’ genomes or using risk scores.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=7">7</a> and <a href="__DECK__explore/#r=2">2</a></p></li>
+<li data-pri="people"><svg class="helix" aria-hidden="true"></svg><p class="tally"></p><h3>Invest in the workforce and clinical trials</h3><p class="ask">Protect clinicians’ time for research and innovation, and keep speeding up clinical trials.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=69">69</a> and <a href="__DECK__explore/#r=67">67</a></p></li>
+<li data-pri="account"><svg class="helix" aria-hidden="true"></svg><p class="tally"></p><h3>Provide clear accountability and better budgeting for innovation</h3><p class="ask">Name who answers for adoption, nationally and in each trust, and budget over several years for curative therapies.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=31">31</a> and <a href="__DECK__explore/#r=33">33</a></p></li>
+<li data-pri="ai"><svg class="helix" aria-hidden="true"></svg><p class="tally"></p><h3>Modernise and clarify regulation for AI in healthcare</h3><p class="ask">Give the MHRA the powers to regulate AI as a medical device, and clinicians practical guidance on using it.</p><p class="refs">Recommendations <a href="__DECK__explore/#r=61">61</a> and <a href="__DECK__explore/#r=63">63</a></p></li>
+</ol>
+<div class="foot">
+<p>An unofficial summary, not a Parliament publication: the priorities are the committee’s, the summaries ours, so check <a href="https://publications.parliament.uk/pa/ld5902/ldselect/ldsctech/93/93.pdf">the report</a> for the exact wording. 24 of the 39 recommendations are addressed to the Government or its health department. Events are to 20 December 2026; we do not claim the report caused them.</p>
+<p class="url">The full guide, in 12 slides:<br><a href="__DECK__">lords-inquiries.github.io/recommendations/innovation-in-the-nhs</a></p>
+</div>
+</section>
+</main>
+</div>
+<script>
+(()=>{
+const D=/*__DATA__*/null;
+if(!D)return;
+const NS='http://www.w3.org/2000/svg',R=D.recs;
+const MAXN=Math.max(...D.priorities.filter(p=>p.id!=='other').map(p=>R.filter(r=>r.pri===p.id).length));
+const f=v=>(+v).toFixed(2);
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+/* each priority is a stretch of the presentation's double helix, on a common scale so the columns can be compared:
+   a rung for each paragraph in report order, about ten to a turn, as in DNA */
+const W=200,H=58,SP=W/MAXN,AMP=21,CY=H/2,TW=2*Math.PI/10.5,PH=Math.PI/2-TW/2;
+const deck=document.querySelector('.back').getAttribute('href');
+document.querySelectorAll('.themes li').forEach(li=>{
+  const rs=R.filter(r=>r.pri===li.dataset.pri),svg=li.querySelector('svg'),L=rs.length*SP;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const th=x=>PH+x/SP*TW;
+  /* each strand, split where it passes behind the other */
+  const strand=s=>{const back=[],front=[];let cur=null,side=null;
+    for(let k=0;k<=Math.ceil(L/1.5);k++){const x=Math.min(L,k*1.5),t=th(x),y=CY-s*AMP*Math.sin(t),z=s*Math.cos(t)>=0;
+      if(z!==side){if(cur)(side?front:back).push(cur);cur=cur?[cur[cur.length-1]]:[];side=z}
+      cur.push(f(x)+','+f(y))}
+    if(cur)(side?front:back).push(cur);
+    return{back,front}};
+  const A=strand(1),B=strand(-1);
+  const path=(segs,o)=>segs.forEach(p=>p.length>1&&el('path',{d:'M'+p.join('L'),fill:'none',stroke:'#E8EEF1','stroke-width':1.5,'stroke-linecap':'round',opacity:o},svg));
+  path(A.back,.3);path(B.back,.3);
+  rs.forEach((r,i)=>{
+    const x=SP*(i+.5),t=th(x),y1=CY-AMP*Math.sin(t),y2=CY+AMP*Math.sin(t),rec=r.kind==='rec';
+    const a=el('a',{href:deck+'explore/#r='+r.n},svg);
+    el('title',{},a).textContent=(rec?'Recommendation ':'Conclusion ')+r.n;
+    el('rect',{x:f(x-SP/2),y:0,width:f(SP),height:H,fill:'transparent'},a);
+    el('line',{x1:f(x),y1:f(y1),x2:f(x),y2:f(y2),stroke:rec?'#FF4FA3':'#9FB0BC','stroke-width':rec?2.8:1.2,'stroke-linecap':'round'},a);
+  });
+  path(A.front,.95);path(B.front,.95);
+  const n=rs.filter(r=>r.kind==='rec').length;
+  li.querySelector('.tally').textContent=`${n} recommendation${n===1?'':'s'}, ${rs.length-n} conclusion${rs.length-n===1?'':'s'}`;
+});
+})();
+</script>
+</body>
+</html>
