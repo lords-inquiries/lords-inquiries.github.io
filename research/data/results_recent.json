@@ -1,0 +1,375 @@
+{
+ "n": 185,
+ "by_report": {
+  "BLD": {
+   "done": 3,
+   "part": 21,
+   "accepted": 3,
+   "none": 0,
+   "rejected": 7,
+   "back": 0,
+   "n": 34
+  },
+  "EB": {
+   "done": 6,
+   "part": 25,
+   "accepted": 0,
+   "none": 8,
+   "rejected": 0,
+   "back": 1,
+   "n": 40
+  },
+  "LDES": {
+   "done": 9,
+   "part": 18,
+   "accepted": 0,
+   "none": 3,
+   "rejected": 0,
+   "back": 0,
+   "n": 30
+  },
+  "POL": {
+   "done": 2,
+   "part": 9,
+   "accepted": 0,
+   "none": 3,
+   "rejected": 7,
+   "back": 0,
+   "n": 21
+  },
+  "FOR": {
+   "done": 0,
+   "part": 10,
+   "accepted": 7,
+   "none": 11,
+   "rejected": 3,
+   "back": 0,
+   "n": 31
+  },
+  "SUP": {
+   "done": 5,
+   "part": 19,
+   "accepted": 0,
+   "none": 4,
+   "rejected": 0,
+   "back": 1,
+   "n": 29
+  }
+ },
+ "part_patterns": {
+  "A": {
+   "name": "Under way or late",
+   "n": 20,
+   "outcome_not": 14,
+   "by_ask": {
+    "body": 5,
+    "policy": 4,
+    "money": 3,
+    "research": 2,
+    "practice": 2,
+    "publish": 2,
+    "plan": 2
+   }
+  },
+  "B": {
+   "name": "Less than asked",
+   "n": 32,
+   "outcome_not": 22,
+   "by_ask": {
+    "practice": 8,
+    "policy": 7,
+    "money": 5,
+    "research": 5,
+    "publish": 4,
+    "body": 2,
+    "plan": 1
+   }
+  },
+  "C": {
+   "name": "Some parts of a bundle",
+   "n": 27,
+   "outcome_not": 14,
+   "by_ask": {
+    "policy": 6,
+    "publish": 5,
+    "plan": 4,
+    "practice": 4,
+    "research": 3,
+    "money": 3,
+    "body": 2
+   }
+  },
+  "D": {
+   "name": "A different route",
+   "n": 12,
+   "outcome_not": 7,
+   "by_ask": {
+    "practice": 3,
+    "publish": 3,
+    "plan": 2,
+    "policy": 2,
+    "body": 1,
+    "research": 1
+   }
+  },
+  "E": {
+   "name": "Broad ask, some movement",
+   "n": 11,
+   "outcome_not": 6,
+   "by_ask": {
+    "practice": 8,
+    "money": 2,
+    "research": 1
+   }
+  }
+ },
+ "part_outcome": {
+  "not": 63,
+  "partly": 38,
+  "solved": 1
+ },
+ "done_vs_rest": {
+  "vehicle_named": {
+   "done": {
+    "k": 15,
+    "n": 25,
+    "pct": 60.0
+   },
+   "rest": {
+    "k": 61,
+    "n": 160,
+    "pct": 38.1
+   }
+  },
+  "small_or_medium": {
+   "done": {
+    "k": 23,
+    "n": 25,
+    "pct": 92.0
+   },
+   "rest": {
+    "k": 116,
+    "n": 160,
+    "pct": 72.5
+   }
+  },
+  "no_big_new_money": {
+   "done": {
+    "k": 24,
+    "n": 25,
+    "pct": 96.0
+   },
+   "rest": {
+    "k": 115,
+    "n": 160,
+    "pct": 71.9
+   }
+  },
+  "accepted_outright": {
+   "done": {
+    "k": 9,
+    "n": 25,
+    "pct": 36.0
+   },
+   "rest": {
+    "k": 28,
+    "n": 160,
+    "pct": 17.5
+   }
+  },
+  "not_accepted_in_response": {
+   "done": {
+    "k": 12,
+    "n": 25,
+    "pct": 48.0
+   },
+   "rest": {
+    "k": 48,
+    "n": 160,
+    "pct": 30.0
+   }
+  },
+  "only_noted": {
+   "done": {
+    "k": 5,
+    "n": 25,
+    "pct": 20.0
+   },
+   "rest": {
+    "k": 22,
+    "n": 160,
+    "pct": 13.8
+   }
+  },
+  "dated_commitment": {
+   "done": {
+    "k": 4,
+    "n": 25,
+    "pct": 16.0
+   },
+   "rest": {
+    "k": 10,
+    "n": 160,
+    "pct": 6.2
+   }
+  }
+ },
+ "done_by_ask": {
+  "policy": 8,
+  "plan": 4,
+  "body": 4,
+  "publish": 4,
+  "research": 3,
+  "money": 1,
+  "practice": 1
+ },
+ "vehicle": {
+  "0": {
+   "n": 109,
+   "done": 10,
+   "part": 55,
+   "accepted": 2,
+   "none": 25,
+   "rejected": 15,
+   "back": 2
+  },
+  "1": {
+   "n": 76,
+   "done": 15,
+   "part": 47,
+   "accepted": 8,
+   "none": 4,
+   "rejected": 2,
+   "back": 0
+  }
+ },
+ "vehicle_tests": {
+  "done": {
+   "fisher_p": 0.0492,
+   "cmh": {
+    "or": 2.75,
+    "p": 0.025
+   }
+  },
+  "acted": {
+   "fisher_p": 0.0021,
+   "cmh": {
+    "or": 4.99,
+    "p": 0.0002
+   }
+  },
+  "nothing": {
+   "fisher_p": 0.0,
+   "cmh": {
+    "or": 0.11,
+    "p": 0.0
+   }
+  }
+ },
+ "vehicle_excl_refusals": {
+  "0": {
+   "n": 89,
+   "nothing_pct": 31.5,
+   "acted_pct": 66.3
+  },
+  "1": {
+   "n": 76,
+   "nothing_pct": 7.9,
+   "acted_pct": 81.6
+  }
+ },
+ "vehicle_within_stance": {
+  "accept": {
+   "0": {
+    "n": 12,
+    "acted_pct": 83.3,
+    "done_pct": 33.3
+   },
+   "1": {
+    "n": 25,
+    "acted_pct": 84.0,
+    "done_pct": 20.0
+   }
+  },
+  "already": {
+   "0": {
+    "n": 20,
+    "acted_pct": 70.0,
+    "done_pct": 5.0
+   },
+   "1": {
+    "n": 10,
+    "acted_pct": 90.0,
+    "done_pct": 50.0
+   }
+  },
+  "note": {
+   "0": {
+    "n": 24,
+    "acted_pct": 41.7,
+    "done_pct": 16.7
+   },
+   "1": {
+    "n": 3,
+    "acted_pct": 66.7,
+    "done_pct": 33.3
+   }
+  },
+  "partial": {
+   "0": {
+    "n": 30,
+    "acted_pct": 80.0,
+    "done_pct": 3.3
+   },
+   "1": {
+    "n": 35,
+    "acted_pct": 82.9,
+    "done_pct": 8.6
+   }
+  }
+ },
+ "by_size": {
+  "l": {
+   "n": 46,
+   "accepted_outright_pct": 8.7,
+   "done_pct": 4.3,
+   "acted_pct": 63.0,
+   "nothing_pct": 34.8
+  },
+  "m": {
+   "n": 79,
+   "accepted_outright_pct": 22.8,
+   "done_pct": 15.2,
+   "acted_pct": 72.2,
+   "nothing_pct": 22.8
+  },
+  "s": {
+   "n": 60,
+   "accepted_outright_pct": 25.0,
+   "done_pct": 18.3,
+   "acted_pct": 68.3,
+   "nothing_pct": 23.3
+  }
+ },
+ "by_money": {
+  "0": {
+   "n": 139,
+   "accepted_outright_pct": 23.0,
+   "done_pct": 17.3,
+   "acted_pct": 71.9,
+   "nothing_pct": 22.3
+  },
+  "1": {
+   "n": 46,
+   "accepted_outright_pct": 10.9,
+   "done_pct": 2.2,
+   "acted_pct": 58.7,
+   "nothing_pct": 37.0
+  }
+ },
+ "money_tests": {
+  "done": 0.0063,
+  "nothing": 0.0549
+ },
+ "money_accept_p": 0.0397
+}

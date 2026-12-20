@@ -1,0 +1,33 @@
+{
+ "named_in_response": [
+  "SUP42",
+  "SUP44",
+  "SUP50",
+  "POL2",
+  "LDES14",
+  "LDES15",
+  "LDES33",
+  "LDES42",
+  "LDES55",
+  "EB4",
+  "EB31",
+  "EB53",
+  "BLD20",
+  "BLD35",
+  "BLD59"
+ ],
+ "later_or_unnamed_vehicle": {
+  "SUP19": "Science and Technology Framework (March 2023)",
+  "SUP59": "Industrial Strategy (June 2025)",
+  "LDES6": "Clean Power 2030 Action Plan (December 2024)",
+  "LDES18": "Clean Power 2030 Action Plan (December 2024)",
+  "LDES35": "LDES cap and floor scheme",
+  "LDES49": "NESO Demand Flexibility Service"
+ },
+ "small_and_direct": {
+  "EB27": "network membership published with the response",
+  "EB63": "public dialogue with Sciencewise (2026)",
+  "EB65": "annual implementation reports (2025, 2026)",
+  "POL10": "DfT commissioned TRL research (2025)"
+ }
+}

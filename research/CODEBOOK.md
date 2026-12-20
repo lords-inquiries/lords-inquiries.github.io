@@ -49,3 +49,32 @@ Government" is named to act; `due` when there is a deadline; `num` when there is
 One coder, so codes for a sample will be re-checked against a simple keyword rule, and
 disagreements reported. Lords committees publish responses some time after receiving them, so
 response dates are publication dates.
+
+## Closer look at the six reports since 2022 (`analyse_recent.py`)
+
+These codes cover only the 185 recommendations in Superpower (2022), Neglected pollutants (2023), Long-duration energy storage (2024), Engineering biology (2025), Bleeding to death (2025) and Rebuilding forensic science (2026). One person coded them, so treat them as a reading, not a measurement.
+
+### What "done in part" meant (`coding/part_patterns.json`)
+
+Each of the 102 recommendations whose later status is `part` gets one main pattern:
+
+- **A Under way or late**: a step was taken (commissioned, consulted on, promised in a bill, a review started), or delivery is well behind the pace asked, but the thing asked for is not there yet.
+- **B Less than asked**: the thing exists, but smaller, narrower or less specific than asked: a pilot, one department or sector, less money, departments instead of named people.
+- **C Some parts of a bundle**: the recommendation held several asks and only some were met.
+- **D A different route**: the aim was pursued through a different mechanism from the one recommended.
+- **E Broad ask, some movement**: the recommendation was too general to be done in full; there is relevant activity.
+
+### Size and money (`coding/size_2022on.json`)
+
+Coded from the recommendation text alone, before looking at what happened.
+
+- `size`: `s` small (publish or clarify something, one process change in one body); `m` medium (a new scheme or a policy change within existing structures); `l` large (a new body or structure, change across government or the economy, or a major policy shift).
+- `money`: 1 if doing what was asked would need significant new public money (a new fund, programme or body with a budget); 0 otherwise.
+
+### Vehicle named in the response (`coding/vehicle_2022on.json`)
+
+1 if the response pointed to specific work already under way or scheduled that would deliver at least part of the ask: a scheme being designed, a strategy or plan in preparation, legislation or regulations, a Budget or Spending Review, or a formal review. 0 for general agreement, existing activity described in general terms, "will consider" or "will explore", and refusals. For an `alt` answer, 1 if the alternative was itself under way.
+
+### How the 25 done in full were delivered (`coding/done_routes.json`)
+
+`named_in_response` (vehicle named in the response), `later_or_unnamed_vehicle` (a strategy or scheme the response did not name, often one that came later) or `small_and_direct` (small enough to do directly).
