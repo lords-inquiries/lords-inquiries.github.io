@@ -757,7 +757,7 @@ def slide_since(r):
 <ul class="watch">{watch}</ul>
 <p class="acts"><a class="btn" href="#{slug}-recs">Every recommendation</a></p>
 </div>
-<ol class="tl{" dense" if len(items) > 7 else ""}">{"".join(items)}</ol>
+<ol class="tl{" dense" if len(items) > 7 else ""}{" denser" if len(items) > 9 else ""}">{"".join(items)}</ol>
 </div>
 </section>'''
 

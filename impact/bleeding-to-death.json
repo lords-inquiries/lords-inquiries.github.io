@@ -85,6 +85,16 @@
    "recs": []
   },
   {
+   "d": "2026-07-27",
+   "when": "July 2026",
+   "what": "Five pension providers, with the British Business Bank, begin exploring a UK Scale-up Fund of over £1 billion.",
+   "src": "scaleup26",
+   "recs": [
+    16,
+    17
+   ]
+  },
+  {
    "d": "2026-11-04",
    "when": "November 2026",
    "what": "DSIT publishes research towards Green Book guidance for appraising R&D.",
@@ -97,6 +107,7 @@
  ],
  "watch": [
   "Whether the pension reserve power is used from 2028",
+  "Whether the UK Scale-up Fund chooses a manager and starts investing",
   "How the Front Door copes with demand, given the office’s limited capacity",
   "The international student levy from August 2028",
   "Civil service pay reform promised for this Parliament",
@@ -206,6 +217,14 @@
   "gtv26": [
    "GOV.UK on the visa’s expansion, August 2026",
    "https://www.gov.uk/government/news/global-talent-visa-expanded-to-attract-worlds-brightest-researchers-to-power-british-innovation"
+  ],
+  "scaleup26": [
+   "GOV.UK, July 2026",
+   "https://www.gov.uk/government/news/uk-pension-giants-join-forces-to-unlock-1bn-to-back-britains-innovators"
+  ],
+  "sifted26": [
+   "Sifted on the race to manage the fund, August 2026",
+   "https://sifted.eu/articles/uk-scale-up-fund-managers-schroders/"
   ]
  },
  "recs": {
@@ -282,17 +301,19 @@
   },
   "16": {
    "s": "part",
-   "w": "The Pension Schemes Act 2026 requires defined contribution schemes to consolidate and reforms local government pension pools. It also gives ministers a reserve power, capped at the Mansion House Accord’s levels, to direct investment from 2028. We found no tracking of investment in science and technology companies.",
+   "w": "The Pension Schemes Act 2026 requires defined contribution schemes to consolidate and reforms local government pension pools. It also gives ministers a reserve power, capped at the Mansion House Accord’s levels, to direct investment from 2028. In July 2026 three local government pension pools, with Railpen and Nest, began exploring a UK Scale-up Fund of over £1 billion with the British Business Bank. We found no tracking of investment in science and technology companies.",
    "src": [
     "psa26",
-    "gr"
+    "gr",
+    "scaleup26"
    ],
    "o": {
     "v": "partly",
-    "t": "The law is in place, but money is moving slowly and mostly elsewhere: Accord signatories held £11.1 billion in UK private markets at the end of 2025, £8 billion of it in property, and venture funds said in May 2026 that they were still waiting for Mansion House money.",
+    "t": "The law is in place, but money is moving slowly and mostly elsewhere: Accord signatories held £11.1 billion in UK private markets at the end of 2025, £8 billion of it in property, and venture funds said in May 2026 that they were still waiting for Mansion House money. The Scale-up Fund was still choosing a manager in August, and we found no sign it had begun investing by mid-December.",
     "src": [
      "pp26",
-     "ukpc26"
+     "ukpc26",
+     "sifted26"
     ]
    },
    "a": {
@@ -302,13 +323,14 @@
   },
   "17": {
    "s": "part",
-   "w": "The Government agreed, citing the British Growth Partnership fund to bring in pension money, the VentureLink service and a second cohort of Venture Capital Fellowships.",
+   "w": "The Government agreed, citing the British Growth Partnership fund to bring in pension money, the VentureLink service and a second cohort of Venture Capital Fellowships. In July 2026 the British Business Bank and the Office for Investment joined five pension providers in exploring a UK Scale-up Fund of over £1 billion for science and technology companies.",
    "src": [
-    "gr"
+    "gr",
+    "scaleup26"
    ],
    "o": {
     "v": "not",
-    "t": "Coordination has produced schemes, but in May 2026 venture capital funds said Mansion House commitments had yet to materialise.",
+    "t": "Coordination has produced schemes, among them the proposed Scale-up Fund, but in May 2026 venture capital funds said Mansion House commitments had yet to materialise, and we found no sign the fund had begun investing by mid-December.",
     "src": [
      "ukpc26"
     ]
