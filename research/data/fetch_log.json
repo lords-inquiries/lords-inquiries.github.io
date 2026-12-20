@@ -489,16 +489,16 @@
  },
  "5115": {
   "ok": true,
-  "how": "api:50490:OriginalFormat:html",
-  "chars": 54459,
+  "how": "api:50490:OriginalFormat:docx",
+  "chars": 66809,
   "type": "Government Response",
   "date": "2021-03-15",
   "title": "Government response to Ageing: Science, Technology and Healthy Living report"
  },
  "5374": {
   "ok": true,
-  "how": "api:53872:OriginalFormat:html",
-  "chars": 22444,
+  "how": "api:53872:OriginalFormat:docx",
+  "chars": 19098,
   "type": "Government Response",
   "date": "2021-04-06",
   "title": "Government response to Catapults: bridging the gap between research and industry report"
@@ -513,8 +513,8 @@
  },
  "7490": {
   "ok": true,
-  "how": "api:78629:OriginalFormat:html",
-  "chars": 57263,
+  "how": "api:78629:OriginalFormat:docx",
+  "chars": 20580,
   "type": "Government Response",
   "date": "2021-09-27",
   "title": "Government response to Battery strategy goes flat: Net-zero target at risk report"
