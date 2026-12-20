@@ -1,0 +1,374 @@
+{
+ "_src": {
+  "ridge": "https://www.gov.uk/government/publications/national-overprescribing-review-report",
+  "m42": "https://gov.uk/government/consultations/raising-accessibility-standards-for-new-homes/outcome/raising-accessibility-standards-for-new-homes-summary-of-consultation-responses-and-government-response",
+  "m42late": "https://committees.parliament.uk/publications/50161/documents/270697/default/",
+  "dfg": "https://www.gov.uk/government/consultations/changing-the-way-government-allocates-disabled-facilities-grant-funding-to-local-authorities-in-england/outcome/changing-the-way-government-allocates-disabled-facilities-grant-funding-to-local-authorities-in-england-consultation-response",
+  "idp": "https://www.hra.nhs.uk/planning-and-improving-research/best-practice/increasing-diversity-people-taking-part-research/guidance-for-developing-and-submitting-an-inclusion-and-diversity-plan/",
+  "agenet": "https://ukri.org/news/researchers-at-28-uk-universities-team-up-to-tackle-healthy-ageing",
+  "diap": "https://gov.uk/government/publications/digital-inclusion-action-plan-first-steps",
+  "luwp": "https://www.health.org.uk/reports-and-analysis/analysis/healthy-life-expectancy-target-the-scale-of-the-challenge",
+  "lura": "https://www.gov.uk/government/publications/levelling-up-missions-annual-report-2025-to-2026",
+  "hdwp": "https://health.org.uk/news-and-comment/blogs/the-health-disparities-white-paper-disappearing-shows-a-dangerous-pattern",
+  "cateli": "https://ukri.org/news/catapult-eligibility-for-funding",
+  "cat16": "https://parallelparliament.co.uk/question/89810/catapult-centres",
+  "catrev": "https://gov.uk/government/publications/catapult-network-review-2021-how-the-uks-catapults-can-strengthen-research-and-development-capacity",
+  "callanan": "https://parallelparliament.co.uk/lord/lord-callanan/debate/2022-05-19/lords/lords-chamber/catapults-science-and-technology-committee-report",
+  "rir": "https://www.law.ox.ac.uk/content/ukri-build-network-promote-academic-engagement-catapults",
+  "iukrules": "https://www.gov.uk/government/publications/innovate-uk-open-funding-competition/open-programme-competition-guidance",
+  "riarail": "https://riagb.org.uk/common/Uploaded files/PressReleases/RF RIA Hendy July 2025.pdf",
+  "battreg": "https://www.daera-ni.gov.uk/articles/producer-responsibility-batteries",
+  "hyres": "https://ukhyres.ac.uk/uk-hyres-hub-launch/"
+ },
+ "ageing": {
+  "2": {
+   "s": "none",
+   "w": "A health disparities white paper was promised for 2022 and then dropped; no dedicated inequalities plan followed.",
+   "src": [
+    "hdwp"
+   ],
+   "conf": "m"
+  },
+  "5": {
+   "s": "part",
+   "w": "A named accountable GP for over-75s already existed; the wider coordinating role the committee described is not in place.",
+   "src": [],
+   "conf": "l"
+  },
+  "6": {
+   "s": "rejected",
+   "w": "The Government did not support making CGA a core part of medical training.",
+   "src": [],
+   "conf": "m"
+  },
+  "8": {
+   "s": "done",
+   "w": "The overprescribing review was published on 22 September 2021.",
+   "src": [
+    "ridge"
+   ],
+   "conf": "h"
+  },
+  "12": {
+   "s": "none",
+   "w": "No sign of a change in MHRA approach to multi-condition ageing trials.",
+   "src": [],
+   "conf": "l"
+  },
+  "14": {
+   "s": "part",
+   "w": "HRA and MHRA inclusion and diversity plan guidance, voluntary, finalised in 2026; no legal requirement.",
+   "src": [
+    "idp"
+   ],
+   "conf": "h"
+  },
+  "17": {
+   "s": "part",
+   "w": "UKRI funded £2m of ageing research networks (2022) and ageing research development awards (2023).",
+   "src": [
+    "agenet"
+   ],
+   "conf": "h"
+  },
+  "18": {
+   "s": "none",
+   "w": "No dedicated programme for trials of drugs targeting ageing found.",
+   "src": [],
+   "conf": "l"
+  },
+  "19": {
+   "s": "none",
+   "w": "No sign of the OSCHR ageing focus promised in the response.",
+   "src": [],
+   "conf": "l"
+  },
+  "20": {
+   "s": "rejected",
+   "w": "Coordination was given to OSCHR, not the Chief Medical Officer.",
+   "src": [],
+   "conf": "m"
+  },
+  "22": {
+   "s": "part",
+   "w": "Life Sciences Vision (2021) and Sector Plan (2025) and investment schemes; the UK lost some pharma investment in 2025.",
+   "src": [],
+   "conf": "m"
+  },
+  "31": {
+   "s": "none",
+   "w": "No campaign of the kind recommended found.",
+   "src": [],
+   "conf": "l"
+  },
+  "33": {
+   "s": "none",
+   "w": "No specific programme of interventional studies found.",
+   "src": [],
+   "conf": "l"
+  },
+  "36": {
+   "s": "none",
+   "w": "Public health was reorganised (OHID, 2021), but roles for healthy ageing were not set out.",
+   "src": [],
+   "conf": "l"
+  },
+  "37": {
+   "s": "part",
+   "w": "Some national measures (Health Check changes, tobacco and food rules), not a coordinated set.",
+   "src": [],
+   "conf": "m"
+  },
+  "38": {
+   "s": "part",
+   "w": "Disabled Facilities Grant raised to £711m–£761m a year; a 2022 promise to mandate M4(2) homes was never implemented.",
+   "src": [
+    "dfg",
+    "m42",
+    "m42late"
+   ],
+   "conf": "h"
+  },
+  "41": {
+   "s": "part",
+   "w": "Some funding through the Healthy Ageing Challenge and care technology work.",
+   "src": [],
+   "conf": "l"
+  },
+  "48": {
+   "s": "part",
+   "w": "A Digital Inclusion Action Plan (2025) names older people as a priority group.",
+   "src": [
+    "diap"
+   ],
+   "conf": "h"
+  },
+  "52": {
+   "s": "part",
+   "w": "The Healthy Ageing Challenge funded deployment projects until 2024.",
+   "src": [],
+   "conf": "l"
+  },
+  "54": {
+   "s": "part",
+   "w": "The 2022 Levelling Up White Paper recommitted to the target with an inequality goal, and annual reports followed under the 2023 Act; reporting is not by the Health Secretary and repeal is planned.",
+   "src": [
+    "luwp",
+    "lura"
+   ],
+   "conf": "h"
+  },
+  "57": {
+   "s": "none",
+   "w": "No senior responsible officer for the mission found.",
+   "src": [],
+   "conf": "l"
+  },
+  "60": {
+   "s": "none",
+   "w": "No cross-government strategy for the mission was produced.",
+   "src": [],
+   "conf": "m"
+  },
+  "61": {
+   "s": "none",
+   "w": "No such strategy was produced.",
+   "src": [],
+   "conf": "m"
+  }
+ },
+ "catapults": {
+  "2": {
+   "s": "part",
+   "w": "The Innovation Strategy (July 2021) set out ambitions, not a resourcing plan.",
+   "src": [],
+   "conf": "m"
+  },
+  "3": {
+   "s": "done",
+   "w": "From 1 June 2022 Catapults could apply for Research Council funding on the same basis as IROs and PSREs.",
+   "src": [
+    "cateli",
+    "callanan"
+   ],
+   "conf": "h"
+  },
+  "4": {
+   "s": "none",
+   "w": "The 30% cap on research organisation participation remains standard, with up to 50% by exception as before.",
+   "src": [
+    "iukrules",
+    "callanan"
+   ],
+   "conf": "h"
+  },
+  "5": {
+   "s": "none",
+   "w": "No change found in the balance between public and match funding.",
+   "src": [],
+   "conf": "l"
+  },
+  "6": {
+   "s": "part",
+   "w": "The 2023–28 funding agreements added local economic impact to Catapults' objectives.",
+   "src": [
+    "callanan",
+    "catrev"
+   ],
+   "conf": "m"
+  },
+  "7": {
+   "s": "none",
+   "w": "REF 2029 keeps engagement and impact at broadly the same weight; no stronger commercialisation incentive found.",
+   "src": [],
+   "conf": "l"
+  },
+  "9": {
+   "s": "none",
+   "w": "No change found.",
+   "src": [],
+   "conf": "l"
+  },
+  "10": {
+   "s": "part",
+   "w": "UKRI funded a network to promote academic engagement with Catapults, with researchers in residence.",
+   "src": [
+    "rir"
+   ],
+   "conf": "h"
+  },
+  "11": {
+   "s": "done",
+   "w": "£1.6bn for 2023–28, a 35% increase on a five-year cycle.",
+   "src": [
+    "cat16",
+    "catrev"
+   ],
+   "conf": "h"
+  },
+  "13": {
+   "s": "part",
+   "w": "The promised R&D places strategy was folded into levelling up; Innovation Accelerators (2022) and a local innovation fund (2025) followed.",
+   "src": [],
+   "conf": "m"
+  },
+  "15": {
+   "s": "part",
+   "w": "Catapult funding rose 35% for 2023–28, but no new Catapults were created.",
+   "src": [
+    "cat16"
+   ],
+   "conf": "h"
+  },
+  "17": {
+   "s": "part",
+   "w": "The Innovation Strategy (2021) and S&T Framework (2023) named priority technologies, without milestones for private investment.",
+   "src": [],
+   "conf": "m"
+  }
+ },
+ "battery-strategy": {
+  "2": {
+   "s": "done",
+   "w": "In November 2021 the Government confirmed phase-out dates of 2035 and 2040 for new non-zero-emission HGVs.",
+   "src": [],
+   "conf": "m"
+  },
+  "4": {
+   "s": "none",
+   "w": "Electrification continued at well under half the rate needed; industry still awaited a rolling programme in 2025.",
+   "src": [
+    "riarail"
+   ],
+   "conf": "h"
+  },
+  "7": {
+   "s": "part",
+   "w": "The Smart Systems and Flexibility Plan (2021) and later market reforms moved some way.",
+   "src": [],
+   "conf": "m"
+  },
+  "11": {
+   "s": "part",
+   "w": "The 2022 EV infrastructure strategy expects about 300,000 public chargers by 2030; council funding and 2023 chargepoint regulations followed.",
+   "src": [],
+   "conf": "m"
+  },
+  "13": {
+   "s": "part",
+   "w": "Some fire safety guidance for battery storage and new product safety powers.",
+   "src": [],
+   "conf": "l"
+  },
+  "16": {
+   "s": "part",
+   "w": "The Faraday Battery Challenge was extended (2022); fuel cells got far less.",
+   "src": [],
+   "conf": "m"
+  },
+  "17": {
+   "s": "part",
+   "w": "Extra battery and automotive funding (Faraday extension, DRIVE35); not clearly comparable to competitors.",
+   "src": [],
+   "conf": "m"
+  },
+  "18": {
+   "s": "part",
+   "w": "The response said stationary storage was already in UKBIC's remit; no dedicated expansion found.",
+   "src": [],
+   "conf": "l"
+  },
+  "19": {
+   "s": "part",
+   "w": "Faraday Institution next-generation work continued.",
+   "src": [],
+   "conf": "l"
+  },
+  "22": {
+   "s": "part",
+   "w": "EPSRC funded a £10.7m hydrogen research hub (2023), far smaller than the Faraday Institution or UKBIC.",
+   "src": [
+    "hyres"
+   ],
+   "conf": "h"
+  },
+  "27": {
+   "s": "done",
+   "w": "The UK Hydrogen Strategy was published in August 2021.",
+   "src": [],
+   "conf": "m"
+  },
+  "28": {
+   "s": "part",
+   "w": "Training support continued, but visa fees and the health surcharge rose sharply in 2023–24.",
+   "src": [],
+   "conf": "m"
+  },
+  "29": {
+   "s": "done",
+   "w": "The UK Critical Minerals Strategy was published in July 2022.",
+   "src": [],
+   "conf": "m"
+  },
+  "30": {
+   "s": "none",
+   "w": "Reform of battery producer responsibility rules has been repeatedly delayed; consultation now expected in 2026.",
+   "src": [
+    "battreg"
+   ],
+   "conf": "h"
+  },
+  "31": {
+   "s": "part",
+   "w": "An Industrial Strategy was published in 2025 and a Battery Strategy in 2023.",
+   "src": [],
+   "conf": "m"
+  },
+  "34": {
+   "s": "done",
+   "w": "The Net Zero, Heat and Buildings, Hydrogen and Transport Decarbonisation strategies were all published in 2021.",
+   "src": [],
+   "conf": "m"
+  }
+ }
+}

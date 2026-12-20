@@ -1,0 +1,31 @@
+{
+ "n": 162,
+ "agreement": 61.7,
+ "kappa": 0.43,
+ "table": {
+  "already": {
+   "already": 5,
+   "neither": 3,
+   "no": 0,
+   "yes": 5
+  },
+  "neither": {
+   "already": 24,
+   "neither": 18,
+   "no": 3,
+   "yes": 15
+  },
+  "no": {
+   "already": 1,
+   "neither": 0,
+   "no": 12,
+   "yes": 4
+  },
+  "yes": {
+   "already": 1,
+   "neither": 4,
+   "no": 2,
+   "yes": 65
+  }
+ }
+}

@@ -1,0 +1,200 @@
+{
+ "ageing": {
+  "2": {
+   "k": "plan",
+   "who": true,
+   "due": true
+  },
+  "5": {
+   "k": "practice",
+   "who": true
+  },
+  "6": {
+   "k": "practice",
+   "who": true
+  },
+  "8": {
+   "k": "publish"
+  },
+  "12": {
+   "k": "practice",
+   "who": true
+  },
+  "14": {
+   "k": "practice",
+   "who": true
+  },
+  "17": {
+   "k": "research",
+   "who": true
+  },
+  "18": {
+   "k": "research",
+   "who": true
+  },
+  "19": {
+   "k": "practice",
+   "who": true
+  },
+  "20": {
+   "k": "body",
+   "who": true
+  },
+  "22": {
+   "k": "policy"
+  },
+  "31": {
+   "k": "practice"
+  },
+  "33": {
+   "k": "research",
+   "who": true
+  },
+  "36": {
+   "k": "body"
+  },
+  "37": {
+   "k": "policy"
+  },
+  "38": {
+   "k": "policy"
+  },
+  "41": {
+   "k": "money"
+  },
+  "48": {
+   "k": "policy"
+  },
+  "52": {
+   "k": "policy"
+  },
+  "54": {
+   "k": "plan",
+   "who": true,
+   "due": true,
+   "num": true
+  },
+  "57": {
+   "k": "body",
+   "who": true
+  },
+  "60": {
+   "k": "plan",
+   "who": true
+  },
+  "61": {
+   "k": "plan"
+  }
+ },
+ "catapults": {
+  "2": {
+   "k": "plan",
+   "who": true
+  },
+  "3": {
+   "k": "policy",
+   "who": true
+  },
+  "4": {
+   "k": "policy",
+   "who": true
+  },
+  "5": {
+   "k": "policy",
+   "who": true
+  },
+  "6": {
+   "k": "policy",
+   "who": true
+  },
+  "7": {
+   "k": "policy",
+   "who": true
+  },
+  "9": {
+   "k": "practice",
+   "who": true
+  },
+  "10": {
+   "k": "practice",
+   "who": true
+  },
+  "11": {
+   "k": "policy",
+   "who": true,
+   "num": true
+  },
+  "13": {
+   "k": "policy",
+   "who": true
+  },
+  "15": {
+   "k": "money"
+  },
+  "17": {
+   "k": "plan",
+   "due": true
+  }
+ },
+ "battery-strategy": {
+  "2": {
+   "k": "policy",
+   "due": true
+  },
+  "4": {
+   "k": "money",
+   "due": true
+  },
+  "7": {
+   "k": "policy",
+   "who": true
+  },
+  "11": {
+   "k": "policy",
+   "due": true,
+   "num": true
+  },
+  "13": {
+   "k": "policy"
+  },
+  "16": {
+   "k": "money",
+   "who": true,
+   "due": true
+  },
+  "17": {
+   "k": "money"
+  },
+  "18": {
+   "k": "body",
+   "who": true
+  },
+  "19": {
+   "k": "money",
+   "who": true
+  },
+  "22": {
+   "k": "body"
+  },
+  "27": {
+   "k": "publish",
+   "due": true
+  },
+  "28": {
+   "k": "policy"
+  },
+  "29": {
+   "k": "plan"
+  },
+  "30": {
+   "k": "plan"
+  },
+  "31": {
+   "k": "publish"
+  },
+  "34": {
+   "k": "publish",
+   "due": true
+  }
+ }
+}

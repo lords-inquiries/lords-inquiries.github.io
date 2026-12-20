@@ -1,0 +1,1391 @@
+{
+ "n": 260,
+ "reports": 10,
+ "stance_counts": {
+  "partial": 82,
+  "already": 53,
+  "note": 46,
+  "accept": 45,
+  "reject": 21,
+  "none": 8,
+  "alt": 5
+ },
+ "later_counts": {
+  "part": 147,
+  "none": 45,
+  "done": 36,
+  "rejected": 19,
+  "accepted": 10,
+  "back": 3
+ },
+ "stance_by_report": {
+  "ageing": {
+   "accept": 1,
+   "already": 9,
+   "alt": 1,
+   "none": 1,
+   "note": 7,
+   "partial": 3,
+   "reject": 1
+  },
+  "battery-strategy": {
+   "accept": 1,
+   "already": 5,
+   "alt": 0,
+   "none": 4,
+   "note": 4,
+   "partial": 2,
+   "reject": 0
+  },
+  "bleeding-to-death": {
+   "accept": 14,
+   "already": 1,
+   "alt": 0,
+   "none": 1,
+   "note": 0,
+   "partial": 12,
+   "reject": 6
+  },
+  "catapults": {
+   "accept": 3,
+   "already": 0,
+   "alt": 0,
+   "none": 0,
+   "note": 3,
+   "partial": 6,
+   "reject": 0
+  },
+  "engineering-biology": {
+   "accept": 10,
+   "already": 1,
+   "alt": 0,
+   "none": 0,
+   "note": 6,
+   "partial": 20,
+   "reject": 3
+  },
+  "long-duration-energy-storage": {
+   "accept": 5,
+   "already": 8,
+   "alt": 0,
+   "none": 0,
+   "note": 7,
+   "partial": 10,
+   "reject": 0
+  },
+  "nature-based-solutions": {
+   "accept": 3,
+   "already": 9,
+   "alt": 1,
+   "none": 0,
+   "note": 5,
+   "partial": 6,
+   "reject": 0
+  },
+  "neglected-pollutants": {
+   "accept": 2,
+   "already": 6,
+   "alt": 0,
+   "none": 0,
+   "note": 4,
+   "partial": 3,
+   "reject": 6
+  },
+  "rebuilding-forensic-science": {
+   "accept": 2,
+   "already": 3,
+   "alt": 2,
+   "none": 2,
+   "note": 8,
+   "partial": 13,
+   "reject": 1
+  },
+  "science-and-technology-superpower": {
+   "accept": 4,
+   "already": 11,
+   "alt": 1,
+   "none": 0,
+   "note": 2,
+   "partial": 7,
+   "reject": 4
+  }
+ },
+ "later_by_stance": {
+  "accept": {
+   "accepted": 3,
+   "back": 0,
+   "done": 12,
+   "none": 5,
+   "part": 25,
+   "rejected": 0
+  },
+  "already": {
+   "accepted": 1,
+   "back": 1,
+   "done": 9,
+   "none": 7,
+   "part": 34,
+   "rejected": 1
+  },
+  "alt": {
+   "accepted": 0,
+   "back": 0,
+   "done": 1,
+   "none": 0,
+   "part": 1,
+   "rejected": 3
+  },
+  "none": {
+   "accepted": 0,
+   "back": 0,
+   "done": 0,
+   "none": 4,
+   "part": 4,
+   "rejected": 0
+  },
+  "note": {
+   "accepted": 0,
+   "back": 1,
+   "done": 8,
+   "none": 18,
+   "part": 17,
+   "rejected": 2
+  },
+  "partial": {
+   "accepted": 6,
+   "back": 0,
+   "done": 6,
+   "none": 9,
+   "part": 60,
+   "rejected": 1
+  },
+  "reject": {
+   "accepted": 0,
+   "back": 1,
+   "done": 0,
+   "none": 2,
+   "part": 6,
+   "rejected": 12
+  }
+ },
+ "markers": {
+  "who": {
+   "positive": {
+    "with": {
+     "n": 119,
+     "k": 61,
+     "pct": 51.3,
+     "ci": [
+      42.4,
+      60.1
+     ]
+    },
+    "without": {
+     "n": 141,
+     "k": 66,
+     "pct": 46.8,
+     "ci": [
+      38.8,
+      55.0
+     ]
+    },
+    "p_fisher": 0.5339,
+    "p_cmh": 0.9995,
+    "or_mh": 1.04
+   },
+   "accept": {
+    "with": {
+     "n": 119,
+     "k": 23,
+     "pct": 19.3,
+     "ci": [
+      13.2,
+      27.3
+     ]
+    },
+    "without": {
+     "n": 141,
+     "k": 22,
+     "pct": 15.6,
+     "ci": [
+      10.5,
+      22.5
+     ]
+    },
+    "p_fisher": 0.5109,
+    "p_cmh": 0.804,
+    "or_mh": 1.16
+   },
+   "reject": {
+    "with": {
+     "n": 119,
+     "k": 12,
+     "pct": 10.1,
+     "ci": [
+      5.9,
+      16.8
+     ]
+    },
+    "without": {
+     "n": 141,
+     "k": 9,
+     "pct": 6.4,
+     "ci": [
+      3.4,
+      11.7
+     ]
+    },
+    "p_fisher": 0.3616,
+    "p_cmh": 0.2956,
+    "or_mh": 1.78
+   },
+   "acted": {
+    "with": {
+     "n": 119,
+     "k": 78,
+     "pct": 65.5,
+     "ci": [
+      56.6,
+      73.5
+     ]
+    },
+    "without": {
+     "n": 141,
+     "k": 105,
+     "pct": 74.5,
+     "ci": [
+      66.7,
+      80.9
+     ]
+    },
+    "p_fisher": 0.1343,
+    "p_cmh": 0.204,
+    "or_mh": 0.64
+   },
+   "done": {
+    "with": {
+     "n": 119,
+     "k": 13,
+     "pct": 10.9,
+     "ci": [
+      6.5,
+      17.8
+     ]
+    },
+    "without": {
+     "n": 141,
+     "k": 23,
+     "pct": 16.3,
+     "ci": [
+      11.1,
+      23.3
+     ]
+    },
+    "p_fisher": 0.2795,
+    "p_cmh": 0.4034,
+    "or_mh": 0.66
+   },
+   "n_with": 119
+  },
+  "due": {
+   "positive": {
+    "with": {
+     "n": 27,
+     "k": 13,
+     "pct": 48.1,
+     "ci": [
+      30.7,
+      66.0
+     ]
+    },
+    "without": {
+     "n": 233,
+     "k": 114,
+     "pct": 48.9,
+     "ci": [
+      42.6,
+      55.3
+     ]
+    },
+    "p_fisher": 1.0,
+    "p_cmh": 0.9118,
+    "or_mh": 1.14
+   },
+   "accept": {
+    "with": {
+     "n": 27,
+     "k": 3,
+     "pct": 11.1,
+     "ci": [
+      3.9,
+      28.1
+     ]
+    },
+    "without": {
+     "n": 233,
+     "k": 42,
+     "pct": 18.0,
+     "ci": [
+      13.6,
+      23.5
+     ]
+    },
+    "p_fisher": 0.5899,
+    "p_cmh": 0.4791,
+    "or_mh": 0.53
+   },
+   "reject": {
+    "with": {
+     "n": 27,
+     "k": 4,
+     "pct": 14.8,
+     "ci": [
+      5.9,
+      32.5
+     ]
+    },
+    "without": {
+     "n": 233,
+     "k": 17,
+     "pct": 7.3,
+     "ci": [
+      4.6,
+      11.4
+     ]
+    },
+    "p_fisher": 0.2503,
+    "p_cmh": 0.1704,
+    "or_mh": 3.49
+   },
+   "acted": {
+    "with": {
+     "n": 27,
+     "k": 19,
+     "pct": 70.4,
+     "ci": [
+      51.5,
+      84.1
+     ]
+    },
+    "without": {
+     "n": 233,
+     "k": 164,
+     "pct": 70.4,
+     "ci": [
+      64.2,
+      75.9
+     ]
+    },
+    "p_fisher": 1.0,
+    "p_cmh": 0.424,
+    "or_mh": 0.59
+   },
+   "done": {
+    "with": {
+     "n": 27,
+     "k": 6,
+     "pct": 22.2,
+     "ci": [
+      10.6,
+      40.8
+     ]
+    },
+    "without": {
+     "n": 233,
+     "k": 30,
+     "pct": 12.9,
+     "ci": [
+      9.2,
+      17.8
+     ]
+    },
+    "p_fisher": 0.2332,
+    "p_cmh": 0.8638,
+    "or_mh": 1.29
+   },
+   "n_with": 27
+  },
+  "num": {
+   "positive": {
+    "with": {
+     "n": 12,
+     "k": 7,
+     "pct": 58.3,
+     "ci": [
+      32.0,
+      80.7
+     ]
+    },
+    "without": {
+     "n": 248,
+     "k": 120,
+     "pct": 48.4,
+     "ci": [
+      42.2,
+      54.6
+     ]
+    },
+    "p_fisher": 0.5644,
+    "p_cmh": 0.753,
+    "or_mh": 1.42
+   },
+   "accept": {
+    "with": {
+     "n": 12,
+     "k": 1,
+     "pct": 8.3,
+     "ci": [
+      1.5,
+      35.4
+     ]
+    },
+    "without": {
+     "n": 248,
+     "k": 44,
+     "pct": 17.7,
+     "ci": [
+      13.5,
+      23.0
+     ]
+    },
+    "p_fisher": 0.6976,
+    "p_cmh": 0.5663,
+    "or_mh": 0.38
+   },
+   "reject": {
+    "with": {
+     "n": 12,
+     "k": 1,
+     "pct": 8.3,
+     "ci": [
+      1.5,
+      35.4
+     ]
+    },
+    "without": {
+     "n": 248,
+     "k": 20,
+     "pct": 8.1,
+     "ci": [
+      5.3,
+      12.1
+     ]
+    },
+    "p_fisher": 1.0,
+    "p_cmh": 0.7295,
+    "or_mh": 1.36
+   },
+   "acted": {
+    "with": {
+     "n": 12,
+     "k": 11,
+     "pct": 91.7,
+     "ci": [
+      64.6,
+      98.5
+     ]
+    },
+    "without": {
+     "n": 248,
+     "k": 172,
+     "pct": 69.4,
+     "ci": [
+      63.4,
+      74.8
+     ]
+    },
+    "p_fisher": 0.117,
+    "p_cmh": 0.2542,
+    "or_mh": 3.37
+   },
+   "done": {
+    "with": {
+     "n": 12,
+     "k": 1,
+     "pct": 8.3,
+     "ci": [
+      1.5,
+      35.4
+     ]
+    },
+    "without": {
+     "n": 248,
+     "k": 35,
+     "pct": 14.1,
+     "ci": [
+      10.3,
+      19.0
+     ]
+    },
+    "p_fisher": 1.0,
+    "p_cmh": 0.7427,
+    "or_mh": 0.48
+   },
+   "n_with": 12
+  }
+ },
+ "by_ask": {
+  "body": {
+   "n": 34,
+   "positive": 35.3,
+   "accept": 8.8,
+   "reject": 17.6,
+   "deflect": 47.1,
+   "acted": 50.0,
+   "done": 11.8
+  },
+  "money": {
+   "n": 27,
+   "positive": 33.3,
+   "accept": 11.1,
+   "reject": 3.7,
+   "deflect": 63.0,
+   "acted": 74.1,
+   "done": 3.7
+  },
+  "plan": {
+   "n": 30,
+   "positive": 46.7,
+   "accept": 3.3,
+   "reject": 6.7,
+   "deflect": 46.7,
+   "acted": 66.7,
+   "done": 20.0
+  },
+  "policy": {
+   "n": 63,
+   "positive": 52.4,
+   "accept": 14.3,
+   "reject": 6.3,
+   "deflect": 41.3,
+   "acted": 77.8,
+   "done": 20.6
+  },
+  "practice": {
+   "n": 42,
+   "positive": 69.0,
+   "accept": 35.7,
+   "reject": 7.1,
+   "deflect": 23.8,
+   "acted": 71.4,
+   "done": 2.4
+  },
+  "publish": {
+   "n": 27,
+   "positive": 70.4,
+   "accept": 25.9,
+   "reject": 3.7,
+   "deflect": 25.9,
+   "acted": 85.2,
+   "done": 25.9
+  },
+  "research": {
+   "n": 37,
+   "positive": 29.7,
+   "accept": 18.9,
+   "reject": 10.8,
+   "deflect": 59.5,
+   "acted": 64.9,
+   "done": 10.8
+  }
+ },
+ "by_ask_chi2": {
+  "positive": {
+   "chi2": 22.75,
+   "dof": 6,
+   "p": 0.0009
+  },
+  "reject": {
+   "chi2": 6.34,
+   "dof": 6,
+   "p": 0.3861
+  },
+  "acted": {
+   "chi2": 12.21,
+   "dof": 6,
+   "p": 0.0575
+  },
+  "done": {
+   "chi2": 14.05,
+   "dof": 6,
+   "p": 0.029
+  }
+ },
+ "bodymoney_vs_publish": {
+  "positive": {
+   "with": {
+    "n": 27,
+    "k": 19,
+    "pct": 70.4,
+    "ci": [
+     51.5,
+     84.1
+    ]
+   },
+   "without": {
+    "n": 61,
+    "k": 21,
+    "pct": 34.4,
+    "ci": [
+     23.7,
+     47.0
+    ]
+   },
+   "p_fisher": 0.0025,
+   "p_cmh": 0.0014,
+   "or_mh": 8.13
+  },
+  "accept": {
+   "with": {
+    "n": 27,
+    "k": 7,
+    "pct": 25.9,
+    "ci": [
+     13.2,
+     44.7
+    ]
+   },
+   "without": {
+    "n": 61,
+    "k": 6,
+    "pct": 9.8,
+    "ci": [
+     4.6,
+     19.8
+    ]
+   },
+   "p_fisher": 0.099,
+   "p_cmh": 0.0836,
+   "or_mh": 4.27
+  },
+  "reject": {
+   "with": {
+    "n": 27,
+    "k": 1,
+    "pct": 3.7,
+    "ci": [
+     0.7,
+     18.3
+    ]
+   },
+   "without": {
+    "n": 61,
+    "k": 7,
+    "pct": 11.5,
+    "ci": [
+     5.7,
+     21.8
+    ]
+   },
+   "p_fisher": 0.4261,
+   "p_cmh": 0.649,
+   "or_mh": 0.29
+  },
+  "acted": {
+   "with": {
+    "n": 27,
+    "k": 23,
+    "pct": 85.2,
+    "ci": [
+     67.5,
+     94.1
+    ]
+   },
+   "without": {
+    "n": 61,
+    "k": 37,
+    "pct": 60.7,
+    "ci": [
+     48.1,
+     71.9
+    ]
+   },
+   "p_fisher": 0.0265,
+   "p_cmh": 0.0959,
+   "or_mh": 3.56
+  },
+  "done": {
+   "with": {
+    "n": 27,
+    "k": 7,
+    "pct": 25.9,
+    "ci": [
+     13.2,
+     44.7
+    ]
+   },
+   "without": {
+    "n": 61,
+    "k": 5,
+    "pct": 8.2,
+    "ci": [
+     3.6,
+     17.8
+    ]
+   },
+   "p_fisher": 0.0407,
+   "p_cmh": 0.1014,
+   "or_mh": 3.11
+  }
+ },
+ "models": {
+  "positive": {
+   "C(ask, Treatment('policy'))[T.body]": {
+    "or": 0.52,
+    "p": 0.2023
+   },
+   "C(ask, Treatment('policy'))[T.money]": {
+    "or": 0.41,
+    "p": 0.0988
+   },
+   "C(ask, Treatment('policy'))[T.plan]": {
+    "or": 1.2,
+    "p": 0.7161
+   },
+   "C(ask, Treatment('policy'))[T.practice]": {
+    "or": 2.32,
+    "p": 0.1019
+   },
+   "C(ask, Treatment('policy'))[T.publish]": {
+    "or": 4.02,
+    "p": 0.0151
+   },
+   "C(ask, Treatment('policy'))[T.research]": {
+    "or": 0.56,
+    "p": 0.2754
+   },
+   "who": {
+    "or": 1.1,
+    "p": 0.7566
+   },
+   "due": {
+    "or": 0.86,
+    "p": 0.7716
+   },
+   "np.log(words)": {
+    "or": 1.04,
+    "p": 0.9204
+   },
+   "_n": 260,
+   "_pseudo_r2": 0.202
+  },
+  "reject": {
+   "C(ask, Treatment('policy'))[T.body]": {
+    "or": 1.81,
+    "p": 0.4561
+   },
+   "C(ask, Treatment('policy'))[T.money]": {
+    "or": 0.35,
+    "p": 0.397
+   },
+   "C(ask, Treatment('policy'))[T.plan]": {
+    "or": 0.3,
+    "p": 0.2887
+   },
+   "C(ask, Treatment('policy'))[T.practice]": {
+    "or": 0.36,
+    "p": 0.2574
+   },
+   "C(ask, Treatment('policy'))[T.publish]": {
+    "or": 0.13,
+    "p": 0.1272
+   },
+   "C(ask, Treatment('policy'))[T.research]": {
+    "or": 0.36,
+    "p": 0.3225
+   },
+   "who": {
+    "or": 2.51,
+    "p": 0.0902
+   },
+   "due": {
+    "or": 8.84,
+    "p": 0.0199
+   },
+   "np.log(words)": {
+    "or": 0.56,
+    "p": 0.351
+   },
+   "_n": 260,
+   "_pseudo_r2": 0.275
+  },
+  "acted": {
+   "C(ask, Treatment('policy'))[T.body]": {
+    "or": 0.43,
+    "p": 0.1177
+   },
+   "C(ask, Treatment('policy'))[T.money]": {
+    "or": 1.13,
+    "p": 0.8474
+   },
+   "C(ask, Treatment('policy'))[T.plan]": {
+    "or": 0.68,
+    "p": 0.5121
+   },
+   "C(ask, Treatment('policy'))[T.practice]": {
+    "or": 1.26,
+    "p": 0.6628
+   },
+   "C(ask, Treatment('policy'))[T.publish]": {
+    "or": 2.77,
+    "p": 0.1507
+   },
+   "C(ask, Treatment('policy'))[T.research]": {
+    "or": 0.82,
+    "p": 0.7396
+   },
+   "who": {
+    "or": 0.58,
+    "p": 0.1065
+   },
+   "due": {
+    "or": 0.31,
+    "p": 0.0492
+   },
+   "np.log(words)": {
+    "or": 2.36,
+    "p": 0.0355
+   },
+   "_n": 260,
+   "_pseudo_r2": 0.211
+  },
+  "done": {
+   "C(ask, Treatment('policy'))[T.body]": {
+    "or": 0.79,
+    "p": 0.7312
+   },
+   "C(ask, Treatment('policy'))[T.money]": {
+    "or": 0.13,
+    "p": 0.0608
+   },
+   "C(ask, Treatment('policy'))[T.plan]": {
+    "or": 0.92,
+    "p": 0.8809
+   },
+   "C(ask, Treatment('policy'))[T.practice]": {
+    "or": 0.11,
+    "p": 0.0416
+   },
+   "C(ask, Treatment('policy'))[T.publish]": {
+    "or": 1.23,
+    "p": 0.7364
+   },
+   "C(ask, Treatment('policy'))[T.research]": {
+    "or": 0.61,
+    "p": 0.4925
+   },
+   "who": {
+    "or": 0.75,
+    "p": 0.5032
+   },
+   "due": {
+    "or": 1.17,
+    "p": 0.7982
+   },
+   "np.log(words)": {
+    "or": 0.59,
+    "p": 0.2806
+   },
+   "_n": 260,
+   "_pseudo_r2": 0.165
+  }
+ },
+ "rejected": {
+  "n": 21,
+  "by_ask": {
+   "body": 6,
+   "research": 4,
+   "policy": 4,
+   "practice": 3,
+   "plan": 2,
+   "publish": 1,
+   "money": 1
+  },
+  "by_report": {
+   "neglected-pollutants": 6,
+   "bleeding-to-death": 6,
+   "science-and-technology-superpower": 4,
+   "engineering-biology": 3,
+   "ageing": 1,
+   "rebuilding-forensic-science": 1
+  },
+  "items": [
+   {
+    "report": "ageing",
+    "n": 6,
+    "ask": "practice",
+    "stance_note": "Does not support CGA as a core part of medical training",
+    "later": "rejected",
+    "gov_label": NaN
+   },
+   {
+    "report": "science-and-technology-superpower",
+    "n": 15,
+    "ask": "practice",
+    "stance_note": "Ministers decide how often Cabinet committees meet",
+    "later": "part",
+    "gov_label": NaN
+   },
+   {
+    "report": "science-and-technology-superpower",
+    "n": 17,
+    "ask": "publish",
+    "stance_note": "Cabinet committee discussions are not normally published",
+    "later": "part",
+    "gov_label": NaN
+   },
+   {
+    "report": "science-and-technology-superpower",
+    "n": 21,
+    "ask": "body",
+    "stance_note": "The Prime Minister decides membership; others invited as needed",
+    "later": "none",
+    "gov_label": NaN
+   },
+   {
+    "report": "science-and-technology-superpower",
+    "n": 33,
+    "ask": "practice",
+    "stance_note": "Does not accept there is a risk of duplicating UKRI funding",
+    "later": "part",
+    "gov_label": NaN
+   },
+   {
+    "report": "neglected-pollutants",
+    "n": 6,
+    "ask": "body",
+    "stance_note": "Does not agree a formal expert body is the most effective approach",
+    "later": "rejected",
+    "gov_label": NaN
+   },
+   {
+    "report": "neglected-pollutants",
+    "n": 12,
+    "ask": "research",
+    "stance_note": "Technical and data issues must be resolved before it is feasible",
+    "later": "rejected",
+    "gov_label": NaN
+   },
+   {
+    "report": "neglected-pollutants",
+    "n": 18,
+    "ask": "plan",
+    "stance_note": "A noise reduction target is not feasible without significant work",
+    "later": "rejected",
+    "gov_label": NaN
+   },
+   {
+    "report": "neglected-pollutants",
+    "n": 21,
+    "ask": "research",
+    "stance_note": "Evidence not advanced enough to commit to peak volume and intermittency",
+    "later": "part",
+    "gov_label": NaN
+   },
+   {
+    "report": "neglected-pollutants",
+    "n": 28,
+    "ask": "research",
+    "stance_note": "Would burden stretched councils; may extend a voluntary survey instead",
+    "later": "rejected",
+    "gov_label": NaN
+   },
+   {
+    "report": "neglected-pollutants",
+    "n": 33,
+    "ask": "money",
+    "stance_note": "Would restrict councils' own choices; not government policy",
+    "later": "rejected",
+    "gov_label": NaN
+   },
+   {
+    "report": "engineering-biology",
+    "n": 23,
+    "ask": "policy",
+    "stance_note": "Global Talent route not meant to be mainstream; no plans for a new route",
+    "later": "part",
+    "gov_label": NaN
+   },
+   {
+    "report": "engineering-biology",
+    "n": 24,
+    "ask": "policy",
+    "stance_note": "Not currently in a position to accept this recommendation",
+    "later": "back",
+    "gov_label": NaN
+   },
+   {
+    "report": "engineering-biology",
+    "n": 75,
+    "ask": "policy",
+    "stance_note": "Precision-bred organisms need no environmental impact assessment",
+    "later": "none",
+    "gov_label": NaN
+   },
+   {
+    "report": "bleeding-to-death",
+    "n": 5,
+    "ask": "body",
+    "stance_note": "Will not adopt the proposed National Council structure; existing committee continues",
+    "later": "rejected",
+    "gov_label": "partial"
+   },
+   {
+    "report": "bleeding-to-death",
+    "n": 29,
+    "ask": "body",
+    "stance_note": "Disagrees; review found the institutions effective, merging risky",
+    "later": "rejected",
+    "gov_label": "disagree"
+   },
+   {
+    "report": "bleeding-to-death",
+    "n": 39,
+    "ask": "plan",
+    "stance_note": "NWF does not set targets based on the number of deals",
+    "later": "rejected",
+    "gov_label": "partial"
+   },
+   {
+    "report": "bleeding-to-death",
+    "n": 45,
+    "ask": "policy",
+    "stance_note": "IHS instalments would be too complex; fees kept under review",
+    "later": "rejected",
+    "gov_label": "partial"
+   },
+   {
+    "report": "bleeding-to-death",
+    "n": 68,
+    "ask": "body",
+    "stance_note": "Will not adopt the proposed structure",
+    "later": "rejected",
+    "gov_label": "partial"
+   },
+   {
+    "report": "bleeding-to-death",
+    "n": 69,
+    "ask": "body",
+    "stance_note": "Will not adopt the proposed structure",
+    "later": "rejected",
+    "gov_label": "partial"
+   },
+   {
+    "report": "rebuilding-forensic-science",
+    "n": 41,
+    "ask": "research",
+    "stance_note": "No plans for a single digital evidence programme",
+    "later": "part",
+    "gov_label": NaN
+   }
+  ]
+ },
+ "not_taken_up_by_ask": {
+  "body": 47.1,
+  "money": 51.9,
+  "plan": 36.7,
+  "policy": 27.0,
+  "practice": 14.3,
+  "publish": 14.8,
+  "research": 32.4
+ },
+ "by_report": [
+  {
+   "report": "ageing",
+   "report_date": "2021-01-15",
+   "gr_date": "2021-03-15",
+   "days": 59,
+   "n": 23,
+   "gr_format": "rec",
+   "explicit": 21.7,
+   "positive": 17.4,
+   "none_or_note": 34.8,
+   "dated": 0.0,
+   "acted": 47.8,
+   "done": 4.3
+  },
+  {
+   "report": "battery-strategy",
+   "report_date": "2021-07-27",
+   "gr_date": "2021-09-27",
+   "days": 62,
+   "n": 16,
+   "gr_format": "theme",
+   "explicit": 18.8,
+   "positive": 18.8,
+   "none_or_note": 50.0,
+   "dated": 12.5,
+   "acted": 87.5,
+   "done": 25.0
+  },
+  {
+   "report": "bleeding-to-death",
+   "report_date": "2025-11-05",
+   "gr_date": "2026-02-03",
+   "days": 90,
+   "n": 34,
+   "gr_format": "rec",
+   "explicit": 94.1,
+   "positive": 76.5,
+   "none_or_note": 2.9,
+   "dated": 11.8,
+   "acted": 70.6,
+   "done": 8.8
+  },
+  {
+   "report": "catapults",
+   "report_date": "2021-02-05",
+   "gr_date": "2021-04-06",
+   "days": 60,
+   "n": 12,
+   "gr_format": "rec",
+   "explicit": 75.0,
+   "positive": 75.0,
+   "none_or_note": 25.0,
+   "dated": 25.0,
+   "acted": 66.7,
+   "done": 16.7
+  },
+  {
+   "report": "engineering-biology",
+   "report_date": "2025-01-14",
+   "gr_date": "2025-03-17",
+   "days": 62,
+   "n": 40,
+   "gr_format": "rec",
+   "explicit": 82.5,
+   "positive": 75.0,
+   "none_or_note": 15.0,
+   "dated": 15.0,
+   "acted": 77.5,
+   "done": 15.0
+  },
+  {
+   "report": "long-duration-energy-storage",
+   "report_date": "2024-03-13",
+   "gr_date": "2024-05-16",
+   "days": 64,
+   "n": 30,
+   "gr_format": "theme",
+   "explicit": 50.0,
+   "positive": 50.0,
+   "none_or_note": 23.3,
+   "dated": 13.3,
+   "acted": 90.0,
+   "done": 30.0
+  },
+  {
+   "report": "nature-based-solutions",
+   "report_date": "2022-01-27",
+   "gr_date": "2022-04-21",
+   "days": 84,
+   "n": 24,
+   "gr_format": "rec",
+   "explicit": 37.5,
+   "positive": 37.5,
+   "none_or_note": 20.8,
+   "dated": 16.7,
+   "acted": 95.8,
+   "done": 16.7
+  },
+  {
+   "report": "neglected-pollutants",
+   "report_date": "2023-07-19",
+   "gr_date": "2023-12-01",
+   "days": 135,
+   "n": 21,
+   "gr_format": "theme",
+   "explicit": 52.4,
+   "positive": 23.8,
+   "none_or_note": 19.0,
+   "dated": 0.0,
+   "acted": 52.4,
+   "done": 9.5
+  },
+  {
+   "report": "rebuilding-forensic-science",
+   "report_date": "2026-02-17",
+   "gr_date": "2026-04-21",
+   "days": 63,
+   "n": 31,
+   "gr_format": "theme",
+   "explicit": 51.6,
+   "positive": 48.4,
+   "none_or_note": 32.3,
+   "dated": 0.0,
+   "acted": 32.3,
+   "done": 0.0
+  },
+  {
+   "report": "science-and-technology-superpower",
+   "report_date": "2022-08-04",
+   "gr_date": "2023-03-06",
+   "days": 214,
+   "n": 29,
+   "gr_format": "rec",
+   "explicit": 51.7,
+   "positive": 37.9,
+   "none_or_note": 6.9,
+   "dated": 0.0,
+   "acted": 82.8,
+   "done": 17.2
+  }
+ ],
+ "within_two_months": 4,
+ "format": {
+  "rec": {
+   "n": 162,
+   "explicit": 63.6,
+   "none": 1.2,
+   "acted": 74.7
+  },
+  "theme": {
+   "n": 98,
+   "explicit": 45.9,
+   "none": 6.1,
+   "acted": 63.3
+  }
+ },
+ "stance_to_action": {
+  "accept": {
+   "n": 45,
+   "acted": 82.2,
+   "done": 26.7,
+   "nothing": 11.1,
+   "promised_only": 6.7
+  },
+  "already": {
+   "n": 53,
+   "acted": 81.1,
+   "done": 17.0,
+   "nothing": 17.0,
+   "promised_only": 1.9
+  },
+  "alt": {
+   "n": 5,
+   "acted": 40.0,
+   "done": 20.0,
+   "nothing": 60.0,
+   "promised_only": 0.0
+  },
+  "none": {
+   "n": 8,
+   "acted": 50.0,
+   "done": 0.0,
+   "nothing": 50.0,
+   "promised_only": 0.0
+  },
+  "note": {
+   "n": 46,
+   "acted": 54.3,
+   "done": 17.4,
+   "nothing": 45.7,
+   "promised_only": 0.0
+  },
+  "partial": {
+   "n": 82,
+   "acted": 80.5,
+   "done": 7.3,
+   "nothing": 12.2,
+   "promised_only": 7.3
+  },
+  "reject": {
+   "n": 21,
+   "acted": 28.6,
+   "done": 0.0,
+   "nothing": 71.4,
+   "promised_only": 0.0
+  }
+ },
+ "accepted_then_nothing": {
+  "n_positive": 127,
+  "nothing": 15,
+  "promised_only": 9,
+  "partial_then_nothing": 10,
+  "n_partial": 82
+ },
+ "dated_commitment": {
+  "acted": {
+   "with": {
+    "n": 23,
+    "k": 22,
+    "pct": 95.7,
+    "ci": [
+     79.0,
+     99.2
+    ]
+   },
+   "without": {
+    "n": 237,
+    "k": 161,
+    "pct": 67.9,
+    "ci": [
+     61.7,
+     73.5
+    ]
+   },
+   "p_fisher": 0.0035,
+   "p_cmh": 0.0938,
+   "or_mh": 6.41
+  },
+  "done": {
+   "with": {
+    "n": 23,
+    "k": 6,
+    "pct": 26.1,
+    "ci": [
+     12.5,
+     46.5
+    ]
+   },
+   "without": {
+    "n": 237,
+    "k": 30,
+    "pct": 12.7,
+    "ci": [
+     9.0,
+     17.5
+    ]
+   },
+   "p_fisher": 0.1058,
+   "p_cmh": 0.4165,
+   "or_mh": 1.77
+  },
+  "n": 23
+ },
+ "already_then": {
+  "n": 53,
+  "done": 9,
+  "part": 34
+ },
+ "delay_vs_positive": {
+  "rho": 0.11,
+  "p": 0.756
+ },
+ "labels": {
+  "agree": {
+   "accept": 13,
+   "already": 0,
+   "partial": 1,
+   "reject": 0
+  },
+  "already": {
+   "accept": 1,
+   "already": 0,
+   "partial": 0,
+   "reject": 0
+  },
+  "disagree": {
+   "accept": 0,
+   "already": 0,
+   "partial": 0,
+   "reject": 1
+  },
+  "partial": {
+   "accept": 0,
+   "already": 1,
+   "partial": 11,
+   "reject": 5
+  }
+ }
+}
