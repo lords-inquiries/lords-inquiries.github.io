@@ -91,9 +91,55 @@ def pdf_text(data):
         return subprocess.run(["pdftotext", "-enc", "UTF-8", f.name, "-"], capture_output=True, check=True).stdout.decode("utf-8", "replace")
 
 
+def docx_text(data):
+    """Paragraph text of a Word file, bold marked with **, with automatic list numbers restored."""
+    import io, zipfile
+    from xml.etree import ElementTree as ET
+    W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    z = zipfile.ZipFile(io.BytesIO(data))
+    root = ET.fromstring(z.read("word/document.xml"))
+    counters = {}
+    out = []
+
+    def on(rpr, tag):
+        el = rpr.find(W + tag) if rpr is not None else None
+        return el is not None and el.get(W + "val") not in ("0", "false")
+
+    for para in root.iter(W + "p"):
+        bits = []
+        for run in para.iter(W + "r"):
+            t = ""
+            for el in run:
+                if el.tag == W + "t":
+                    t += el.text or ""
+                elif el.tag == W + "tab":
+                    t += " "
+                elif el.tag in (W + "br", W + "cr"):
+                    t += "\n"
+            if not t:
+                continue
+            bold = on(run.find(W + "rPr"), "b")
+            bits.append(f"**{t}**" if bold and t.strip() else t)
+        text = "".join(bits).replace("****", "")
+        num = para.find(f"{W}pPr/{W}numPr")
+        if num is not None and text.strip():
+            nid = (num.find(W + "numId").get(W + "val") if num.find(W + "numId") is not None else "?")
+            lvl = int(num.find(W + "ilvl").get(W + "val")) if num.find(W + "ilvl") is not None else 0
+            key = (nid, lvl)
+            counters[key] = counters.get(key, 0) + 1
+            for k in list(counters):
+                if k[0] == nid and k[1] > lvl:
+                    del counters[k]
+            text = f"[list {nid}.{lvl} #{counters[key]}] " + text
+        out.append(text)
+    return "\n".join(out)
+
+
 def to_text(data, ctype, url=""):
     if data[:5] == b"%PDF-" or "pdf" in ctype.lower():
         return pdf_text(data), "pdf"
+    if data[:4] == b"PK\x03\x04":
+        return docx_text(data), "docx"
     return html_text(data.decode("utf-8", "replace")), "html"
 
 
@@ -151,7 +197,9 @@ def main():
         key = str(p["id"])
         out = os.path.join(HERE, "text", f"{p['id']}.txt")
         if os.path.exists(out) and done.get(key, {}).get("ok"):
-            continue
+            with open(out, encoding="utf-8", errors="replace") as f:
+                if not f.read(2).startswith("PK"):  # earlier runs saved Word files undecoded
+                    continue
         text, how = fetch_publication(p)
         tname = (p.get("type") or {}).get("name")
         if text:

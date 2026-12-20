@@ -4,433 +4,495 @@
   "heading": "Trends and challenges",
   "para": "Paragraph 30",
   "kind": "con",
-  "text": "Life expectancy in the UK continues to rise, but since 2011 it has risen at a slower rate. Healthy life expectancy is not keeping pace with increases in life expectancy, resulting in a growing period of poor health towards the end of life. Inequalities in healthy life expectancy are stark, with people in the least deprived groups living more than 18 years longer in good health than those in the most deprived groups."
+  "text": "Life expectancy in the UK continues to rise, but since 2011 it has risen at a slower rate. Healthy life expectancy is not keeping pace with increases in life expectancy, resulting in a growing period of poor health towards the end of life. Inequalities in healthy life expectancy are stark, with people in the least deprived groups living more than 18 years longer in good health than those in the most deprived groups.",
+  "italic": 0.0
  },
  {
   "n": 2,
   "heading": "Trends and challenges",
   "para": "Paragraph 31",
   "kind": "rec",
-  "text": "We recommend that the Government, along with NHS England, Public Health England, and other agencies, prioritise reducing health inequalities. In its response to this report we request that the Government sets out a plan for reducing health inequalities over the next Parliament."
+  "text": "We recommend that the Government, along with NHS England, Public Health England, and other agencies, prioritise reducing health inequalities. In its response to this report we request that the Government sets out a plan for reducing health inequalities over the next Parliament.",
+  "italic": 1.0
  },
  {
   "n": 3,
   "heading": "Trends and challenges",
   "para": "Paragraph 47",
   "kind": "con",
-  "text": "Multimorbidity—the state of having two or more long-term conditions—is more common in old age. There is evidence that the rate of multimorbidity is increasing, so it will become an increasing issue for the NHS. The environmental and biological factors driving the development of multimorbidity are not fully understood."
+  "text": "Multimorbidity—the state of having two or more long-term conditions—is more common in old age. There is evidence that the rate of multimorbidity is increasing, so it will become an increasing issue for the NHS. The environmental and biological factors driving the development of multimorbidity are not fully understood.",
+  "italic": 0.0
  },
  {
   "n": 4,
   "heading": "Trends and challenges",
   "para": "Paragraph 66",
   "kind": "con",
-  "text": "Care pathways are not well coordinated or integrated for older people, particularly those with multimorbidity. Patients often have to see multiple doctors, with multiple specialisms, with little coordination between specialists to reduce the burden on patients."
+  "text": "Care pathways are not well coordinated or integrated for older people, particularly those with multimorbidity. Patients often have to see multiple doctors, with multiple specialisms, with little coordination between specialists to reduce the burden on patients.",
+  "italic": 0.0
  },
  {
   "n": 5,
   "heading": "Trends and challenges",
   "para": "Paragraph 67",
   "kind": "rec",
-  "text": "We recommend that, as was proposed in 2013, the NHS ensures that all older patients have a designated clinician. This clinician would have oversight of the patient’s care as a whole, and should coordinate activity across multidisciplinary teams, which should include members from across the health and social care sectors. The clinician could be from either primary or secondary care, depending on the patient’s needs."
+  "text": "We recommend that, as was proposed in 2013, the NHS ensures that all older patients have a designated clinician. This clinician would have oversight of the patient’s care as a whole, and should coordinate activity across multidisciplinary teams, which should include members from across the health and social care sectors. The clinician could be from either primary or secondary care, depending on the patient’s needs.",
+  "italic": 1.0
  },
  {
   "n": 6,
   "heading": "Trends and challenges",
   "para": "Paragraph 68",
   "kind": "rec",
-  "text": "We recommend that designated clinicians for older people ensure that Comprehensive Geriatric Assessments are used regularly for older patients, particularly for those with multimorbidity. The Government should ensure that training in how to conduct Comprehensive Geriatric Assessments is a core part of medical training, and that training is provided on an ongoing basis, in particular to GPs."
+  "text": "We recommend that designated clinicians for older people ensure that Comprehensive Geriatric Assessments are used regularly for older patients, particularly for those with multimorbidity. The Government should ensure that training in how to conduct Comprehensive Geriatric Assessments is a core part of medical training, and that training is provided on an ongoing basis, in particular to GPs.",
+  "italic": 1.0
  },
  {
   "n": 7,
   "heading": "Trends and challenges",
   "para": "Paragraph 80",
-  "kind": "rec",
-  "text": "Medicine reviews are a core component of Comprehensive Geriatric Assessments, and if these are used more widely, with the involvement of multidisciplinary teams, the incidence of polypharmacy and the risk of adverse drug reactions should reduce."
+  "kind": "con",
+  "text": "Medicine reviews are a core component of Comprehensive Geriatric Assessments, and if these are used more widely, with the involvement of multidisciplinary teams, the incidence of polypharmacy and the risk of adverse drug reactions should reduce.",
+  "italic": 0.0
  },
  {
   "n": 8,
   "heading": "Trends and challenges",
   "para": "Paragraph 81",
   "kind": "rec",
-  "text": "We recommend that the review into overprescribing—which is due to report to the Secretary of State for Health and Social Care in late 2020—should be published as soon as possible."
+  "text": "We recommend that the review into overprescribing—which is due to report to the Secretary of State for Health and Social Care in late 2020—should be published as soon as possible.",
+  "italic": 0.894
  },
  {
   "n": 9,
   "heading": "The Science of Ageing",
   "para": "Paragraph 126",
   "kind": "con",
-  "text": "Understanding of the underlying biological processes of ageing has advanced significantly in animal models, but translation to human ageing is incomplete. Ageing: Science, Technology and Healthy Living 109 The lack of accurate biomarkers for human ageing is an impediment to assessing an individual’s biological age."
+  "text": "Understanding of the underlying biological processes of ageing has advanced significantly in animal models, but translation to human ageing is incomplete. Ageing: Science, Technology and Healthy Living 109 The lack of accurate biomarkers for human ageing is an impediment to assessing an individual’s biological age.",
+  "italic": 0.0
  },
  {
   "n": 10,
   "heading": "The Science of Ageing",
   "para": "Paragraph 144",
   "kind": "con",
-  "text": "Promising advances have been made in the development of drugs that target the underlying processes of ageing. These could delay the onset of agerelated diseases and reduce polypharmacy. Research into repurposing drugs is particularly welcome, as such drugs have already been tested for safety, dosage and tolerability."
+  "text": "Promising advances have been made in the development of drugs that target the underlying processes of ageing. These could delay the onset of agerelated diseases and reduce polypharmacy. Research into repurposing drugs is particularly welcome, as such drugs have already been tested for safety, dosage and tolerability.",
+  "italic": 0.0
  },
  {
   "n": 11,
   "heading": "The Science of Ageing",
   "para": "Paragraph 155",
   "kind": "con",
-  "text": "The fact that clinical trials are usually approved only if they target a single indication poses a challenge to research into drugs that target underlying ageing processes. The novel design of the TAME trial in the US hopes to provide proof of concept for trials targeting the ageing process itself."
+  "text": "The fact that clinical trials are usually approved only if they target a single indication poses a challenge to research into drugs that target underlying ageing processes. The novel design of the TAME trial in the US hopes to provide proof of concept for trials targeting the ageing process itself.",
+  "italic": 0.0
  },
  {
   "n": 12,
   "heading": "The Science of Ageing",
   "para": "Paragraph 156",
   "kind": "rec",
-  "text": "We recommend that the Medicines and Healthcare products Regulatory Agency (MHRA) show greater willingness to approve trials which target multiple conditions. It should also explore the use of novel trial endpoints, such as using biomarkers of ageing as measures of success in treatments targeting the ageing process."
+  "text": "We recommend that the Medicines and Healthcare products Regulatory Agency (MHRA) show greater willingness to approve trials which target multiple conditions. It should also explore the use of novel trial endpoints, such as using biomarkers of ageing as measures of success in treatments targeting the ageing process.",
+  "italic": 0.954
  },
  {
   "n": 13,
   "heading": "The Science of Ageing",
   "para": "Paragraph 165",
   "kind": "con",
-  "text": "Historically, clinical trials excluded older people and people with multimorbidity, and some continue to do so. This is a particular issue for drugs targeting the ageing process, as older people and those with multimorbidity will be the main recipients of such drugs."
+  "text": "Historically, clinical trials excluded older people and people with multimorbidity, and some continue to do so. This is a particular issue for drugs targeting the ageing process, as older people and those with multimorbidity will be the main recipients of such drugs.",
+  "italic": 0.0
  },
  {
   "n": 14,
   "heading": "The Science of Ageing",
   "para": "Paragraph 166",
   "kind": "rec",
-  "text": "We recommend that the Medicines and Healthcare products Regulatory Agency (MHRA) ensures that older people are included more frequently in clinical trials, particularly where the drug will be used primarily in that population. When developing novel trial designs for drugs targeting the ageing process, as recommended above, these should also allow for inclusion of people with multimorbidity."
+  "text": "We recommend that the Medicines and Healthcare products Regulatory Agency (MHRA) ensures that older people are included more frequently in clinical trials, particularly where the drug will be used primarily in that population. When developing novel trial designs for drugs targeting the ageing process, as recommended above, these should also allow for inclusion of people with multimorbidity.",
+  "italic": 0.963
  },
  {
   "n": 15,
   "heading": "The Science of Ageing",
   "para": "Paragraph 170",
   "kind": "con",
-  "text": "How to target ‘anti-ageing’ drugs to provide the greatest benefit to the individual, the NHS and society will be an important issue in future but requires further research and evidence from clinical trials. A health economics analysis of such treatments will be needed to determine the optimal time and populations for intervention."
+  "text": "How to target ‘anti-ageing’ drugs to provide the greatest benefit to the individual, the NHS and society will be an important issue in future but requires further research and evidence from clinical trials. A health economics analysis of such treatments will be needed to determine the optimal time and populations for intervention.",
+  "italic": 0.0
  },
  {
   "n": 16,
   "heading": "The Science of Ageing",
   "para": "Paragraph 177",
   "kind": "con",
-  "text": "There has been a lack of effort since our report in 2005 to ensure research into ageing—as opposed to research into specific age-related disease—is properly funded, co-ordinated and included within the remit of particular research councils. This may have contributed to the poor translation of basic research into clinical trials or new medicines."
+  "text": "There has been a lack of effort since our report in 2005 to ensure research into ageing—as opposed to research into specific age-related disease—is properly funded, co-ordinated and included within the remit of particular research councils. This may have contributed to the poor translation of basic research into clinical trials or new medicines.",
+  "italic": 0.0
  },
  {
   "n": 17,
   "heading": "The Science of Ageing",
   "para": "Paragraph 178",
   "kind": "rec",
-  "text": "We recommend that UK Research and Innovation commit to funding further research into the biological processes underlying ageing as a priority, in particular to address gaps in understanding the relevance of ageing hallmarks to humans. Research to identify accurate biomarkers of ageing in humans should also be prioritised, to support studies to improve health span."
+  "text": "We recommend that UK Research and Innovation commit to funding further research into the biological processes underlying ageing as a priority, in particular to address gaps in understanding the relevance of ageing hallmarks to humans. Research to identify accurate biomarkers of ageing in humans should also be prioritised, to support studies to improve health span.",
+  "italic": 1.0
  },
  {
   "n": 18,
   "heading": "The Science of Ageing",
   "para": "Paragraph 179",
   "kind": "rec",
-  "text": "We recommend that UK Research and Innovation and the National Institute for Health Research support further research into drugs that target the ageing process— including proof of concept trials using repurposed drugs (such as in the TAME trial)."
+  "text": "We recommend that UK Research and Innovation and the National Institute for Health Research support further research into drugs that target the ageing process— including proof of concept trials using repurposed drugs (such as in the TAME trial).",
+  "italic": 0.832
  },
  {
   "n": 19,
   "heading": "Ageing: Science, Technology and Healthy Living",
   "para": "Paragraph 180",
   "kind": "rec",
-  "text": "We recommend that UK Research and Innovation and the National Institute for Health Research commit to working more closely to ensure rapid translation of ageing research into clinical benefit."
+  "text": "We recommend that UK Research and Innovation and the National Institute for Health Research commit to working more closely to ensure rapid translation of ageing research into clinical benefit.",
+  "italic": 1.0
  },
  {
   "n": 20,
   "heading": "Ageing: Science, Technology and Healthy Living",
   "para": "Paragraph 181",
   "kind": "rec",
-  "text": "We recommend that the Chief Medical Officer is given responsibility for overseeing the coordination of ageing research between UK Research and innovation and the National Institute for Health Research."
+  "text": "We recommend that the Chief Medical Officer is given responsibility for overseeing the coordination of ageing research between UK Research and innovation and the National Institute for Health Research.",
+  "italic": 1.0
  },
  {
   "n": 21,
   "heading": "Ageing: Science, Technology and Healthy Living",
   "para": "Paragraph 191",
   "kind": "con",
-  "text": "The UK has historically been a major player in drug research and development, and has the potential to be a key player in the development of treatments targeting the processes of ageing. However, companies in the UK struggle to commercialise such innovations and often have to move abroad to access finance."
+  "text": "The UK has historically been a major player in drug research and development, and has the potential to be a key player in the development of treatments targeting the processes of ageing. However, companies in the UK struggle to commercialise such innovations and often have to move abroad to access finance.",
+  "italic": 0.0
  },
  {
   "n": 22,
   "heading": "Ageing: Science, Technology and Healthy Living",
   "para": "Paragraph 192",
   "kind": "rec",
-  "text": "We recommend that the Government ensure the UK remains a global leader in drug research and development. It should work towards making the UK a more attractive environment for growth capital investment, to stop UK innovations moving abroad after the discovery stage of research."
+  "text": "We recommend that the Government ensure the UK remains a global leader in drug research and development. It should work towards making the UK a more attractive environment for growth capital investment, to stop UK innovations moving abroad after the discovery stage of research.",
+  "italic": 1.0
  },
  {
   "n": 23,
   "heading": "Ageing: Science, Technology and Healthy Living",
   "para": "Paragraph 202",
   "kind": "con",
-  "text": "There was scepticism from the research community that the target of five extra years of healthy life can be achieved by 2035, and a view that the focus of the Industry Strategy Challenge fund on technological solutions and data analysis is unlikely to help deliver the target."
+  "text": "There was scepticism from the research community that the target of five extra years of healthy life can be achieved by 2035, and a view that the focus of the Industry Strategy Challenge fund on technological solutions and data analysis is unlikely to help deliver the target.",
+  "italic": 0.0
  },
  {
   "n": 24,
   "heading": "Lifestyle and environmental influences on healthy ageing",
   "para": "Paragraph 220",
   "kind": "con",
-  "text": "The UK has the opportunity to be a leader in understanding the impacts of lifestyle on health, using its well-established cohort studies in conjunction with its expertise in emerging areas of biomedical research. To achieve this, it is important that longitudinal cohort studies are provided with longer-term funding that gives greater security to these studies. It is also important that cohort studies recruit sufficient numbers of people from different ethnicities and socioeconomic groups to better understand health inequalities in older adults and how these may be resolved in the longer term."
+  "text": "The UK has the opportunity to be a leader in understanding the impacts of lifestyle on health, using its well-established cohort studies in conjunction with its expertise in emerging areas of biomedical research. To achieve this, it is important that longitudinal cohort studies are provided with longer-term funding that gives greater security to these studies. It is also important that cohort studies recruit sufficient numbers of people from different ethnicities and socioeconomic groups to better understand health inequalities in older adults and how these may be resolved in the longer term.",
+  "italic": 0.0
  },
  {
   "n": 25,
   "heading": "Lifestyle and environmental influences on healthy ageing",
   "para": "Paragraph 224",
   "kind": "con",
-  "text": "The impacts of smoking and excessive alcohol consumption upon ageing— and the potential for ill health and disability in old age—may be an important issue for some people when considering their behaviours and so could be an effective part of public health messaging."
+  "text": "The impacts of smoking and excessive alcohol consumption upon ageing— and the potential for ill health and disability in old age—may be an important issue for some people when considering their behaviours and so could be an effective part of public health messaging.",
+  "italic": 0.0
  },
  {
   "n": 26,
   "heading": "Lifestyle and environmental influences on healthy ageing",
   "para": "Paragraph 230",
   "kind": "con",
-  "text": "Eating a balanced diet and maintaining a healthy body weight into old age are key to healthy ageing. Dietary advice has to reflect the nutritional needs of older people and the diversity of those needs."
+  "text": "Eating a balanced diet and maintaining a healthy body weight into old age are key to healthy ageing. Dietary advice has to reflect the nutritional needs of older people and the diversity of those needs.",
+  "italic": 0.0
  },
  {
   "n": 27,
   "heading": "Lifestyle and environmental influences on healthy ageing",
   "para": "Paragraph 239",
   "kind": "con",
-  "text": "The benefits of physical activity are a cornerstone of public health advice, but a more detailed understanding of its positive effects—and the negative effects of sedentary time—could allow the development of advice that is more targeted. This is important throughout the life-course, including for older adults who have lower levels of physical activity."
+  "text": "The benefits of physical activity are a cornerstone of public health advice, but a more detailed understanding of its positive effects—and the negative effects of sedentary time—could allow the development of advice that is more targeted. This is important throughout the life-course, including for older adults who have lower levels of physical activity.",
+  "italic": 0.0
  },
  {
   "n": 28,
   "heading": "Lifestyle and environmental influences on healthy ageing",
   "para": "Paragraph 245",
   "kind": "con",
-  "text": "Cognitive ability and psychological stresses are key aspects of health throughout the life-course, but they also influence general health and might affect the underlying processes of ageing. Cognitive activities—including education, training and good-quality employment—and reduced stress are means of improving health in later life."
+  "text": "Cognitive ability and psychological stresses are key aspects of health throughout the life-course, but they also influence general health and might affect the underlying processes of ageing. Cognitive activities—including education, training and good-quality employment—and reduced stress are means of improving health in later life.",
+  "italic": 0.0
  },
  {
   "n": 29,
   "heading": "Ageing: Science, Technology and Healthy Living",
   "para": "Paragraph 246",
   "kind": "con",
-  "text": "111 The factors that contribute to healthy life expectancy are well known, and form the basis of healthy ageing advice, namely: not smoking, avoiding excessive alcohol consumption, eating a balanced and nutritious diet, maintaining a healthy body weight, and being physically active. There is also evidence of the role of cognitive activity and reduced stress in healthy ageing."
+  "text": "111 The factors that contribute to healthy life expectancy are well known, and form the basis of healthy ageing advice, namely: not smoking, avoiding excessive alcohol consumption, eating a balanced and nutritious diet, maintaining a healthy body weight, and being physically active. There is also evidence of the role of cognitive activity and reduced stress in healthy ageing.",
+  "italic": 0.0
  },
  {
   "n": 30,
   "heading": "Ageing: Science, Technology and Healthy Living",
   "para": "Paragraph 247",
   "kind": "con",
-  "text": "Despite the evidence linking behaviours throughout the life-course to health in old age, the potential gains from healthy behaviours are not being fully achieved. Different aspects of the evidence could potentially have an impact upon people’s behaviours, for example: the fact that healthy lifestyles can reduce the time spent with disability in old age; and the discovery that behaviours can modify underlying processes of ageing."
+  "text": "Despite the evidence linking behaviours throughout the life-course to health in old age, the potential gains from healthy behaviours are not being fully achieved. Different aspects of the evidence could potentially have an impact upon people’s behaviours, for example: the fact that healthy lifestyles can reduce the time spent with disability in old age; and the discovery that behaviours can modify underlying processes of ageing.",
+  "italic": 0.0
  },
  {
   "n": 31,
   "heading": "Ageing: Science, Technology and Healthy Living",
   "para": "Paragraph 248",
   "kind": "rec",
-  "text": "We recommend that organisations with responsibility for healthy ageing advice incorporate findings about the benefits of healthy behaviours that may have a larger impact upon people’s behaviour than existing messaging. The benefits of building up good levels of physical fitness and cognitive reserve should be promoted, particularly to people in disadvantaged groups that suffer the worst health."
+  "text": "We recommend that organisations with responsibility for healthy ageing advice incorporate findings about the benefits of healthy behaviours that may have a larger impact upon people’s behaviour than existing messaging. The benefits of building up good levels of physical fitness and cognitive reserve should be promoted, particularly to people in disadvantaged groups that suffer the worst health.",
+  "italic": 1.0
  },
  {
   "n": 32,
   "heading": "Ageing: Science, Technology and Healthy Living",
   "para": "Paragraph 249",
-  "kind": "rec",
-  "text": "There is a need to better understand the scientific basis of the mechanisms by which lifestyle factors affect ageing. There is also a need to understand how requirements change in old age in order to develop advice covering, for example: the nutritional needs of older people; the benefits of physical activity for cognitive health; and the impacts of sedentary time."
+  "kind": "con",
+  "text": "There is a need to better understand the scientific basis of the mechanisms by which lifestyle factors affect ageing. There is also a need to understand how requirements change in old age in order to develop advice covering, for example: the nutritional needs of older people; the benefits of physical activity for cognitive health; and the impacts of sedentary time.",
+  "italic": 0.0
  },
  {
   "n": 33,
   "heading": "Ageing: Science, Technology and Healthy Living",
   "para": "Paragraph 250",
   "kind": "rec",
-  "text": "We recommend that UK Research and Innovation and the National Institute for Health Research ensure that they support interventional studies to establish the mechanisms by which lifestyle and environmental factors affect health in old age, in order to improve advice for healthy ageing."
+  "text": "We recommend that UK Research and Innovation and the National Institute for Health Research ensure that they support interventional studies to establish the mechanisms by which lifestyle and environmental factors affect health in old age, in order to improve advice for healthy ageing.",
+  "italic": 1.0
  },
  {
   "n": 34,
   "heading": "Ageing: Science, Technology and Healthy Living",
   "para": "Paragraph 260",
   "kind": "con",
-  "text": "Public Health England’s advocacy for a life-course approach to healthy ageing is to be commended. Early uptake and adherence to a healthy lifestyle may continue into mid-and later life, but it is never too late to benefit from an improved lifestyle. Interventions tend to be more successful if they are designed with an understanding of what motivates people at different ages and the transition points at which they are more likely to act on public health advice."
+  "text": "Public Health England’s advocacy for a life-course approach to healthy ageing is to be commended. Early uptake and adherence to a healthy lifestyle may continue into mid-and later life, but it is never too late to benefit from an improved lifestyle. Interventions tend to be more successful if they are designed with an understanding of what motivates people at different ages and the transition points at which they are more likely to act on public health advice.",
+  "italic": 0.0
  },
  {
   "n": 35,
   "heading": "Ageing: Science, Technology and Healthy Living",
   "para": "Paragraph 270",
   "kind": "con",
-  "text": "A balanced approach to public health advice can help to achieve healthy ageing, with general messages provided to the whole population and tailored advice for groups with specific needs—in particular, disadvantaged groups who suffer from the worst health."
+  "text": "A balanced approach to public health advice can help to achieve healthy ageing, with general messages provided to the whole population and tailored advice for groups with specific needs—in particular, disadvantaged groups who suffer from the worst health.",
+  "italic": 0.0
  },
  {
   "n": 36,
   "heading": "Ageing: Science, Technology and Healthy Living",
   "para": "Paragraph 275",
   "kind": "rec",
-  "text": "We recommend that the Government clearly defines the roles and responsibilities for healthy ageing among national and local government and their agencies. The creation of the National Institute for Health Protection should be used as an opportunity to revitalise work to promote healthy ageing across the life-course, including by improving coordination across the sector and drawing on the best information for developing public health advice."
+  "text": "We recommend that the Government clearly defines the roles and responsibilities for healthy ageing among national and local government and their agencies. The creation of the National Institute for Health Protection should be used as an opportunity to revitalise work to promote healthy ageing across the life-course, including by improving coordination across the sector and drawing on the best information for developing public health advice.",
+  "italic": 1.0
  },
  {
   "n": 37,
   "heading": "Ageing: Science, Technology and Healthy Living",
   "para": "Paragraph 284",
   "kind": "rec",
-  "text": "We recommend that the Government implement a concerted and coordinated set of national policies to support healthy ageing, including: regulatory and fiscal measures, actively to encourage people to adopt lifestyles that support healthy ageing; increasing the reach of the NHS Health Check to those in disadvantaged groups who will benefit the most; and working with local authorities on the funding 112 Ageing: Science, Technology and Healthy Living of local services, housing and infrastructure to encourage and facilitate healthier living across the life-course, including the necessary services to maintain health and independence in old age."
+  "text": "We recommend that the Government implement a concerted and coordinated set of national policies to support healthy ageing, including: regulatory and fiscal measures, actively to encourage people to adopt lifestyles that support healthy ageing; increasing the reach of the NHS Health Check to those in disadvantaged groups who will benefit the most; and working with local authorities on the funding 112 Ageing: Science, Technology and Healthy Living of local services, housing and infrastructure to encourage and facilitate healthier living across the life-course, including the necessary services to maintain health and independence in old age.",
+  "italic": 0.891
  },
  {
   "n": 38,
   "heading": "Technology and services",
   "para": "Paragraph 292",
   "kind": "rec",
-  "text": "We recommend that the Government use planning rules to ensure that homes and communities are accessible for people with limited mobility and adaptable as their needs change with age. The Government should ensure that sufficient funds are available—for example through the Disabled Facilities Grant—to facilitate improvements to existing homes. The priority should be areas with poor housing and infrastructure, in order to reduce health inequalities."
+  "text": "We recommend that the Government use planning rules to ensure that homes and communities are accessible for people with limited mobility and adaptable as their needs change with age. The Government should ensure that sufficient funds are available—for example through the Disabled Facilities Grant—to facilitate improvements to existing homes. The priority should be areas with poor housing and infrastructure, in order to reduce health inequalities.",
+  "italic": 1.0
  },
  {
   "n": 39,
   "heading": "Technology and services",
   "para": "Paragraph 298",
   "kind": "con",
-  "text": "More widespread use of telecare services—particularly modern digital systems with monitoring capabilities—may enable more people to live independently in their homes for longer in old age. The upcoming digital telephone switchover provides impetus for this change and is an opportunity for local authorities to introduce more comprehensive services to facilitate safe and independent living."
+  "text": "More widespread use of telecare services—particularly modern digital systems with monitoring capabilities—may enable more people to live independently in their homes for longer in old age. The upcoming digital telephone switchover provides impetus for this change and is an opportunity for local authorities to introduce more comprehensive services to facilitate safe and independent living.",
+  "italic": 0.0
  },
  {
   "n": 40,
   "heading": "Technology and services",
   "para": "Paragraph 304",
   "kind": "con",
-  "text": "Data-driven services and emerging robotics and AI systems could provide significant support to older people, to enable them to live independently for longer. The results of ongoing projects in the UK and abroad will help to determine what role robotics can play."
+  "text": "Data-driven services and emerging robotics and AI systems could provide significant support to older people, to enable them to live independently for longer. The results of ongoing projects in the UK and abroad will help to determine what role robotics can play.",
+  "italic": 0.0
  },
  {
   "n": 41,
   "heading": "Technology and services",
   "para": "Paragraph 305",
   "kind": "rec",
-  "text": "We recommend that the Government makes targeted and strategic investments in research for the design, evaluation and uptake of data-driven services, assistive robot technologies and AI for older people, in order to develop national expertise and critical mass in this important area."
+  "text": "We recommend that the Government makes targeted and strategic investments in research for the design, evaluation and uptake of data-driven services, assistive robot technologies and AI for older people, in order to develop national expertise and critical mass in this important area.",
+  "italic": 1.0
  },
  {
   "n": 42,
   "heading": "Technology and services",
   "para": "Paragraph 309",
   "kind": "con",
-  "text": "The use of wearable and implantable technologies for monitoring health conditions and administering treatments is likely to become increasingly common. Such technologies have potential to provide more precise and timely treatment, and could contribute to better health and greater independence in old age."
+  "text": "The use of wearable and implantable technologies for monitoring health conditions and administering treatments is likely to become increasingly common. Such technologies have potential to provide more precise and timely treatment, and could contribute to better health and greater independence in old age.",
+  "italic": 0.0
  },
  {
   "n": 43,
   "heading": "Technology and services",
   "para": "Paragraph 313",
   "kind": "con",
-  "text": "Non-medical devices can be a source of useful information for individuals seeking to live more healthily. It will be necessary for the Government to continue to monitor developments in the sector to ensure an appropriate approach to standards."
+  "text": "Non-medical devices can be a source of useful information for individuals seeking to live more healthily. It will be necessary for the Government to continue to monitor developments in the sector to ensure an appropriate approach to standards.",
+  "italic": 0.0
  },
  {
   "n": 44,
   "heading": "Technology and services",
   "para": "Paragraph 318",
   "kind": "con",
-  "text": "The Government is to be commended for developing its loneliness strategy. Older people need strong social contacts, with the priority being face-to-face interactions. There is also the need for people to develop digital skills to use technologies that can reduce social isolation and loneliness."
+  "text": "The Government is to be commended for developing its loneliness strategy. Older people need strong social contacts, with the priority being face-to-face interactions. There is also the need for people to develop digital skills to use technologies that can reduce social isolation and loneliness.",
+  "italic": 0.0
  },
  {
   "n": 45,
   "heading": "Technology and services",
   "para": "Paragraph 325",
-  "kind": "rec",
-  "text": "With much healthcare data now held electronically, alongside data generated by non-medical devices, there is a valuable opportunity to develop more sophisticated methods of monitoring and predicting how well people age. There is a need to further reduce technical barriers to data integration across different platforms and administrative barriers to providing anonymised patient data for clinical trials."
+  "kind": "con",
+  "text": "With much healthcare data now held electronically, alongside data generated by non-medical devices, there is a valuable opportunity to develop more sophisticated methods of monitoring and predicting how well people age. There is a need to further reduce technical barriers to data integration across different platforms and administrative barriers to providing anonymised patient data for clinical trials.",
+  "italic": 0.0
  },
  {
   "n": 46,
   "heading": "Technology and services",
   "para": "Paragraph 329",
   "kind": "con",
-  "text": "In order to improve uptake and usefulness of technologies and services that can contribute to healthier and independent living in old age, it is important to base the process of development and deployment around older people’s Ageing: Science, Technology and Healthy Living 113 needs, preferences and abilities. It is beneficial for older people to be involved in the design of these products and services."
+  "text": "In order to improve uptake and usefulness of technologies and services that can contribute to healthier and independent living in old age, it is important to base the process of development and deployment around older people’s Ageing: Science, Technology and Healthy Living 113 needs, preferences and abilities. It is beneficial for older people to be involved in the design of these products and services.",
+  "italic": 0.0
  },
  {
   "n": 47,
   "heading": "Technology and services",
   "para": "Paragraph 333",
   "kind": "con",
-  "text": "Public trust in data security is key if data-driven services and new technologies are to be deployed widely and used to their potential. Ongoing public engagement will be necessary to reassure the public on matters of trust and privacy regarding healthcare data, so that people are more willing to share data that can contribute to their own healthcare and to the development of wider advice for healthy ageing."
+  "text": "Public trust in data security is key if data-driven services and new technologies are to be deployed widely and used to their potential. Ongoing public engagement will be necessary to reassure the public on matters of trust and privacy regarding healthcare data, so that people are more willing to share data that can contribute to their own healthcare and to the development of wider advice for healthy ageing.",
+  "italic": 0.0
  },
  {
   "n": 48,
   "heading": "Technology and services",
   "para": "Paragraph 338",
   "kind": "rec",
-  "text": "We recommend that Government ensures internet access for all homes so that older people can access services to help them live independently and in better health. The Government should promote and support lifelong digital skills training so that people enter old age with the ability to use beneficial technologies. Greater support should be provided to the large proportion of the current older generation which lacks these skills, so that they do not miss out on the benefits of available technologies."
+  "text": "We recommend that Government ensures internet access for all homes so that older people can access services to help them live independently and in better health. The Government should promote and support lifelong digital skills training so that people enter old age with the ability to use beneficial technologies. Greater support should be provided to the large proportion of the current older generation which lacks these skills, so that they do not miss out on the benefits of available technologies.",
+  "italic": 1.0
  },
  {
   "n": 49,
   "heading": "Technology and services",
   "para": "Paragraph 343",
   "kind": "con",
-  "text": "The funding for new innovation in products and services seems to be aimed more at larger companies, presumably in the hope of achieving commercialisation more quickly and with less risk. However, small and medium-sized enterprises contribute significantly to innovation, and there would be merit in these organisations having easier access to funding to support innovation."
+  "text": "The funding for new innovation in products and services seems to be aimed more at larger companies, presumably in the hope of achieving commercialisation more quickly and with less risk. However, small and medium-sized enterprises contribute significantly to innovation, and there would be merit in these organisations having easier access to funding to support innovation.",
+  "italic": 0.0
  },
  {
   "n": 50,
   "heading": "Technology and services",
   "para": "Paragraph 344",
   "kind": "con",
-  "text": "There is significant potential for development of new technologies and services to support healthier and independent living in old age, including medical devices and robotics. There is scope for further deployment of existing technologies such as telecare and ‘activities of daily living’ systems."
+  "text": "There is significant potential for development of new technologies and services to support healthier and independent living in old age, including medical devices and robotics. There is scope for further deployment of existing technologies such as telecare and ‘activities of daily living’ systems.",
+  "italic": 0.0
  },
  {
   "n": 51,
   "heading": "Technology and services",
   "para": "Paragraph 348",
   "kind": "con",
-  "text": "Technology and services can contribute to independence and social connectedness in old age, and to health to a lesser extent, but it seems unlikely that they can add five years of healthy and independent living by 2035. Moreover, there is a risk of technology and services widening health inequalities in old age, due to barriers to uptake that are more prevalent in disadvantaged groups. The Government will have to intervene decisively and for the long-term in order to make these tools ubiquitous and beneficial for the whole population in old age."
+  "text": "Technology and services can contribute to independence and social connectedness in old age, and to health to a lesser extent, but it seems unlikely that they can add five years of healthy and independent living by 2035. Moreover, there is a risk of technology and services widening health inequalities in old age, due to barriers to uptake that are more prevalent in disadvantaged groups. The Government will have to intervene decisively and for the long-term in order to make these tools ubiquitous and beneficial for the whole population in old age.",
+  "italic": 0.0
  },
  {
   "n": 52,
   "heading": "Technology and services",
   "para": "Paragraph 349",
   "kind": "rec",
-  "text": "When allocating funding through the Ageing Society Grand Challenge, we recommend that the Government supports the deployment of technologies that contribute to healthier and independent living—both those available now and those that may become available in future. This should prioritise disadvantaged groups in order to bring the greatest health benefits, whilst also realising economic benefits of innovations that are developed in the UK."
+  "text": "When allocating funding through the Ageing Society Grand Challenge, we recommend that the Government supports the deployment of technologies that contribute to healthier and independent living—both those available now and those that may become available in future. This should prioritise disadvantaged groups in order to bring the greatest health benefits, whilst also realising economic benefits of innovations that are developed in the UK.",
+  "italic": 0.895
  },
  {
   "n": 53,
   "heading": "The Ageing Society Grand Challenge",
   "para": "Paragraph 362",
   "kind": "con",
-  "text": "The Government is not on track to achieve the Ageing Society Grand Challenge mission to ensure five years of extra healthy life by 2035 while reducing inequalities, and does not appear to be monitoring progress towards the mission. It is hard to see how the target could be met without significant changes to the way it is managed."
+  "text": "The Government is not on track to achieve the Ageing Society Grand Challenge mission to ensure five years of extra healthy life by 2035 while reducing inequalities, and does not appear to be monitoring progress towards the mission. It is hard to see how the target could be met without significant changes to the way it is managed.",
+  "italic": 0.0
  },
  {
   "n": 54,
   "heading": "The Ageing Society Grand Challenge",
   "para": "Paragraph 363",
   "kind": "rec",
-  "text": "We recommend that the Government review the feasibility of the target to increase healthy life expectancy by five years by 2035, and revise or re-commit to it. The 114 Ageing: Science, Technology and Healthy Living Secretary of State for Health and Social Care should commit to reporting annually to Parliament on progress towards the target. The Government should also revise or re-commit to the target to reduce inequalities and outline measurable targets for the reduction in inequalities it hopes to achieve by 2035."
+  "text": "We recommend that the Government review the feasibility of the target to increase healthy life expectancy by five years by 2035, and revise or re-commit to it. The 114 Ageing: Science, Technology and Healthy Living Secretary of State for Health and Social Care should commit to reporting annually to Parliament on progress towards the target. The Government should also revise or re-commit to the target to reduce inequalities and outline measurable targets for the reduction in inequalities it hopes to achieve by 2035.",
+  "italic": 0.904
  },
  {
   "n": 55,
   "heading": "The Ageing Society Grand Challenge",
   "para": "Paragraph 374",
   "kind": "con",
-  "text": "It is not clear who in Government is responsible for overseeing the Ageing Society Grand Challenge mission, aside from broad ministerial oversight from the Secretary of State for Health and Social Care. We are concerned that this policy has no clear ownership."
+  "text": "It is not clear who in Government is responsible for overseeing the Ageing Society Grand Challenge mission, aside from broad ministerial oversight from the Secretary of State for Health and Social Care. We are concerned that this policy has no clear ownership.",
+  "italic": 0.0
  },
  {
   "n": 56,
   "heading": "The Ageing Society Grand Challenge",
   "para": "Paragraph 375",
   "kind": "con",
-  "text": "The position taken by the Government that the challenge and the mission are overlapping but distinct is confusing, and we are concerned that achieving the mission does not appear to be at the core of the Grand Challenge."
+  "text": "The position taken by the Government that the challenge and the mission are overlapping but distinct is confusing, and we are concerned that achieving the mission does not appear to be at the core of the Grand Challenge.",
+  "italic": 0.0
  },
  {
   "n": 57,
   "heading": "The Ageing Society Grand Challenge",
   "para": "Paragraph 376",
   "kind": "rec",
-  "text": "We recommend that the Secretary of State for Health and Social Care appoints a senior responsible officer for achieving the mission of the Ageing Society Grand Challenge, as this does not appear to be covered by the senior responsible officer for the challenge."
+  "text": "We recommend that the Secretary of State for Health and Social Care appoints a senior responsible officer for achieving the mission of the Ageing Society Grand Challenge, as this does not appear to be covered by the senior responsible officer for the challenge.",
+  "italic": 1.0
  },
  {
   "n": 58,
   "heading": "The Ageing Society Grand Challenge",
   "para": "Paragraph 377",
   "kind": "con",
-  "text": "We are concerned that there is not a cross-government strategy for achieving the mission. Without one, the Ageing Society Grand Challenge is unlikely to achieve the mission of increasing healthy life expectancy by five years while reducing inequalities."
+  "text": "We are concerned that there is not a cross-government strategy for achieving the mission. Without one, the Ageing Society Grand Challenge is unlikely to achieve the mission of increasing healthy life expectancy by five years while reducing inequalities.",
+  "italic": 0.0
  },
  {
   "n": 59,
   "heading": "The Ageing Society Grand Challenge",
   "para": "Paragraph 378",
-  "kind": "rec",
-  "text": "The Government’s statement that the part of the mission pertaining to inequalities is not the sole responsibility of the Ageing Society Grand Challenge is confusing. Other aspects of policy will contribute to this goal, but that does not mean that reducing inequalities should not be at the core of the cross-government strategy for healthy ageing."
+  "kind": "con",
+  "text": "The Government’s statement that the part of the mission pertaining to inequalities is not the sole responsibility of the Ageing Society Grand Challenge is confusing. Other aspects of policy will contribute to this goal, but that does not mean that reducing inequalities should not be at the core of the cross-government strategy for healthy ageing.",
+  "italic": 0.0
  },
  {
   "n": 60,
   "heading": "The Ageing Society Grand Challenge",
   "para": "Paragraph 379",
   "kind": "rec",
-  "text": "We recommend that the Secretary of State for Health and Social Care—along with the senior responsible officer—produces a cross-government strategy which clearly states how the Government plans to achieve the Ageing Society Grand Challenge mission by 2035. The strategy should include a roadmap for how the Government intends to achieve the mission, and should specify the departments responsible for working towards the target."
+  "text": "We recommend that the Secretary of State for Health and Social Care—along with the senior responsible officer—produces a cross-government strategy which clearly states how the Government plans to achieve the Ageing Society Grand Challenge mission by 2035. The strategy should include a roadmap for how the Government intends to achieve the mission, and should specify the departments responsible for working towards the target.",
+  "italic": 1.0
  },
  {
   "n": 61,
   "heading": "The Ageing Society Grand Challenge",
   "para": "Paragraph 380",
   "kind": "rec",
-  "text": "We recommend that the cross-government strategy explicitly addresses the issue of reducing inequalities in healthy ageing, without ‘passing the buck’ to wider Government goals or statutory obligations. In producing the strategy, the Government should seek wide input from stakeholders; most importantly, from older people."
+  "text": "We recommend that the cross-government strategy explicitly addresses the issue of reducing inequalities in healthy ageing, without ‘passing the buck’ to wider Government goals or statutory obligations. In producing the strategy, the Government should seek wide input from stakeholders; most importantly, from older people.",
+  "italic": 0.949
  },
  {
   "n": 62,
   "heading": "COVID-19 pandemic",
   "para": "Paragraph 388",
   "kind": "con",
-  "text": "The COVID-19 pandemic has shown tragically how poor health makes people more vulnerable to further health risks, and has highlighted the health inequalities associated with deprivation—including for ethnic minorities. The pandemic has harmed the health of the wider population, and the longer-term health impacts—including on mental health—are unknown, increasing the need for action to encourage and facilitate healthy ageing."
+  "text": "The COVID-19 pandemic has shown tragically how poor health makes people more vulnerable to further health risks, and has highlighted the health inequalities associated with deprivation—including for ethnic minorities. The pandemic has harmed the health of the wider population, and the longer-term health impacts—including on mental health—are unknown, increasing the need for action to encourage and facilitate healthy ageing.",
+  "italic": 0.0
  }
 ]
