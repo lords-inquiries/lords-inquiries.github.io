@@ -30,6 +30,10 @@ jobs:
         run: sudo apt-get install -y -q poppler-utils > /dev/null
       - name: Fetch inventory and document texts
         run: python research/fetch.py
+      - name: Measure italics (the committee's marking of recommendations)
+        run: |
+          pip install -q pymupdf
+          python research/italics.py 4286 4578 6975
       - name: Commit results to the research branch
         run: |
           git config user.name "Lords Inquiries"
