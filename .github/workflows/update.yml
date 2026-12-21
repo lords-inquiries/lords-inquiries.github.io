@@ -79,6 +79,13 @@ jobs:
         continue-on-error: true
         run: python cv_build.py --out site/thomas-hornigold
 
+      # A second version of the career page, to compare with the first, at
+      # /thomas-hornigold-2/ (words in cv2_template.html; the first one's data, with
+      # the changes in cv/thomas-hornigold-2.json). No page links to it either.
+      - name: Build the second version of the career page
+        continue-on-error: true
+        run: python cv2_build.py --out site/thomas-hornigold-2
+
       # A beta review of what followed the committee's reports, at
       # /science-and-tech-impact/ (readings in impact/, report data in reports/;
       # fonts from the recommendations step). Linked from the committee page; not indexed.
@@ -100,6 +107,20 @@ jobs:
             --virtual-time-budget=15000 --print-to-pdf=/tmp/career.pdf http://localhost:8123/thomas-hornigold/print/
           python cv_build.py --check-pdf /tmp/career.pdf
           cp /tmp/career.pdf site/thomas-hornigold/thomas-hornigold-science-policy.pdf
+
+      # The second version's PDF, printed in the same way. If this fails, that page
+      # keeps the copy committed as cv/thomas-hornigold-2.pdf.
+      - name: Print the PDF of the career page's second version
+        continue-on-error: true
+        run: |
+          python -m http.server 8125 --directory site >/dev/null 2>&1 &
+          trap "kill $! 2>/dev/null || true" EXIT
+          sleep 2
+          chrome=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)
+          timeout 180 "$chrome" --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
+            --virtual-time-budget=15000 --print-to-pdf=/tmp/career2.pdf http://localhost:8125/thomas-hornigold-2/print/
+          python cv_build.py --check-pdf /tmp/career2.pdf
+          cp /tmp/career2.pdf site/thomas-hornigold-2/thomas-hornigold-science-policy.pdf
 
       # One-slide report summaries as PDFs (one for every report): the runner's Chrome prints each
       # /recommendations/<slug>/summary/ page to <slug>/summary.pdf, then the slideshow's contents slide,
