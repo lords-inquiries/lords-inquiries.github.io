@@ -1,6 +1,6 @@
 # Codebook: Government responses to the Science and Technology Committee
 
-Coded by hand from each response's text, one recommendation at a time (conclusions are not coded).
+Coded by one coder (Claude, an AI model) from each response's text, one recommendation at a time (conclusions are not coded).
 The unit is a recommendation as the committee marked it: the italic paragraphs of the report's
 summary of conclusions and recommendations.
 
@@ -52,7 +52,7 @@ response dates are publication dates.
 
 ## Closer look at the six reports since 2022 (`analyse_recent.py`)
 
-These codes cover only the 185 recommendations in Superpower (2022), Neglected pollutants (2023), Long-duration energy storage (2024), Engineering biology (2025), Bleeding to death (2025) and Rebuilding forensic science (2026). One person coded them, so treat them as a reading, not a measurement.
+These codes cover only the 185 recommendations in Superpower (2022), Neglected pollutants (2023), Long-duration energy storage (2024), Engineering biology (2025), Bleeding to death (2025) and Rebuilding forensic science (2026). One coder (Claude, an AI model) coded them, so treat them as a reading, not a measurement.
 
 ### What "done in part" meant (`coding/part_patterns.json`)
 
@@ -82,3 +82,7 @@ Coded from the recommendation text alone, before looking at what happened.
 ### When later action came (`coding/timing_2022_2024.json`)
 
 For the 85 recommendations done or done in part in Nature-based solutions, Superpower, Neglected pollutants and Long-duration energy storage, months after the Government response of: `first`, the first concrete step after the response that the impact review's notes record; and `current`, the step that brought the recommendation to its current status. `B` means the step was already in hand at or before the response. Dates come from the notes and are approximate (a bare year counts as mid-year). Used to test whether the two-month response window comes too soon for action.
+
+### Short paraphrases (`coding/gists.json`)
+
+A short paraphrase of each of the 260 recommendations, keyed by report prefix and paragraph number (AGE, CAT, BAT, NBS, SUP, POL, LDES, EB, BLD, RFS; the other coding files use FOR for the forensic report). Written to fit one line of the deck's appendix tables; the report has the full wording.
