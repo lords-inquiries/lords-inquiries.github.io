@@ -55,7 +55,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, "impact_template.html")
 CODES_FILE = os.path.join(HERE, "impact_codes.json")
-RUN_DATE = "2026-12-15"  # the last comprehensive run: update only when every report is re-read
+RUN_DATE = "2026-12-21"  # the last comprehensive run: update only when every report is re-read
 # the slideshow of the analysis (what gets accepted and acted on, 2021 to 2026), linked from the opening slide
 SLIDESHOW = "https://claude.ai/artifact/LmJfsN4VXuwVxWs7B3qsbs"
 e = html.escape
@@ -401,7 +401,7 @@ def slide_title(reports, tot, as_of):
 <figcaption class="mcap">Every recommendation, one square each, in the order the reports made them</figcaption>
 {"".join(rows)}
 <div class="legend">{legend(tot)}</div>
-<p class="hint">Point at a square to read the recommendation and what followed; select it to open the report’s scorecard. <a href="#method">What the colours mean</a></p>
+<p class="hint"><span class="mouse">Point at a square to read the recommendation and what followed; select it to open the report’s scorecard.</span><span class="touch">Tap a square to read the recommendation and what followed in the report’s scorecard.</span> <a href="#method">What the colours mean</a></p>
 </figure>
 </div>
 </section>'''
@@ -515,7 +515,7 @@ def slide_solved(reports, tot):
 <figcaption class="mcap">Each recommendation done or done in part, one square each, by whether its problem has gone</figcaption>
 {"".join(rows)}
 <div class="legend">{legend_}</div>
-<p class="hint">Point at a square to read why; select it to open the report’s scorecard. The number is how many problems each report has seen solved.</p>
+<p class="hint"><span class="mouse">Point at a square to read why; select it to open the report’s scorecard.</span><span class="touch">Tap a square to read why in the report’s scorecard.</span> The number is how many problems each report has seen solved.</p>
 </figure>
 <div class="vlist">
 <h3>The {NUM.get(oc_all["solved"], oc_all["solved"])} problems solved</h3>
@@ -705,7 +705,7 @@ def slide_sort(rows, groups):
 <div class="frame">
 <div class="vhead">
 <h2 id="h-sort">Sort them yourself</h2>
-<p class="lede">Every recommendation the Government has answered, all {len(rows)}, one square each. Choose how to group them and watch where each colour collects. Point at a square to read it; select it to open the report’s scorecard.</p>
+<p class="lede">Every recommendation the Government has answered, all {len(rows)}, one square each. Choose how to group them and watch where each colour collects. <span class="mouse">Point at a square to read it; select it to open the report’s scorecard.</span><span class="touch">Tap a square to read it in the report’s scorecard.</span></p>
 </div>
 <div class="tools"><div class="opts" id="by" role="group" aria-label="Group by">{btns}</div><label class="find"><span class="vh">Find recommendations that mention</span><input type="search" id="find" placeholder="Find, such as hydrogen" autocomplete="off"></label><span class="found" id="found" aria-live="polite"></span></div>
 <div class="sq cells" id="sq">{cells}</div>

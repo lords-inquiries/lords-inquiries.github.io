@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-15",
+ "as_of": "2026-12-21",
  "headline": "The business model the committee asked for exists and has picked its first projects; a strategic reserve, hydrogen storage and the spatial plan lag behind.",
  "summary": "The report’s most concrete ask, a support scheme for long-duration storage, was finalised within a year, put in law in 2025 and approved 7.65 GW of projects in December 2026. Clean Power 2030 set the targets for each kind of flexibility that the committee wanted. Hydrogen, the report’s answer to weeks-long shortages, has moved much more slowly, and the UK’s largest gas store may close in 2027.",
  "changes": [
@@ -104,6 +104,17 @@
     35
    ],
    "key": "Ofgem approves 7.65 GW of long-duration storage"
+  },
+  {
+   "d": "2026-12-17",
+   "when": "December 2026",
+   "what": "The ten-year plan promises a national energy blueprint in 2027 and a publicly owned Great British Grid, and admits that grid connections are still poor. It does not mention long-duration storage or hydrogen.",
+   "src": "plan26",
+   "recs": [
+    42,
+    57,
+    59
+   ]
   }
  ],
  "watch": [
@@ -264,6 +275,10 @@
   "g2b": [
    "Ofgem’s second extension, October 2026",
    "https://www.ofgem.gov.uk/sites/default/files/2026-10/Ofgem-agreement-for-revision-to-G2TWQ-timetable.pdf"
+  ],
+  "plan26": [
+   "Hope for Britain, the ten-year plan, December 2026",
+   "https://www.gov.uk/government/publications/hope-for-britain"
   ]
  },
  "recs": {
@@ -366,11 +381,12 @@
   },
   "17": {
    "s": "none",
-   "w": "No reserve of stored energy has been committed to. The Government consulted on gas security, including strategic gas storage, from November 2025; its interim response (August 2026) set out no reserve. In the January 2025 debate the Minister said the Government would keep exploring options for strategic reserves, with no decision.",
+   "w": "No reserve of stored energy has been committed to. The Government consulted on gas security, including strategic gas storage, from November 2025; its interim response (August 2026) set out no reserve. In the January 2025 debate the Minister said the Government would keep exploring options for strategic reserves, with no decision. The December 2026 ten-year plan mentions neither a reserve nor gas storage.",
    "src": [
     "gascons",
     "gasint",
-    "debate"
+    "debate",
+    "plan26"
    ],
    "a": {
     "k": "policy",
@@ -379,9 +395,10 @@
   },
   "18": {
    "s": "done",
-   "w": "Clean Power 2030 explains gas’s role: about 4% of generation in 2030, with 35 GW kept in reserve for security. It says 40–50 GW of long-duration flexibility will be needed for long periods of low wind and sun, from pumped hydro, gas with carbon capture, hydrogen and liquid air.",
+   "w": "Clean Power 2030 explains gas’s role: about 4% of generation in 2030, with 35 GW kept in reserve for security. It says 40–50 GW of long-duration flexibility will be needed for long periods of low wind and sun, from pumped hydro, gas with carbon capture, hydrogen and liquid air. The December 2026 ten-year plan rules out new capital funding for further carbon capture clusters, one of the sources this relies on.",
    "src": [
-    "cp30"
+    "cp30",
+    "plan26"
    ],
    "o": {
     "v": "solved",
@@ -556,17 +573,19 @@
   },
   "42": {
    "s": "done",
-   "w": "Connections reform, approved in April 2025, cleared 221 GW of projects from the queue and put those needed for 2030 first; storage projects with cap and floor agreements are to be priorities for connection.",
+   "w": "Connections reform, approved in April 2025, cleared 221 GW of projects from the queue and put those needed for 2030 first; storage projects with cap and floor agreements are to be priorities for connection. The December 2026 ten-year plan promises to remove more projects that are not needed, and penalties for network companies that cause delays.",
    "src": [
     "conn",
-    "connletter"
+    "connletter",
+    "plan26"
    ],
    "o": {
     "v": "partly",
-    "t": "The queue has been cleared and reordered, but the new connection offers are still going out: the deadline for the first phase was extended twice, to 31 October 2026, and the last are due by mid-March 2027. Faster connections are still to be shown.",
+    "t": "The queue has been cleared and reordered, but the new connection offers are still going out: the deadline for the first phase was extended twice, to 31 October 2026, and the last are due by mid-March 2027. The Government’s own ten-year plan says “the outcomes remain poor, particularly in England and Wales”.",
     "src": [
      "g2a",
-     "g2b"
+     "g2b",
+     "plan26"
     ]
    },
    "a": {
@@ -576,9 +595,10 @@
   },
   "44": {
    "s": "part",
-   "w": "The Planning and Infrastructure Act 2025 speeds up consent for major infrastructure and puts the storage scheme in law. We found no published account of the regulatory barriers to storage of the kind asked for.",
+   "w": "The Planning and Infrastructure Act 2025 speeds up consent for major infrastructure and puts the storage scheme in law. The December 2026 ten-year plan promises a single “environmental passport” for major projects, and a law to protect the most critical from judicial review. We found no published account of the regulatory barriers to storage of the kind asked for.",
    "src": [
-    "pia"
+    "pia",
+    "plan26"
    ],
    "o": {
     "v": "partly",
@@ -670,11 +690,12 @@
   },
   "57": {
    "s": "part",
-   "w": "Network decisions are to flow from the Strategic Spatial Energy Plan, now due at the end of 2027, and a hydrogen infrastructure planning statement sets out how NESO’s plans will guide hydrogen support. Hydrogen network decisions have not yet been taken.",
+   "w": "Network decisions are to flow from the Strategic Spatial Energy Plan, now due at the end of 2027, and a hydrogen infrastructure planning statement sets out how NESO’s plans will guide hydrogen support. Hydrogen network decisions have not yet been taken. The December 2026 ten-year plan would make a new public body, Great British Grid, a major owner of networks.",
    "src": [
     "ssep",
     "ssepx",
-    "h2plan"
+    "h2plan",
+    "plan26"
    ],
    "o": {
     "v": "not",
@@ -686,10 +707,11 @@
   },
   "59": {
    "s": "part",
-   "w": "The plan commissioned in October 2024 covers electricity and hydrogen generation and storage, but the first plan has been put back a year, to the end of 2027.",
+   "w": "The plan commissioned in October 2024 covers electricity and hydrogen generation and storage, but the first plan has been put back a year, to the end of 2027. The December 2026 ten-year plan promises “the first ever national blueprint for the energy system” by the end of 2027, but does not say whether it is this plan, or whether it will cover storage.",
    "src": [
     "ssep",
-    "ssepx"
+    "ssepx",
+    "plan26"
    ],
    "o": {
     "v": "not",

@@ -79,9 +79,12 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 #board [data-s=part] .la{fill:var(--hi)}
 #board [data-s=part] .lb{fill:var(--bg)}
 #board [data-s=part] .lo{stroke:var(--hi);stroke-width:1.3}
-#board [data-s=none] .la,#board [data-s=none] .lb{fill:var(--bg)}
-#board [data-s=none] .lo{stroke:var(--hi);stroke-width:1.4}
+#board [data-s=none] .la,#board [data-s=none] .lb,#board [data-s=no] .la,#board [data-s=no] .lb{fill:var(--bg)}
+#board [data-s=none] .lo,#board [data-s=no] .lo{stroke:var(--hi);stroke-width:1.4}
 #board [data-s=none] .mr{stroke:var(--hi)}
+#board .sk{fill:none;stroke:none;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linecap:round}
+#board [data-s=no] .sk{stroke:var(--hi)}
+#board [data-s=no] .mr{stroke:none}
 #board .lf{transition:opacity .35s}
 #board .lf.off,#board .ln.off{opacity:.26}
 #board .lf.lt .lo{stroke:var(--fg);stroke-width:1.7}
@@ -293,6 +296,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 .gl.full{background:var(--hi);box-shadow:none}
 .gl.part{background:linear-gradient(45deg,var(--hi) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--hi)}
 .gl.none{background:transparent;box-shadow:inset 0 0 0 1.5px var(--hi)}
+.gl.no{background:linear-gradient(to bottom right,transparent 45%,var(--hi) 46%,var(--hi) 55%,transparent 56%);box-shadow:inset 0 0 0 1.5px var(--hi)}
 .rbl{list-style:none;margin:0;padding:0;border-top:2px solid var(--fg)}
 .rbl li{display:grid;grid-template-columns:3.6rem minmax(0,1fr) minmax(0,1.3fr);gap:6px 18px;padding:9px 0;border-bottom:1px solid var(--line);align-items:start}
 .rbl .no{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit;font:800 26px/1 var(--sans);font-stretch:62%}
@@ -307,6 +311,8 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 .s-close h2.quote{max-width:24ch;font-size:clamp(34px,4.3vw,68px)}
 @media (min-width:821px) and (max-height:900px){.s-close h2.quote{font-size:min(4.3vw,7vh)}}
 .small{font-size:12.5px;line-height:1.5;color:var(--mute);margin:22px 0 0;max-width:150ch}
+#next .acts{gap:10px}
+#next .btn{font-size:14.5px;padding:10px 16px}
 .links{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;max-width:1240px}
 .links li{border-top:2px solid var(--fg);padding:12px 0 0}
 .links a{font:650 16.5px/1.25 var(--sans);font-stretch:92%;text-decoration-color:var(--hi)}
@@ -357,6 +363,8 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
   .links{margin-top:min(24px,2.4vh)}
 }
 @media (max-width:820px){
+  /* charts run to the edges of the screen; the script enlarges their lettering */
+  .ill>svg,.ill>.swap{width:calc(100% + 30px);max-width:none;margin-inline:-15px}
   .chrome{position:absolute}
   .chrome .home{display:none}
   .chrome .pill[href="summary/"]{display:none}
@@ -382,6 +390,22 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:0s!important}}
 @media print{.chrome,.pager,#board,.bed,#tip{display:none}.slide{min-height:auto;break-after:page}}
+/* small laptop windows: everything sits a little tighter, and the start slide leaves out the summary button the header already has */
+@media (min-width:821px) and (max-height:700px){
+  .slide{padding-top:58px;padding-bottom:54px}
+  .s-title{padding-top:80px}
+  .s-title .side .acts .btn:nth-child(3){display:none}
+  .s-title .side .lede{font-size:16px;line-height:1.42;margin-bottom:8px}
+  .s-title .acts{margin-top:10px}
+  .s-title .acts .btn{min-height:40px;padding:7px 16px;font-size:14.5px}
+  .s-title .hint{margin-top:10px;font-size:12.5px;line-height:1.4;max-width:70ch}
+  h3{margin:9px 0 2px}
+  .pull{margin-bottom:9px}
+  .pull cite{margin-top:3px;font-size:12.5px}
+  .recs a{padding:5px 0}
+  .more{margin-top:8px}
+  .more+.note{margin-top:5px}
+}
 </style>
 </head>
 <body data-tone="dark">
@@ -431,7 +455,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 <p class="lede">Nature-based solutions “are not just about tree planting”, the committee found (summary). Peat holds far more carbon per hectare than any other habitat in the UK, and when it is drained and farmed it gives off more than twice as much as a young wood takes up.</p>
 <p class="lede">Hedgerows, grassland, saltmarsh, seagrass and the seabed all store carbon too, but the evidence for them is thinner. And what a commercial forest does for net zero depends on how its harvested wood is used (conclusion 1).</p>
 </div>
-<figure class="ill" id="ill-hab" data-state="a">
+<figure class="ill" id="ill-hab" data-lt="13" data-state="a">
 <div class="ctl" style="margin:0 0 10px"><div class="seg" role="group" aria-label="Show"><button type="button" data-state="a" aria-pressed="true">Carbon stored</button><button type="button" data-state="b" aria-pressed="false">Taken up or given off each year</button></div></div>
 <div class="hkey" aria-hidden="true"><span><i class="k1"></i>Woodland</span><span><i class="k2"></i>Farmland and grassland</span><span><i class="k3"></i>Peat</span><span><i class="k4"></i>Coast and sea</span></div>
 <div class="swap"><svg viewBox="0 0 540 350" class="sa pre" role="img" aria-label="Bars of the carbon stored in tonnes per hectare: 30-year woodland 254, 100-year woodland 357, hedgerow 146, semi-natural grassland 69, improved grassland 131, arable land 121, blanket bog 805, fen on deep peat 1,987, raised bog 1,623, saltmarsh 56, seagrass 30, subtidal mud 55, subtidal sand 18, and no estimate for kelp."></svg>
@@ -637,7 +661,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 <p class="lede">The Sustainable Farming Incentive opened in June 2022. In January 2023 the planned Local Nature Recovery scheme was dropped, its actions folded into an expanded Countryside Stewardship. Landscape Recovery chose 22 projects in 2022 and 34 more in 2023.</p>
 <p class="lede">With its budget allocated, the Incentive closed to new applicants in March 2025. A simpler version reopened in June 2026, capped at £100,000 per agreement. The money is now more settled: payments under the schemes are to rise from £800 million in 2023–24 to £2 billion by 2028–29.</p>
 </div>
-<figure class="ill" id="ill-elms" data-state="a">
+<figure class="ill" id="ill-elms" data-lt="13.5" data-state="a">
 <div class="ctl" style="margin:0 0 12px"><div class="seg" role="group" aria-label="Show"><button type="button" data-state="a" aria-pressed="true">The schemes</button><button type="button" data-state="b" aria-pressed="false">The money</button></div></div>
 <div class="swap"><svg viewBox="0 0 540 300" class="sa pre" role="img" aria-label="Timeline from 2021 to 2026 of the three schemes. Sustainable Farming Incentive: pilot from 2021, open from June 2022, expanded in 2024, closed to new applicants from March 2025 to June 2026, then reopened as SFI26. Local Nature Recovery: planned to pilot in 2023 and launch in 2024, but dropped in January 2023. Landscape Recovery: 22 projects from September 2022 and 34 more from November 2023, with the first moving into delivery in August 2025."></svg>
 <svg viewBox="0 0 540 300" class="sb pre" role="img" aria-label="Bars: EU farm subsidies in England, 2.4 billion pounds a year at the time of the report. Payments under the Environmental Land Management schemes: 0.8 billion pounds in 2023–24, planned to reach 2 billion pounds by 2028–29."></svg></div>
@@ -684,7 +708,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 <h2 id="h-tracker" style="max-width:none">Recommendation by recommendation</h2>
 <div class="rb-top">
 <p class="lede" id="rb-lede" style="max-width:78ch"></p>
-<div class="rb-key" aria-hidden="true"><span><i class="gl full"></i>Followed</span><span><i class="gl part"></i>In part</span><span><i class="gl none"></i>No sign found</span></div>
+<div class="rb-key" id="rb-key" aria-hidden="true"></div>
 </div>
 <div class="ctl" style="margin:0 0 12px"><div class="seg many" role="group" aria-label="Theme" id="rb-tabs"></div></div>
 <ul class="rbl" id="rbl" aria-live="polite"></ul>
@@ -707,7 +731,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 <li><a href="https://parallelparliament.co.uk/debate/2023-02-09/lords/grand-committee/climate-change-nature-based-solutions-stc-report">The Lords debate</a><span>Peers debated the report in Grand Committee on 9 February 2023.</span></li>
 <li><a data-work href="#">The inquiry’s page</a><span>All the oral and written evidence.</span></li>
 </ul>
-<div class="acts"><a class="btn primary" href="explore/">Explore all 44 conclusions and recommendations</a><a class="btn" href="summary.pdf" download="nature-based-solutions-summary.pdf">One-slide summary (PDF)</a><button type="button" class="btn" data-go="0">Back to the start</button></div>
+<div class="acts"><a class="btn primary" href="explore/">Explore all 44 conclusions and recommendations</a><a class="btn" href="__ROOT__science-and-tech-impact/#nature-based-solutions">What followed each recommendation</a><a class="btn" href="summary.pdf" download="nature-based-solutions-summary.pdf">One-slide summary (PDF)</a><button type="button" class="btn" data-go="0">Back to the start</button></div>
 <p class="small">An unofficial guide, not a Parliament service. Quotes and figures in the first half come from the report, with paragraph numbers; charts marked as redrawn are read from the report’s figures, so values are approximate. The second half draws on the sources linked on each slide. Whether later policy followed, partly followed or showed no sign of following a recommendation is our reading, not the committee’s or the Government’s, and a change that echoes a recommendation was not necessarily caused by it. Much of the policy since applies to England only. The summaries of recommendations are ours, so check the report for the exact wording. Contains Parliamentary information licensed under the <a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/">Open Parliament Licence v3.0</a>. Typefaces: Archivo and Newsreader (SIL Open Font License).</p>
 <p class="small" style="margin-top:6px">A personal project maintained by Thomas Hornigold, Lords Science &amp; Technology Committee Policy Analyst. Built with generative AI, which may introduce mistakes: always check the underlying report or website for complete accuracy. Contact: <a href="mailto:hornigoldt@parliament.uk">hornigoldt@parliament.uk</a></p>
 </div>
@@ -757,74 +781,15 @@ $$('[data-work]').forEach(a=>{a.href=D.work});
 $$('[data-more]').forEach(a=>{const n=priSet(a.dataset.more).size;a.textContent=`See all ${n} paragraphs in this theme in the explorer`});
 
 /* ================= what followed each recommendation: our reading, with sources ================= */
-const SRC={
- ukfs:['the Forestry Commission on the new standard','https://forestrycommission.blog.gov.uk/2023/10/03/the-uk-forestry-standard-review/'],
- ukfs24:['the standard in England','https://forestrycommission.blog.gov.uk/2024/10/07/using-the-5th-edition-of-the-uk-forestry-standard-in-england/'],
- fseo:['Defra’s farming objectives','https://www.gov.uk/government/publications/farming-sector-environmental-objectives/farming-sector-environmental-objectives-agricultural-decarbonisation'],
- cbgdp:['the Carbon Budget and Growth Delivery Plan','https://www.gov.uk/government/publications/carbon-budget-and-growth-delivery-plan/carbon-budget-and-growth-delivery-plan-section-14-report-accessible-webpage'],
- fip:['Defra’s Farming Blog','https://defrafarming.blog.gov.uk/2026/06/24/new-53-million-investment-for-farming-innovation/'],
- dsf:['the decision framework','https://www.gov.uk/government/publications/decision-support-framework-for-peatland-protection-the-establishment-of-new-woodland-and-re-establishment-of-existing-woodland-on-peatland-in-england'],
- peatpos:['the joint position','https://gov.uk/government/publications/our-position-on-woodland-creation-in-england/natural-england-and-forestry-commission-our-position-on-woodland-creation'],
- debate:['the 2023 debate','https://parallelparliament.co.uk/debate/2023-02-09/lords/grand-committee/climate-change-nature-based-solutions-stc-report'],
- saltq:['a parliamentary answer','https://parallelparliament.co.uk/question/HL12690/saltmarshes'],
- maps22:['GOV.UK','https://gov.uk/government/news/seagrass-and-saltmarsh-habitat-expansion'],
- bcmp:['the RSPB on the charities’ map','https://www.rspb.org.uk/helping-nature/what-we-do/influence-government-and-business/policies-and-briefings/world-first-project-reveals-urgent-need-to-protect-the-uks-seabed'],
- trawl24:['the 2024 ban','https://gov.uk/government/news/bottom-towed-fishing-gear-prohibited-over-reef-habitats-in-13-marine-protected-areas'],
- trawl25:['the 2025 proposals','https://www.gov.uk/government/news/consultation-on-new-measures-to-protect-sensitive-habitats-and-species-in-30000-km-of-our-seas'],
- epps:['GOV.UK','https://www.gov.uk/government/news/environmental-principles-duty-comes-into-force'],
- ncea:['the programme','https://www.gov.uk/government/publications/natural-capital-and-ecosystem-assessment-ncea-programme/natural-capital-and-ecosystem-assessment-ncea-programme'],
- hedge:['Defra’s hedgerow objective','https://www.gov.uk/government/publications/farming-sector-environmental-objectives/farming-sector-environmental-objectives-hedgerows'],
- ahdb:['AHDB on SFI26','https://ahdb.org.uk/trade-and-policy/sustainable-farming-incentive'],
- eip:['the Environmental Improvement Plan','https://www.gov.uk/government/news/a-greener-and-more-prosperous-future-with-new-environmentalimprovementplan'],
- crit30:['the 30by30 criteria','https://www.gov.uk/government/publications/criteria-for-30by30-on-land-in-england/30by30-on-land-in-england-confirmed-criteria-and-next-steps'],
- pct30:['GOV.UK','https://www.gov.uk/government/news/reed-britain-back-on-global-stage-to-support-natures-recovery'],
- neMay25:['Natural England’s board minutes','https://assets.publishing.service.gov.uk/media/689cac9487bf475940723f4b/board-meeting-minutes-28-may-2025.pdf'],
- neMar26:['later minutes','https://assets.publishing.service.gov.uk/media/6a350c680bea238415c9a2be/board-meeting-minutes-4-march-2026.pdf'],
- elm23:['the 2023 update','https://defrafarming.blog.gov.uk/2023/01/26/environmental-land-management-schemes-details-of-actions-and-payments'],
- sr25:['the Spending Review','https://defrafarming.blog.gov.uk/2025/06/16/spending-review-2025-a-commitment-to-farming/'],
- sfiShut:['the closure','https://defrafarming.blog.gov.uk/2025/03/12/update-on-the-farming-budget/'],
- sfi26:['SFI26','https://www.gov.uk/government/news/first-application-window-for-simpler-fairer-and-more-accessible-sfi-opens'],
- fas:['Defra’s Farming Blog','https://defrafarming.blog.gov.uk/tag/elms/'],
- neKPI:['Natural England','https://www.gov.uk/government/publications/natural-england-key-performance-indicator-information/natural-england-key-performance-indicator-information-2024-to-2025'],
- rock:['the Rock Review','https://www.gov.uk/government/publications/the-rock-review-working-together-for-a-thriving-agricultural-tenanted-sector'],
- code:['Farmers Weekly on the code','https://www.fwi.co.uk/business/business-management/tenancies-rents/new-landlord-tenant-code-of-practice-whats-changed'],
- ctfs:['the Commissioner','https://www.gov.uk/government/news/new-commissioner-to-champion-tenant-farmers-across-england'],
- tpcg:['GOV.UK','https://www.gov.uk/government/news/new-grant-to-boost-domestic-tree-production-opens'],
- nmf:['the Nature Markets Framework','https://www.gov.uk/government/publications/nature-markets'],
- pc2:['the Peatland Code','https://www.iucn-uk-peatlandprogramme.org/news/launch-peatland-code-version-20'],
- vcm24:['the integrity principles','https://www.gov.uk/government/publications/voluntary-carbon-and-nature-market-integrity-uk-government-principles/principles-for-voluntary-carbon-and-nature-market-integrity'],
- vcm26:['the 2026 response','https://www.gov.uk/government/consultations/voluntary-carbon-and-nature-markets-raising-integrity/outcome/voluntary-carbon-and-nature-markets-raising-integrity-government-response-accessible-webpage'],
- nis:['the BSI standards','https://www.gov.uk/government/publications/nature-investment-standards/the-bsi-nature-investment-standards'],
- luf:['the Land Use Framework','https://www.gov.uk/government/publications/land-use-framework'],
- lucons:['the 2025 consultation','https://www.gov.uk/government/news/government-launches-national-conversation-on-land-use'],
-};
-const ST={full:'Followed',part:'In part',none:'No sign found'};
-const IMPACT={
- 2:{s:'part',w:'The fifth UK Forestry Standard (2023, applied from October 2024) aims to make forests more resilient to climate change, pests and disease, and covers carbon across planning, management and harvesting. We found no Government life-cycle analysis of tree planting’s carbon benefits.',src:['ukfs','ukfs24']},
- 3:{s:'part',w:'In October 2026 Defra set an objective for England: by 2037, cut annual net emissions from agriculture, forestry and other land use by 4.9 million tonnes of carbon dioxide equivalent, “in line with the Sixth Carbon Budget”.',src:['fseo','cbgdp']},
- 4:{s:'part',w:'Defra’s Farming Innovation Programme, run with Innovate UK, funds farmers and businesses to develop and test new ideas on farms: £123 million in 2026–27. We found no use of tax credits, or work on regulatory barriers, of the kind the committee suggested.',src:['fip']},
- 5:{s:'full',w:'New woodland in England must not be planted on peat more than 30cm deep. The decision framework behind the rule was refreshed in 2022 and 2023, and the Forestry Commission and Natural England set it out in a joint position in December 2023.',src:['dsf','peatpos']},
- 7:{s:'part',w:'A UK Blue Carbon Evidence Partnership was set up and, by 2023, £1.2 million committed to blue carbon research. Saltmarsh is still not counted in the UK’s greenhouse gas inventory; flux towers are being funded to measure it.',src:['debate','saltq']},
- 8:{s:'part',w:'The Environment Agency and Natural England mapped England’s saltmarsh and seagrass in 2022. A UK-wide map of the carbon in the seabed came in 2024, from conservation charities rather than the public bodies the committee named.',src:['maps22','bcmp']},
- 9:{s:'part',w:'Bottom-towed fishing gear was banned over reefs in 13 offshore protected areas in 2024, and bans across about 30,000 km² more were proposed in 2025. We did not find a research programme of the kind recommended.',src:['trawl24','trawl25']},
- 11:{s:'part',w:'Since November 2023 ministers must have due regard to five environmental principles when making policy, one of them the precautionary principle. It is not weighted in favour of nature, as the committee asked.',src:['epps']},
- 14:{s:'part',w:'The Natural Capital and Ecosystem Assessment, the £140 million programme the report mentions, is to give a baseline for England’s land and sea by 2029. We found no network measuring greenhouse gases across habitats of the kind the committee described.',src:['ncea']},
- 16:{s:'part',w:'Farm schemes now pay for land sharing such as hedgerows and agroforestry, and Defra aims for 48,000km of hedgerows to be created or restored by 2037. We found no dedicated research programme on land sharing and soil carbon.',src:['hedge','ahdb']},
- 18:{s:'part',w:'The December 2025 Environmental Improvement Plan aims to restore or create 250,000 hectares of wildlife-rich habitat by 2030. But in 2024 only about 7% of England’s land met the criteria for protecting nature.',src:['eip','pct30']},
- 20:{s:'part',w:'The 30by30 criteria (October 2024) define what counts as protected land in England, and Defra’s farming objectives now tie emissions targets to the Sixth Carbon Budget. We found no published explanation of where targets differ from the Climate Change Committee’s advice.',src:['crit30','fseo']},
- 22:{s:'none',w:'We found no general increase in the delivery bodies’ budgets. Natural England’s board has recorded “increasing core budget reductions” and is planning efficiency savings to 2029.',src:['neMay25','neMar26']},
- 24:{s:'part',w:'Details of actions and payments came in 2023, and the 2025 Spending Review set budgets to 2029. But the Sustainable Farming Incentive closed suddenly in March 2025, its budget allocated, and reopened in a simpler form only in June 2026.',src:['elm23','sr25','sfiShut','sfi26']},
- 26:{s:'full',w:'The Sustainable Farming Incentive pays farmers for land sharing actions such as managing hedgerows, alongside large land sparing projects under Landscape Recovery; its 2026 version has 71 actions to choose from.',src:['ahdb','hedge']},
- 28:{s:'part',w:'By 2023 the Forestry Commission had launched a woodland officer apprenticeship. We found no skills programme on the scale the committee asked for, funded by the education and business departments.',src:['debate']},
- 30:{s:'part',w:'The Government stopped short of a new advisory service, the committee’s chair said in 2023. Defra’s existing Farming Advice Service runs webinars on the schemes, and Natural England offers advice visits for Countryside Stewardship Higher Tier.',src:['debate','fas','neKPI']},
- 32:{s:'full',w:'The Rock Review of tenant farming (2022) led to a Code of Practice for landlords and tenants (April 2024) and England’s first Commissioner for the Tenant Farming Sector (September 2025).',src:['rock','code','ctfs']},
- 33:{s:'full',w:'The Tree Production Capital Grant, first opened in May 2022 with £8.8 million, helps nurseries in England grow more young trees at home.',src:['tpcg']},
- 35:{s:'part',w:'The Nature Markets Framework (2023) set out how to sell several benefits from the same land, and the Peatland Code’s 2023 guidance covers bundling and stacking credits.',src:['nmf','pc2']},
- 37:{s:'part',w:'Version 2 of the Peatland Code (March 2023) extended it to fens, among the biggest emitters when drained. We found no change to greenhouse gas rules to reward restoration that only stops emissions.',src:['pc2']},
- 39:{s:'part',w:'The Government published principles for voluntary carbon and nature market integrity in November 2024 and, after consulting, said in 2026 that it would use the Integrity Council’s Core Carbon Principles as the benchmark for credits. We found no rule limiting the role of offsets in net zero claims.',src:['vcm24','vcm26']},
- 41:{s:'part',w:'BSI’s nature investment standards (2024–26) set rules for nature markets; one for nature-based carbon is still being written. We found no central broker.',src:['nis']},
- 43:{s:'full',w:'A Land Use Framework for England was published in March 2026, after a 2025 consultation suggesting that about 9% of farmland might need to change use by 2050.',src:['luf','lucons']},
-};
+/* What followed each recommendation comes from the impact tracker (impact/<slug>.json, put into the data by
+   recs_build.py), so this page cannot disagree with it. g is how a status is drawn here: anything turned down or
+   gone backwards is struck through. */
+const T=D.track,ST=T.labels,GL={done:'full',part:'part',accepted:'none',none:'none',rejected:'no',back:'no'};
+const IMPACT=Object.fromEntries(Object.entries(T.recs).map(([n,r])=>[n,{...r,g:GL[r.s],w:r.w.startsWith(ST[r.s]+': ')?r.w.slice(ST[r.s].length+2).replace(/^./,c=>c.toUpperCase()):r.w}]));
+const statCount=s=>Object.values(T.recs).filter(r=>r.s===s).length;
+const STATUS=Object.keys(ST).filter(statCount);
+const statItems=()=>[...STATUS.map(k=>[GL[k],`${ST[k]} (${statCount(k)})`]),['c','Conclusion']];
+const srcLinks=src=>src.map(([l,u])=>`<a href="${esc(u)}">${esc(l)}</a>`).join(', ');
 const SHORT={
  2:'Analyse the life-cycle carbon benefits of tree planting, and weigh resilience, fire, soils and biodiversity when choosing trees.',
  3:'Set a target for cutting emissions from agriculture, forestry and other land use, in line with the Climate Change Committee.',
@@ -851,8 +816,6 @@ const SHORT={
  41:'Set clear standards for carbon markets so that offsets are genuine, and act as or sponsor a central broker.',
  43:'Develop an overall land use strategy showing how nature-based solutions fit with the other demands on land.',
 };
-const srcLinks=keys=>keys.map(k=>`<a href="${SRC[k][1]}">${esc(SRC[k][0])}</a>`).join(', ');
-const statCount=s=>R.filter(r=>isRec(r)&&IMPACT[r.n].s===s).length;
 
 /* ================= the hedgerow: the report as 44 leaves on two branches ================= */
 /* Two branches on the opening and closing slides (one per chapter); one sprig along the foot of every other slide. */
@@ -867,12 +830,12 @@ const stems=CHS.map(()=>svgEl('path',{class:'stem'},gStem));
 const labs=D.chapters.map(c=>txt(gLab,0,0,`Chapter ${c.n}: ${c.title}`));
 /* a leaf one unit long, pointing along x from a stalk at the origin: two halves either side of the midrib */
 const LEAF_A='M.15,0C.33,-.27 .7,-.24 1,0Z',LEAF_B='M.15,0C.33,.27 .7,.24 1,0Z',LEAF_O='M.15,0C.33,-.27 .7,-.24 1,0C.7,.24 .33,.27 .15,0Z';
-function leafEls(g){const b=svgEl('g',{},g);svgEl('path',{class:'pt',d:'M0,0L.16,0'},b);svgEl('path',{class:'la',d:LEAF_A},b);svgEl('path',{class:'lb',d:LEAF_B},b);svgEl('path',{class:'lo',d:LEAF_O},b);svgEl('path',{class:'mr',d:'M.18,0L.9,0'},b);return b}
+function leafEls(g){const b=svgEl('g',{},g);svgEl('path',{class:'pt',d:'M0,0L.16,0'},b);svgEl('path',{class:'la',d:LEAF_A},b);svgEl('path',{class:'lb',d:LEAF_B},b);svgEl('path',{class:'lo',d:LEAF_O},b);svgEl('path',{class:'mr',d:'M.18,0L.9,0'},b);svgEl('path',{class:'sk',d:'M.3,.24L.82,-.24'},b);return b}
 const rnd0=rng(31),JIT=R.map(()=>({a:(rnd0()-.5)*12,s:.9+rnd0()*.18}));
 const TH=R.map((r,i)=>(colOf[i]%2?1:-1)*(44+JIT[i].a));
 const F=R.map(()=>{const g=svgEl('g',{class:'lf'},gF);return{g,b:leafEls(g),num:txt(gNum,0,0,'',{class:'ln'})}});
 const hits=R.map(r=>{const h=svgEl('rect',{class:'hit'},gHit);h.dataset.n=r.n;return h});
-const front=i=>isRec(R[i])?'r':'c',status=i=>isRec(R[i])?IMPACT[R[i].n].s:'c';
+const front=i=>isRec(R[i])?'r':'c',status=i=>isRec(R[i])?IMPACT[R[i].n].g:'c';
 let cur=R.map((r,i)=>front(i)),prv=cur.slice(),fk=R.map(()=>1),grow=R.map(()=>1),stemK=[1,1];
 let mix=1,lit=null,stat=0,mode='hero',raf=0,G=null;
 function geo(){
@@ -908,7 +871,7 @@ function draw(){
     const fs=clamp(l*.3,8,13),showN=!!G.H&&m>.98&&k>=1&&grow[i]>=1&&l>=28;
     f.num.textContent=showN?String(r.n):'';
     if(showN){f.num.setAttribute('x',q(x+ca*l*.57));f.num.setAttribute('y',q(y+sa*l*.57+fs*.36));f.num.style.fontSize=fs+'px';
-      f.num.setAttribute('class','ln'+(show==='r'||show==='full'?' on':'')+(show==='none'?' nh':'')+(show==='part'||show==='c'?' ph':'')+(lit&&!on?' off':''))}
+      f.num.setAttribute('class','ln'+(show==='r'||show==='full'?' on':'')+(show==='none'||show==='no'?' nh':'')+(show==='part'||show==='c'||show==='no'?' ph':'')+(lit&&!on?' off':''))}
     const tx=x+ca*l,ty=y+sa*l,pw=l*.24;
     setR(hits[i],Math.min(x,tx)-pw*.5,Math.min(y,ty)-pw,Math.abs(tx-x)+pw,Math.abs(ty-y)+pw*2);
   });
@@ -921,7 +884,7 @@ function draw(){
 }
 function legend(){
   gLeg.innerHTML='';if(!G||!G.lab)return;
-  const ll=Math.min(G.lab.hl,30),items=stat?[['full',`Followed (${statCount('full')})`],['part',`In part (${statCount('part')})`],['none',`No sign found (${statCount('none')})`],['c','Conclusion']]:[['r',`Recommendation (${nRec})`],['c',`Conclusion (${N-nRec})`]];
+  const ll=Math.min(G.lab.hl,30),items=stat?statItems():[['r',`Recommendation (${nRec})`],['c',`Conclusion (${N-nRec})`]];
   const maxW=innerWidth-Math.max(innerWidth*.05,24)-G.lab.lx;
   let x=0,y=0;
   items.forEach(([s,l])=>{
@@ -1133,7 +1096,7 @@ hooks.targets=(()=>{
 hooks.capacity=(()=>{
   const fig=$('#ill-cap'),sa=fig.querySelector('svg');
   const g=svgEl('g',{},sa),Y0=206,K=1.4,BW=120;
-  const gg=svgEl('g',{class:'grid'},g);[50,100].forEach(v=>{svgEl('line',{x1:30,x2:420,y1:Y0-v*K,y2:Y0-v*K},gg);txt(g,24,Y0-v*K+4,'£'+v+'m',{'text-anchor':'end',class:'m'})});
+  const gg=svgEl('g',{class:'grid'},g);[50,100].forEach(v=>{svgEl('line',{x1:0,x2:420,y1:Y0-v*K,y2:Y0-v*K},gg);txt(g,0,Y0-v*K-5,'£'+v+'m',{class:'m'})});
   [[120,'2010','£120m',60],[40,'By 2022','£40m',260]].forEach(([v,l,s,x],i)=>{const w=svgEl('g',{class:'growy'},g);w.style.transitionDelay=(i*.2)+'s';
     svgEl('path',{d:vbar(x,Y0,BW,v*K),class:i?'bar':'bar2'},w);txt(g,x+BW/2,Y0-v*K-10,s,{'text-anchor':'middle',class:'big'+(i?' r':'')});txt(g,x+BW/2,Y0+20,l,{'text-anchor':'middle',class:'b'})});
   svgEl('path',{d:vbar(260,Y0,BW,120*K),class:'ghost'},g);
@@ -1198,6 +1161,7 @@ const EV=[
  {d:'2025-06-09',l:'land',t:'More trawling bans proposed',x:'A consultation proposes bans on bottom trawling across about 30,000 km² of English seas, in more marine protected areas.',u:['GOV.UK','https://www.gov.uk/government/news/consultation-on-new-measures-to-protect-sensitive-habitats-and-species-in-30000-km-of-our-seas'],r:[9]},
  {d:'2026-03-18',l:'land',t:'A Land Use Framework',x:'The Government publishes a framework for decisions about how England’s land is used, four years after the committee asked for a land use strategy.',u:['GOV.UK','https://www.gov.uk/government/publications/land-use-framework'],r:[42,43]},
  {d:'2026-07-13',l:'land',t:'A plan for 30by30',x:'A delivery plan sets out how England will reach 30% of land protected for nature by 2030. An assessment in March found about 32% counts or could count.',u:['GOV.UK','https://www.gov.uk/government/publications/30by30-on-land-in-england-delivery-plan'],r:[18]},
+ {d:'2026-12-17',l:'land',t:'A ten-year plan',x:'Hope for Britain repeats the aims of conserving 30% of land and sea by 2030 and restoring 280,000 hectares of peatland by 2050, and backs “cheaper, nature-based solutions” such as wetlands to water problems. It will also cut arm’s-length bodies’ budgets from 2028.',u:['GOV.UK','https://www.gov.uk/government/publications/hope-for-britain'],r:[18,22]},
  {d:'2023-03-30',l:'mkt',t:'A Nature Markets Framework',x:'It sets out how the Government will grow private investment in nature, including selling several benefits from the same land.',u:['GOV.UK','https://www.gov.uk/government/publications/nature-markets'],r:[35,41]},
  {d:'2024-03-21',l:'mkt',t:'Draft principles for nature markets',x:'BSI consults on a standard of principles for nature markets, the first of a family of nature investment standards.',u:['BSI','https://bsigroup.com/en-GB/insights-and-media/media-centre/press-releases/2024/march/bsi-launches-uk-nature-markets-principles-standard-for-consultation'],r:[41]},
  {d:'2024-11-15',l:'mkt',t:'Principles for carbon credits',x:'The Government sets out six principles for using voluntary carbon and nature credits with integrity.',u:['GOV.UK','https://www.gov.uk/government/publications/voluntary-carbon-and-nature-market-integrity-uk-government-principles/principles-for-voluntary-carbon-and-nature-market-integrity'],r:[39,41]},
@@ -1257,12 +1221,12 @@ hooks.elms=(()=>{
   bar('2023-01-01','2024-01-01',98,30,'plan','Pilot','var(--mute)');
   bar('2024-01-01','2026-12-31',98,30,'plan','Planned national scheme','var(--mute)');
   const xd=X('2023-01-26');svgEl('line',{x1:xd,x2:xd,y1:92,y2:134,style:'stroke:var(--hi);stroke-width:2.5'},g);
-  lines(g,xd+6,148,['Dropped in January 2023: its actions went','into an expanded Countryside Stewardship'],{class:'m','font-size':11.5},14);
+  lines(g,xd+6,148,['Dropped in January 2023: folded into','a bigger Countryside Stewardship'],{class:'m','font-size':11.5},14);
   lines(g,0,196,['Landscape','Recovery'],{class:'b'},15);
   bar('2022-09-02','2026-12-31',182,16,'t-on','Round 1: 22 projects','var(--onhi)',.45);
   bar('2023-11-29','2026-12-31',201,16,'t-on','Round 2: 34 projects','var(--onhi)',.6);
   const xl=X('2025-08-29');svgEl('path',{d:`M${xl},${222}v10`,style:'stroke:var(--fg);stroke-width:1.5'},g);
-  txt(g,xl,246,'First projects into delivery, August 2025',{class:'m','text-anchor':'middle','font-size':11.5});
+  txt(g,xl,246,'First delivery, August 2025',{class:'m','text-anchor':'middle','font-size':11.5});
   hatch(sb,'hat-e','var(--hi)',6,2.2);
   const gb=svgEl('g',{},sb),BX=176,K=286/2.5,BH=32;
   const gg2=svgEl('g',{class:'grid'},gb);[.5,1,1.5,2,2.5].forEach(v=>{svgEl('line',{x1:BX+v*K,x2:BX+v*K,y1:10,y2:236},gg2)});
@@ -1319,13 +1283,15 @@ hooks.landsea=(()=>{
 /* ================= 16. recommendation by recommendation ================= */
 hooks.tracker=(()=>{
   const tabs=$('#rb-tabs'),list=$('#rbl');
-  $('#rb-lede').textContent=`Our reading of what followed each of the ${nRec} recommendations: ${statCount('full')} followed, ${statCount('part')} in part, and ${statCount('none')} where we found no sign. A change that echoes a recommendation was not necessarily caused by it.`;
+  const low={done:'done',part:'in part',accepted:'promised',none:'with no sign of action',rejected:'turned down',back:'gone backwards'},say=STATUS.map(k=>`${statCount(k)} ${low[k]}`);
+  $('#rb-lede').innerHTML=`Our reading of what followed each of the ${nRec} recommendations: ${say.slice(0,-1).join(', ')} and ${say[say.length-1]}. A change that echoes a recommendation was not necessarily caused by it. <a href="__ROOT__science-and-tech-impact/#${T.slug}">See all the reports tracked</a>.`;
+  $('#rb-key').innerHTML=STATUS.map(k=>`<span><i class="gl ${GL[k]}"></i>${ST[k]}</span>`).join('');
   const short={science:'The science',protect:'Protect',targets:'Targets',farming:'Farming',capacity:'Capacity',finance:'Markets'};
   tabs.innerHTML=D.priorities.map((p,i)=>`<button type="button" data-p="${p.id}" aria-pressed="${!i}">${short[p.id]||p.title} (${R.filter(r=>isRec(r)&&r.pri===p.id).length})</button>`).join('');
   let cur=D.priorities[0].id;
   function show(id){cur=id;tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===id)));
     const rs=R.filter(r=>isRec(r)&&r.pri===id);
-    list.innerHTML=rs.map(r=>{const im=IMPACT[r.n];return `<li><a class="no" href="explore/#r=${r.n}" aria-label="Recommendation ${r.n}: ${ST[im.s]}"><i class="gl ${im.s}"></i>${r.n}</a><div class="rt">${esc(SHORT[r.n])}</div><div class="rs"><b>${ST[im.s]}.</b> ${esc(im.w)}${im.src.length?` Source: ${srcLinks(im.src)}.`:''}</div></li>`}).join('');
+    list.innerHTML=rs.map(r=>{const im=IMPACT[r.n];return `<li><a class="no" href="explore/#r=${r.n}" aria-label="Recommendation ${r.n}: ${ST[im.s]}"><i class="gl ${im.g}"></i>${r.n}</a><div class="rt">${esc(SHORT[r.n])}</div><div class="rs"><b>${ST[im.s]}.</b> ${esc(im.w)}${im.src.length?` Source: ${srcLinks(im.src)}.`:''}</div></li>`}).join('');
     if(slides[active]&&slides[active].id==='tracker')setLit(new Set(rs.map(r=>r.n)))}
   const fade=()=>{const more=list.scrollHeight-list.scrollTop-list.clientHeight>4;list.classList.toggle('fadeb',more);if(list.scrollHeight>list.clientHeight+4)list.tabIndex=0;else list.removeAttribute('tabindex')};
   list.addEventListener('scroll',fade);addEventListener('resize',fade);
@@ -1345,6 +1311,21 @@ hooks.themes=(()=>{
   box.addEventListener('pointerleave',()=>{if(slides[active].id==='themes')setLit(null)});
   return{};
 })();
+
+/* ================= phones ================= */
+/* On a phone a drawing is shrunk to fit, so its small lettering is enlarged. data-lt on a figure is the largest size its labels
+   have room for, in units of a drawing 540 wide (15 unless it says otherwise). There is nothing to point with, so say "tap". */
+if(innerWidth<=820){
+  const big=t=>{const f=t.closest('.ill'),s=t.ownerSVGElement;if(!f||!s)return;const lt=(+f.dataset.lt||15)*s.viewBox.baseVal.width/540,fs=parseFloat(getComputedStyle(t).fontSize);if(fs&&fs<lt)t.style.fontSize=lt.toFixed(1)+'px'};
+  document.querySelectorAll('.ill text').forEach(big);
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)(n.matches('text')?[n]:n.querySelectorAll('text')).forEach(big)}))).observe(document.querySelector('#deck'),{childList:true,subtree:true});
+}
+if(matchMedia('(hover:none)').matches){
+  const say=n=>{if(/oint at/.test(n.data))n.data=n.data.replace(/Point at/g,'Tap').replace(/point at/g,'tap')};
+  const walk=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);while(w.nextNode())say(w.currentNode)};
+  walk(document.body);
+  new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData')say(m.target);else m.addedNodes.forEach(n=>n.nodeType===3?say(n):n.nodeType===1&&walk(n))})).observe(document.querySelector('#deck'),{childList:true,subtree:true,characterData:true});
+}
 
 /* ================= start: the hedgerow grows ================= */
 size();

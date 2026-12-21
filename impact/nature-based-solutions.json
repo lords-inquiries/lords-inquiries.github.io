@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-15",
+ "as_of": "2026-12-21",
  "headline": "England now has a Land Use Framework, rules keeping trees off deep peat and farm schemes that pay for land sharing. Delivery has lagged its targets, and Natural England’s core budget has been cut.",
  "summary": "Nearly five years on, most of the 24 recommendations have seen some movement. England got a Land Use Framework in March 2026, criteria for what counts as protected land and farm schemes that pay for hedgerows and land sharing, all things the committee asked for. But tree planting and peat restoration have fallen short of their targets, the Sustainable Farming Incentive closed suddenly in March 2025, and Natural England has recorded cuts to its core budget.",
  "changes": [
@@ -106,13 +106,24 @@
    "recs": [
     33
    ]
+  },
+  {
+   "d": "2026-12-17",
+   "when": "December 2026",
+   "what": "The ten-year plan backs “cheaper, nature-based solutions” in the water industry, such as marshes and wetlands, repeats the 30% by 2030 and peatland aims, and will cut arm’s-length bodies’ budgets from 2028.",
+   "src": "plan26",
+   "recs": [
+    18,
+    22
+   ]
   }
  ],
  "watch": [
   "Whether tree planting and peat restoration reach the 2030 aims",
   "BSI’s standard for nature-based carbon, still being written",
   "Saltmarsh in the greenhouse gas inventory",
-  "Natural England’s budget"
+  "Natural England’s budget",
+  "Changes to the Sustainable Farming Incentive, reported to be coming in January 2027"
  ],
  "src": {
   "ukfs": [
@@ -322,6 +333,10 @@
   "tap26": [
    "the Trees Action Plan",
    "https://www.gov.uk/government/publications/trees-action-plan-for-england-2026-to-2030/trees-action-plan-for-england-2026-to-2030-html-version"
+  ],
+  "plan26": [
+   "Hope for Britain, the ten-year plan, December 2026",
+   "https://www.gov.uk/government/publications/hope-for-britain"
   ]
  },
  "recs": {
@@ -492,10 +507,11 @@
   },
   "18": {
    "s": "part",
-   "w": "The December 2025 Environmental Improvement Plan aims to restore or create 250,000 hectares of wildlife-rich habitat by 2030. But in 2024 only about 7% of England’s land met the criteria for protecting nature.",
+   "w": "The December 2025 Environmental Improvement Plan aims to restore or create 250,000 hectares of wildlife-rich habitat by 2030. The December 2026 ten-year plan repeats the aim of conserving 30% of land and sea by 2030. But in 2024 only about 7% of England’s land met the criteria for protecting nature.",
    "src": [
     "eip",
-    "pct30"
+    "pct30",
+    "plan26"
    ],
    "o": {
     "v": "not",
@@ -529,10 +545,11 @@
   },
   "22": {
    "s": "back",
-   "w": "We found no general increase in the delivery bodies’ budgets. Natural England’s board has recorded “increasing core budget reductions” and is planning efficiency savings to 2029.",
+   "w": "We found no general increase in the delivery bodies’ budgets. Natural England’s board has recorded “increasing core budget reductions” and is planning efficiency savings to 2029. The December 2026 ten-year plan will cut day-to-day budgets again from April 2028, “particularly on arm’s-length bodies”.",
    "src": [
     "neMay25",
-    "neMar26"
+    "neMar26",
+    "plan26"
    ],
    "a": {
     "k": "money",

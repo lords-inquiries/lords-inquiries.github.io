@@ -1244,6 +1244,16 @@
         ]
       },
       {
+        "d": "2026-12-17",
+        "lane": "visas",
+        "dir": "against",
+        "title": "A higher health surcharge to come",
+        "text": "The Government’s ten-year plan says people coming to the UK will “pay a higher health surcharge upfront”, to help fund hospices and social care. It gives no new rate.",
+        "url": "https://www.gov.uk/government/publications/hope-for-britain",
+        "src": "GOV.UK",
+        "r": ["1b", "3a"]
+      },
+      {
         "d": "2023-06-13",
         "lane": "committee",
         "dir": "committee",
@@ -1432,7 +1442,7 @@
       {
         "lane": "visas",
         "title": "Visas: wider routes, higher costs",
-        "lede": "Since the reply the Government has widened the fast track for researchers, opened it to businesses and begun refunding some visa fees. But the costs the letter called unjustifiably high have risen, the health surcharge is still paid up front, and the Graduate visa is being cut for most graduates, not lengthened.",
+        "lede": "Since the reply the Government has widened the fast track for researchers, opened it to businesses and begun refunding some visa fees. But the costs the letter called unjustifiably high have risen, the health surcharge is still paid up front and is to rise again, and the Graduate visa is being cut for most graduates, not lengthened.",
         "figure": {
           "type": "bars",
           "title": "Upfront cost for one researcher on a five-year Global Talent visa: the visa fee plus the health surcharge",

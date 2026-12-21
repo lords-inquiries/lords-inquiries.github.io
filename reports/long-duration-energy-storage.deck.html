@@ -331,7 +331,9 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 .tl .when{display:block;font:700 15px var(--sans)}
 .tl .what{display:block;font-size:14px;line-height:1.42;color:var(--mute);margin-top:4px}
 .tl .what a{color:var(--fg)}
-.small{font-size:12.5px;line-height:1.5;color:var(--mute);margin:22px 0 0;max-width:84ch}
+.small{font-size:12.5px;line-height:1.5;color:var(--mute);margin:22px 0 0;max-width:none}
+#next .acts{gap:10px}
+#next .btn{font-size:14.5px;padding:10px 16px}
 
 @media (max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* shorter laptop screens: fit each slide to the screen */
@@ -365,6 +367,8 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
   .small{margin-top:min(22px,2.2vh)}
 }
 @media (max-width:820px){
+  /* charts run to the edges of the screen; the script enlarges their lettering */
+  .ill>svg,.ill>.swap{width:calc(100% + 30px);max-width:none;margin-inline:-15px}
   .chrome{position:absolute}
   .chrome .home{display:none}
   .chrome .pill[href="summary/"]{display:none}
@@ -386,6 +390,22 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:0s!important}}
 @media print{.chrome,.pager,#salt,.bed,#tip{display:none}.slide{min-height:auto;break-after:page}}
+/* small laptop windows: everything sits a little tighter, and the start slide leaves out the summary button the header already has */
+@media (min-width:821px) and (max-height:700px){
+  .slide{padding-top:58px;padding-bottom:54px}
+  .s-title{padding-top:80px}
+  .s-title .side .acts .btn:nth-child(3){display:none}
+  .s-title .side .lede{font-size:16px;line-height:1.42;margin-bottom:8px}
+  .s-title .acts{margin-top:10px}
+  .s-title .acts .btn{min-height:40px;padding:7px 16px;font-size:14.5px}
+  .s-title .hint{margin-top:10px;font-size:12.5px;line-height:1.4;max-width:70ch}
+  h3{margin:9px 0 2px}
+  .pull{margin-bottom:9px}
+  .pull cite{margin-top:3px;font-size:12.5px}
+  .recs a{padding:5px 0}
+  .more{margin-top:8px}
+  .more+.note{margin-top:5px}
+}
 </style>
 </head>
 <body data-tone="dark">
@@ -426,7 +446,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 <p class="lede">To reach Net Zero, heating and transport move onto electricity, and most of it will come from wind and sun. The Climate Change Committee expects demand to rise by half by 2035 and to double by 2050 (box 3). Supply and demand will both be larger and more variable (summary), and both depend more and more on the weather (box 3).</p>
 <blockquote class="pull">Three different demand profiles: daily, weekly and seasonal.”<cite>Caroline Still of Aurora Energy Research, on where storage will be needed; variations in demand will “become more extreme” (<a data-para="15">paragraph 15</a>).</cite></blockquote>
 </div>
-<figure class="ill" id="ill-mix" data-state="a">
+<figure class="ill" id="ill-mix" data-lt="14" data-state="a">
 <div class="ctl" style="margin:0 0 10px"><div class="seg" role="group" aria-label="Colour by"><button type="button" data-state="a" aria-pressed="true">Every source</button><button type="button" data-state="b" aria-pressed="false">Wind and solar</button></div></div>
 <div class="legend" aria-hidden="true"><span><i class="s-wind"></i>Wind</span><span><i class="s-solar"></i>Solar</span><span><i class="s-firm"></i>Nuclear, bioenergy and other</span><span><i class="s-gas"></i>Unabated gas</span><span><i class="s-dlc"></i>Dispatchable low-carbon</span><span><i class="hatch"></i>Net imports (exports below zero)</span></div>
 <svg viewBox="0 0 540 300" class="pre" role="img" aria-label="Stacked bar chart of electricity generation in 2025, 2030 and 2035 under the Climate Change Committee's central scenario. Total generation grows from about 290 to about 570 terawatt-hours. Wind and solar grow from about half of it to about seven tenths. In 2035, 39 terawatt-hours comes from dispatchable low-carbon sources, much of it storage."></svg>
@@ -442,7 +462,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 <p class="lede">Its estimate of the storage needed, 100 TWh, is higher than others partly because it looked across so many years rather than one ‘typical’ year, and partly because it assumed a grid of only wind, solar and storage (box 3).</p>
 <p class="note">The caverns along the foot of the screen follow the store.</p>
 </div>
-<figure class="ill" id="ill-dunkel" data-state="a">
+<figure class="ill" id="ill-dunkel" data-lt="13.5" data-state="a">
 <div class="ctl" style="margin:0 0 10px"><div class="seg" role="group" aria-label="Show"><button type="button" data-state="a" aria-pressed="true">A typical year</button><button type="button" data-state="b" aria-pressed="false">The worst run</button></div></div>
 <svg viewBox="0 0 540 290" role="img" aria-label="Chart of hydrogen in a 123 terawatt-hour store across 37 years of weather. It usually stays between about 80 and 123 terawatt-hours, dipping by about 35 in a typical year, but in years 30 to 32 it falls from full to about 21."></svg>
 <div class="ctl"><label class="range"><span>Move through the years</span><input type="range" id="dunkel-range" min="0" max="370" value="0" aria-describedby="dunkel-out"><output id="dunkel-out">Year 1</output></label></div>
@@ -524,7 +544,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 </ul>
 <a class="more" data-more="scale" href="explore/#pri=scale"></a>
 </div>
-<figure class="ill" id="ill-scale" data-state="a">
+<figure class="ill" id="ill-scale" data-lt="13.5" data-state="a">
 <div class="ctl" style="margin:0 0 10px"><div class="seg" role="group" aria-label="Measure"><button type="button" data-state="a" aria-pressed="true">How much</button><button type="button" data-state="b" aria-pressed="false">How long</button></div></div>
 <div class="swap"><svg viewBox="0 0 540 320" class="sa" role="img" aria-label="Squares sized by energy stored: the UK's grid batteries, 2.6 gigawatt-hours; its pumped hydro, 26.7; one large hydrogen salt cavern, about 200; 10 terawatt-hours, which one witness called pretty low-regrets; the National Infrastructure Commission's 25 terawatt-hour strategic reserve; and the Royal Society's estimate of 100 terawatt-hours."></svg>
 <svg viewBox="0 0 540 320" class="sb" role="group" aria-label="How long different technologies can store energy for, on a scale from an hour to a year"></svg></div>
@@ -571,7 +591,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 </ul>
 <a class="more" data-more="invest" href="explore/#pri=invest"></a>
 </div>
-<figure class="ill" id="ill-cap" data-state="a">
+<figure class="ill" id="ill-cap" data-lt="14" data-state="a">
 <div class="ctl" style="margin:0 0 10px"><div class="seg" role="group" aria-label="Revenue"><button type="button" data-state="a" aria-pressed="true">The market alone</button><button type="button" data-state="b" aria-pressed="false">With a cap and floor</button></div><button type="button" class="mini" id="cap-again">Try another future</button></div>
 <svg viewBox="0 0 540 290" role="img" aria-label="Illustration of a storage project's yearly revenue over 20 years. In the market alone it swings widely. With a cap and floor, revenue above the cap is handed back and revenue below the floor is topped up, so it stays between the two."></svg>
 <figcaption id="cap-cap" aria-live="polite"></figcaption></figure>
@@ -640,7 +660,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 </ul>
 <a class="more" data-more="plan" href="explore/#pri=plan"></a>
 </div>
-<figure class="ill" id="ill-plan" data-state="a">
+<figure class="ill" id="ill-plan" data-lt="13" data-state="a">
 <div class="ctl" style="margin:0 0 6px"><div class="seg" role="group" aria-label="View"><button type="button" data-state="a" aria-pressed="true">Silos</button><button type="button" data-state="b" aria-pressed="false">With a plan</button></div></div>
 <svg viewBox="0 0 540 330" role="group" aria-label="Five bodies with a role in storage, shown as silos"></svg>
 <figcaption id="plan-cap" aria-live="polite"></figcaption></figure>
@@ -674,15 +694,15 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 <h2 id="h-next">What has happened since</h2>
 <ol class="tl">
 <li class="done"><span class="when">16 May 2024</span><span class="what">The Government responds: no minimum target yet, a strategic reserve to be considered, and the cap and floor designed by the end of 2024. <a href="https://committees.parliament.uk/publications/44802/documents/222500/default/">Read the response</a></span></li>
-<li class="done"><span class="when">1 October 2024</span><span class="what">The National Energy System Operator, the Future System Operator the report discusses, takes over from the ESO in public ownership. <a href="https://www.neso.energy/news/national-energy-system-operator-launches-today">NESO</a></span></li>
-<li class="done"><span class="when">October 2024</span><span class="what">The Government confirms a cap and floor scheme for long-duration electricity storage, run by Ofgem. Ministers commission the first Strategic Spatial Energy Plan from NESO.</span></li>
-<li class="done"><span class="when">13 December 2024</span><span class="what">The Clean Power 2030 Action Plan aims for 4–6 GW of long-duration storage by 2030, alongside 23–27 GW of batteries. <a href="https://www.gov.uk/government/publications/clean-power-2030-action-plan">GOV.UK</a></span></li>
+<li class="done"><span class="when">October 2024</span><span class="what">The <a href="https://www.neso.energy/news/national-energy-system-operator-launches-today">National Energy System Operator</a> takes over in public ownership. The Government confirms a cap and floor scheme for long-duration storage and commissions the first Strategic Spatial Energy Plan.</span></li>
+<li class="done"><span class="when">13 December 2024</span><span class="what">The Clean Power 2030 Action Plan aims for <span style="white-space:nowrap">4–6 GW</span> of long-duration storage by 2030, alongside 23–27 GW of batteries. <a href="https://www.gov.uk/government/publications/clean-power-2030-action-plan">GOV.UK</a></span></li>
 <li class="done"><span class="when">9 January 2025</span><span class="what">The House of Lords debates the report.</span></li>
 <li class="done"><span class="when">April to September 2025</span><span class="what">Ofgem opens the first window; 171 projects apply and 77 pass its eligibility checks.</span></li>
 <li class="done"><span class="when">October 2026</span><span class="what">The deadline for the first Strategic Spatial Energy Plan moves from the end of 2026 to the end of 2027. <a href="https://www.gov.uk/government/publications/strategic-spatial-energy-plan-deadline-extension">GOV.UK</a></span></li>
 <li class="done"><span class="when">4 December 2026</span><span class="what">After a provisional decision in June, Ofgem approves 16 projects, 7.65 GW, using pumped hydro, compressed air, lithium-ion and flow batteries. <a href="https://ofgem.gov.uk/press-release/ofgem-gives-green-light-first-wave-long-duration-electricity-storage-projects">Ofgem</a></span></li>
+<li class="done"><span class="when">17 December 2026</span><span class="what">The Government’s ten-year plan promises a national energy blueprint in 2027 and admits grid connections are still poor. It does not mention long-duration storage or hydrogen. <a href="https://www.gov.uk/government/publications/hope-for-britain">GOV.UK</a></span></li>
 </ol>
-<div class="acts"><a class="btn primary" href="explore/">Explore all 61 conclusions and recommendations</a><a class="btn" href="summary.pdf" download="long-duration-energy-storage-summary.pdf">One-slide summary (PDF)</a><a class="btn" data-pdf href="#">Read the full report (PDF)</a><button type="button" class="btn" data-go="0">Back to the start</button></div>
+<div class="acts"><a class="btn primary" href="explore/">Explore all 61 conclusions and recommendations</a><a class="btn" href="__ROOT__science-and-tech-impact/#long-duration-energy-storage">What followed each recommendation</a><a class="btn" href="summary.pdf" download="long-duration-energy-storage-summary.pdf">One-slide summary (PDF)</a><a class="btn" data-pdf href="#">Read the full report (PDF)</a><button type="button" class="btn" data-go="0">Back to the start</button></div>
 <p class="small">An unofficial guide, not a Parliament service. Quotes and figures come from the report, with paragraph numbers; charts marked as redrawn are read from the report’s figures, so values are approximate, and diagrams marked as illustrations are not data. The summaries of recommendations are ours, so check the report for the exact wording. Contains Parliamentary information licensed under the <a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/">Open Parliament Licence v3.0</a>. Map outlines from Natural Earth. Typefaces: Archivo and Newsreader (SIL Open Font License).</p>
 <p class="small" style="margin-top:6px">A personal project maintained by Thomas Hornigold, Lords Science &amp; Technology Committee Policy Analyst. Built with generative AI, which may introduce mistakes: always check the underlying report or website for complete accuracy. Contact: <a href="mailto:hornigoldt@parliament.uk">hornigoldt@parliament.uk</a></p>
 </div>
@@ -1370,6 +1390,21 @@ hooks.who=(()=>{
   sec.addEventListener('pointerleave',()=>{if(slides[active].id==='who')setLit(null)});
   return{start(){sec.classList.add('on')}};
 })();
+
+/* ================= phones ================= */
+/* On a phone a drawing is shrunk to fit, so its small lettering is enlarged. data-lt on a figure is the largest size its labels
+   have room for, in units of a drawing 540 wide (15 unless it says otherwise). There is nothing to point with, so say "tap". */
+if(innerWidth<=820){
+  const big=t=>{const f=t.closest('.ill'),s=t.ownerSVGElement;if(!f||!s)return;const lt=(+f.dataset.lt||15)*s.viewBox.baseVal.width/540,fs=parseFloat(getComputedStyle(t).fontSize);if(fs&&fs<lt)t.style.fontSize=lt.toFixed(1)+'px'};
+  document.querySelectorAll('.ill text').forEach(big);
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)(n.matches('text')?[n]:n.querySelectorAll('text')).forEach(big)}))).observe(document.querySelector('#deck'),{childList:true,subtree:true});
+}
+if(matchMedia('(hover:none)').matches){
+  const say=n=>{if(/oint at/.test(n.data))n.data=n.data.replace(/Point at/g,'Tap').replace(/point at/g,'tap')};
+  const walk=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);while(w.nextNode())say(w.currentNode)};
+  walk(document.body);
+  new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData')say(m.target);else m.addedNodes.forEach(n=>n.nodeType===3?say(n):n.nodeType===1&&walk(n))})).observe(document.querySelector('#deck'),{childList:true,subtree:true,characterData:true});
+}
 
 /* ================= start ================= */
 size();

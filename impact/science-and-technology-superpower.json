@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-15",
+ "as_of": "2026-12-21",
  "headline": "Much of the machinery arrived, then some of it went: a science department with a seat in the cabinet, a framework of priorities and a return to Horizon Europe. In July 2026 the department was abolished and science lost its cabinet seat, and no one measures progress towards being a superpower.",
  "summary": "The committee wanted clear priorities, a minister at the cabinet table and an honest measure of progress. A Department for Science, Innovation and Technology was created in February 2023, the UK rejoined Horizon Europe and the Science and Technology Framework named five critical technologies, carried into the 2025 Industrial Strategy. But no metrics define a “science and tech superpower”, the aid budget that pays for some R&D is being cut, and in July 2026 the science department was abolished: science is now one of many briefs for the Business Secretary, its minister does not attend cabinet, and a new minister for AI does.",
  "changes": [
@@ -94,12 +94,24 @@
    ],
    "key": "Science loses its department and its seat in the cabinet; a minister for AI attends instead",
    "dir": "back"
+  },
+  {
+   "d": "2026-12-17",
+   "when": "December 2026",
+   "what": "The ten-year plan promises a 10-year procurement plan for frontier technologies and a Cabinet committee on AI, and warns of a “very tight” Spending Review.",
+   "src": "plan26",
+   "recs": [
+    15,
+    40,
+    46
+   ]
   }
  ],
  "watch": [
   "Whether science regains a voice in the cabinet, where only the minister for AI now attends",
   "Any published metrics for the Industrial Strategy’s science ambitions",
-  "R&D funded from the shrinking aid budget"
+  "R&D funded from the shrinking aid budget",
+  "What the 2027 Spending Review does to R&D budgets"
  ],
  "src": {
   "fw23": [
@@ -273,6 +285,14 @@
   "sifted26": [
    "Sifted, July 2026",
    "https://sifted.eu/articles/andy-burnham-reshuffle-liz-kendall-peter-kyle/"
+  ],
+  "plan26": [
+   "Hope for Britain, the ten-year plan, December 2026",
+   "https://www.gov.uk/government/publications/hope-for-britain"
+  ],
+  "cityam26": [
+   "City AM, September 2026",
+   "https://www.cityam.com/government-plots-university-spinout-crackdown/"
   ]
  },
  "recs": {
@@ -293,10 +313,11 @@
   },
   "5": {
    "s": "none",
-   "w": "We found no published metrics defining a “science and tech superpower”, and no independent body reporting on progress. DSIT published its own update on the Framework in February 2024. In the June 2023 debate the Minister promised a progress update by the end of 2023 but offered no metrics.",
+   "w": "We found no published metrics defining a “science and tech superpower”, and no independent body reporting on progress. DSIT published its own update on the Framework in February 2024. In the June 2023 debate the Minister promised a progress update by the end of 2023 but offered no metrics. The December 2026 ten-year plan calls the UK “the third-best tech ecosystem after the US and China” but sets no measures either.",
    "src": [
     "fw24",
-    "debate"
+    "debate",
+    "plan26"
    ],
    "a": {
     "k": "publish",
@@ -350,11 +371,12 @@
   },
   "13": {
    "s": "part",
-   "w": "The UK rejoined Horizon Europe from 1 January 2024. But aid is being cut from 0.5% to 0.3% of national income by 2027, and R&D funded from aid halves by 2029–30.",
+   "w": "The UK rejoined Horizon Europe from 1 January 2024. But aid is being cut from 0.5% to 0.3% of national income by 2027, and R&D funded from aid halves by 2029–30. The December 2026 ten-year plan would restore aid to 0.7%, “as soon as fiscal circumstances allow”.",
    "src": [
     "horizon",
     "oda",
-    "wellcome"
+    "wellcome",
+    "plan26"
    ],
    "o": {
     "v": "partly",
@@ -369,11 +391,12 @@
   },
   "15": {
    "s": "part",
-   "w": "The Council was dropped in September 2022 and restored under the Prime Minister that November; Labour kept a Science and Technology cabinet committee chaired by the Prime Minister. How often it meets is not published. In the 2023 debate the Minister declined to say how often it met.",
+   "w": "The Council was dropped in September 2022 and restored under the Prime Minister that November; Labour kept a Science and Technology cabinet committee chaired by the Prime Minister. How often it meets is not published. In the 2023 debate the Minister declined to say how often it met. The December 2026 ten-year plan adds a separate Cabinet committee on AI.",
    "src": [
     "nstcBack",
     "cabcom",
-    "debate"
+    "debate",
+    "plan26"
    ],
    "o": {
     "v": "not",
@@ -462,11 +485,12 @@
   },
   "27": {
    "s": "back",
-   "w": "From February 2023 a Secretary of State for Science, Innovation and Technology sat in the cabinet. In July 2026 the department was abolished: science is now one of the Business Secretary’s many briefs, the science minister has no cabinet role, and a new minister for AI attends the cabinet instead.",
+   "w": "From February 2023 a Secretary of State for Science, Innovation and Technology sat in the cabinet. In July 2026 the department was abolished: science is now one of the Business Secretary’s many briefs, the science minister has no cabinet role, and a new minister for AI attends the cabinet instead, and will chair a Cabinet committee on AI.",
    "src": [
     "dsit",
     "reg26",
-    "sifted26"
+    "sifted26",
+    "plan26"
    ],
    "a": {
     "k": "body"
@@ -555,7 +579,10 @@
    ],
    "o": {
     "v": "partly",
-    "t": "Setting budgets years ahead guards against boom and bust. But the money is broadly flat in real terms, and the £22 billion once planned for 2024–25 has slipped to 2029–30."
+    "t": "Setting budgets years ahead guards against boom and bust. But the money is broadly flat in real terms, and the £22 billion once planned for 2024–25 has slipped to 2029–30. The December 2026 ten-year plan warns that the next Spending Review will be “very tight”.",
+    "src": [
+     "plan26"
+    ]
    },
    "a": {
     "k": "money"
@@ -580,9 +607,10 @@
   },
   "44": {
    "s": "done",
-   "w": "The Regulatory Innovation Office, launched in October 2024, works with regulators sector by sector to speed up approvals for new technologies.",
+   "w": "The Regulatory Innovation Office, launched in October 2024, works with regulators sector by sector to speed up approvals for new technologies. The December 2026 ten-year plan does not mention it, giving the next review of rules to the Better Regulation Executive.",
    "src": [
-    "rio"
+    "rio",
+    "plan26"
    ],
    "o": {
     "v": "partly",
@@ -597,14 +625,18 @@
   },
   "46": {
    "s": "part",
-   "w": "The Procurement Act 2023, in force from February 2025, made buying rules more flexible, and the Strategic Defence Review (June 2025) set aside at least 10% of the defence equipment budget for novel technologies. We found no wider set-aside.",
+   "w": "The Procurement Act 2023, in force from February 2025, made buying rules more flexible, and the Strategic Defence Review (June 2025) set aside at least 10% of the defence equipment budget for novel technologies. The December 2026 ten-year plan promises a 10-year procurement plan covering energy, semiconductors, quantum and engineering biology, and “a rising share” of public procurement for home-grown AI. We found no set-aside beyond defence.",
    "src": [
     "proc",
-    "sdr"
+    "sdr",
+    "plan26"
    ],
    "o": {
     "v": "not",
-    "t": "Beyond defence, no share of procurement is set aside for priority technologies, so public buying still does little to pull them through."
+    "t": "The promised plan could answer the committee’s question, which technologies government will back as a buyer, but it has yet to appear. Beyond defence, no share of procurement is set aside, so public buying still does little to pull new technologies through.",
+    "src": [
+     "plan26"
+    ]
    },
    "a": {
     "k": "policy"
@@ -612,10 +644,11 @@
   },
   "48": {
    "s": "part",
-   "w": "UKRI describes its risk appetite for grants as “open to bold” (National Audit Office, 2025), and ARIA, the high-risk research agency, gets at least £1 billion over the four years to 2030.",
+   "w": "UKRI describes its risk appetite for grants as “open to bold” (National Audit Office, 2025), and ARIA, the high-risk research agency, gets at least £1 billion over the four years to 2030. The December 2026 ten-year plan promises Civil Service “Frontier Teams” with “an explicit licence to do things differently”.",
    "src": [
     "nao",
-    "aria"
+    "aria",
+    "plan26"
    ],
    "o": {
     "v": "not",
@@ -686,14 +719,16 @@
   },
   "57": {
    "s": "part",
-   "w": "Pension reforms aim to move more savings into private markets, including UK growth companies, and the Industrial Strategy gave the British Business Bank more to invest. We found no scheme to recoup public money from firms that move abroad.",
+   "w": "Pension reforms aim to move more savings into private markets, including UK growth companies, and the Industrial Strategy gave the British Business Bank more to invest. The December 2026 ten-year plan adds a second pension-backed fund of more than £1 billion. We found no scheme to recoup public money from firms that move abroad, though in September 2026 the head of UKRI said it was looking again at its intellectual property terms, and clawing back grants was reported as an option.",
    "src": [
     "accord",
-    "bbb"
+    "bbb",
+    "plan26",
+    "cityam26"
    ],
    "o": {
     "v": "not",
-    "t": "Scale-up capital is still short: at the end of 2025 pension providers under the Mansion House Accord held £0.5 billion of UK private equity, and venture funds said they were still waiting for the money. Nothing recoups public money from firms that move abroad.",
+    "t": "Scale-up capital is still short: at the end of 2025 pension providers under the Mansion House Accord held £0.5 billion of UK private equity, and venture funds said they were still waiting for the money. Nothing yet recoups public money from firms that move abroad.",
     "src": [
      "pp26",
      "ukpc26"

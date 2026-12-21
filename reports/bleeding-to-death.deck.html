@@ -6,10 +6,10 @@
 <script>/* Links made for the explorer go to its home */
 if(/(^#|&)(to|topic|q|r|by|pri)=/.test(location.hash))location.replace('explore/'+location.hash);</script>
 <title>Bleeding to death: the Lords report in brief</title>
-<meta name="description" content="The House of Lords Science and Technology Committee’s report on the UK’s failure to scale its science and technology companies, in 17 slides: the evidence, what the committee concluded, and what it wants done.">
+<meta name="description" content="The House of Lords Science and Technology Committee’s report on the UK’s failure to scale its science and technology companies, in 18 slides: the evidence, what the committee concluded, and what it wants done.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bleeding to death: the science and technology growth emergency">
-<meta property="og:description" content="The House of Lords Science and Technology Committee’s report in 17 slides: the evidence, what it concluded, and what it wants done.">
+<meta property="og:description" content="The House of Lords Science and Technology Committee’s report in 18 slides: the evidence, what it concluded, and what it wants done.">
 <meta property="og:url" content="__URL__">
 <meta property="og:image" content="__OG__">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,8 +22,9 @@ BRIEF: a splash presentation for the Lords report "Bleeding to death: the scienc
   It takes readers through the evidence, the committee's conclusions and its recommendations, then into the explorer.
 IDEA: the report is drawn as a wound. A single incision runs across the opening slide and 70 drops bead along it: one for each numbered
   conclusion and recommendation, grouped by chapter, longer for longer paragraphs; solid drops are recommendations, hollow ones conclusions.
-  On every other slide the incision becomes a strip along the foot of the screen, where the drops for that slide light up. On the closing
-  slides the cut is stitched. Every other picture is a diagram of one piece of evidence, most of them redrawn from the report's own figures.
+  On every other slide the incision becomes a strip along the foot of the screen, where the drops for that slide light up. On slide 16 the
+  cut is stitched, as the committee hopes; on the last slide only the recommendations are left, stitched where the impact tracker
+  (impact/bleeding-to-death.json) says they have been done and still bleeding where they were turned down. Every other picture is a diagram of one piece of evidence, most of them redrawn from the report's own figures.
 PALETTE: the operating theatre. Scrub green (chosen by surgeons because it rests eyes tired by red) for paper and ink, arterial red for the
   drops and anything the slide is about, one teal for comparisons. TYPE: shared with the other report pages: Archivo and Newsreader.
 MOTION: one orchestrated moment: the incision opens and the drops bead along it. Diagrams play once when their slide opens.
@@ -75,6 +76,8 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 #tip{position:fixed;z-index:50;pointer-events:none;width:min(340px,calc(100vw - 16px));background:var(--bg);color:var(--fg);border:1px solid var(--fg);padding:10px 12px 11px;font-size:13px;line-height:1.4;opacity:0;transition:opacity .1s;box-shadow:4px 4px 0 var(--line)}
 #tip b{display:block;font-size:14px}
 #tip .x{font:15px/1.4 var(--serif);margin-top:4px}
+#tip .st{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+#tip .st i{font-style:normal;font-weight:700;color:var(--hi)}
 #tip .go{color:var(--mute);margin-top:6px}
 
 /* slides */
@@ -96,13 +99,16 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--fg);background:transparent;color:var(--fg);font:600 15.5px var(--sans);text-decoration:none;cursor:pointer}
 .btn:hover{background:var(--fg);color:var(--bg)}
 .btn.primary{background:var(--hi);border-color:var(--hi);color:#fff}
-.btn.primary:hover{background:var(--hi);color:#fff;filter:brightness(1.1)}
+[data-tone=dark] .btn.primary{background:#D81F3A;border-color:#D81F3A}
+.btn.primary:hover{color:#fff;filter:brightness(1.12)}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
-@media (min-width:821px){
+@media print,(min-width:821px){
   .s-band{align-items:start;padding-top:max(96px,12vh);padding-bottom:calc(min(160px,19vh) + 120px)}
   .s-title .frame{max-width:none;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px clamp(32px,5vw,90px);align-items:start}
   .s-band.s-close .frame{max-width:none}
   .s-band.s-close{padding-bottom:150px}
+  .s-now{align-items:start;padding-top:max(84px,10vh);padding-bottom:calc(min(118px,15vh) + 172px)}
+  .s-now .frame{max-width:none;align-items:start}
 }
 .s-title h1{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
 .s-title .side{animation:rise .9s .15s cubic-bezier(.2,.7,.2,1) both}
@@ -203,15 +209,20 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 .cards .lead{grid-column:span 1;border-top:2px solid var(--fg);padding-top:14px;font:400 17px/1.45 var(--serif);color:var(--fg)}
 
 /* 6. leaving */
-#ill-leave .nm{font-size:13px;cursor:default}
-#ill-leave .nm.on{fill:var(--hi);font-weight:700}
-#ill-leave .ln{fill:none;stroke:var(--hi);stroke-width:1.6;opacity:.8;transition:opacity .3s,stroke-width .3s}
-#ill-leave.peek .ln{opacity:.15}
-#ill-leave.peek .ln.on{opacity:1;stroke-width:3}
-#ill-leave .hub{fill:var(--hi)}
-#ill-leave .row{cursor:pointer}
-#ill-leave .row:focus{outline:none}
-#ill-leave .row:focus-visible .nm{text-decoration:underline}
+.exits{list-style:none;margin:0;padding:0;font-size:13px;line-height:1.2}
+.ex{display:grid;grid-template-columns:2.7em 12.2em minmax(0,1fr);gap:0 8px;align-items:center;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:2.5px 0;cursor:pointer}
+.ex .ey{color:var(--mute);font-variant-numeric:tabular-nums}
+.ex .en{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex .eb{display:block;height:13px;position:relative}
+.ex .eb i{position:absolute;left:0;top:0;bottom:0;width:0;min-width:3px;background:var(--hi);border-radius:0 7px 7px 0;transition:width 1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+#stay.on .ex .eb i{width:var(--w)}
+.ex .ep{position:absolute;left:calc(max(var(--w),3px) + 7px);top:0;line-height:13px;font-weight:650;font-variant-numeric:tabular-nums}
+.ex.l .eb{font-size:12px;line-height:13px;color:var(--mute);white-space:nowrap}
+.ex.l .eb::before{content:"";display:inline-block;width:9px;height:9px;border:1.8px solid var(--hi);border-radius:50%;margin-right:7px;vertical-align:-1px}
+.ex:hover .en,.ex[aria-pressed=true] .en{color:var(--hi)}
+.exits .cutoff{display:flex;align-items:center;gap:10px;margin:5px 0;font-size:12px;font-weight:650;color:var(--fg)}
+.exits .cutoff::before,.exits .cutoff::after{content:"";flex:0 0 2.2em;border-top:1.5px solid var(--fg)}
+.exits .cutoff::after{flex:1}
 
 /* 7. pensions */
 #ill-pen .grid line{stroke:var(--line);stroke-width:1}
@@ -257,12 +268,14 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 #ill-uni rect{transition:fill .35s}
 #ill-uni .c0{fill:none;stroke:var(--soft)}
 #ill-uni .c1{fill:var(--hi)}
+#ill-uni .c2{fill:var(--wash);stroke:var(--hi);stroke-width:1.4;stroke-dasharray:3 2.4}
 
 /* 13. council */
 #ill-council .table{fill:var(--glass);stroke:var(--line)}
 #ill-council .seat{cursor:pointer}
 #ill-council .seat circle{fill:var(--bg);stroke:var(--fg);stroke-width:1.6;transition:fill .3s,stroke .3s}
 #ill-council .seat text{font-size:11.5px;font-weight:700;text-anchor:middle;pointer-events:none}
+#ill-council .seat .long{font-stretch:80%}
 #ill-council .seat.on circle{fill:var(--hi);stroke:var(--hi)}
 #ill-council .seat.on text{fill:#fff}
 #ill-council .seat:focus{outline:none}
@@ -273,12 +286,15 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 
 /* 14. vital signs */
 .monitor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
-.ch{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:10px 12px;text-decoration:none;color:inherit;background:var(--glass);transition:border-color .2s}
+.ch{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:2px 10px;align-content:start;border:1px solid var(--line);border-radius:6px;padding:10px 12px 11px;text-decoration:none;color:inherit;background:var(--glass);transition:border-color .2s}
 .ch:hover,.ch:focus-visible{border-color:var(--hi)}
-.ch .cl{font-size:13.5px;line-height:1.35}
-.ch svg{display:block;width:74px;height:30px}
-.ch svg path{fill:none;stroke:var(--hi);stroke-width:1.8;stroke-linejoin:round;stroke-dasharray:150;stroke-dashoffset:150}
-#vitals.on .ch svg path{animation:sweep 2.6s linear infinite;animation-delay:var(--d)}
+.ch .cv{font:800 30px/1 var(--sans);font-stretch:62%;letter-spacing:-.005em}
+.ch .cl{grid-column:1/-1;font-size:13.5px;line-height:1.35;margin-top:3px}
+.ch .cs{grid-column:1/-1;font-size:12px;line-height:1.3;color:var(--mute);margin-top:2px}
+.ch svg{display:block;width:64px;height:26px;justify-self:end}
+.ch svg path{fill:none;stroke:var(--hi);stroke-width:1.8;stroke-linejoin:round;stroke-dasharray:150;stroke-dashoffset:0}
+.ch.flat svg path{stroke:var(--mute)}
+#vitals.on .ch:not(.flat) svg path{animation:sweep 2.6s linear infinite;animation-delay:var(--d)}
 @keyframes sweep{0%{stroke-dashoffset:150}70%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 
 /* 15. who */
@@ -293,22 +309,45 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 .wmore{font-size:14px;line-height:1.5;color:var(--mute);margin:14px 0 0;max-width:64ch}
 .wmore a{color:var(--fg)}
 
-/* 16 and 17. close */
+/* 16 to 18. close */
 .s-close h2.quote{max-width:26ch;font-size:clamp(36px,5vw,80px)}
-@media (min-width:821px) and (max-height:900px){.s-close h2.quote{font-size:min(5vw,8.2vh)}}
-.tl{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;max-width:1100px}
+@media print,(min-width:821px) and (max-height:900px){.s-close h2.quote{font-size:min(5vw,8.2vh)}}
+.tl{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:24px;position:relative}
 .tl::before{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:var(--line)}
-.tl li{position:relative;padding:32px 26px 0 0}
+.tl li{position:relative;padding:30px 24px 0 0}
 .tl li::before{content:"";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--fg)}
 .tl li.done::before{background:var(--hi);border-color:var(--hi)}
 .tl .when{display:block;font:700 15.5px var(--sans)}
-.tl .what{display:block;font-size:15px;line-height:1.42;color:var(--mute);margin-top:4px}
+.tl .what{display:block;font-size:14px;line-height:1.42;color:var(--mute);margin-top:4px}
 .tl .what a{color:var(--fg)}
-.small{font-size:12.5px;line-height:1.5;color:var(--mute);margin:26px 0 0;max-width:84ch}
+.small{font-size:12.5px;line-height:1.5;color:var(--mute);margin:26px 0 0;max-width:none}
+.s-now h2{max-width:none}
+.s-now .lede{max-width:52ch}
+.tally{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
+.tally li{display:flex;align-items:center;gap:7px;font-size:14px;white-space:nowrap}
+.tally b{font:800 28px/1 var(--sans);font-stretch:62%}
+.tally svg{width:13px;height:30px;overflow:visible;flex:none}
+.tally .cutl{stroke:var(--hi);stroke-width:1.6;stroke-linecap:round}
+.also{font-size:13.5px;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px}
+.also a,.also button{color:var(--fg);font:inherit;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer}
+.signs{display:grid;gap:14px}
+.signs h3{font:650 18px/1.2 var(--sans);font-stretch:92%;color:var(--fg);margin:0 0 4px}
+.signs p{font-size:15px;line-height:1.45;color:var(--mute);margin:0;max-width:66ch}
+.signs a{color:var(--fg)}
+.dr[data-s=done]{display:none}
+.dr[data-s=part],#cut .dr.r[data-s=part]{fill:#A53845}
+.dr[data-s=accepted],#cut .dr.r[data-s=accepted]{fill:var(--bg);stroke:var(--hi);stroke-width:1.4;stroke-dasharray:3 2.4}
+.dr[data-s=rejected],.dr[data-s=back]{fill:var(--hi)}
+.sst{stroke:var(--fg);stroke-width:2.2;stroke-linecap:round;fill:none}
+.dot{fill:var(--hi)}
+#cut .slab text{font:500 12px/1 var(--sans);fill:var(--mute)}
+#cut .slab .n{font-weight:700;fill:var(--fg)}
+#cut .slab line{stroke:var(--line);stroke-width:1}
 
-@media (max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:1100px){.cards{gap:4px 20px}.card .ct{font-size:16.5px}.tl li{padding-right:16px}}
 /* shorter laptop screens: fit each slide to the screen */
-@media (min-width:821px) and (max-height:900px){
+@media print,(min-width:821px) and (max-height:900px){
   .slide{padding-top:max(62px,8.6vh);padding-bottom:max(66px,9vh)}
   .s-band{padding-top:max(80px,11vh);padding-bottom:calc(min(160px,19vh) + 88px)}
   h1 .t1{font-size:min(9.4vw,14.6vh)}
@@ -334,10 +373,30 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
   .card .cs{font-size:min(13.5px,1.9vh)}
   .ch{padding:min(10px,1.1vh) 12px}
   .ch .cl{font-size:min(13.5px,1.9vh)}
-  .tl{margin-top:min(30px,3vh)}
+  .tl{margin-top:min(26px,2.6vh);row-gap:min(24px,2.4vh)}
+  .s-now{padding-top:max(66px,8.6vh)}
+  .signs{gap:min(14px,1.7vh)}
+  .signs p{font-size:min(15px,1.95vh)}
+  .signs h3{font-size:min(18px,2.35vh);margin-bottom:2px}
+  .tally{margin-top:min(16px,1.8vh);gap:4px 16px}
+  .tally b{font-size:min(28px,3.7vh)}
   .small{margin-top:min(26px,2.6vh)}
 }
-@media (max-width:820px){
+@media (min-width:821px) and (max-height:700px){
+  .s-title .hint{margin-top:10px;font-size:13px}
+  .s-title .acts .btn{min-height:40px;padding:7px 16px;font-size:14.5px}
+  #ill-visa canvas{max-width:420px}
+  .wb{padding:4px 0}
+  .wmore{margin-top:8px;font-size:13px}
+  .s-now .acts{margin-top:12px}
+  .s-now .btn{min-height:38px;padding:7px 15px;font-size:14px}
+  .s-now .tally{gap:2px 13px}
+  .s-now .tally li{font-size:13px;gap:5px}
+  .s-now .also{margin-top:8px;font-size:13px}
+}
+@media screen and (max-width:820px){
+  /* charts run to the edges of the screen; the script enlarges their lettering */
+  .ill>svg,.ill>.swap{width:calc(100% + 30px);max-width:none;margin-inline:-15px}
   .chrome{position:absolute}
   .chrome .home{display:none}
   .chrome .pill[href="summary/"]{display:none}
@@ -351,13 +410,59 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
   .monitor{grid-template-columns:1fr}
   .tl{grid-template-columns:1fr;gap:22px;padding-left:30px}
   .tl::before{left:8px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .s-now .two{display:flex;flex-direction:column;gap:0}
+  .s-now .two>div:first-child{display:contents}
+  .signs{gap:20px;order:1;margin-top:26px}
+  .s-now .acts{order:2}
+  .s-now .also{order:3}
+  .signs p{font-size:15px}
+  .ex{grid-template-columns:2.6em 11em minmax(0,1fr);gap:0 6px;padding:4px 0}
+  #stay.on .ex .eb i{width:calc(var(--w)*.76)}
+  .ex .ep{left:calc(max(var(--w)*.76,3px) + 6px)}
+  .ex.l .eb{white-space:normal;height:auto}
+  .tally{gap:10px 22px}
   .tl li{padding:0}
   .tl li::before{left:-30px}
   .pull{margin-left:.6em}
   .wb{grid-template-columns:minmax(0,1fr) 60px 2em}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:0s!important}}
-@media print{.chrome,.pager,#cut,.bed,#tip{display:none}.slide{min-height:auto;break-after:page}}
+/* on paper: the script lays the slides out as pages in #paper, in the pale colours, when the page is printed or opened with ?paper */
+@page{size:13.333in 7.5in;margin:0}
+.still *,.still *::before,.still *::after{transition:none!important;animation:none!important}
+#paper{display:none}
+.papered{background:#fff;overflow:visible}
+.papered>*:not(#paper){display:none!important}
+.papered #paper{display:block}
+#paper *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#paper .slide{--bg:#fff;--glass:#EDF3F1;width:1280px;height:720px;min-height:0;overflow:hidden;break-after:page;break-inside:avoid;padding:44px 64px 74px;scroll-snap-align:none}
+#paper .slide:last-child{break-after:auto}
+#paper .s-band{padding-bottom:250px}
+#paper .s-now{padding-top:44px;padding-bottom:0}
+#paper .s-title h1,#paper .s-title .side{animation:none}
+#paper .ill svg{max-height:330px}
+#paper .hint,#paper .note{max-width:60ch}
+#cut.pcut{position:absolute;left:0;top:0;width:1280px;height:720px}
+.pfoot{position:absolute;left:64px;bottom:22px;margin:0;font-size:12.5px;line-height:1.45;color:var(--mute);max-width:380px}
+#more-views .pfoot{max-width:330px}
+.pfoot b{color:var(--fg)}
+@media print{html,body{width:1280px;scroll-snap-type:none}body:not(.papered)>.chrome,body:not(.papered)>.pager,body:not(.papered)>#cut,body:not(.papered)>.bed,body:not(.papered)>#tip{display:none}body:not(.papered) .slide{min-height:auto;break-after:page}}
+/* small laptop windows: everything sits a little tighter, and the start slide leaves out the summary button the header already has */
+@media (min-width:821px) and (max-height:700px){
+  .slide{padding-top:58px;padding-bottom:54px}
+  .s-title{padding-top:80px}
+  .s-title .side .acts .btn:nth-child(3){display:none}
+  .s-title .side .lede{font-size:16px;line-height:1.42;margin-bottom:8px}
+  .s-title .acts{margin-top:10px}
+  .s-title .acts .btn{min-height:40px;padding:7px 16px;font-size:14.5px}
+  .s-title .hint{margin-top:10px;font-size:12.5px;line-height:1.4;max-width:70ch}
+  h3{margin:9px 0 2px}
+  .pull{margin-bottom:9px}
+  .pull cite{margin-top:3px;font-size:12.5px}
+  .recs a{padding:5px 0}
+  .more{margin-top:8px}
+  .more+.note{margin-top:5px}
+}
 </style>
 </head>
 <body data-tone="dark">
@@ -370,7 +475,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 <div class="frame">
 <h1 id="h-start"><span class="t1">Bleeding to death:</span> <span class="t2">the science and technology growth emergency</span></h1>
 <div class="side">
-<p class="sub">The House of Lords Science and Technology Committee’s report in 17 slides: the evidence, what the committee concluded, and what it wants done.</p>
+<p class="sub">The House of Lords Science and Technology Committee’s report in 18 slides: the evidence, what the committee concluded, and what it wants done.</p>
 <p class="meta">2nd Report of Session 2024–26 (HL Paper 192), published 5 November 2025. An unofficial guide, not a Parliament publication.</p>
 <div class="acts"><button type="button" class="btn primary" data-next>Start</button><a class="btn" href="explore/">See all 70 conclusions and recommendations</a><a class="btn" href="summary/">One-slide summary</a></div>
 <p class="hint">Scroll, swipe or use the arrow keys. Each drop along the cut is one of the report’s 70 numbered conclusions and recommendations, longer for longer paragraphs. Solid drops are recommendations, hollow ones conclusions. Point at one to read it.</p>
@@ -440,9 +545,9 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 </ul>
 <a class="more" data-more="stay" href="explore/#pri=stay"></a>
 </div>
-<figure class="ill" id="ill-leave"><p class="ctitle">Companies named in the report that were sold to overseas owners or listed overseas</p>
-<svg viewBox="0 0 540 330" role="group" aria-label="Thirteen companies and where they went"></svg>
-<figcaption id="leave-cap" aria-live="polite">Point at a company to see what the report says about it.</figcaption></figure>
+<figure class="ill" id="ill-leave"><p class="ctitle">UK companies sold to overseas owners, by price, or listed overseas</p>
+<ol class="exits" id="exits"></ol>
+<figcaption id="leave-cap" aria-live="polite"></figcaption></figure>
 </div>
 </div>
 </section>
@@ -461,7 +566,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 </ul>
 <a class="more" data-more="capital" href="explore/#pri=capital"></a>
 </div>
-<figure class="ill" id="ill-pen" data-state="a">
+<figure class="ill" id="ill-pen" data-lt="14" data-state="a">
 <div class="ctl" style="margin:0 0 10px"><div class="seg" role="group" aria-label="Chart"><button type="button" data-state="a" aria-pressed="true">Pension funds’ assets</button><button type="button" data-state="b" aria-pressed="false">Who funds venture capital</button></div></div>
 <svg viewBox="0 0 540 290" role="img" aria-label="Line chart, 1997 to 2022. The share of UK pension fund assets in UK equities falls from 53% to about 4%, while bonds rise from 15% to around half. Second chart: pension funds provide 72% of venture capital in the US and 10% in the UK."></svg>
 <div class="ctl sa"><label class="range"><span>Year</span><input type="range" id="pen-year" min="1997" max="2022" value="2022"><output id="pen-out"></output></label></div>
@@ -470,7 +575,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 </div>
 </section>
 
-<section class="slide theme" id="markets" data-tone="light" data-pri="capital" data-lit="18 19 20 21 22" data-name="Theme 2: stock markets" aria-labelledby="h-markets">
+<section class="slide theme" id="markets" data-tone="dark" data-pri="capital" data-lit="18 19 20 21 22" data-name="Theme 2: stock markets" aria-labelledby="h-markets">
 <div class="frame">
 <p class="kicker">Theme 2 of 7, continued</p>
 <h2 id="h-markets">A drought in London’s stock market</h2>
@@ -483,8 +588,8 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 </ul>
 <p class="note">R&amp;D tax credits cost about £7.5 billion in 2022/23, when error and fraud were estimated at 17.6% (<a data-para="107">paragraphs 107</a> and <a data-para="109">109</a>).</p>
 </div>
-<figure class="ill" id="ill-list"><svg viewBox="0 0 540 296" class="pre" role="img" aria-label="In the first eight months of 2025, 7 UK companies listed in London and 129 in the US. Of 20 UK companies that listed in New York in the last decade raising over £100 million, 3 trade above their listing price, 7 are 75% below it and 10 have delisted."></svg>
-<figcaption>Top: from the report’s summary. Bottom: evidence from Marcus Stuttard of the London Stock Exchange Group (<a data-para="95">paragraph 95</a>).</figcaption></figure>
+<figure class="ill" id="ill-list"><svg viewBox="0 0 540 296" class="pre" role="img" aria-label="In the first eight months of 2025, 7 UK companies listed in London and 129 in the US. Of 20 UK companies that listed in New York in the last decade raising over £100 million, in 2025 3 traded above their listing price, 7 were 75% below it and 10 had delisted."></svg>
+<figcaption>Top: from the report’s summary. Bottom: evidence given in 2025 by Marcus Stuttard of the London Stock Exchange Group (<a data-para="95">paragraph 95</a>). The exchange counts 17 new listings in London in 2026, raising £1.3 billion (<a href="https://www.lseg.com/en/about-us/new-at-lseg/london-stock-exchange-a-year-of-progress-and-innovation">London Stock Exchange</a>).</figcaption></figure>
 </div>
 </div>
 </section>
@@ -524,7 +629,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 </ul>
 <a class="more" data-more="public" href="explore/#pri=public"></a>
 </div>
-<figure class="ill" id="ill-pipe" data-state="a">
+<figure class="ill" id="ill-pipe" data-lt="13.5" data-state="a">
 <div class="ctl" style="margin:0 0 10px"><div class="seg" role="group" aria-label="Chart"><button type="button" data-state="a" aria-pressed="true">The leaky pipeline</button><button type="button" data-state="b" aria-pressed="false">Against the world’s wealth funds</button></div></div>
 <svg viewBox="0 0 540 330" class="pre" role="img" aria-label="Diagram: three pipe sections, Innovate UK, the British Business Bank and the National Wealth Fund, with gaps between them where companies drip out. Second view: bar chart of sovereign wealth funds; Norway's is about 1,945 billion dollars, the UK National Wealth Fund about 36 billion."></svg>
 <figcaption id="pipe-cap"></figcaption></figure>
@@ -532,7 +637,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 </div>
 </section>
 
-<section class="slide theme" id="people" data-tone="light" data-pri="people" data-name="Theme 5: talent" aria-labelledby="h-people">
+<section class="slide theme" id="people" data-tone="dark" data-pri="people" data-name="Theme 5: talent" aria-labelledby="h-people">
 <div class="frame">
 <p class="kicker">Theme 5 of 7: talent, networks and regulation</p>
 <h2 id="h-people">The red carpet, not red tape</h2>
@@ -567,9 +672,10 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 <li><a href="explore/#r=63"><span class="n"><span class="vh">Recommendation </span>63</span><span class="t">Research funders such as UKRI should track the patents and spin-outs they support; keep implementing the independent review of spin-outs.</span></a></li>
 </ul>
 </div>
-<figure class="ill" id="ill-uni"><p class="ctitle">Up to 72% of higher education providers could face a deficit in 2025/26</p>
-<svg viewBox="0 0 540 200" class="pre" role="img" aria-label="A grid of 100 squares, 72 of them red."></svg>
-<figcaption>Office for Students estimate, November 2024 (<a data-para="250">paragraph 250</a>). The UK has four of the world’s top ten universities, and is “an international outlier in how much of its public sector research happens in universities” (<a data-para="251">paragraph 251</a>).</figcaption></figure>
+<figure class="ill" id="ill-uni" data-state="a">
+<div class="ctl" style="margin:0 0 12px"><div class="seg" role="group" aria-label="Show"><button type="button" data-state="a" aria-pressed="true">The latest figures</button><button type="button" data-state="b" aria-pressed="false">The report’s figure</button></div></div>
+<svg viewBox="0 0 540 206" role="img" aria-label="A grid of 100 squares, one for every hundredth of England’s higher education providers. Latest: 36 reported a deficit for 2024 to 2025, and 43 forecast one for 2025 to 2026. The report’s figure, an estimate made in November 2024 with no action to cut costs: 72."></svg>
+<figcaption id="uni-cap"></figcaption></figure>
 </div>
 </div>
 </section>
@@ -588,9 +694,9 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 <li><a href="explore/#r=9"><span class="n"><span class="vh">Recommendation </span>9</span><span class="t">The Treasury must take responsibility for driving growth, and use its Green Book review to value the long-term returns from R&amp;D.</span></a></li>
 </ul>
 </div>
-<figure class="ill" id="ill-council" data-state="a">
+<figure class="ill" id="ill-council" data-lt="13.5" data-state="a">
 <div class="ctl" style="margin:0 0 6px"><div class="seg" role="group" aria-label="View"><button type="button" data-state="a" aria-pressed="true">Today</button><button type="button" data-state="b" aria-pressed="false">With a council</button></div></div>
-<svg viewBox="0 0 540 350" role="group" aria-label="The proposed council's members around a table"></svg>
+<svg viewBox="0 0 540 366" role="group" aria-label="The proposed council's members around a table"></svg>
 <figcaption id="council-cap" aria-live="polite"></figcaption></figure>
 </div>
 </div>
@@ -600,7 +706,8 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 <div class="frame two">
 <div>
 <h2 id="h-vitals">Vital signs, published every six months</h2>
-<p class="lede">To keep up the pressure, the committee wants the Government to track these measures, publish them every six months, and use any that lag to spur action through the council and cross-government committees (recommendations 66 and 67).</p>
+<p class="lede">To keep up the pressure, the committee wants the Government to track these measures, publish them every six months, and use any that lag to spur action (recommendations 66 and 67). The Government’s own framework leaves out scale-up funding, foreign capital and listings.</p>
+<p class="lede">So these are the latest public figures we could find, to December 2026. A flat line means nothing newer than the report’s.</p>
 <blockquote class="pull">My desire would be to make as many of those things public as possible so that we can hold our own feet to the fire.”<cite>Lord Vallance, then Minister for Science (<a data-para="265">paragraph 265</a>).</cite></blockquote>
 </div>
 <div class="monitor" id="monitor"></div>
@@ -628,23 +735,44 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 </div>
 </section>
 
-<section class="slide s-band s-close" id="next" data-tone="dark" data-cut="hero" data-lit="all" data-heal="1" data-name="What has happened since" aria-labelledby="h-next">
+<section class="slide" id="next" data-tone="dark" data-lit="5 7 12 16 17 20 25 29 33 35 37 39 44 45 68 69" data-name="What has happened since" aria-labelledby="h-next">
 <div class="frame">
 <h2 id="h-next">What has happened since</h2>
 <ol class="tl">
 <li class="done"><span class="when">5 November 2025</span><span class="what">The report is published.</span></li>
-<li class="done"><span class="when">3 February 2026</span><span class="what">The Government responds, saying it welcomes and agrees with most of the recommendations. <a href="https://committees.parliament.uk/publications/51379/documents/285273/default/">Read the response</a></span></li>
-<li class="done"><span class="when">July 2026</span><span class="what">The Government spreads the work of the Department for Science, Innovation and Technology across other departments; Business and Trade becomes the Department for Business, Innovation, Science and Trade. <a href="https://www.gov.uk/government/news/machinery-of-government-changes-fact-sheet">GOV.UK</a></span></li>
+<li class="done"><span class="when">26 November 2025</span><span class="what">The Budget brings in two things it asked for: a stamp duty holiday for new listings and a lower limit on cash ISAs. <a href="https://www.gov.uk/government/speeches/budget-2025-speech">Budget speech</a></span></li>
+<li class="done"><span class="when">3 February 2026</span><span class="what">The Government agrees with most of the recommendations but turns down the National Council, a procurement target and merging the public investment bodies. <a href="https://committees.parliament.uk/publications/51379/documents/285273/default/">Read the response</a></span></li>
+<li class="done"><span class="when">19 March 2026</span><span class="what">Innovate UK relaunches as a “trusted due diligence engine” for investors, as the committee suggested. <a href="https://www.ukri.org/news/new-plan-to-help-the-next-generation-of-tech-businesses-thrive/">UKRI</a></span></li>
+<li class="done"><span class="when">29 April 2026</span><span class="what">The Pension Schemes Act makes schemes consolidate and gives ministers a reserve power over where they invest. <a href="https://www.linklaters.com/insights/blogs/pensionlinks/2026/may/pension-schemes-act-2026">Linklaters</a></span></li>
+<li class="done"><span class="when">July 2026</span><span class="what">The science department is broken up; most of its work goes to a new Department for Business, Innovation, Science and Trade. <a href="https://www.gov.uk/government/news/machinery-of-government-changes-fact-sheet">GOV.UK</a></span></li>
+<li class="done"><span class="when">17 December 2026</span><span class="what">The Government’s ten-year plan echoes the report on frontier procurement, pension funds and risk-taking, without mentioning it. It also raises the upfront health charge on visas. <a href="https://www.gov.uk/government/publications/hope-for-britain">GOV.UK</a></span></li>
+<li><span class="when">29 January 2027</span><span class="what">The House of Lords is due to debate the report.</span></li>
 </ol>
-<div class="acts"><a class="btn primary" href="explore/">Explore all 70 conclusions and recommendations</a><a class="btn" href="summary.pdf" download="bleeding-to-death-summary.pdf">One-slide summary (PDF)</a><a class="btn" data-pdf href="#">Read the full report (PDF)</a><button type="button" class="btn" data-go="0">Back to the start</button></div>
-<p class="small">An unofficial guide, not a Parliament service. Quotes and figures come from the report, with paragraph numbers; charts marked as redrawn are read from the report’s figures, so values are approximate. The summaries of recommendations are ours, so check the report for the exact wording. Contains Parliamentary information licensed under the <a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/">Open Parliament Licence v3.0</a>. Typefaces: Archivo and Newsreader (SIL Open Font License).</p>
+<p class="small">An unofficial guide, not a Parliament service. Quotes and figures come from the report, with paragraph numbers, unless another source is linked; charts marked as redrawn are read from the report’s figures, so values are approximate. The summaries of recommendations are ours, so check the report for the exact wording. Contains Parliamentary information licensed under the <a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/">Open Parliament Licence v3.0</a>. Typefaces: Archivo and Newsreader (SIL Open Font License).</p>
 <p class="small" style="margin-top:6px">A personal project maintained by Thomas Hornigold, Lords Science &amp; Technology Committee Policy Analyst. Built with generative AI, which may introduce mistakes: always check the underlying report or website for complete accuracy. Contact: <a href="mailto:hornigoldt@parliament.uk">hornigoldt@parliament.uk</a></p>
+</div>
+</section>
+
+<section class="slide s-now" id="now" data-tone="dark" data-cut="scores" data-name="Has the bleeding stopped?" aria-labelledby="h-now">
+<div class="frame two">
+<div>
+<h2 id="h-now">Has the bleeding stopped?</h2>
+<p class="lede">Not yet. The Government has done some of what the report asked, and its ten-year plan promises more. But most of what has been done is partial, the council was turned down, and companies are still going abroad to grow or to be sold.</p>
+<ul class="tally" id="tally"></ul>
+<div class="acts"><a class="btn primary" href="__ROOT__science-and-tech-impact/#bleeding-to-death">What followed each recommendation</a><a class="btn" href="explore/">Explore the report</a></div>
+<p class="also"><a href="slides.pdf" download="bleeding-to-death-slides.pdf">These slides (PDF)</a> <a href="summary.pdf" download="bleeding-to-death-summary.pdf">One-slide summary (PDF)</a> <a data-pdf href="#">The full report (PDF)</a> <button type="button" data-go="0">Back to the start</button></p>
+</div>
+<div class="signs">
+<div><h3>Pension money has barely moved</h3><p>At the end of 2025 the 17 providers in the Mansion House Accord held 3.3% of their main funds’ growth assets in UK private markets, against an aim of 5% by 2030, and most of that was property (<a href="https://www.professionalpensions.com/news/4537634/mansion-house-accord-private-capital-allocations-rise-66-dc-assets">Professional Pensions</a>). The Government itself says “well under 1%” of UK pension assets are in UK venture capital (<a href="https://www.gov.uk/government/publications/hope-for-britain">ten-year plan</a>).</p></div>
+<div><h3>Companies are still leaving</h3><p>Wise moved its main listing to New York in May 2026 (<a href="https://www.nasdaq.com/press-release/wise-debuts-us-listing-nasdaq-2026-05-11">Nasdaq</a>). Rotork and Gooch &amp; Housego agreed to overseas buyers on the same day in July (<a href="https://www.cnbc.com/2026/07/22/uk-takeovers-rotork-gooch-housego-ramsdens-mitie.html">CNBC</a>). London counts 17 new listings this year (<a href="https://www.lseg.com/en/about-us/new-at-lseg/london-stock-exchange-a-year-of-progress-and-innovation">London Stock Exchange</a>), but 26 issuers had left its main market by the autumn (<a href="https://www.fca.org.uk/data/fca-listings-data">FCA</a>).</p></div>
+<div><h3>Start-ups are raising more, but the scale-up gap is wider</h3><p>UK start-ups raised $23.3 billion in the first nine months of 2026, about as much as in all of 2025 (<a href="https://www.uktech.news/uk-startup-funding">UKTN</a>). But the late-stage gap with the US, which had been closing, has widened again (<a href="https://www.british-business-bank.co.uk/about/research-and-publications/small-business-equity-tracker-2026">British Business Bank</a>).</p></div>
+</div>
 </div>
 </section>
 
 </main>
 
-<nav class="pager" aria-label="Slides"><button type="button" id="prev" aria-label="Previous slide">‹</button><span id="count">1 of 17</span><button type="button" id="next-btn" aria-label="Next slide">›</button><span id="slidename"></span></nav>
+<nav class="pager" aria-label="Slides"><button type="button" id="prev" aria-label="Previous slide">‹</button><span id="count">1 of 18</span><button type="button" id="next-btn" aria-label="Next slide">›</button><span id="slidename"></span></nav>
 <div class="bed" aria-hidden="true"></div>
 <svg id="cut" aria-hidden="true"></svg>
 <div id="tip" aria-hidden="true"></div>
@@ -659,6 +787,9 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isRec=r=>r.kind==='rec';
 const nRec=R.filter(isRec).length;
 const plain=t=>t.replace(/\n• /g,' ');
+const NUM=['none','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+/* on a touch screen there is nothing to point with */
+const TOUCH=matchMedia('(hover:none)').matches,PT=TOUCH?'Tap':'Point at';
 const clip=(s,n)=>s.length>n?s.slice(0,n).replace(/\s+\S*$/,'')+'…':s;
 const AC=Object.fromEntries(D.actors.map(a=>[a.id,a]));
 const actorCount=Object.fromEntries(D.actors.map(a=>[a.id,R.filter(r=>r.to.includes(a.id)).length]));
@@ -672,7 +803,8 @@ const linkParas=el=>el.querySelectorAll('[data-para]').forEach(a=>{a.href=paraHr
 const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
 const back=k=>{const c1=1.5,c3=c1+1;return 1+c3*Math.pow(k-1,3)+c1*Math.pow(k-1,2)};
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
-function animate(ms,fn,done){if(reduce){fn(1);done&&done();return()=>{}}let id,t0=performance.now();const step=now=>{const k=clamp((now-t0)/ms);fn(k);if(k<1)id=requestAnimationFrame(step);else done&&done()};id=requestAnimationFrame(step);return()=>cancelAnimationFrame(id)}
+let still=reduce;
+function animate(ms,fn,done){if(still){fn(1);done&&done();return()=>{}}let id,t0=performance.now();const step=now=>{const k=clamp((now-t0)/ms);fn(k);if(k<1)id=requestAnimationFrame(step);else done&&done()};id=requestAnimationFrame(step);return()=>cancelAnimationFrame(id)}
 
 linkParas(document);
 $$('[data-pdf]').forEach(a=>{a.href=D.pdf});
@@ -689,6 +821,18 @@ const drops=R.map(r=>svgEl('path',{class:'dr '+(isRec(r)?'r':'c')},gDrops));
 const hits=R.map(r=>{const h=svgEl('rect',{class:'hit'},gHit);h.dataset.n=r.n;return h});
 const chapLab=D.chapters.map(c=>{const i0=R.findIndex(r=>r.ch===c.n);const t=txt(gLab,0,0,'Chapter '+c.n);return{i0,t}});
 const stitches=[];for(let k=0;k<64;k++)stitches.push(svgEl('path',{class:'stitch'},gSt));
+/* on the last slide the conclusions drop out and each recommendation shows what the impact tracker says happened to it:
+   done is stitched, done in part is a shorter drop with one stitch, promised is an outline, and anything turned down or
+   gone backwards still bleeds */
+const T=D.track,scoreOf=R.map(r=>isRec(r)?T.recs[r.n].s:null);
+const us2=[];let slot2=0;{let ch=null;R.forEach((r,i)=>{if(!isRec(r)){us2[i]=null;return}if(ch!==null&&r.ch!==ch)slot2+=1.5;ch=r.ch;us2[i]=slot2+.5;slot2+=1});for(let i=N-1,nx=slot2-.5;i>=0;i--){if(us2[i]===null)us2[i]=nx;else nx=us2[i]}}
+const S2=slot2;
+const gSco=svgEl('g',{},cut),gLabS=svgEl('g',{class:'slab'},cut);
+const marks=R.map((r,i)=>scoreOf[i]?{st:svgEl('path',{class:'sst'},gSco),d1:svgEl('circle',{class:'dot',r:0},gSco),d2:svgEl('circle',{class:'dot',r:0},gSco)}:null);
+const SLAB=[[20,1,'Stamp duty holiday,','lower cash ISA limit'],[35,1,'Innovate UK as a','due diligence body'],[59,1,'A regulatory','front door'],
+  [5,0,'A National Council','for growth'],[29,0,'One public','investment body'],[39,0,'A target for','late-stage rounds'],[45,0,'Health charge','paid in instalments'],[61,0,'A plan for','university finances'],[69,0,'The council’s','members and powers']]
+  .map(([n,up,a,b])=>{const g=svgEl('g',{},gLabS),l=svgEl('line',{},g),t1=svgEl('text',{},g),nn=svgEl('tspan',{class:'n'},t1);nn.textContent=(n===69?'68, 69':n)+' ';t1.append(a);const t2=svgEl('text',{},g);t2.textContent=b;return{i:n-1,up,l,t1,t2}});
+let sc=0;
 let P=null,lit=null,lineK=1,heal=0,stitchK=0,beat=0,mode='hero',raf=0;
 const grow=R.map(()=>1);
 function dropPath(x,y,h,r){
@@ -697,10 +841,12 @@ function dropPath(x,y,h,r){
   const n=Math.max(.5,r*.3),b=y+h-r,k=h-2*r,f=v=>v.toFixed(2);
   return `M${f(x-n)},${f(y)}C${f(x-n)},${f(y+k*.55)} ${f(x-r)},${f(y+k*.7)} ${f(x-r)},${f(b)}A${f(r)},${f(r)} 0 0,0 ${f(x+r)},${f(b)}C${f(x+r)},${f(y+k*.7)} ${f(x+n)},${f(y+k*.55)} ${f(x+n)},${f(y)}Z`;
 }
+let VW=innerWidth,VH=innerHeight;
 function lay(m,healed){
-  const W=innerWidth,H=innerHeight;
+  const W=VW,H=VH;
   if(W<=820)return{x0:14,y0:H-50,L:W-28,Hs:36,lo:0};
   const pad=Math.max(W*.05,24);
+  if(m==='scores'){const Hs=Math.min(118,H*.15);return{x0:pad,y0:H-116-Hs,L:W-2*pad,Hs,lo:0}}
   if(m==='hero'){const Hs=Math.min(160,H*.19);return{x0:pad,y0:healed?H-112:H-58-Hs,L:W-2*pad,Hs,lo:1}}
   const x0=Math.round(W*.37);return{x0,y0:H-52,L:W-pad-x0,Hs:34,lo:0};
 }
@@ -710,17 +856,29 @@ function draw(){
   const x1=x0-10,x2=x1+(L+20)*lineK;
   line.setAttribute('x1',x1);line.setAttribute('x2',x2);line.setAttribute('y1',y0);line.setAttribute('y2',y0);
   R.forEach((rec,i)=>{
-    const x=x0+us[i]*U,full=Math.max(2*r+1,Hs*lf[i]),h0=full+(2*r+1-full)*heal,on=!!lit&&lit.has(rec.n);
-    const rr=r*(on?1+.45*beat:1)*(1-.3*heal);
+    const k=sc<=0?0:sc>=1?1:ease(clamp(sc*1.6-.6*us[i]/S)),Ui=U+(L/S2-U)*k,ri=k?Math.max(1.5,Math.min(Ui*.34,Hs*.075+1.6,6.5)):r;
+    const x=x0+(us[i]/S+(us2[i]/S2-us[i]/S)*k)*L,full=Math.max(2*ri+1,Hs*lf[i]),on=!!lit&&lit.has(rec.n),st=scoreOf[i];
+    let h0=full+(2*ri+1-full)*heal;
+    if(k)h0+=((!st||st==='done'?0:st==='part'?Math.max(2*ri+1,full*.42):full)-h0)*k;
+    const rr=ri*(on?1+.45*beat:1)*(1-.3*heal);
     drops[i].setAttribute('d',dropPath(x,y0,h0*grow[i],rr));
     drops[i].classList.toggle('off',!!lit&&!on);
-    const hb=hits[i];hb.setAttribute('x',(x-U/2).toFixed(1));hb.setAttribute('y',(y0-8).toFixed(1));hb.setAttribute('width',U.toFixed(1));hb.setAttribute('height',(Hs+16).toFixed(1));
+    if(k>.5&&st)drops[i].dataset.s=st;else delete drops[i].dataset.s;
+    if(marks[i]){const m=marks[i],z=clamp((k-.7)/.3),a=Math.min(9,3+Ui*.4)*z,sl=o=>`M${(x+o-a*.2).toFixed(1)},${(y0-a).toFixed(1)}L${(x+o+a*.2).toFixed(1)},${(y0+a).toFixed(1)}`;
+      m.st.setAttribute('d',!z?'':st==='done'?sl(-Math.min(4,Ui*.16))+sl(Math.min(4,Ui*.16)):st==='part'?sl(0):'');
+      const out=(st==='rejected'||st==='back')&&z>0,yd=y0+h0+ri*1.7;m.d1.setAttribute('cx',x);m.d1.setAttribute('cy',yd);m.d1.setAttribute('r',out?ri*.5*z:0);
+      m.d2.setAttribute('cx',x);m.d2.setAttribute('cy',yd+ri*1.7);m.d2.setAttribute('r',out&&st==='back'?ri*.4*z:0)}
+    const gone=k>.5&&!st,hb=hits[i];hb.setAttribute('x',(x-Ui/2).toFixed(1));hb.setAttribute('y',(y0-8).toFixed(1));hb.setAttribute('width',gone?0:Ui.toFixed(1));hb.setAttribute('height',(Hs+16).toFixed(1));
   });
+  gLabS.setAttribute('opacity',VW>820?clamp((sc-.75)/.25).toFixed(2):0);
+  if(sc>0&&VW>820)SLAB.forEach(o=>{const x=x0+us2[o.i]/S2*L,an=x<x0+70?'start':x>x0+L-70||(o.i===60&&L/S2<27)?'end':'middle',tx=an==='start'?x-6:an==='end'?x+6:x;
+    [o.t1,o.t2].forEach((e,j)=>{e.setAttribute('x',tx.toFixed(1));e.setAttribute('text-anchor',an);e.setAttribute('y',(o.up?y0-34+j*14:y0+Hs+28+j*14).toFixed(1))});
+    o.l.setAttribute('x1',x);o.l.setAttribute('x2',x);o.l.setAttribute('y1',o.up?y0-15:y0+Hs*lf[o.i]+(scoreOf[o.i]==='back'?26:19));o.l.setAttribute('y2',o.up?y0-10:y0+Hs+15)});
   chapLab.forEach(c=>{const x=x0+us[c.i0]*U-r;c.t.setAttribute('x',x.toFixed(1));c.t.setAttribute('y',(y0-12).toFixed(1));c.t.setAttribute('opacity',(lo*lineK).toFixed(2))});
   stitches.forEach((s,k)=>{const i=2*k+1;if(i>=N-1||heal<=0){s.setAttribute('d','');return}const f=us[i]/S;if(f>stitchK){s.setAttribute('d','');return}
     const x=x0+(us[i]+us[i+1])/2*U,a=Math.min(9,3+U*.4);s.setAttribute('d',`M${(x-a*.2).toFixed(1)},${(y0-a).toFixed(1)}L${(x+a*.2).toFixed(1)},${(y0+a).toFixed(1)}`)});
 }
-function size(){cut.setAttribute('width',innerWidth);cut.setAttribute('height',innerHeight);cut.setAttribute('viewBox',`0 0 ${innerWidth} ${innerHeight}`)}
+function size(){VW=innerWidth;VH=innerHeight;cut.setAttribute('width',VW);cut.setAttribute('height',VH);cut.setAttribute('viewBox',`0 0 ${VW} ${VH}`)}
 function tween(target,ms=950){
   cancelAnimationFrame(raf);const from={...P};
   if(reduce||!P){P={...target};draw();return}
@@ -728,7 +886,8 @@ function tween(target,ms=950){
   const step=now=>{const k=Math.min(1,(now-t0)/ms),e=ease(k);for(const key of['x0','y0','L','Hs','lo'])P[key]=from[key]+(target[key]-from[key])*e;draw();if(k<1)raf=requestAnimationFrame(step)};
   raf=requestAnimationFrame(step);
 }
-let stopHeal=()=>{},stopBeat=()=>{};
+let stopHeal=()=>{},stopBeat=()=>{},stopSc=()=>{};
+function setSc(to){stopSc();const from=sc;stopSc=animate(to?1700:500,k=>{sc=from+(to-from)*(to?k:ease(k));draw()})}
 function setHeal(to){stopHeal();const h0=heal,s0=stitchK;
   if(to)stopHeal=animate(1500,k=>{heal=h0+(1-h0)*ease(clamp(k/.6));stitchK=clamp((k-.3)/.7);draw()});
   else stopHeal=animate(500,k=>{heal=h0*(1-ease(k));stitchK=s0*(1-k);draw()});
@@ -736,7 +895,14 @@ function setHeal(to){stopHeal();const h0=heal,s0=stitchK;
 function pulse(){stopBeat();stopBeat=animate(560,k=>{beat=Math.sin(Math.PI*k);draw()},()=>{beat=0;draw()})}
 function setLit(s){lit=s;draw()}
 /* a few drops fall from the opening slide's cut, then stop */
-let drips=0,dripT=0;
+let drips=0,dripT=0,falls=0,fallT=0;
+function fall(){
+  clearTimeout(fallT);if(reduce||falls>=5||mode!=='scores'||innerWidth<=820)return;falls++;
+  const cand=R.map((r,i)=>i).filter(i=>scoreOf[i]==='rejected'||scoreOf[i]==='back'),i=cand[(falls*3)%cand.length],m=marks[i],y=+m.d1.getAttribute('cy');
+  const c=svgEl('circle',{class:'drip',cx:m.d1.getAttribute('cx'),cy:y,r:m.d1.getAttribute('r')},gDrip);
+  animate(900,k=>{c.setAttribute('cy',(y+k*k*(innerHeight-y+20)).toFixed(1));c.setAttribute('opacity',(1-k*.6).toFixed(2))},()=>c.remove());
+  fallT=setTimeout(fall,2400);
+}
 function drip(){
   if(reduce||drips>=3||mode!=='hero'||slides[active].id!=='start'||innerWidth<=820)return;drips++;
   const cand=R.map((r,i)=>i).filter(i=>isRec(R[i])).sort((a,b)=>lf[b]-lf[a]).slice(0,12);const i=cand[Math.floor(Math.random()*cand.length)];
@@ -747,11 +913,12 @@ function drip(){
 }
 const tip=$('#tip');
 cut.addEventListener('pointerover',e=>{const h=e.target.closest('.hit');if(!h||e.pointerType==='touch')return;const r=R[h.dataset.n-1];
-  tip.innerHTML=`<b>${isRec(r)?'Recommendation':'Conclusion'} ${r.n}</b><div class="x">${esc(clip(plain(r.text),170))}</div><div class="go">Select to read it in the explorer</div>`;
+  const f=mode==='scores'&&isRec(r)?T.recs[r.n]:null;
+  tip.innerHTML=`<b>${isRec(r)?'Recommendation':'Conclusion'} ${r.n}</b><div class="x">${esc(clip(plain(r.text),f?120:170))}</div>${f?`<div class="st"><i>${T.labels[f.s]}.</i> ${esc(clip(f.w,220))}</div>`:''}<div class="go">Select to ${f?'see the evidence':'read it in the explorer'}</div>`;
   const bx=h.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
   tip.style.left=Math.max(8,Math.min(innerWidth-tw-8,bx.left+bx.width/2-tw/2))+'px';tip.style.top=Math.max(8,bx.top-th-10)+'px';tip.style.opacity=1});
 cut.addEventListener('pointerout',e=>{if(e.target.closest('.hit'))tip.style.opacity=0});
-cut.addEventListener('click',e=>{const h=e.target.closest('.hit');if(h)location.href='explore/#r='+h.dataset.n});
+cut.addEventListener('click',e=>{const h=e.target.closest('.hit');if(h)location.href=mode==='scores'?'__ROOT__science-and-tech-impact/#bleeding-to-death-r'+h.dataset.n:'explore/#r='+h.dataset.n});
 
 /* ================= slides ================= */
 let active=-1;const hooks={};
@@ -772,6 +939,8 @@ function activate(i){
   const target=lay(mode,!!s.dataset.heal);if(!P)P={...target};
   tween(target);
   if(!!s.dataset.heal!==heal>0.5)setHeal(!!s.dataset.heal);
+  if((mode==='scores')!==sc>0.5)setSc(mode==='scores'?1:0);
+  clearTimeout(fallT);if(mode==='scores')fallT=setTimeout(fall,2600);
   if(prev>=0&&lit&&mode==='strip')setTimeout(pulse,was===mode?120:900);
   slides.forEach((x,j)=>{const h=hooks[x.id];if(!h)return;if(j===i){h.start&&h.start()}else if(h.on){h.stop&&h.stop()}h.on=j===i});
   history.replaceState(null,'',i?'#'+s.id:location.pathname+location.search);
@@ -881,7 +1050,7 @@ hooks.loop=(()=>{
     ['Shallow pools','of UK capital','UK pension funds put half their assets into UK shares in 1997; now it is under 5% (report summary).','Consolidate pension schemes, set targets for how much they invest in the UK, and keep the power to mandate.',[16]],
     ['Risk-averse','investors','Pension funds provide 72% of venture capital in the US, and just 10% in the UK (<a data-para="63">paragraph 63</a>).','Train specialist investors, and use British Business Bank funds to bring pension money into scale-ups.',[16,37]],
     ['Undervalued','companies','Without “vibrant markets with high liquidity and research capabilities that can properly price and value these companies, the markets will always be more attractive in the US” (Sir Jonathan Symonds, <a data-para="98">paragraph 98</a>).','Steer savers into UK shares, through ISA reform and a stamp duty holiday for listings.',[20]],
-    ['Companies sell','or list overseas','Oxford Ionics, OrganOx and Wise all went during the inquiry (<a data-para="23">paragraph 23</a>).','Exit interviews when companies leave, sovereign control of critical technologies, and public equity stakes.',[12]],
+    ['Companies sell','or list overseas','During the inquiry Oxford Ionics and OrganOx were sold overseas, and Wise said it would move its main listing to New York (<a data-para="23">paragraph 23</a>). It did so in May 2026.','Exit interviews when companies leave, sovereign control of critical technologies, and public equity stakes.',[12]],
     ['Less activity','in UK markets','Listing overseas “reduces activity and capital in the UK market, perpetuating a vicious cycle”. Only 7 UK companies listed in London in the first eight months of 2025 (report summary).','Public contracts as a first customer, and a National Wealth Fund target for late-stage rounds.',[25,39]]];
   const cx=270,cy=170,RR=112,n=NODES.length,ang=k=>-Math.PI/2+k*2*Math.PI/n;
   const defs=svgEl('defs',{},svg),mk=svgEl('marker',{id:'loopah',viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);svgEl('path',{d:'M0,0L10,5L0,10z',class:'ah'},mk);
@@ -904,7 +1073,7 @@ hooks.loop=(()=>{
     if(T>=1)touched=true;if(!touched){const k=Math.floor(t*n+.0001)%n;if(k!==sel)show(k)}raf2=requestAnimationFrame(frame)}
   $$('#ill-loop .seg button').forEach(b=>b.addEventListener('click',()=>{touched=true}));
   function stopRun(){touched=true}
-  return{start(){if(reduce){pulseC.setAttribute('cx',cx);pulseC.setAttribute('cy',cy-RR);return}if(!running){running=true;t0=performance.now();raf2=requestAnimationFrame(frame)}},stop(){running=false;cancelAnimationFrame(raf2)}};
+  return{paper(){stopRun();cap.innerHTML=NODES.map(d=>`<b>${esc(d[0]+' '+d[1])}.</b> ${d[2]}`).join(' ');linkParas(cap);nodes.forEach(x=>x.classList.remove('on'))},start(){if(reduce){pulseC.setAttribute('cx',cx);pulseC.setAttribute('cy',cy-RR);return}if(!running){running=true;t0=performance.now();raf2=requestAnimationFrame(frame)}},stop(){running=false;cancelAnimationFrame(raf2)}};
 })();
 
 /* ================= 5. themes ================= */
@@ -924,32 +1093,41 @@ const ORDER=['stay','capital','procure','public','people','research','council'];
 
 /* ================= 6. leaving ================= */
 hooks.stay=(()=>{
-  const svg=$('#ill-leave svg'),cap=$('#leave-cap'),fig=$('#ill-leave');
+  const list=$('#exits'),cap=$('#leave-cap');
+  /* name, year agreed, price in £bn (0 for a listing), what to show, the story, and a paragraph of the report or another source */
+  const src=(u,l)=>` <a href="${u}">${l}</a>`;
   const CO=[
-    ['Oxford Ionics','s','Bought for $1 billion by an American company, IonQ, in June 2025, during the inquiry. “Otherwise we are just subsidising R&D” (Tom Adeyoola, Innovate UK).',23],
-    ['OrganOx','s','An Oxford spin-out making organ preservation devices for transplant, sold to a Japanese company for $1.5 billion in August 2025.',23],
-    ['Deliveroo','s','Acquired by DoorDash, after a London listing that was seen as unsuccessful.',4],
-    ['ARM','sl','The chip designer was bought by Japan’s SoftBank, then listed on Nasdaq in 2023. “I was surprised that ARM was allowed to be sold. I thought that was a strategic interest” (Lord O’Donnell).',46],
-    ['DeepMind','s','Named by Angus Hanton among technology companies the UK has “allowed … to be taken over in a way that other countries would not”.',43],
-    ['Sophos','s','Named with DeepMind and ARM as technology companies the UK allowed to be taken over (Angus Hanton).',43],
-    ['Darktrace','s','Sold overseas. Describing the sale of her former company, Baroness Gustafsson, then Minister for Investment, said a listed company is obliged to put an offer to its shareholders.',96],
-    ['Cobham','s','One of three defence companies sold to American acquirers in five years, with Meggitt and Ultra (Angus Hanton).',46],
-    ['Meggitt','s','A defence company sold to an American acquirer (Angus Hanton).',46],
-    ['Ultra','s','A defence company sold to an American acquirer (Angus Hanton).',46],
-    ['Wise','l','Announced in June 2025 that it would move its primary listing to New York. The Financial Times called the lack of domestic equity capital “an emergency for the British economy”.',23],
-    ['AstraZeneca','l','The UK’s largest R&D spender, worth £159 billion in May 2025, upgraded its New York listing in September 2025.',93],
-    ['Autolus','l','Floated on Nasdaq “because that is where the capital in our sector aggregates” (Chris Vann, Autolus Therapeutics).',94]];
-  const g=svgEl('g',{},svg),HS={s:[452,108],l:[452,262]};
-  [['s','Sold to overseas owners'],['l','Listed overseas']].forEach(([k,t])=>{const[x,y]=HS[k];svgEl('circle',{class:'hub',cx:x,cy:y,r:9},g);txt(g,x+16,y+4,t.split(' ').slice(0,2).join(' '),{class:'b'});txt(g,x+16,y+20,t.split(' ').slice(2).join(' '),{class:'b'})});
-  const rows=CO.map((c,k)=>{const y=20+k*23.5,row=svgEl('g',{class:'row',tabindex:0,role:'button','aria-label':c[0]},g);const t=txt(row,0,y+4,c[0],{class:'nm'});svgEl('rect',{x:-4,y:y-11,width:150,height:22,fill:'transparent'},row);
-    const lines=c[1].split('').map(h=>{const[x,yh]=HS[h];return svgEl('path',{class:'ln',d:`M126,${y}C250,${y} ${x-150},${yh} ${x-12},${yh}`},g)});return{c,t,row,lines}});
-  const totals=rows.flatMap(r=>r.lines);totals.forEach(p=>{const L=p.getTotalLength?p.getTotalLength():300;p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.dataset.len=L});
-  function pick(k){fig.classList.toggle('peek',k>=0);rows.forEach((r,j)=>{r.t.classList.toggle('on',j===k);r.lines.forEach(l=>l.classList.toggle('on',j===k))});
-    if(k<0){cap.textContent='Point at a company to see what the report says about it.';return}const c=rows[k].c;cap.innerHTML=`<b>${esc(c[0])}.</b> ${esc(c[2])} (<a data-para="${c[3]}">paragraph ${c[3]}</a>)`;linkParas(cap)}
-  rows.forEach((r,k)=>{r.row.addEventListener('pointerenter',()=>pick(k));r.row.addEventListener('focus',()=>pick(k));r.row.addEventListener('click',()=>pick(k))});
-  svg.addEventListener('pointerleave',()=>pick(-1));
-  let played=false;
-  return{start(){if(played)return;played=true;totals.forEach((p,j)=>{const L=+p.dataset.len;if(reduce){p.style.strokeDashoffset=0;return}p.style.transition=`stroke-dashoffset .9s ${(j*.12).toFixed(2)}s cubic-bezier(.4,0,.2,1)`;requestAnimationFrame(()=>{p.style.strokeDashoffset=0})})}};
+    ['DeepMind',2014,.4,'£0.4bn','Bought by Google for a reported £400 million. Angus Hanton named it among technology companies the UK has “allowed … to be taken over in a way that other countries would not”.',43],
+    ['ARM',2016,24,'£24bn','The chip designer was bought by Japan’s SoftBank, then listed on Nasdaq in 2023. “I was surprised that ARM was allowed to be sold. I thought that was a strategic interest” (Lord O’Donnell).',46],
+    ['Autolus',2018,0,'Listed on Nasdaq','Floated on Nasdaq “because that is where the capital in our sector aggregates” (Chris Vann, Autolus Therapeutics).',94],
+    ['Cobham',2019,4,'£4bn','The defence company was bought by Advent, a US private equity firm. One of three sold to American acquirers in five years, with Meggitt and Ultra (Angus Hanton).',46],
+    ['Sophos',2019,3.1,'£3.1bn','The cyber security company was bought by Thoma Bravo, a US private equity firm. Named with DeepMind and ARM as technology companies the UK allowed to be taken over (Angus Hanton).',43],
+    ['Meggitt',2021,6.3,'£6.3bn','The aerospace and defence company was bought by Parker-Hannifin of the US.',46],
+    ['Ultra',2021,2.6,'£2.6bn','The defence electronics company was bought by Cobham, by then in American hands.',46],
+    ['Darktrace',2024,4.3,'£4.3bn','Bought by Thoma Bravo of the US. Baroness Gustafsson, who used to run it and was then Minister for Investment, said a listed company is obliged to put an offer to its shareholders.',96],
+    ['Deliveroo',2025,2.9,'£2.9bn','Bought by DoorDash of the US, after a London listing that was seen as unsuccessful.',4],
+    ['Oxford Ionics',2025,.8,'£0.8bn','The quantum computing spin-out was bought for $1.1 billion by an American company, IonQ, during the inquiry. “Otherwise we are just subsidising R&D” (Tom Adeyoola, Innovate UK).',23],
+    ['OrganOx',2025,1.1,'£1.1bn','An Oxford spin-out making organ preservation devices for transplant, sold to a Japanese company, Terumo, for $1.5 billion.',23],
+    null,
+    ['Dark Blue Therapeutics',2026,.6,'£0.6bn','Not in the report. Amgen of the US bought this Oxford spin-out, which is developing drugs for leukaemia, in January for up to $840 million.',src('https://cambridgebiocapital.substack.com/p/amgen-acquires-oxfords-dark-blue','Cambridge BioCapital')],
+    ['AstraZeneca',2026,0,'Added New York; stays in London','The UK’s largest R&D spender (<a data-para="93">paragraph 93</a>) has traded directly in New York since February. It keeps its London listing.',src('https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-begins-trading-on-NYSE.html','AstraZeneca')],
+    ['Wise',2026,0,'Main listing to New York','Moved in May, keeping a second listing in London. When it announced the plan, the Financial Times called the lack of domestic equity capital “an emergency for the British economy” (<a data-para="23">paragraph 23</a>).',src('https://www.nasdaq.com/press-release/wise-debuts-us-listing-nasdaq-2026-05-11','Nasdaq')],
+    ['Rotork',2026,4.1,'£4.1bn','Not in the report. The flow control company agreed in July to be bought by ABB, a Swiss-Swedish group.',src('https://www.cnbc.com/2026/07/22/uk-takeovers-rotork-gooch-housego-ramsdens-mitie.html','CNBC')],
+    ['Gooch & Housego',2026,.35,'£0.3bn','Not in the report. The photonics company agreed in July to be bought by Arlington Capital, a US private equity firm, for £346 million.',src('https://www.cnbc.com/2026/07/22/uk-takeovers-rotork-gooch-housego-ramsdens-mitie.html','CNBC')]];
+  const max=24,sold=CO.slice(0,CO.indexOf(null)).filter(c=>c[2]);
+  const total=Math.round(sold.reduce((s,c)=>s+c[2],0)/5)*5;
+  let j=0;
+  list.innerHTML=CO.map((c,k)=>c?`<li><button type="button" class="ex${c[2]?'':' l'}" data-k="${k}" aria-pressed="false"><span class="ey">${c[1]}</span><span class="en">${esc(c[0])}</span><span class="eb">${c[2]?`<i style="--w:${(c[2]/max*86).toFixed(1)}%;--d:${(j++*.05).toFixed(2)}s"></i><span class="ep" style="--w:${(c[2]/max*86).toFixed(1)}%">${c[3]}</span>`:esc(c[3])}</span></button></li>`:'<li class="cutoff">The report is published, November 2025</li>').join('');
+  const base=`The ${NUM[sold.length]} companies the report names as sold went for about £${total} billion in all, nearly half of it for ARM. Prices as announced, dollar deals converted at the time. ${PT} a company for the story.`;
+  let held=-1;
+  const rows=[...list.querySelectorAll('.ex')];
+  function show(k){const c=k<0?null:CO[k];if(!c){cap.innerHTML=base;return}
+    cap.innerHTML=`<b>${esc(c[0])}, ${c[1]}.</b> ${c[4]}${typeof c[5]==='number'?` (<a data-para="${c[5]}">paragraph ${c[5]}</a>)`:c[5]}`;linkParas(cap)}
+  const hold=k=>{held=held===k?-1:k;rows.forEach(r=>r.setAttribute('aria-pressed',String(+r.dataset.k===held)));show(held)};
+  rows.forEach(r=>{const k=+r.dataset.k;r.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'&&held<0)show(k)});r.addEventListener('focus',()=>{if(held<0)show(k)});r.addEventListener('click',()=>hold(k))});
+  list.addEventListener('pointerleave',()=>{if(held<0)show(-1)});
+  show(-1);
+  return{start(){$('#stay').classList.add('on')}};
 })();
 
 /* ================= 7. pensions (redrawn from Figures 2 and 3) ================= */
@@ -986,7 +1164,7 @@ hooks.capital=(()=>{
   twoState('ill-pen',caps);
   const ukP=paths.uk,L=ukP.getTotalLength();ukP.style.strokeDasharray=L;ukP.style.strokeDashoffset=0;
   let played=false;
-  return{start(){if(played||reduce)return;played=true;ukP.style.transition='none';ukP.style.strokeDashoffset=L;at(0);requestAnimationFrame(()=>requestAnimationFrame(()=>{ukP.style.transition='stroke-dashoffset 2.4s cubic-bezier(.45,0,.55,1)';ukP.style.strokeDashoffset=0}));
+  return{paper(){ukP.style.transition='none';ukP.style.strokeDashoffset=0;at(25)},start(){if(played||reduce)return;played=true;ukP.style.transition='none';ukP.style.strokeDashoffset=L;at(0);requestAnimationFrame(()=>requestAnimationFrame(()=>{ukP.style.transition='stroke-dashoffset 2.4s cubic-bezier(.45,0,.55,1)';ukP.style.strokeDashoffset=0}));
     animate(2400,k=>at(Math.round(ease(k)*25)))}};
 })();
 
@@ -998,12 +1176,12 @@ hooks.markets=(()=>{
   txt(g,0,46,'UK',{class:'b'});for(let k=0;k<7;k++)sq(64+k*13,35,10,'var(--hi)');txt(g,64+7*13+8,45,'7',{class:'r','font-size':'15'});
   txt(g,0,78,'US',{class:'b'});for(let k=0;k<129;k++){const c=k%33,rw=Math.floor(k/33);sq(64+c*13,66+rw*13,10,'var(--fg)')}txt(g,64+33*13+4,77,'129',{class:'b','font-size':'15'});
   txt(g,0,168,'UK companies that listed in New York in the last decade, raising over £100m',{class:'b'});
-  txt(g,0,186,'Where their shares stand now',{class:'m'});
+  txt(g,0,186,'Where their shares stood in 2025',{class:'m'});
   const kinds=[...Array(3).fill('a'),...Array(7).fill('d'),...Array(10).fill('x')];
   kinds.forEach((k,j)=>{const x=j*25.5;k==='a'?sq(x,200,20,'var(--fg)'):k==='d'?sq(x,200,20,'var(--hi)'):sq(x+1,201,18,'none','var(--soft)')});
-  svgEl('rect',{x:0,y:236,width:11,height:11,rx:1.5,fill:'var(--fg)'},g);txt(g,18,246,'3 trade above their listing price',{class:'b'});
-  svgEl('rect',{x:0,y:256,width:11,height:11,rx:1.5,fill:'var(--hi)'},g);txt(g,18,266,'7 are 75% below their listing price',{class:'r'});
-  svgEl('rect',{x:.7,y:276.7,width:9.6,height:9.6,rx:1.5,fill:'none',stroke:'var(--soft)','stroke-width':1.4},g);txt(g,18,286,'10 have delisted',{class:'m'});
+  svgEl('rect',{x:0,y:236,width:11,height:11,rx:1.5,fill:'var(--fg)'},g);txt(g,18,246,'3 traded above their listing price',{class:'b'});
+  svgEl('rect',{x:0,y:256,width:11,height:11,rx:1.5,fill:'var(--hi)'},g);txt(g,18,266,'7 were 75% below their listing price',{class:'r'});
+  svgEl('rect',{x:.7,y:276.7,width:9.6,height:9.6,rx:1.5,fill:'none',stroke:'var(--soft)','stroke-width':1.4},g);txt(g,18,286,'10 had delisted',{class:'m'});
   let played=false;
   return{start(){if(played)return;played=true;svg.classList.remove('pre');units.forEach((u,j)=>{u.style.transitionDelay=(j<136?j*.006:1.1+(j-136)*.05)+'s'})}};
 })();
@@ -1011,7 +1189,7 @@ hooks.markets=(()=>{
 /* ================= 9. procurement ================= */
 {
   const svg=$('#ill-sbir svg');const A=svgEl('g',{class:'sa'},svg),B=svgEl('g',{class:'sb'},svg);
-  const RATE=1.3,us=6.2/RATE,base=258,S0=190;const side=v=>S0*Math.sqrt(v/us);
+  const RATE=1.3,us=6.2/RATE,base=266,S0=178;const side=v=>S0*Math.sqrt(v/us);
   const items=[['One year of the US','Small Business Innovation','Research programme',' $6.2bn',us,''],['Twenty years of the','UK’s version, SBRI','',' £1.5bn',1.5,'uk'],['The UK scheme,','now Contracts for','Innovation, 2024/25',' £42m',.042,'uk']];
   let x=0;items.forEach(([l1,l2,l3,v,val,cl],k)=>{const s=Math.max(2.5,side(val));svgEl('rect',{class:'sq '+cl,x,y:base-s,width:s,height:s},A);
     const lx=x,vy=base-s-58;txt(A,lx,vy,v.trim(),{class:k?'r':'b','font-size':'20'});
@@ -1020,8 +1198,8 @@ hooks.markets=(()=>{
   const cells=[];for(let k=0;k<100;k++){const c=k%20,rw=Math.floor(k/20);cells.push(svgEl('rect',{class:'cell'+(k<3?' on':''),x:c*23,y:40+rw*23,width:19,height:19,rx:2},B))}
   txt(B,0,18,'Each square is 1% of a department’s or local authority’s procurement budget',{class:'m'});
   txt(B,0,200,'3%',{class:'r','font-size':'34'});txt(B,60,186,'spent with innovative, UK-based small firms,',{class:'b'});txt(B,60,202,'rising over time to around the US level',{class:'b'});
-  twoState('ill-sbir',{a:'Squares sized by spending, with dollars converted at $1.30 to the pound (our assumption). The US programme spends about 8% of eligible federal contracts; the UK’s has funded £1.5 billion in 20 years (<a data-para="126">paragraph 126</a>).',
-    b:'The committee’s target for each department and local authority, overseen by a cross-government committee and published annually (recommendation 25). Many US agencies must spend at least 3.2% of their procurement budget with small firms (<a data-para="125">paragraph 125</a>).'});
+  twoState('ill-sbir',{a:'Squares sized by spending, with dollars converted at $1.30 to the pound (our assumption). The UK’s scheme has funded £1.5 billion in 20 years (<a data-para="126">paragraph 126</a>). The US programme lapsed in September 2025 and was renewed in April 2026 (<a href="https://www.everycrsreport.com/reports/IN12705.html">Congressional Research Service</a>).',
+    b:'The committee’s target for each department and local authority, overseen by a cross-government committee and published annually (recommendation 25). In the US, agencies that spend $100 million or more a year on outside research must put at least 3.2% of that money through the scheme (<a href="https://www.everycrsreport.com/reports/IN12705.html">Congressional Research Service</a>).'});
 }
 
 /* ================= 10. public investment ================= */
@@ -1047,16 +1225,16 @@ hooks.public=(()=>{
   const flow=on=>{if(reduce)on=false;if(on===flowing)return;flowing=on;cancelAnimationFrame(praf);plast=0;if(on)praf=requestAnimationFrame(ptick)};
   svgEl('path',{d:`M176,${py+ph+120}V${py+ph+104}M360,${py+ph+120}V${py+ph+104}M176,${py+ph+120}H360`,stroke:'var(--hi)',fill:'none','stroke-width':1.4},A);
   txt(A,268,py+ph+140,'“Co-investment stops at a certain',{class:'r','text-anchor':'middle'});txt(A,268,py+ph+156,'funding size or technology readiness level”',{class:'r','text-anchor':'middle'});
-  const F4=[['Norway NBIM',1945],['China SAFE IC',1582],['China CIC',1332],['UAE AIDA',1109],['Kuwait KIA',1002],['Singapore GIC',936],['Saudi Arabia PIF',930],['Qatar QIA',524],['UAE ICD',400],['Türkiye TWF',360],['UAE Mubadala',330],['Singapore Temasek',324],['UAE ADQ',251],['South Korea KIC',207],['Australia Future Fund',193],['France Bpifrance',60],['UK National Wealth Fund',36]];
-  const lx=148,maxv=1945,bw=320;
+  const F4=[['Norway NBIM',1945],['China SAFE IC',1582],['China CIC',1332],['UAE ADIA',1109],['Kuwait KIA',1002],['Singapore GIC',936],['Saudi Arabia PIF',930],['Qatar QIA',524],['UAE ICD',400],['Türkiye TWF',360],['UAE Mubadala',330],['Singapore Temasek',324],['UAE ADQ',251],['South Korea KIC',207],['Australia Future Fund',193],['France Bpifrance',60],['UK National Wealth Fund',36]];
+  const lx=158,maxv=1945,bw=310;
   F4.forEach(([n,v],k)=>{const y=6+k*18.6,cl=n.startsWith('UK')?'uk':n.startsWith('France')?'fr':'';txt(B,lx-8,y+11,n,{'text-anchor':'end',class:cl==='uk'?'r':'m','font-size':'12'});
     const gb=svgEl('g',{class:'bw'},B);svgEl('rect',{class:'bar '+cl,x:lx,y,width:Math.max(2,bw*v/maxv),height:13,rx:2},gb);gb.style.transitionDelay=(k*.04)+'s';
     txt(B,lx+Math.max(2,bw*v/maxv)+6,y+11,'$'+v.toLocaleString('en-GB')+'bn',{class:cl==='uk'?'r':'m','font-size':'12'})});
   const fig=$('#ill-pipe');
   twoState('ill-pipe',{a:'From the report’s description of the three bodies (<a data-para="133">paragraphs 133</a> and <a data-para="175">175</a>). The quotation is from recommendation 27.',
-    b:'Redrawn from Figure 4 of the report: the 15 largest sovereign wealth funds, with France’s Bpifrance and the UK’s National Wealth Fund (data from GlobalSWF.com); values read from the chart. The top ten state-owned investors each manage over $1 trillion (Box 2).'},s=>{flow(s==='a'&&!!hooks.public&&!!hooks.public.on)});
+    b:'Redrawn from Figure 4 of the report: the 15 largest sovereign wealth funds, with France’s Bpifrance and the UK’s National Wealth Fund (data from GlobalSWF.com); values read from the chart. Count central banks and public pension funds too, and the world’s ten largest state-owned investors each manage over $1 trillion (Box 2).'},s=>{flow(s==='a'&&!!hooks.public&&!!hooks.public.on)});
   let played=false;
-  return{start(){flowing=false;flow(fig.dataset.state==='a');if(!played){played=true;fig.querySelector('svg').classList.remove('pre')}},stop(){flow(false)}};
+  return{paper(){flow(false);if(!parts.length)for(let k=0;k<620;k++)ptick(1000+k*16)},start(){flowing=false;flow(fig.dataset.state==='a');if(!played){played=true;fig.querySelector('svg').classList.remove('pre')}},stop(){flow(false)}};
 })();
 
 /* ================= 11. visas ================= */
@@ -1065,23 +1243,29 @@ hooks.people=(()=>{
   const COLS=250,ROWS=136;let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
   const red=[];const used=new Set();while(red.length<44){const k=Math.floor(rnd()*COLS*ROWS);if(!used.has(k)){used.add(k);red.push(k)}}
   let shown=44;
-  function paint(){const w=cv.clientWidth||540,h=Math.round(w*ROWS/COLS),dpr=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}cv.style.height=h+'px';
-    const st=getComputedStyle(document.body),soft=st.getPropertyValue('--soft').trim(),hi=st.getPropertyValue('--hi').trim();
-    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);const pd=4,dx=(w-2*pd)/COLS,dy=(h-2*pd)/ROWS,s=Math.max(.8,dx*.52);ctx.fillStyle=soft;
+  function paint(tone){let w=cv.clientWidth||540,h=Math.round(w*ROWS/COLS),dpr=Math.min(2,devicePixelRatio||1);if(tone){w=8+COLS*5;h=8+ROWS*5;dpr=1}if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}cv.style.height=h+'px';
+    const st=getComputedStyle(cv),soft=tone?'#97AAA4':st.getPropertyValue('--soft').trim(),hi=tone?'#C8102E':st.getPropertyValue('--hi').trim();
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);const pd=4,dx=(w-2*pd)/COLS,dy=(h-2*pd)/ROWS,s=tone?3:Math.max(.8,dx*.52);ctx.fillStyle=soft;
     for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)ctx.fillRect(pd+c*dx+(dx-s)/2,pd+r*dy+(dy-s)/2,s,s);
     ctx.fillStyle=hi;for(let j=0;j<shown;j++){const k=red[j],c=k%COLS,r=Math.floor(k/COLS);ctx.beginPath();ctx.arc(pd+c*dx+dx/2,pd+r*dy+dy/2,Math.max(2.6,dx*1.35),0,7);ctx.fill()}}
   addEventListener('resize',()=>paint());
   let played=false;
-  return{start(){paint();if(played||reduce)return;played=true;shown=0;animate(2200,k=>{shown=Math.round(44*k);paint()})}};
+  return{paper(){shown=44;paint('paper')},start(){paint();if(played||reduce)return;played=true;shown=0;animate(2200,k=>{shown=Math.round(44*k);paint()})}};
 })();
 
 /* ================= 12. universities ================= */
 hooks.research=(()=>{
-  const svg=$('#ill-uni svg');const g=svgEl('g',{},svg);const cells=[];
+  const svg=$('#ill-uni svg'),g=svgEl('g',{},svg),cells=[];let played=false;
   for(let k=0;k<100;k++){const c=k%20,r=Math.floor(k/20);cells.push(svgEl('rect',{x:c*26.6,y:r*30,width:21,height:24,rx:2,class:'c0'},g))}
-  txt(g,0,192,'72',{class:'r','font-size':'40'});txt(g,52,176,'in every 100 higher education providers',{class:'b'});txt(g,52,192,'could face a deficit in 2025/26',{class:'b'});
-  let played=false;
-  return{start(){if(played)return;played=true;cells.forEach((c,k)=>{if(k<72){c.style.transitionDelay=(reduce?0:k*.018)+'s';c.setAttribute('class','c1')}})}};
+  const A=svgEl('g',{class:'sa'},svg),B=svgEl('g',{class:'sb'},svg);
+  txt(A,0,196,'36',{class:'r','font-size':'40'});txt(A,52,180,'in every 100 reported a',{class:'b'});txt(A,52,196,'deficit for 2024–25',{class:'b'});
+  txt(A,270,196,'43',{class:'r','font-size':'40'});txt(A,322,180,'forecast one for',{class:'b'});txt(A,322,196,'2025–26',{class:'b'});
+  txt(B,0,196,'72',{class:'r','font-size':'40'});txt(B,52,180,'in every 100 could have faced a deficit in',{class:'b'});txt(B,52,196,'2025–26 with no action to cut costs',{class:'b'});
+  const paint=(st,slow)=>cells.forEach((c,k)=>{c.style.transitionDelay=(slow&&!reduce?k*.018:0)+'s';c.setAttribute('class',st==='b'?(k<72?'c1':'c0'):k<36?'c1':k<43?'c2':'c0')});
+  const fig=twoState('ill-uni',{
+    a:'Solid squares reported a deficit; dashed ones are those that only forecast one. Office for Students, <a href="https://www.officeforstudents.org.uk/news-blog-and-events/press-and-media/ofs-warns-against-persistent-over-optimism-as-analysis-finds-institutions-under-continued-financial-pressure/">May 2026</a>. For 2026–27, 31% forecast a deficit, and one of the regulator’s scenarios puts it at 49% (<a href="https://www.officeforstudents.org.uk/media/xktfma0w/financial-sustainability-of-higher-education-providers-in-england-december-2026-update.pdf">December 2026</a>).',
+    b:'Office for Students estimate, November 2024, “up to 72%” (<a data-para="250">paragraph 250</a>). The UK is “an international outlier in how much of its public sector research happens in universities” (<a data-para="251">paragraph 251</a>).'},st=>{if(played)paint(st)});
+  return{start(){if(played)return;played=true;paint(fig.get(),true)}};
 })();
 
 /* ================= 13. the council ================= */
@@ -1091,8 +1275,8 @@ hooks.council=(()=>{
     ['PM','Prime Minister','The committee wants clear and decisive leadership “especially from the Prime Minister and the Chancellor” (conclusion 4).'],
     ['HMT','Chancellor and Treasury','The Treasury “must take responsibility for driving growth across the economy”, and value the long-term returns from R&D (recommendation 9).'],
     ['Sci','Minister for Science','Should work with the Minister for Pensions and the British Business Bank so that pension reforms reach innovative companies (recommendation 17).'],
-    ['DSIT','Science, Innovation and Technology','A ‘horizontal role’ across government, and the framework for measuring progress on scaling up (conclusion 65, recommendation 66).'],
-    ['DBT','Business and Trade','Exit surveys when companies list or sell abroad (recommendation 12); its business growth service could host a concierge for high-potential firms (recommendation 54).'],
+    ['DSIT','Science, Innovation and Technology','A ‘horizontal role’ across government, and the framework for measuring progress on scaling up (conclusion 65, recommendation 66). DSIT itself was broken up in July 2026.'],
+    ['DBT','Business and Trade','Exit surveys when companies list or sell abroad (recommendation 12); its business growth service could host a concierge for high-potential firms (recommendation 54). Since July 2026 it has been the Department for Business, Innovation, Science and Trade.'],
     ['HO','Home Office','Should make attracting global talent a primary goal alongside reducing net migration (recommendation 45).'],
     ['MoD','Defence','Its plan to spend 10% of its equipment budget on novel technologies is an example other departments can follow (conclusion 24).'],
     ['DHSC','Health and Social Care','The life sciences industry “has never been so negative about the UK” (Sir John Bell); the NHS is “bulletproof to innovation” (paragraphs 7 and 121).'],
@@ -1101,15 +1285,15 @@ hooks.council=(()=>{
     ['DfE','Education','Training matched to Skills England’s assessments (recommendation 47), and the universities that need a long-term funding plan (recommendation 61).'],
     ['BBB NWF','Public investment bodies','The heads of the British Business Bank and the National Wealth Fund should join as needed (recommendation 68).'],
     ['CSA','Scientific advisers','The report’s summary lists scientific advisers among the council’s members.']];
-  const cx=270,cy=178,rx=196,ry=142,n=SEATS.length;
+  const cx=270,cy=182,rx=196,ry=132,n=SEATS.length;
   const g=svgEl('g',{},svg);svgEl('ellipse',{class:'table',cx,cy,rx:122,ry:76},g);
   const ctr=txt(g,cx,cy+9,'',{class:'ctr'});
   let seed=3;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
   const seats=SEATS.map((s,k)=>{const a=-Math.PI/2+k*2*Math.PI/n,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);
     const out=a*180/Math.PI+(rnd()-.5)*80,inn=Math.atan2(cy-y,cx-x)*180/Math.PI;
-    const ag=svgEl('g',{class:'arw',style:`transform-origin:${x}px ${y}px`},g);svgEl('path',{d:`M${x+25},${y}h22m-6,-5l6,5l-6,5`},ag);
-    const sg=svgEl('g',{class:'seat',tabindex:0,role:'button','aria-label':s[1]},g);svgEl('circle',{cx:x,cy:y,r:22},sg);
-    const parts=s[0].split(' ');parts.forEach((p,j)=>txt(sg,x,y+4+(j-(parts.length-1)/2)*12,p,{}));
+    const ag=svgEl('g',{class:'arw',style:`transform-origin:${x}px ${y}px`},g);svgEl('path',{d:`M${x+28},${y}h20m-6,-5l6,5l-6,5`},ag);
+    const sg=svgEl('g',{class:'seat',tabindex:0,role:'button','aria-label':s[1]},g);svgEl('circle',{cx:x,cy:y,r:24},sg);
+    const parts=s[0].split(' ');parts.forEach((p,j)=>txt(sg,x,y+4+(j-(parts.length-1)/2)*12,p,p.length>4?{class:'long'}:{}));
     return{s,ag,sg,out,inn}});
   let sel=-1;
   const capFor=st=>st==='a'?'“DSIT will say, ‘We want global talent’, and the Home Office will say, ‘We will try to put you off’” (Sir Adrian Smith, President of the Royal Society, <a data-para="191">paragraph 191</a>). Choose a seat to see what the report asks of it.':'A council meeting frequently, able to meet in a crisis and to call in others as needed, with the prominence, resources and working practices of the National Security Council (recommendations 68 and 69). Choose a seat to see what the report asks of it.';
@@ -1118,20 +1302,22 @@ hooks.council=(()=>{
   seats.forEach((o,k)=>{o.sg.addEventListener('pointerenter',()=>pick(k));o.sg.addEventListener('focus',()=>pick(k));o.sg.addEventListener('click',()=>pick(k))});
   svg.addEventListener('pointerleave',()=>pick(-1));
   let played=false,timer=0;
-  return{start(){if(played||reduce)return;played=true;timer=setTimeout(()=>{if(fig.get()==='a'&&sel<0)fig.set('b')},3200)},stop(){clearTimeout(timer)}};
+  return{paper(){clearTimeout(timer);pick(-1);fig.set('b')},start(){if(played||reduce)return;played=true;timer=setTimeout(()=>{if(fig.get()==='a'&&sel<0)fig.set('b')},3200)},stop(){clearTimeout(timer)}};
 })();
 
 /* ================= 14. vital signs ================= */
 {
-  const M=['Scale-up funding at each round, every quarter, including from the British Business Bank, the National Wealth Fund and pension funds',
-    'Foreign against domestic capital in late-stage rounds, and company valuations, such as the number of unicorns',
-    'Spin-out companies, patents and research publications supported by public funding',
-    'The total value and speed of Innovate UK grants',
-    'Business R&D spending, and foreign direct investment in R&D and new infrastructure',
-    'Innovative procurement and contracts with UK small firms, by department, against US-style targets',
-    'People in STEM skills training, and STEM and digital visas issued',
-    'Listings and sales at home, against technology companies sold or floated overseas'];
-  $('#monitor').innerHTML=M.map((m,k)=>`<a class="ch" href="explore/#r=66" style="--d:${(k*.31).toFixed(2)}s"><span class="cl">${esc(m)}</span><svg viewBox="0 0 92 34" aria-hidden="true"><path d="M0,22H34L39,10L45,30L50,4L55,22H92"/></svg></a>`).join('');
+  /* the measures in recommendation 66, in its order: the figure, what it is, who publishes it, and where */
+  const M=[
+    ['£5.7bn','raised by smaller companies in 463 growth-stage rounds in 2025','British Business Bank','https://www.british-business-bank.co.uk/about/research-and-publications/small-business-equity-tracker-2026'],
+    ['535','deals with an overseas investor in 2025, down 28%','British Business Bank','https://www.british-business-bank.co.uk/about/research-and-publications/small-business-equity-tracker-2026'],
+    ['114,803','publications so far from UKRI grants awarded since 2021–22','UKRI','https://www.ukri.org/publications/annual-report-and-accounts-2025-to-2026/ukri-annual-report-and-accounts-2025-to-2026/'],
+    ['99.6 days','for Innovate UK to process an application in 2025–26, 26 days faster','UKRI','https://www.ukri.org/publications/annual-report-and-accounts-2025-to-2026/ukri-annual-report-and-accounts-2025-to-2026/'],
+    ['£57.0bn','spent on R&D by businesses in 2025, up 4.3%','Office for National Statistics','https://www.ons.gov.uk/economy/governmentpublicsectorandtaxes/researchanddevelopmentexpenditure/bulletins/businessenterpriseresearchanddevelopment/2025'],
+    ['£42m','through Contracts for Innovation, across government, in 2024/25','The report, paragraph 126','',1],
+    ['6,655','Global Talent visas in 2025, about the same as in 2024','Times Higher Education','https://www.timeshighereducation.com/news/uk-talent-visas-stagnate-mac-review-gets-under-way'],
+    ['17','new listings in London in 2026; 26 issuers had left its main market by the autumn','London Stock Exchange; Financial Conduct Authority','https://www.lseg.com/en/about-us/new-at-lseg/london-stock-exchange-a-year-of-progress-and-innovation']];
+  $('#monitor').innerHTML=M.map(([v,l,s,u,flat],k)=>`<a class="ch${flat?' flat':''}" href="${u||paraHref(126)}" style="--d:${(k*.31).toFixed(2)}s"><span class="cv">${v}</span><svg viewBox="0 0 92 34" aria-hidden="true"><path d="${flat?'M0,22H92':'M0,22H34L39,10L45,30L50,4L55,22H92'}"/></svg><span class="cl">${esc(l)}</span><span class="cs">${esc(s)}</span></a>`).join('');
   hooks.vitals={start(){$('#vitals').classList.add('on')},stop(){$('#vitals').classList.remove('on')}};
 }
 
@@ -1151,6 +1337,76 @@ hooks.who=(()=>{
   return{start(){sec.classList.add('on')}};
 })();
 
+/* ================= 18. has the bleeding stopped? ================= */
+{
+  const n=s=>Object.values(T.recs).filter(r=>r.s===s).length,line='<path class="cutl" d="M-3,6H16"/>',st=x=>`<path class="sst" d="M${x-1.2},0L${x+1.2},12"/>`;
+  const drop=(h,c)=>`<path class="dr r" data-s="${c}" d="${dropPath(6.5,6,h,4)}"/>`;
+  const K=[['done','done',line+st(4)+st(9)],['part','in part',drop(12,'part')+line+st(6.5)],['accepted','promised',drop(22,'accepted')+line],['rejected','turned down',drop(18,'rejected')+line+'<circle class="dot" cx="6.5" cy="28" r="1.9"/>'],['back','gone backwards',drop(14,'back')+line+'<circle class="dot" cx="6.5" cy="24" r="1.9"/><circle class="dot" cx="6.5" cy="29" r="1.6"/>'],['none','no sign found',drop(18,'none')+line]];
+  $('#tally').innerHTML=K.filter(([k])=>n(k)).map(([k,l,g])=>`<li><svg viewBox="0 0 13 30" aria-hidden="true">${g}</svg><b>${n(k)}</b> ${l}</li>`).join('');
+}
+
+/* ================= on paper ================= */
+/* One page a slide, 13.333 by 7.5 inches. Each page is a copy of a slide with its chart finished, its buttons and prompts removed
+   and the cut drawn along the foot. The workflow prints ?paper to slides.pdf; the browser's own print command gives the same pages. */
+const PAPER=/[?&]paper\b/.test(location.search),LIVE=document.querySelector('meta[property="og:url"]').content;
+function paper(){
+  if($('#paper'))return;
+  document.documentElement.classList.add('still');still=true;
+  stopHeal();stopBeat();stopSc();cancelAnimationFrame(raf);clearTimeout(dripT);clearTimeout(fallT);gDrip.textContent='';beat=0;
+  const box=document.createElement('div');box.id='paper';
+  const prompts=/(?:Point at|Tap|Choose|Scroll, swipe|Select)\b[^.]*\.\s*/g;
+  const page=(src,n,label)=>{
+    const c=src.cloneNode(true);c.dataset.tone='light';
+    const cs=src.querySelectorAll('canvas');c.querySelectorAll('canvas').forEach((k,j)=>{k.width=cs[j].width;k.height=cs[j].height;k.getContext('2d').drawImage(cs[j],0,0);k.style.cssText='display:block;width:100%;height:auto'});
+    c.querySelectorAll('.ctl').forEach(k=>{const on=k.querySelector('.seg [aria-pressed=true]');if(on&&!k.parentElement.querySelector(':scope>.ctitle')){const p=document.createElement('p');p.className='ctitle';p.textContent=on.textContent;k.replaceWith(p)}else k.remove()});
+    c.querySelectorAll('.acts,.also,.more').forEach(k=>k.remove());
+    c.querySelectorAll('.hint,.note,.lede,figcaption,.ill text').forEach(k=>{const w=document.createTreeWalker(k,NodeFilter.SHOW_TEXT),l=[];while(w.nextNode())l.push(w.currentNode);l.forEach(x=>{x.data=x.data.replace(prompts,'')})});
+    c.querySelectorAll('.pre').forEach(k=>k.classList.remove('pre'));c.querySelectorAll('.pulse').forEach(k=>k.remove());
+    /* arrowheads are looked up by id, and the original's are hidden with the slides */
+    c.querySelectorAll('defs [id]').forEach(d=>{const id=d.id;d.id=id+'-p';c.querySelectorAll(`[marker-end="url(#${id})"]`).forEach(k=>k.setAttribute('marker-end',`url(#${id}-p)`))});
+    c.querySelectorAll('a[href]').forEach(k=>{const h=k.getAttribute('href');if(!/^[a-z]+:/i.test(h))k.setAttribute('href',new URL(h,LIVE).href)});
+    const f=document.createElement('p');f.className='pfoot';f.innerHTML=`<b>${n}</b> ${label}`;c.append(f);box.append(c);return c};
+  const foot=c=>{const k=cut.cloneNode(true);k.setAttribute('class','pcut');k.setAttribute('viewBox','0 0 1280 720');k.removeAttribute('width');k.removeAttribute('height');k.querySelectorAll('.hit').forEach(h=>h.remove());c.append(k)};
+  VW=1280;VH=720;lineK=1;grow.fill(1);
+  const site='Bleeding to death, in brief. lords&#8209;inquiries.github.io';
+  slides.forEach((s,i)=>{
+    const h=hooks[s.id];if(h){h.start&&h.start();h.paper&&h.paper();h.stop&&h.stop()}
+    mode=s.dataset.cut||'strip';lit=litFor(s);heal=stitchK=s.dataset.heal?1:0;sc=mode==='scores'?1:0;P=lay(mode,!!s.dataset.heal);draw();
+    foot(page(s,`${i+1} of ${slides.length}`,site));
+    if(s.id==='public'){ /* the second views of two charts, side by side */
+      const x=document.createElement('section');x.className='slide';x.id='more-views';
+      x.innerHTML='<div class="frame"><h2 style="max-width:none">Pools of capital, compared</h2><div class="two" style="align-items:start;margin-top:8px"></div></div>';
+      for(const id of['ill-pen','ill-pipe']){const b=$('#'+id+' .seg [data-state=b]'),a=$('#'+id+' .seg [data-state=a]');b.click();x.querySelector('.two').append($('#'+id).cloneNode(true));a.click()}
+      lit=new Set([16,17,37,29,39]);draw();foot(page(x,`${i+1} of ${slides.length}, continued`,site));
+    }
+  });
+  document.body.append(box);document.body.classList.add('papered');
+}
+function unpaper(){
+  const b=$('#paper');if(!b)return;b.remove();
+  document.body.classList.remove('papered');document.documentElement.classList.remove('still');still=reduce;size();
+  const s=slides[Math.max(0,active)],h=hooks[s.id];
+  mode=s.dataset.cut||'strip';lit=litFor(s);heal=stitchK=s.dataset.heal?1:0;sc=mode==='scores'?1:0;P=lay(mode,!!s.dataset.heal);draw();
+  s.scrollIntoView({behavior:'instant',block:'start'});h&&h.start&&h.start();dispatchEvent(new Event('resize'));
+}
+if(PAPER)Promise.all([document.fonts.ready,new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r))]).then(()=>setTimeout(paper,400));
+else{addEventListener('beforeprint',paper);addEventListener('afterprint',unpaper)}
+
+/* ================= phones ================= */
+/* On a phone a drawing is shrunk to fit, so its small lettering is enlarged. data-lt on a figure is the largest size its labels
+   have room for, in units of a drawing 540 wide (15 unless it says otherwise). There is nothing to point with, so say "tap". */
+if(innerWidth<=820){
+  const big=t=>{const f=t.closest('.ill'),s=t.ownerSVGElement;if(!f||!s)return;const lt=(+f.dataset.lt||15)*s.viewBox.baseVal.width/540,fs=parseFloat(getComputedStyle(t).fontSize);if(fs&&fs<lt)t.style.fontSize=lt.toFixed(1)+'px'};
+  document.querySelectorAll('.ill text').forEach(big);
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)(n.matches('text')?[n]:n.querySelectorAll('text')).forEach(big)}))).observe(document.querySelector('#deck'),{childList:true,subtree:true});
+}
+if(matchMedia('(hover:none)').matches){
+  const say=n=>{if(/oint at/.test(n.data))n.data=n.data.replace(/Point at/g,'Tap').replace(/point at/g,'tap')};
+  const walk=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);while(w.nextNode())say(w.currentNode)};
+  walk(document.body);
+  new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData')say(m.target);else m.addedNodes.forEach(n=>n.nodeType===3?say(n):n.nodeType===1&&walk(n))})).observe(document.querySelector('#deck'),{childList:true,subtree:true,characterData:true});
+}
+
 /* ================= start ================= */
 size();
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)activate(slides.indexOf(e.target))})},{rootMargin:'-50% 0px -50% 0px'});
@@ -1159,6 +1415,7 @@ if(startAt>0)slides[startAt].scrollIntoView({behavior:'auto'});
 const s0=slides[Math.max(0,startAt)];
 P={...lay(s0.dataset.cut||'strip',!!s0.dataset.heal)};
 if(s0.dataset.heal){heal=1;stitchK=1}
+if(s0.dataset.cut==='scores')sc=1;
 if(startAt<=0&&!reduce){lineK=0;grow.fill(0);
   animate(2300,k=>{const t=k*2300;lineK=clamp(t/700);R.forEach((r,i)=>{grow[i]=back(clamp((t-260-1250*us[i]/S)/700))});draw()},()=>{lineK=1;grow.fill(1);draw();dripT=setTimeout(drip,900)})}
 slides.forEach(s=>io.observe(s));

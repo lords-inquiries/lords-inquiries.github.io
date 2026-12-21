@@ -1,7 +1,7 @@
 {
- "as_of": "2026-12-15",
- "headline": "Its capital-market ideas landed within weeks, and Innovate UK became the due diligence body the report asked for. The National Council and the procurement target were turned down.",
- "summary": "The November 2025 Budget adopted two of the report’s ideas for capital markets, and in March 2026 Innovate UK recast itself as a due diligence engine for investors. The Government said it agreed with most recommendations, but it declined the headline proposals: a National Council modelled on the National Security Council, a US-style procurement target and merged public investment bodies. Visa costs went on rising.",
+ "as_of": "2026-12-21",
+ "headline": "Its capital-market ideas landed within weeks, Innovate UK became the due diligence body it asked for, and the December 2026 ten-year plan echoes its ideas on procurement and pension funds. The National Council was turned down.",
+ "summary": "The November 2025 Budget adopted two of the report’s ideas for capital markets, and in March 2026 Innovate UK recast itself as a due diligence engine for investors. The Government declined the headline proposals: a National Council modelled on the National Security Council, a US-style procurement target and merged public investment bodies. The December 2026 ten-year plan comes closer on procurement, pension funds and risk-taking, but in promises still to be kept. Companies are still leaving, little pension money has reached scale-ups, and the upfront cost of a visa is going up.",
  "credit": {
   "quote": "timely in its recommendations",
   "who": "Lords Liaison Committee, June 2026",
@@ -68,6 +68,16 @@
    "key": "Innovate UK recast as a due diligence engine for investors"
   },
   {
+   "d": "2026-04-01",
+   "when": "April 2026",
+   "what": "The first British Growth Partnership fund raises its first £200 million, with money from three pension providers.",
+   "src": "bgp26",
+   "recs": [
+    17,
+    37
+   ]
+  },
+  {
    "d": "2026-04-29",
    "when": "April 2026",
    "what": "The Pension Schemes Act 2026 forces consolidation and gives a capped reserve power over pension investment.",
@@ -103,14 +113,39 @@
     8,
     9
    ]
+  },
+  {
+   "d": "2026-12-17",
+   "when": "December 2026",
+   "what": "The ten-year plan echoes several of the report’s ideas, without mentioning it: a 10-year procurement plan for frontier technologies, a second pension-backed fund of over £1 billion, and teams with a licence to do things differently.",
+   "src": "plan26",
+   "recs": [
+    7,
+    17,
+    25,
+    37
+   ],
+   "key": "The ten-year plan promises frontier procurement and a bigger pension-backed fund"
+  },
+  {
+   "d": "2026-12-17",
+   "when": "December 2026",
+   "what": "The same plan raises the health surcharge that newcomers must pay up front.",
+   "src": "plan26",
+   "recs": [
+    44,
+    45
+   ],
+   "dir": "back"
   }
  ],
  "watch": [
   "Whether the pension reserve power is used from 2028",
-  "Whether the UK Scale-up Fund chooses a manager and starts investing",
-  "How the Front Door copes with demand, given the office’s limited capacity",
+  "Whether the two new pension-backed funds, each of over £1 billion, start investing",
+  "The 10-year frontier technology procurement plan: when it comes, and whether it has numbers",
+  "Whether UKRI changes its terms to keep spin-outs in the UK",
   "The international student levy from August 2028",
-  "Civil service pay reform promised for this Parliament",
+  "The Civil Service review, due before summer 2027",
   "The Lords debate on the report, scheduled for 29 January 2027"
  ],
  "src": {
@@ -225,14 +260,43 @@
   "sifted26": [
    "Sifted on the race to manage the fund, August 2026",
    "https://sifted.eu/articles/uk-scale-up-fund-managers-schroders/"
+  ],
+  "plan26": [
+   "Hope for Britain, the ten-year plan, December 2026",
+   "https://www.gov.uk/government/publications/hope-for-britain"
+  ],
+  "bgp26": [
+   "British Business Bank, April 2026",
+   "https://www.british-business-bank.co.uk/news-and-events/news/three-uk-pension-funds-invest-uk-venture-capital-through-british-business-bank"
+  ],
+  "ukriar26": [
+   "UKRI’s annual report, 2025–26",
+   "https://www.ukri.org/publications/annual-report-and-accounts-2025-to-2026/ukri-annual-report-and-accounts-2025-to-2026/"
+  ],
+  "cityam26": [
+   "City AM, September 2026",
+   "https://www.cityam.com/government-plots-university-spinout-crackdown/"
+  ],
+  "fca26": [
+   "the Financial Conduct Authority’s listings data",
+   "https://www.fca.org.uk/data/fca-listings-data"
+  ],
+  "lse26": [
+   "London Stock Exchange, December 2026",
+   "https://www.lseg.com/en/about-us/new-at-lseg/london-stock-exchange-a-year-of-progress-and-innovation"
+  ],
+  "wise26": [
+   "Nasdaq on Wise’s move, May 2026",
+   "https://www.nasdaq.com/press-release/wise-debuts-us-listing-nasdaq-2026-05-11"
   ]
  },
  "recs": {
   "5": {
    "s": "rejected",
-   "w": "The Government partly agreed but set up no new council. It pointed instead to a Cabinet committee on digital and technology chaired by the Prime Minister, advised by the Council for Science and Technology.",
+   "w": "The Government partly agreed but set up no new council. It pointed instead to a Cabinet committee on digital and technology chaired by the Prime Minister, advised by the Council for Science and Technology. The December 2026 ten-year plan adds a Cabinet committee on AI, but nothing for science and growth as a whole.",
    "src": [
-    "gr"
+    "gr",
+    "plan26"
    ],
    "a": {
     "k": "body"
@@ -240,13 +304,14 @@
   },
   "7": {
    "s": "part",
-   "w": "The Government agreed, pointing to AI teams in Whitehall and plans to double its digital experts. We found no new incentives for officials who take risks.",
+   "w": "The Government agreed, pointing to AI teams in Whitehall and plans to double its digital experts. The December 2026 ten-year plan promises small “Frontier Teams” in departments with “an explicit licence to do things differently”, and a review of the Civil Service, seen as “tame and risk-averse”, due before summer 2027.",
    "src": [
-    "gr"
+    "gr",
+    "plan26"
    ],
    "o": {
     "v": "not",
-    "t": "We found no change in the incentives facing officials, the problem the committee identified."
+    "t": "The teams and the review are promises; we found no change yet in the incentives facing officials, the problem the committee identified."
    },
    "a": {
     "k": "practice"
@@ -285,14 +350,20 @@
   },
   "12": {
    "s": "part",
-   "w": "The Government partly agreed. It said overseas listings are not always harmful and pointed to the new stamp duty relief for UK listings. We found no change to how foreign investment is reported.",
+   "w": "The Government partly agreed. It said overseas listings are not always harmful and pointed to the new stamp duty relief for UK listings. The December 2026 ten-year plan promises “strategic stakes in British AI companies”, and in September the head of UKRI said it was looking again at its intellectual property terms as spin-outs move abroad. We found no change to how foreign investment is reported, and no exit surveys.",
    "src": [
     "gr",
-    "budget25"
+    "budget25",
+    "plan26",
+    "cityam26"
    ],
    "o": {
     "v": "not",
-    "t": "None of the three changes asked for, in how foreign investment is reported, exit surveys or public equity stakes, has been made."
+    "t": "Public stakes are promised for AI alone, and neither the way foreign investment is reported nor exit surveys has changed. Companies are still leaving: Wise moved its main listing to New York in May 2026.",
+    "src": [
+     "plan26",
+     "wise26"
+    ]
    },
    "a": {
     "k": "policy",
@@ -309,11 +380,12 @@
    ],
    "o": {
     "v": "partly",
-    "t": "The law is in place, but money is moving slowly and mostly elsewhere: Accord signatories held £11.1 billion in UK private markets at the end of 2025, £8 billion of it in property, and venture funds said in May 2026 that they were still waiting for Mansion House money. The Scale-up Fund was still choosing a manager in August, and we found no sign it had begun investing by mid-December.",
+    "t": "The law is in place, but money is moving slowly and mostly elsewhere. At the end of 2025 Accord signatories held £11.1 billion in UK private markets, 3.3% of their main funds’ growth assets against an aim of 5% by 2030, and £8 billion of it was in property. The Government’s own ten-year plan says “well under 1%” of UK pension assets are in UK venture capital. The Scale-up Fund was still choosing a manager in August, and we found no sign it had begun investing by 21 December.",
     "src": [
      "pp26",
      "ukpc26",
-     "sifted26"
+     "sifted26",
+     "plan26"
     ]
    },
    "a": {
@@ -323,14 +395,15 @@
   },
   "17": {
    "s": "part",
-   "w": "The Government agreed, citing the British Growth Partnership fund to bring in pension money, the VentureLink service and a second cohort of Venture Capital Fellowships. In July 2026 the British Business Bank and the Office for Investment joined five pension providers in exploring a UK Scale-up Fund of over £1 billion for science and technology companies.",
+   "w": "The Government agreed, citing the British Growth Partnership fund to bring in pension money, the VentureLink service and a second cohort of Venture Capital Fellowships. In July 2026 the British Business Bank and the Office for Investment joined five pension providers in exploring a UK Scale-up Fund of over £1 billion for science and technology companies. The December 2026 ten-year plan adds a second British Growth Partnership fund, a fund-of-funds of more than £1 billion, and a Good Growth Investment Forum for large investors.",
    "src": [
     "gr",
-    "scaleup26"
+    "scaleup26",
+    "plan26"
    ],
    "o": {
     "v": "not",
-    "t": "Coordination has produced schemes, among them the proposed Scale-up Fund, but in May 2026 venture capital funds said Mansion House commitments had yet to materialise, and we found no sign the fund had begun investing by mid-December.",
+    "t": "Coordination has produced schemes but little money so far: in May 2026 venture capital funds said Mansion House commitments had yet to materialise, and we found no sign that either new fund of over £1 billion had begun investing by 21 December.",
     "src": [
      "ukpc26"
     ]
@@ -349,9 +422,11 @@
    ],
    "o": {
     "v": "partly",
-    "t": "Both measures are in place, the ISA change from April 2027. Listings have not yet picked up: eight companies listed in London in the first nine months of 2026, the fewest since 2023.",
+    "t": "Both measures are in place, the ISA change from April 2027. Listings have yet to recover: EY counted eight in the first nine months of 2026, the fewest since 2023, though the London Stock Exchange counts 17 for the year. More are leaving than joining: the FCA had recorded 26 issuers delisting in 2026, and 12 commercial companies joining, when it last updated its figures in the autumn.",
     "src": [
-     "ey26"
+     "ey26",
+     "lse26",
+     "fca26"
     ]
    },
    "a": {
@@ -378,13 +453,14 @@
   },
   "25": {
    "s": "part",
-   "w": "The Government rejected a US-style mandatory target. Defence will spend 10% of its equipment budget on novel technologies and £400 million a year through UK Defence Innovation.",
+   "w": "The Government rejected a US-style mandatory target. But the December 2026 ten-year plan promises much of the rest: a 10-year procurement plan for frontier technologies, a central team to run competitions and advance market commitments, a new definition of a “UK supplier” and “a rising share” of public procurement for home-grown AI. Defence will spend 10% of its equipment budget on novel technologies and £400 million a year through UK Defence Innovation.",
    "src": [
-    "gr"
+    "gr",
+    "plan26"
    ],
    "o": {
     "v": "not",
-    "t": "Without targets, there is no sign that government buys more from innovative UK small firms outside defence."
+    "t": "The plan’s promises carry no amounts, and we found no sign yet that government buys more from innovative UK small firms outside defence."
    },
    "a": {
     "k": "policy",
@@ -432,14 +508,15 @@
   },
   "33": {
    "s": "part",
-   "w": "Innovate UK’s March 2026 reset narrows it to six priority sectors and drops broad schemes such as Smart grants in favour of fewer, larger programmes.",
+   "w": "Innovate UK’s March 2026 reset narrows it to six priority sectors and drops broad schemes such as Smart grants in favour of fewer, larger programmes. UKRI says the time Innovate UK takes to process an application fell by 26 days, to 99.6 days, in 2025–26.",
    "src": [
     "iuk26",
-    "bm"
+    "bm",
+    "ukriar26"
    ],
    "o": {
     "v": "partly",
-    "t": "Innovate UK has moved to fewer, larger programmes; it is too early to see faster grants."
+    "t": "Programmes are fewer and larger, and applications were already being processed faster; it is too early to judge the reset itself."
    },
    "a": {
     "k": "practice",
@@ -462,14 +539,23 @@
    }
   },
   "37": {
-   "s": "accepted",
-   "w": "The Government agreed that future British Growth Partnership funds should be larger and manage more pension money.",
+   "s": "part",
+   "w": "The Government agreed that future British Growth Partnership funds should be larger. The first had raised £200 million by April 2026, with money from three pension providers, and the December 2026 ten-year plan announces a second of more than £1 billion.",
    "src": [
-    "gr"
+    "gr",
+    "bgp26",
+    "plan26"
    ],
    "a": {
     "k": "practice",
     "who": true
+   },
+   "o": {
+    "v": "not",
+    "t": "The second fund has been announced, not raised, so little pension money has yet reached scale-ups this way.",
+    "src": [
+     "plan26"
+    ]
    }
   },
   "39": {
@@ -508,10 +594,11 @@
    ],
    "o": {
     "v": "not",
-    "t": "Fees were not abolished, and Global Talent visa grants were flat at 6,655 in 2025, before the route was widened in August 2026.",
+    "t": "Fees were not abolished, the health surcharge that applicants pay up front is to rise, and Global Talent visa grants were flat at 6,655 in 2025, before the route was widened in August 2026.",
     "src": [
      "the26",
-     "gtv26"
+     "gtv26",
+     "plan26"
     ]
    },
    "a": {
@@ -520,11 +607,12 @@
    }
   },
   "45": {
-   "s": "rejected",
-   "w": "The Government rejected paying the Immigration Health Surcharge in instalments as too complex, and visa fees rose again in April 2026.",
+   "s": "back",
+   "w": "The Government rejected paying the Immigration Health Surcharge in instalments as too complex, and visa fees rose again in April 2026. The December 2026 ten-year plan goes further the other way: newcomers will “pay a higher health surcharge upfront”, to fund social care.",
    "src": [
     "gr",
-    "fees26"
+    "fees26",
+    "plan26"
    ],
    "a": {
     "k": "policy",
@@ -577,9 +665,10 @@
   },
   "51": {
    "s": "accepted",
-   "w": "The Government partly agreed and aims to reform civil service pay during this Parliament.",
+   "w": "The Government partly agreed and aims to reform civil service pay during this Parliament. The Cabinet Secretary’s review of the Civil Service is due before summer 2027.",
    "src": [
-    "gr"
+    "gr",
+    "plan26"
    ],
    "a": {
     "k": "practice"
@@ -602,9 +691,10 @@
   },
   "55": {
    "s": "part",
-   "w": "The Government agreed, citing a £500 million Local Innovation Partnerships Fund, AI Growth Zones and investment in the Oxford–Cambridge corridor. We found no start-up campus on the Station F model.",
+   "w": "The Government agreed, citing a £500 million Local Innovation Partnerships Fund, AI Growth Zones and investment in the Oxford–Cambridge corridor. The December 2026 ten-year plan puts £1 billion through UKRI over four years into clusters, and promises local leaders more control of innovation funding. We found no start-up campus on the Station F model.",
    "src": [
-    "gr"
+    "gr",
+    "plan26"
    ],
    "o": {
     "v": "partly",
@@ -616,9 +706,10 @@
   },
   "58": {
    "s": "part",
-   "w": "The Government partly agreed, pointing to the Regulatory Innovation Office’s first-year report and a fourth round of the Regulators’ Pioneer Fund. We found no new powers for the office.",
+   "w": "The Government partly agreed, pointing to the Regulatory Innovation Office’s first-year report and a fourth round of the Regulators’ Pioneer Fund. We found no new powers for the office. The December 2026 ten-year plan does not mention it: it gives the Better Regulation Executive a review of existing rules, starting with defence technology and medical innovation, and promises a law letting ministers suspend rules to test new products.",
    "src": [
-    "gr"
+    "gr",
+    "plan26"
    ],
    "o": {
     "v": "not",
@@ -646,10 +737,11 @@
   },
   "61": {
    "s": "rejected",
-   "w": "The Government partly agreed and let tuition fees rise with inflation, but went ahead with the £925-a-student levy on international students from August 2028 that the committee warned against.",
+   "w": "The Government partly agreed and let tuition fees rise with inflation, but went ahead with the £925-a-student levy on international students from August 2028 that the committee warned against. The December 2026 ten-year plan sets out no plan for university finances; it says the Government will “consider what else we need to do”.",
    "src": [
     "gr",
-    "isl"
+    "isl",
+    "plan26"
    ],
    "a": {
     "k": "plan"
@@ -703,9 +795,10 @@
   },
   "68": {
    "s": "rejected",
-   "w": "No new structure was created; the Government relies on existing Cabinet committees.",
+   "w": "No new structure was created; the Government relies on Cabinet committees, and the December 2026 ten-year plan adds one for AI alone.",
    "src": [
-    "gr"
+    "gr",
+    "plan26"
    ],
    "a": {
     "k": "body"

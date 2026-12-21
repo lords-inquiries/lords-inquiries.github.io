@@ -236,6 +236,8 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
 .tl .today{position:absolute;top:-24px;font-size:12.5px;font-weight:650;color:var(--hi);transform:translateX(-50%);white-space:nowrap}
 .tl .today::after{content:"";position:absolute;left:50%;top:20px;width:2px;height:14px;background:var(--hi);margin-left:-1px}
 .small{font-size:12.5px;line-height:1.5;color:var(--mute);margin:34px 0 0;max-width:100ch}
+#next .acts{gap:10px}
+#next .btn{font-size:14.5px;padding:10px 16px}
 
 @media (max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* shorter laptop screens: fit each slide to the screen */
@@ -267,6 +269,8 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
 }
 .ill svg{max-width:100%}
 @media (max-width:820px){
+  /* charts run to the edges of the screen; the script enlarges their lettering */
+  .ill>svg,.ill>.swap{width:calc(100% + 30px);max-width:none;margin-inline:-15px}
   .chrome{position:absolute}
   .chrome .home{display:none}
   .chrome .pill[href="summary/"]{display:none}
@@ -287,6 +291,26 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:0s!important}}
 @media print{.chrome,.pager,#helix,.bed,#tip{display:none}.slide{min-height:auto;break-after:page}}
+/* small laptop windows: everything sits a little tighter, and the start slide leaves out the summary button the header already has */
+@media (min-width:821px) and (max-height:700px){
+  .slide{padding-top:58px;padding-bottom:54px}
+  .s-title{padding-top:80px}
+  .s-title .side .acts .btn:nth-child(3){display:none}
+  .s-title .side .lede{font-size:16px;line-height:1.42;margin-bottom:8px}
+  .s-title .acts{margin-top:10px}
+  .s-title .acts .btn{min-height:40px;padding:7px 16px;font-size:14.5px}
+  .s-title .hint{margin-top:10px;font-size:12.5px;line-height:1.4;max-width:70ch}
+  h3{margin:9px 0 2px}
+  .pull{margin-bottom:9px}
+  .pull cite{margin-top:3px;font-size:12.5px}
+  .recs a{padding:5px 0}
+  .more{margin-top:8px}
+  .more+.note{margin-top:5px}
+  .stat{padding-top:8px;margin-bottom:8px}
+  .stat b{font-size:min(5.4vw,8.4vh)}
+  .ill svg{max-height:29vh}
+  #next .small{margin-top:10px;font-size:11.5px;line-height:1.4}
+}
 </style>
 </head>
 <body data-tone="dark">
@@ -361,7 +385,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
 </div>
 <div>
 <div class="stat"><b>3%</b><span>“transformation” budgets are often where a trust’s money for innovation comes from, and other priorities compete for them.<small><a data-para="106">Paragraph 106</a></small></span></div>
-<figure class="ill" id="ill-scale"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 560 290" data-state="now" role="img" aria-label="Twelve trusts. Now: pilots flare and fade in single trusts. The committee's model: national commissioning, regional delivery, reaching every trust."></svg>
+<figure class="ill" id="ill-scale" data-lt="14"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 560 290" data-state="now" role="img" aria-label="Twelve trusts. Now: pilots flare and fade in single trusts. The committee's model: national commissioning, regional delivery, reaching every trust."></svg>
 <div class="ctl"><div class="seg" role="group" aria-label="Show"><button type="button" data-state="now" aria-pressed="true">Now</button><button type="button" data-state="model" aria-pressed="false">The committee’s model</button></div></div>
 <figcaption></figcaption></figure>
 </div>
@@ -387,7 +411,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
 </div>
 <div>
 <div class="stat"><b>57m</b><span>people’s NHS records were used to train the Foresight AI model in a secure data environment. Access was then paused for over a year over trust, privacy and terms of use.<small><a data-para="222">Paragraphs 222 to 225</a></small></span></div>
-<figure class="ill" id="ill-data"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 560 300" data-state="now" role="img" aria-label="Six data sources. Now: separate, tangled routes to researchers. The committee's model: one front door, the Health Data Research Service."></svg>
+<figure class="ill" id="ill-data" data-lt="13.5"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 560 300" data-state="now" role="img" aria-label="Six data sources. Now: separate, tangled routes to researchers. The committee's model: one front door, the Health Data Research Service."></svg>
 <div class="ctl"><div class="seg" role="group" aria-label="Show"><button type="button" data-state="now" aria-pressed="true">Now</button><button type="button" data-state="model" aria-pressed="false">The committee’s model</button></div></div>
 <figcaption></figcaption></figure>
 </div>
@@ -413,7 +437,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
 </div>
 <div>
 <div class="stat"><b>99.5%</b><span>of genomes in the 100,000 Genomes Project had at least one gene variant that would make a particular medicine ineffective or harmful.<small><a data-para="34">Paragraph 34</a></small></span></div>
-<figure class="ill" id="ill-pm"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 560 196" class="pre" role="img" aria-label="A scale from strong evidence (diagnosing and treating disease) to more research needed (predicting disease in healthy people), with four uses of genomics placed along it."></svg>
+<figure class="ill" id="ill-pm" data-lt="13.5"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 560 196" class="pre" role="img" aria-label="A scale from strong evidence (diagnosing and treating disease) to more research needed (predicting disease in healthy people), with four uses of genomics placed along it."></svg>
 <div class="ctl"><div class="seg" role="group" aria-label="Choose a use of genomics" id="pm-btns"></div></div>
 <figcaption aria-live="polite"></figcaption></figure>
 </div>
@@ -439,7 +463,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
 </div>
 <div>
 <div class="stat"><b>6%</b><span>fewer clinical academics than in 2012, while the number of NHS consultants grew by 50%.<small><a data-para="300">Paragraph 300</a></small></span></div>
-<figure class="ill" id="ill-people"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 600 220" class="pre" role="img" aria-label="A consultant's working time with a quarter set aside for supporting activities, and seven roles the workforce plan needs."></svg>
+<figure class="ill" id="ill-people" data-lt="14.5"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 600 220" class="pre" role="img" aria-label="A consultant's working time with a quarter set aside for supporting activities, and seven roles the workforce plan needs."></svg>
 <figcaption>Consultants should get at least 25% of their time for supporting activities such as research, but the committee heard this has been eroded (<a data-para="295">paragraph 295</a>). Below, the roles it says the workforce plan must provide for, and clinical academics (recommendations <a href="explore/#r=5">5</a> and <a href="explore/#r=75">75</a>, <a data-para="304">paragraph 304</a>).</figcaption></figure>
 </div>
 </div>
@@ -464,7 +488,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
 </div>
 <div>
 <div class="stat"><b>£1.65m</b><span>per treatment for a potentially curative gene-editing therapy for sickle-cell anaemia.<small><a data-para="143">Paragraph 143</a></small></span></div>
-<figure class="ill" id="ill-budget"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 560 240" role="img" aria-label="Illustration: a one-off cost at year zero, and a benefit that adds up year by year until it outweighs the cost."></svg>
+<figure class="ill" id="ill-budget" data-lt="14"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 560 240" role="img" aria-label="Illustration: a one-off cost at year zero, and a benefit that adds up year by year until it outweighs the cost."></svg>
 <div class="ctl range"><label for="yrs">Years counted</label><input id="yrs" type="range" min="1" max="10" value="1" step="1"><output id="yrs-out" for="yrs">1</output></div>
 <p class="verdict" id="verdict" aria-live="polite"></p>
 <figcaption>Illustrative, not real figures. Annual budgets struggle with large one-off costs for curative therapies, despite the long-term benefit (<a data-para="147">paragraphs 147 and 148</a>).</figcaption></figure>
@@ -491,7 +515,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
 </div>
 <div>
 <div class="stat"><b>28%</b><span>of GPs surveyed by the Nuffield Trust were using AI in some capacity.<small><a data-para="274">Paragraph 274</a></small></span></div>
-<figure class="ill" id="ill-ai"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 560 262" role="img" aria-label="The life of an AI medical device: approve, deploy, monitor, update; and general-purpose chatbots, with no clear regulator."></svg>
+<figure class="ill" id="ill-ai" data-lt="14"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 560 262" role="img" aria-label="The life of an AI medical device: approve, deploy, monitor, update; and general-purpose chatbots, with no clear regulator."></svg>
 <div class="ctl"><div class="seg" role="group" aria-label="Choose a stage" id="ai-btns"></div></div>
 <figcaption aria-live="polite"></figcaption></figure>
 </div>
@@ -517,7 +541,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
 <div class="frame">
 <h2 id="h-next">What happens next</h2>
 <ol class="tl" id="tl"></ol>
-<div class="acts"><a class="btn primary" href="explore/">Explore all 75 conclusions and recommendations</a><a class="btn" href="summary.pdf" download="innovation-in-the-nhs-summary.pdf">One-slide summary (PDF)</a><a class="btn" data-pdf href="#">Read the full report (PDF)</a><button type="button" class="btn" data-go="0">Back to the start</button></div>
+<div class="acts"><a class="btn primary" href="explore/">Explore all 75 conclusions and recommendations</a><a class="btn" href="__ROOT__science-and-tech-impact/#innovation-in-the-nhs">Follow what the Government does</a><a class="btn" href="summary.pdf" download="innovation-in-the-nhs-summary.pdf">One-slide summary (PDF)</a><a class="btn" data-pdf href="#">Read the full report (PDF)</a><button type="button" class="btn" data-go="0">Back to the start</button></div>
 <p class="small">An unofficial guide, not a Parliament service. Quotes and figures come from the report, with paragraph numbers; the summaries of recommendations are ours, so check the report for the exact wording. Contains Parliamentary information licensed under the <a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/">Open Parliament Licence v3.0</a>. Typefaces: Archivo and Newsreader (SIL Open Font License).</p>
 <p class="small" style="margin-top:6px">A personal project maintained by Thomas Hornigold, Lords Science &amp; Technology Committee Policy Analyst. Built with generative AI, which may introduce mistakes: always check the underlying report or website for complete accuracy. Contact: <a href="mailto:hornigoldt@parliament.uk">hornigoldt@parliament.uk</a></p>
 </div>
@@ -884,6 +908,21 @@ hooks.next=(()=>{
     <li><span class="when">After that</span><span class="what">The House of Lords may debate the report and the Government’s response.</span></li>`;
   return{};
 })();
+
+/* ================= phones ================= */
+/* On a phone a drawing is shrunk to fit, so its small lettering is enlarged. data-lt on a figure is the largest size its labels
+   have room for, in units of a drawing 540 wide (15 unless it says otherwise). There is nothing to point with, so say "tap". */
+if(innerWidth<=820){
+  const big=t=>{const f=t.closest('.ill'),s=t.ownerSVGElement;if(!f||!s)return;const lt=(+f.dataset.lt||15)*s.viewBox.baseVal.width/540,fs=parseFloat(getComputedStyle(t).fontSize);if(fs&&fs<lt)t.style.fontSize=lt.toFixed(1)+'px'};
+  document.querySelectorAll('.ill text').forEach(big);
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)(n.matches('text')?[n]:n.querySelectorAll('text')).forEach(big)}))).observe(document.querySelector('#deck'),{childList:true,subtree:true});
+}
+if(matchMedia('(hover:none)').matches){
+  const say=n=>{if(/oint at/.test(n.data))n.data=n.data.replace(/Point at/g,'Tap').replace(/point at/g,'tap')};
+  const walk=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);while(w.nextNode())say(w.currentNode)};
+  walk(document.body);
+  new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData')say(m.target);else m.addedNodes.forEach(n=>n.nodeType===3?say(n):n.nodeType===1&&walk(n))})).observe(document.querySelector('#deck'),{childList:true,subtree:true,characterData:true});
+}
 
 /* ================= start ================= */
 size();colors();

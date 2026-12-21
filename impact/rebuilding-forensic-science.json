@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-15",
+ "as_of": "2026-12-21",
  "headline": "The Government agreed forensic science needs national leadership but routed everything through a future National Police Service: no institute, no sterile corridor and no new money for defence experts.",
  "summary": "The response accepted the diagnosis and promised a national forensic service inside the planned National Police Service, led by a Director of Forensic Services the Home Office had named in September 2025. It declined the report’s central proposal, a National Institute for Forensic Science set up this year, and committed no new money: changes to defence expert rates are to be cost-neutral. Most of the recommendations on the market, storage and research now wait on police reform legislation promised for the next session. In the November 2026 debate the Minister still gave no date for the police reform bill.",
  "changes": [
@@ -40,6 +40,17 @@
     5,
     56
    ]
+  },
+  {
+   "d": "2026-12-17",
+   "when": "December 2026",
+   "what": "The ten-year plan repeats the promise of a National Police Service, with no date for a bill and no mention of forensic science.",
+   "src": "plan26",
+   "recs": [
+    5,
+    17,
+    58
+   ]
   }
  ],
  "watch": [
@@ -76,16 +87,21 @@
   "fcn25": [
    "Forensic Capability Network, September 2025",
    "https://fcn.police.uk/news/2025-09/new-senior-appointments-uk-forensic-science"
+  ],
+  "plan26": [
+   "Hope for Britain, the ten-year plan, December 2026",
+   "https://www.gov.uk/government/publications/hope-for-britain"
   ]
  },
  "recs": {
   "5": {
    "s": "part",
-   "w": "The Government agreed on the need for national leadership and safeguards. A national forensic service will sit inside the planned National Police Service, with legislation promised for the next session. In November 2026 the Minister gave no date for the bill, and we found none introduced by mid-December.",
+   "w": "The Government agreed on the need for national leadership and safeguards. A national forensic service will sit inside the planned National Police Service, with legislation promised for the next session. In November 2026 the Minister gave no date for the bill, and we found none introduced by 21 December. The December 2026 ten-year plan repeats the promise of a National Police Service, but gives no date and does not mention forensic science.",
    "src": [
     "gr",
     "lib",
-    "debate"
+    "debate",
+    "plan26"
    ],
    "o": {
     "v": "not",
@@ -333,9 +349,10 @@
   },
   "42": {
    "s": "part",
-   "w": "The Government said the £115 million is not specific to forensics. A joint procedure with the CPS now governs approval of AI tools.",
+   "w": "The Government said the £115 million is not specific to forensics. A joint procedure with the CPS now governs approval of AI tools. The December 2026 ten-year plan says the money, for a National Centre for AI in Policing, will go first to cutting paperwork.",
    "src": [
-    "gr"
+    "gr",
+    "plan26"
    ],
    "o": {
     "v": "not",
@@ -467,14 +484,15 @@
    {
     "ask": "When will the police reform bill be introduced, and when will the national forensic service start?",
     "reply": "No date: the bill would come “at some point in the near future”, while the Government looked through a report on the size of police forces.",
-    "since": "Work on a new delivery model began in October 2026, but we found no bill introduced by mid-December 2026.",
+    "since": "Work on a new delivery model began in October 2026, but we found no bill introduced by 21 December 2026, and the ten-year plan gives no date.",
     "s": "part",
     "recs": [
      5,
      17
     ],
     "src": [
-     "wq"
+     "wq",
+     "plan26"
     ]
    },
    {

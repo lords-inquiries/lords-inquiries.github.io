@@ -215,6 +215,7 @@ mark{background:var(--wash);color:inherit;box-shadow:0 2px 0 var(--probe);paddin
 #drawer dl{margin:0;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px 14px;font-size:14px;border-top:1px solid var(--rule);padding-top:14px}
 #drawer dt{color:var(--muted)}
 #drawer dd{margin:0}
+#drawer dd .fw{display:block;margin-top:4px;color:var(--muted);font-size:13px}
 #drawer .mates{margin-top:22px;border-top:1px solid var(--rule);padding-top:14px}
 #drawer .mates h4{margin:0 0 8px;font-size:14px;font-weight:600}
 #drawer .mates button{display:grid;grid-template-columns:30px 2.2em minmax(0,1fr);gap:8px;align-items:baseline;border:0;background:none;width:100%;text-align:left;padding:6px 0;cursor:pointer;font-size:14px}
@@ -607,6 +608,13 @@ function minimap(n,L){
   return `<div class="mini" aria-hidden="true" style="width:${W}px">`+R.map(r=>{if(prev!==null&&r.ch!==prev)x+=gapC-gap;prev=r.ch;const w=Math.max(1.5,r.words*k);
     const el=`<button type="button" tabindex="-1" data-go="${r.n}" class="${isRec(r)?'rec':'con'}${L&&L.has(r.n)?' lit':''}${r.n===n?' cur':''}" style="left:${x.toFixed(1)}px;width:${w.toFixed(1)}px" title="${isRec(r)?'Recommendation':'Conclusion'} ${r.n}"></button>`;x+=w+gap;return el}).join('')+'</div>';
 }
+/* what followed a recommendation, as the impact tracker reads it */
+const T=D.track;
+function followed(r){
+  const f=T&&!T.awaiting&&isRec(r)&&T.recs[r.n];if(!f)return'';
+  const lab=T.labels[f.s],w=f.w.startsWith(lab+': ')?f.w.slice(lab.length+2).replace(/^./,c=>c.toUpperCase()):f.w;
+  return `<dt>What followed</dt><dd><b>${esc(lab)}.</b> ${esc(w)} <span class="fw">Our reading, checked ${fmt(T.as_of)}. <a href="__ROOT__science-and-tech-impact/#${T.slug}-r${r.n}">Sources</a></span></dd>`;
+}
 function openItem(n,{fromHash}={}){
   const r=R[n-1];if(!r)return;cur=n;
   if(!drawer.classList.contains('open'))lastFocus=document.activeElement;
@@ -622,6 +630,7 @@ function openItem(n,{fromHash}={}){
   ${r.to.length?`<dt>Asked to act</dt><dd>${r.to.map(id=>`<button type="button" class="tag" data-to="${id}">${esc(AC[id].full)}</button>`).join(' ')}</dd>`:''}
   <dt>Priority</dt><dd>${esc(PRI[r.pri].title)}</dd>
   <dt>In the report</dt><dd><a href="${esc(pdfAt(r))}">Paragraph ${r.para}, page ${printed(r)}</a></dd>
+  ${followed(r)}
   </dl>
   ${mates.length>1?`<div class="mates"><h4>The rest of this section</h4>${mates.map(m=>`<button type="button" data-go="${m.n}"${m.n===n?' aria-current="true"':''}><i class="${isRec(m)?'':'con'}"></i><b>${m.n}</b><span>${esc(clip(plain(m.text),90))}</span></button>`).join('')}</div>`:''}`;
   {const q=seq(),i=q.indexOf(n);$('#dprev').disabled=i<=0;$('#dnext').disabled=i<0||i>=q.length-1;}

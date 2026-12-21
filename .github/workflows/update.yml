@@ -156,6 +156,22 @@ jobs:
             cp /tmp/summaries-all.pdf site/recommendations/summaries/all.pdf
           fi
 
+      # The Bleeding to Death presentation as a handout: the deck's ?paper view puts each slide on a
+      # page of its own, plus one more page for two second views. If this fails, the copy committed
+      # as reports/bleeding-to-death.slides.pdf stays in place.
+      - name: Print the Bleeding to Death handout
+        continue-on-error: true
+        run: |
+          python -m http.server 8126 --directory site >/dev/null 2>&1 &
+          trap "kill $! 2>/dev/null || true" EXIT
+          sleep 2
+          chrome=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)
+          deck=site/recommendations/bleeding-to-death
+          timeout 180 "$chrome" --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
+            --virtual-time-budget=20000 --print-to-pdf=/tmp/btd-slides.pdf "http://localhost:8126/recommendations/bleeding-to-death/?paper"
+          python recs_build.py --check-pdf /tmp/btd-slides.pdf --pages $(( $(grep -c '<section class="slide' "$deck/index.html") + 1 ))
+          cp /tmp/btd-slides.pdf "$deck/slides.pdf"
+
       # Unlisted working tools for exploring an inquiry's evidence (data in
       # evidence_explorers/; fonts from the step above). No page links to them.
       - name: Build the evidence explorers

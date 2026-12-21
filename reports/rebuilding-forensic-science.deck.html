@@ -224,7 +224,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
 .wmore a{color:var(--fg)}
 
 /* what happened next */
-.tl{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;max-width:960px}
+.tl{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px;position:relative}
 .tl::before{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:var(--line)}
 .tl li{position:relative;padding:32px 22px 0 0}
 .tl li::before{content:"";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--fg)}
@@ -232,6 +232,9 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
 .tl .when{display:block;font:700 15.5px var(--sans)}
 .tl .what{display:block;font-size:15px;line-height:1.42;color:var(--mute);margin-top:4px}
 .small{font-size:12.5px;line-height:1.5;color:var(--mute);margin:26px 0 0;max-width:150ch}
+#next .acts{gap:8px}
+#next .btn{font-size:14px;padding:9px 13px;min-height:42px}
+#next .tl{max-width:1130px}
 
 @media (max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* shorter laptop screens: fit each slide to the screen */
@@ -264,6 +267,8 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
   .small{margin-top:min(26px,2.6vh)}
 }
 @media (max-width:820px){
+  /* charts run to the edges of the screen; the script enlarges their lettering */
+  .ill>svg,.ill>.swap{width:calc(100% + 30px);max-width:none;margin-inline:-15px}
   .chrome{position:absolute}
   .chrome .home{display:none}
   .chrome .pill[href="summary/"]{display:none}
@@ -283,6 +288,32 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:0s!important}}
 @media print{.chrome,.pager,#trace,.bed,#tip{display:none}.slide{min-height:auto;break-after:page}}
+/* small laptop windows: everything sits a little tighter, and the start slide leaves out the summary button the header already has */
+@media (min-width:821px) and (max-height:700px){
+  .slide{padding-top:58px;padding-bottom:54px}
+  .s-title{padding-top:80px}
+  .s-title .side .acts .btn:nth-child(3){display:none}
+  .s-title .side .lede{font-size:16px;line-height:1.42;margin-bottom:8px}
+  .s-title .acts{margin-top:10px}
+  .s-title .acts .btn{min-height:40px;padding:7px 16px;font-size:14.5px}
+  .s-title .hint{margin-top:10px;font-size:12.5px;line-height:1.4;max-width:70ch}
+  h3{margin:9px 0 2px}
+  .pull{margin-bottom:9px}
+  .pull cite{margin-top:3px;font-size:12.5px}
+  .recs a{padding:5px 0}
+  .more{margin-top:8px}
+  .more+.note{margin-top:5px}
+  .stat{padding-top:8px;margin-bottom:6px}
+  .stat b{font-size:min(5.4vw,8.4vh)}
+  .ill svg{max-height:29vh}
+  #next .lede{margin-bottom:12px}
+  #next .tl{gap:12px 18px}
+  #next .tl li{font-size:13px;line-height:1.38}
+  #next .acts{margin-top:12px;gap:8px}
+  #next .btn{min-height:36px;padding:6px 11px;font-size:13px}
+  #next .small{margin-top:10px;font-size:11.5px;line-height:1.4}
+  #next .small p{margin-top:3px}
+}
 </style>
 </head>
 <body data-tone="dark">
@@ -311,7 +342,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
 </div>
 <div>
 <div class="stat"><b>9</b><span>reports on forensic science in the ten years before the committee’s 2019 report. Seven years on, it finds the issues have “largely got worse”.<small><a data-para="2">Paragraphs 2</a> and <a data-para="28">28</a></small></span></div>
-<figure class="ill" id="ill-reports"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 540 140" class="pre" role="img" aria-label="Nine earlier reports, the committee's 2019 report and this 2026 follow-up, side by side."></svg>
+<figure class="ill" id="ill-reports" data-lt="13"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 540 140" class="pre" role="img" aria-label="Nine earlier reports, the committee's 2019 report and this 2026 follow-up, side by side."></svg>
 <figcaption>Many of the problems the report identifies are “painfully familiar from seven years ago” (report summary).</figcaption></figure>
 </div>
 </div>
@@ -360,7 +391,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
 </div>
 <div>
 <div class="stat"><b>£500m+</b><span>a year: estimated police spending on in-house forensics, over 80% of everything the police spend on forensic services.<small><a data-para="59">Paragraph 59</a></small></span></div>
-<figure class="ill" id="ill-corridor"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 560 262" data-state="now" role="img" aria-label="Now: forensic labs inside 43 police forces. The committee's model: an independent national forensic service, separated from the police by a sterile corridor."></svg>
+<figure class="ill" id="ill-corridor" data-lt="13.5"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 560 262" data-state="now" role="img" aria-label="Now: forensic labs inside 43 police forces. The committee's model: an independent national forensic service, separated from the police by a sterile corridor."></svg>
 <div class="ctl"><div class="seg" role="group" aria-label="Show"><button type="button" data-state="now" aria-pressed="true">Now</button><button type="button" data-state="model" aria-pressed="false">The committee’s model</button></div></div>
 <figcaption></figcaption></figure>
 </div>
@@ -386,7 +417,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
 </div>
 <div>
 <div class="stat"><b>£83</b><span>an hour: what legal aid pays a defence expert in London (£104 elsewhere). The prosecution pays more than £130.<small><a data-para="93">Paragraphs 93</a> and <a data-para="99">99</a></small></span></div>
-<figure class="ill" id="ill-scales"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 560 262" data-state="now" role="img" aria-label="Scales of justice, tipped towards the prosecution now, and closer to level with the committee's fixes."></svg>
+<figure class="ill" id="ill-scales" data-lt="13"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 560 262" data-state="now" role="img" aria-label="Scales of justice, tipped towards the prosecution now, and closer to level with the committee's fixes."></svg>
 <div class="ctl"><div class="seg" role="group" aria-label="Show"><button type="button" data-state="now" aria-pressed="true">Now</button><button type="button" data-state="model" aria-pressed="false">With the committee’s fixes</button></div></div>
 <figcaption></figcaption></figure>
 </div>
@@ -436,7 +467,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
 </div>
 <div>
 <div class="stat"><b>30,000</b><span>prosecutions collapsed between October 2020 and September 2024 due to lost, missing, damaged or insufficient evidence (BBC and University of Leicester analysis).<small><a data-para="131">Paragraph 131</a></small></span></div>
-<figure class="ill" id="ill-archive"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 560 262" data-state="now" role="img" aria-label="Now: evidence kept in 43 police forces, each in its own way. The committee's model: the Forensic Archive reopened for new cases."></svg>
+<figure class="ill" id="ill-archive" data-lt="13.5"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 560 262" data-state="now" role="img" aria-label="Now: evidence kept in 43 police forces, each in its own way. The committee's model: the Forensic Archive reopened for new cases."></svg>
 <div class="ctl"><div class="seg" role="group" aria-label="Show"><button type="button" data-state="now" aria-pressed="true">Now</button><button type="button" data-state="model" aria-pressed="false">The committee’s model</button></div></div>
 <figcaption></figcaption></figure>
 </div>
@@ -462,7 +493,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
 </div>
 <div>
 <div class="stat"><b>2019</b><span>is when the committee first recommended a national institute. It was not set up.<small><a data-para="277">Paragraph 277</a></small></span></div>
-<figure class="ill" id="ill-hub"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 560 284" role="img" aria-label="The institute at the centre, with eight roles the committee proposes for it around it."></svg>
+<figure class="ill" id="ill-hub" data-lt="13"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 560 284" role="img" aria-label="The institute at the centre, with eight roles the committee proposes for it around it."></svg>
 <figcaption aria-live="polite"></figcaption></figure>
 </div>
 </div>
@@ -507,15 +538,19 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
 </div>
 </section>
 
-<section class="slide s-next s-band" id="next" data-tone="dark" data-trace="hero" data-lit="all" data-name="What has happened since" aria-labelledby="h-next">
+<section class="slide sp" id="next" data-tone="dark" data-trace="spine" data-lit="all" data-name="What has happened since" aria-labelledby="h-next">
 <div class="frame">
 <h2 id="h-next">What has happened since</h2>
+<p class="lede" id="next-lede" style="max-width:104ch">The Government accepts that forensic science needs national leadership, but almost everything now waits for a National Police Service that has no date.</p>
 <ol class="tl">
-<li class="done"><span class="when">17 February 2026</span><span class="what">The report is published.</span></li>
-<li class="done"><span class="when">April 2026</span><span class="what">The Government responds. <a href="https://committees.parliament.uk/publications/52720/documents/293826/default/">Read the response</a></span></li>
-<li class="done"><span class="when">11 November 2026</span><span class="what">Peers debate the report in Grand Committee.</span></li>
+<li class="done"><span class="when">17 February 2026</span><span class="what">The report is published. It wants a National Institute for Forensic Science set up this year.</span></li>
+<li class="done"><span class="when">21 April 2026</span><span class="what">The Government responds with a national forensic service inside a new National Police Service: no institute, no firm separation from the police and no new money for defence experts. <a href="https://committees.parliament.uk/publications/52720/documents/293826/default/">Read the response</a></span></li>
+<li class="done"><span class="when">12 October 2026</span><span class="what">It accepts in principle Lord Leveson’s call to invest more in digital forensics. <a href="https://assets.publishing.service.gov.uk/media/6ac7a7b1e8ef5609e7c933e2/Government_Response_to_the_Independent_Review_of_the_Criminal_Courts__web_.pdf">Ministry of Justice (PDF)</a></span></li>
+<li class="done"><span class="when">20 October 2026</span><span class="what">Ministers say work has started on a new delivery model, with police chiefs and forensic leaders. <a href="https://questions-statements.parliament.uk/written-questions/detail/2026-10-09/31166">Written answer</a></span></li>
+<li class="done"><span class="when">11 November 2026</span><span class="what">Peers debate the report. The Minister gives no date for a police reform bill, and says a separate institute is not necessary. <a href="https://hansard.parliament.uk/Lords/2026-11-11/debates/8D5B9E43-DEA4-4575-BD1C-52BDF52FEE48/RebuildingForensicScienceForCriminalJusticeScienceAndTechnologyCommitteeReport">Hansard</a></span></li>
+<li class="done"><span class="when">17 December 2026</span><span class="what">The Government’s ten-year plan repeats the promise of a National Police Service, with no date and no mention of forensic science. <a href="https://www.gov.uk/government/publications/hope-for-britain">GOV.UK</a></span></li>
 </ol>
-<div class="acts"><a class="btn primary" href="explore/">Explore all 58 conclusions and recommendations</a><a class="btn" href="summary.pdf" download="rebuilding-forensic-science-summary.pdf">One-slide summary (PDF)</a><a class="btn" data-pdf href="#">Read the full report (PDF)</a><button type="button" class="btn" data-go="0">Back to the start</button></div>
+<div class="acts"><a class="btn primary" href="explore/">Explore all 58 conclusions and recommendations</a><a class="btn" href="__ROOT__science-and-tech-impact/#rebuilding-forensic-science">What followed each recommendation</a><a class="btn" href="summary.pdf" download="rebuilding-forensic-science-summary.pdf">One-slide summary (PDF)</a><a class="btn" data-pdf href="#">Read the full report (PDF)</a><button type="button" class="btn" data-go="0">Back to the start</button></div>
 <p class="small">An unofficial guide, not a Parliament service. Quotes and figures come from the report, with paragraph numbers; the summaries of recommendations are ours, so check the report for the exact wording. Contains Parliamentary information licensed under the <a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/">Open Parliament Licence v3.0</a>. Typefaces: Archivo and Newsreader (SIL Open Font License).</p>
 <p class="small" style="margin-top:6px">A personal project maintained by Thomas Hornigold, Lords Science &amp; Technology Committee Policy Analyst. Built with generative AI, which may introduce mistakes: always check the underlying report or website for complete accuracy. Contact: <a href="mailto:hornigoldt@parliament.uk">hornigoldt@parliament.uk</a></p>
 </div>
@@ -537,6 +572,8 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isRec=r=>r.kind==='rec';
 const nRec=R.filter(isRec).length;
+/* the closing slide's tally comes from the impact tracker (impact/<slug>.json), so the two cannot disagree */
+{const n=s=>Object.values(D.track.recs).filter(r=>r.s===s).length,d=n('done');$('#next-lede').append(` Of the ${nRec} recommendations, ${n('part')} have been done in part and ${d||'none'} in full.`)}
 const plain=t=>t.replace(/\n• /g,' ');
 const clip=(s,n)=>s.length>n?s.slice(0,n).replace(/\s+\S*$/,'')+'…':s;
 const AC=Object.fromEntries(D.actors.map(a=>[a.id,a]));
@@ -728,7 +765,7 @@ hooks.service=(()=>{
     <path class="arr" d="M334,198 L218,198" marker-end="url(#ahc)"/><text class="m" x="274" y="190" text-anchor="middle">Results</text></g>`;
   h+=fNow.map(([x,y],i)=>`<g class="mv fo" style="transform:translate(${x}px,${y}px)"><circle class="force" r="6"/></g>`).join('');
   h+=lNow.map(([x,y],i)=>`<g class="mv lb" style="transform:translate(${x}px,${y}px);transition-delay:${(i*.012).toFixed(3)}s"><rect class="lab" x="-3.5" y="-3.5" width="7" height="7" rx="1"/></g>`).join('');
-  h+=`<g class="now"><text class="m" x="18" y="244">Each force with its own lab: </text><rect class="lab" x="182" y="236" width="7" height="7" rx="1"/></g>`;
+  h+=`<g class="now"><rect class="lab" x="18" y="236" width="7" height="7" rx="1"/><text class="m" x="31" y="244">Each force with its own lab</text></g>`;
   h+=`<g class="mdl"><text class="m" x="334" y="244">Forensic science moved out of the forces</text></g>`;
   svg.innerHTML=h;
   const fo=[...svg.querySelectorAll('.fo')],lb=[...svg.querySelectorAll('.lb')];
@@ -781,7 +818,7 @@ hooks.archive=(()=>{
   const now=[],mdl=[];
   for(let i=0;i<43;i++){const c=i%9,r=Math.floor(i/9);now.push([34+c*35+(rnd()-.5)*10,48+r*40+(rnd()-.5)*12,(rnd()-.5)*26]);mdl.push([404+(i%6)*22,86+Math.floor(i/6)*18,0])}
   let h=`<g class="bld-g"><path class="bld" d="M380,72 L466,30 L552,72 Z"/><rect class="bld" x="390" y="72" width="152" height="150"/></g>`;
-  h+=`<g class="now"><text class="b" x="466" y="244" text-anchor="middle">Forensic Archive</text><text class="m" x="466" y="259" text-anchor="middle">pre-2012 evidence, and emergencies</text><text class="b" x="20" y="24">43 police forces, each storing evidence its own way</text></g>`;
+  h+=`<g class="now"><text class="b" x="466" y="244" text-anchor="middle">Forensic Archive</text><text class="m" x="466" y="259" text-anchor="middle">pre-2012 evidence; emergencies</text><text class="b" x="20" y="24">43 police forces, each storing evidence its own way</text></g>`;
   h+=`<g class="mdl"><text class="b" x="466" y="244" text-anchor="middle">Forensic Archive</text><text class="m" x="466" y="259" text-anchor="middle">reopened for new casework</text><text class="b" x="20" y="24">One national store</text></g>`;
   h+=now.map(([x,y,r],i)=>`<g class="mv crate${i%5===2?' odd':''}${i%7===4?' faint':''}" style="transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${r.toFixed(1)}deg);transition-delay:${(i*.015).toFixed(3)}s"><rect x="-8" y="-6" width="16" height="12" rx="1.5"/><line x1="-8" y1="-2" x2="8" y2="-2"/></g>`).join('');
   svg.innerHTML=h;const cr=[...svg.querySelectorAll('.crate')];
@@ -844,6 +881,21 @@ hooks.who=(()=>{
   sec.addEventListener('pointerleave',()=>{if(slides[active].id==='who')setLit(null)});
   return{start(){sec.classList.add('on')}};
 })();
+
+/* ================= phones ================= */
+/* On a phone a drawing is shrunk to fit, so its small lettering is enlarged. data-lt on a figure is the largest size its labels
+   have room for, in units of a drawing 540 wide (15 unless it says otherwise). There is nothing to point with, so say "tap". */
+if(innerWidth<=820){
+  const big=t=>{const f=t.closest('.ill'),s=t.ownerSVGElement;if(!f||!s)return;const lt=(+f.dataset.lt||15)*s.viewBox.baseVal.width/540,fs=parseFloat(getComputedStyle(t).fontSize);if(fs&&fs<lt)t.style.fontSize=lt.toFixed(1)+'px'};
+  document.querySelectorAll('.ill text').forEach(big);
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)(n.matches('text')?[n]:n.querySelectorAll('text')).forEach(big)}))).observe(document.querySelector('#deck'),{childList:true,subtree:true});
+}
+if(matchMedia('(hover:none)').matches){
+  const say=n=>{if(/oint at/.test(n.data))n.data=n.data.replace(/Point at/g,'Tap').replace(/point at/g,'tap')};
+  const walk=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);while(w.nextNode())say(w.currentNode)};
+  walk(document.body);
+  new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData')say(m.target);else m.addedNodes.forEach(n=>n.nodeType===3?say(n):n.nodeType===1&&walk(n))})).observe(document.querySelector('#deck'),{childList:true,subtree:true,characterData:true});
+}
 
 /* ================= start ================= */
 size();colors();

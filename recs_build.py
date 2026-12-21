@@ -12,9 +12,13 @@ the paragraphs in its body. For each report this writes:
     <out>/<slug>/data.json           the data
     <out>/<slug>/og.png              link-preview image, from reports/<slug>.og.png
     <out>/<slug>/summary/index.html  the report on one slide, from reports/<slug>.summary.html
-                                     if there is one (so far for seven of the eight reports)
+                                     if there is one (every report has one so far)
     <out>/<slug>/summary.pdf         that slide as a PDF: the workflow prints it afresh with
                                      Chrome; reports/<slug>.summary.pdf is the fallback copy
+    <out>/<slug>/slides.pdf          the whole presentation as a handout, one page a slide, for a
+                                     deck with a printed edition (so far Bleeding to Death: open
+                                     it with ?paper to see it); the workflow prints it afresh, and
+                                     reports/<slug>.slides.pdf is the fallback copy
 
 and, from every report that has a summary, oldest first:
 
@@ -27,6 +31,11 @@ and, from every report that has a summary, oldest first:
 
 and the shared typefaces go to <out>/fonts/. Set SITE_URL for absolute links
 in link previews (default https://lords-inquiries.github.io/).
+
+What followed each recommendation comes from the impact tracker's readings
+(impact/<slug>.json) and is put into the pages' data as "track": the presentations
+that score the recommendations and the explorer's "What followed" note both read it,
+so they cannot disagree with the tracker. data.json leaves it out.
 
 Usage:
     python recs_build.py --out site/recommendations
@@ -132,6 +141,23 @@ def load_all(src):
     return out
 
 
+def track(slug):
+    """The impact tracker's reading of what followed each recommendation, or None if it has none."""
+    path = os.path.join(HERE, "impact", slug + ".json")
+    if not os.path.exists(path):
+        return None
+    import impact_build  # for its words for each status
+    with open(path, encoding="utf-8") as f:
+        imp = json.load(f)
+    recs = {}
+    for n, r in imp["recs"].items():
+        recs[n] = {"s": r["s"], "w": r.get("w", ""), "src": [imp["src"][k] for k in dict.fromkeys(r.get("src", []))]}
+        if r.get("o"):
+            recs[n]["o"] = r["o"]["t"]
+    return {"slug": slug, "as_of": imp["as_of"], "awaiting": bool(imp.get("awaiting")),
+            "labels": impact_build.LABEL, "recs": recs}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="site/recommendations")
@@ -173,7 +199,9 @@ def main():
     for slug, d, _ in reports:
         dest = os.path.join(a.out, slug)
         os.makedirs(os.path.join(dest, "explore"), exist_ok=True)
-        blob = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        followed = track(slug)
+        blob = json.dumps({**d, "track": followed} if followed else d, ensure_ascii=False,
+                          separators=(",", ":")).replace("</", "<\\/")
         n_rec = sum(r["kind"] == "rec" for r in d["recs"])
         desc = (f"Explore the {len(d['recs'])} conclusions and recommendations of the {d['committee']} report "
                 f"{d['title']} ({d['paper']}): where they fall, who they ask to act ({n_rec} recommendations), and each in full.")
@@ -222,6 +250,10 @@ def main():
             if os.path.exists(pdf):
                 shutil.copy(pdf, os.path.join(dest, "summary.pdf"))
             extra = ", summary/" + (" and summary.pdf" if os.path.exists(pdf) else "")
+        slides_pdf = os.path.join(a.src, slug + ".slides.pdf")
+        if os.path.exists(slides_pdf):
+            shutil.copy(slides_pdf, os.path.join(dest, "slides.pdf"))
+            extra += ", slides.pdf"
         print(f"Wrote {dest}/ (" + ("presentation" if os.path.exists(deck_src) else "redirect") + f", explore/{extra})")
     write_slideshow(a, reports)
 

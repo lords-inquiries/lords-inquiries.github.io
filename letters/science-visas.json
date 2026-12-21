@@ -989,6 +989,16 @@
         "url": "https://www.gov.uk/government/publications/talent-routes-review/covering-letter-from-dr-madeleine-sumption-to-the-home-secretary-review-of-talent-routes",
         "src": "Migration Advisory Committee",
         "r": ["10"]
+      },
+      {
+        "d": "2026-12-17",
+        "lane": "costs",
+        "dir": "against",
+        "title": "A higher health surcharge to come",
+        "text": "The Government’s ten-year plan says people coming to the UK will “pay a higher health surcharge upfront”, to help fund hospices and social care. It gives no new rate. The present one, £1,035 a year, dates from February 2024.",
+        "url": "https://www.gov.uk/government/publications/hope-for-britain",
+        "src": "GOV.UK",
+        "r": ["2", "11"]
       }
     ],
     "areas": [
@@ -997,7 +1007,7 @@
         "kick": "Since December 2022: costs",
         "title": "Costs: higher, with some help from funders",
         "list_title": "What has been announced",
-        "lede": "Visa fees have kept rising since the committee first wrote, the health surcharge by 66%, and the fee employers pay to sponsor a worker has more than doubled. The surcharge is still paid up front: the Government refused instalments in 2023 and 2025. Some funders now pay researchers’ visa costs, and the Government refunds fees for a few.",
+        "lede": "Visa fees have kept rising since the committee first wrote, the health surcharge by 66%, and the fee employers pay to sponsor a worker has more than doubled. The surcharge is still paid up front: the Government refused instalments in 2023 and 2025, and now plans to raise it. Some funders now pay researchers’ visa costs, and the Government refunds fees for a few.",
         "figure": {
           "type": "bars",
           "title": "Up-front cost for one researcher on a five-year Global Talent visa: the visa fee plus the health surcharge",

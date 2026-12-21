@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-15",
+ "as_of": "2026-12-21",
  "headline": "Engineering biology became a named frontier technology, with more funding, a scale-up fund and gene-editing rules in force. There is still no champion, and talent costs went up.",
  "summary": "The Government took up the report’s central argument, that the UK fails to scale, and in December 2026 a minister called the report “an important contribution” to policy making. UKRI’s commitment rose to £643 million, a £131 million scale-up infrastructure fund opened and the precision breeding rules came into force. But no national champion was appointed, procurement has barely moved, and visas for scientists cost more.",
  "credit": {
@@ -91,13 +91,25 @@
     55
    ],
    "key": "A £131 million scale-up infrastructure fund opens"
+  },
+  {
+   "d": "2026-12-17",
+   "when": "December 2026",
+   "what": "The ten-year plan promises a 10-year procurement plan for frontier technologies, engineering biology among them, and a higher health surcharge for people coming to the UK.",
+   "src": "plan26",
+   "recs": [
+    16,
+    17,
+    24
+   ]
   }
  ],
  "watch": [
   "Whether the £131 million fund leads to UK pilot-scale plants",
   "A decision on making DNA synthesis screening mandatory",
   "Any national champion, and whether more departments buy through Contracts for Innovation",
-  "Results of the public dialogue"
+  "Results of the public dialogue",
+  "The 10-year frontier technology procurement plan, and what it says about engineering biology"
  ],
  "src": {
   "gr": [
@@ -231,6 +243,10 @@
   "pp26": [
    "Professional Pensions on the Accord’s first progress update",
    "https://www.professionalpensions.com/news/4537634/mansion-house-accord-private-capital-allocations-rise-66-dc-assets"
+  ],
+  "plan26": [
+   "Hope for Britain, the ten-year plan, December 2026",
+   "https://www.gov.uk/government/publications/hope-for-britain"
   ]
  },
  "recs": {
@@ -334,10 +350,11 @@
   },
   "16": {
    "s": "part",
-   "w": "A £45 million Value Chain Growth Fund (December 2026) is meant to get large customers buying engineering biology, and Innovate UK ran a £3 million procurement competition for Defra and the Food Standards Agency. We found no set-aside of procurement budgets.",
+   "w": "A £45 million Value Chain Growth Fund (December 2026) is meant to get large customers buying engineering biology, and Innovate UK ran a £3 million procurement competition for Defra and the Food Standards Agency. The December 2026 ten-year plan promises a 10-year procurement plan for frontier technologies, engineering biology among them. We found no set-aside of procurement budgets.",
    "src": [
     "dec26",
-    "cfi"
+    "cfi",
+    "plan26"
    ],
    "o": {
     "v": "not",
@@ -349,13 +366,14 @@
   },
   "17": {
    "s": "part",
-   "w": "In September 2026 Innovate UK opened Contracts for Innovation in engineering biology, up to £200,000 a project, to meet challenges set by Defra and the Food Standards Agency. Other departments have not followed so far.",
+   "w": "In September 2026 Innovate UK opened Contracts for Innovation in engineering biology, up to £200,000 a project, to meet challenges set by Defra and the Food Standards Agency. Other departments have not followed so far, but the December 2026 ten-year plan promises a central team to run competitions and advance market commitments.",
    "src": [
-    "cfi"
+    "cfi",
+    "plan26"
    ],
    "o": {
     "v": "not",
-    "t": "One department and one agency have tried it; the cross-government approach the committee asked for is not in place."
+    "t": "One department and one agency have tried it; the cross-government approach the committee asked for is promised, not in place."
    },
    "a": {
     "k": "practice",
@@ -408,10 +426,11 @@
   },
   "24": {
    "s": "back",
-   "w": "Up-front costs went up, not down: visa fees rose in April 2025 (the Global Talent visa from £716 to £766) and again in April 2026, and the Immigration Health Surcharge is still paid in full in advance.",
+   "w": "Up-front costs went up, not down: visa fees rose in April 2025 (the Global Talent visa from £716 to £766) and again in April 2026, and the Immigration Health Surcharge, still paid in full in advance, is to rise under the December 2026 ten-year plan.",
    "src": [
     "fees25",
-    "fees26"
+    "fees26",
+    "plan26"
    ],
    "a": {
     "k": "policy"
@@ -654,9 +673,10 @@
   },
   "55": {
    "s": "part",
-   "w": "The scale-up fund pays for pilot and demonstration plants and the value chain fund covers biomanufacturing. We found no statement of which parts of the supply chain the UK wants at home.",
+   "w": "The scale-up fund pays for pilot and demonstration plants and the value chain fund covers biomanufacturing. We found no statement of which parts of the supply chain the UK wants at home. The December 2026 ten-year plan promises to work out where Britain needs its own capabilities, but says nothing about biomanufacturing.",
    "src": [
-    "dec26"
+    "dec26",
+    "plan26"
    ],
    "o": {
     "v": "not",
