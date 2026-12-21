@@ -61,6 +61,7 @@ q{quotes:"“" "”" "‘" "’"}
 .bar .me{font-weight:700;font-stretch:80%;font-size:17px;text-decoration:none;margin-right:auto;letter-spacing:.01em}
 .bar nav{display:flex;gap:20px}
 .bar nav a{text-decoration:none;color:var(--ink2)}
+.bar nav .top{font-weight:700;color:var(--ink)}
 .bar nav a:hover,.bar nav a.on{color:var(--red)}
 .bar .li{color:#fff;background:var(--red);text-decoration:none;padding:9px 15px;border-radius:999px;font-weight:600}
 .bar .st{font:600 14.5px/1 var(--sans);color:var(--ink);background:transparent;border:0;box-shadow:inset 0 0 0 1.5px var(--ink);padding:9px 15px;border-radius:999px;cursor:pointer;white-space:nowrap;flex:none}
@@ -68,44 +69,43 @@ q{quotes:"“" "”" "‘" "’"}
 .bar .li:hover{background:#86101F;color:#fff}
 
 /* hero */
-.hero{padding:clamp(30px,3vw,42px) 0 clamp(40px,5.4vw,72px)}
+.hero{padding:clamp(30px,3vw,42px) 0 clamp(36px,3.6vw,52px)}
 .hero h1{font:850 clamp(58px,8.6vw,124px)/.84 var(--sans);font-stretch:62%;letter-spacing:-.012em;margin:0;text-wrap:balance}
 .hero .rule{display:block;width:clamp(84px,9vw,132px);height:10px;background:var(--red);margin:clamp(17px,1.8vw,24px) 0 clamp(16px,1.6vw,20px)}
 .hero .role{font:500 clamp(17px,1.4vw,20px)/1.4 var(--sans);margin:0;max-width:72ch}
 .hero .role span{display:block;color:var(--mute)}
-.hero .grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start;margin-top:clamp(26px,2.5vw,36px)}
-.result .rs{font:italic 400 clamp(27px,2.75vw,39px)/1.17 var(--serif);margin:0;letter-spacing:-.005em;text-wrap:pretty}
-.result .rn{font:500 15px/1.5 var(--sans);color:var(--mute);margin:18px 0 0;max-width:58ch}
-.result .rn cite{color:var(--ink);font-style:normal;font-weight:650}
-.result .rn a{color:var(--red);font-weight:600;white-space:nowrap}
-.lede{font-size:clamp(18.5px,1.4vw,20px);line-height:1.55;margin:4px 0 0;color:var(--ink2)}
-.lede+.lede{margin-top:12px}
+.hero .contact{display:flex;flex-wrap:wrap;gap:4px 24px;margin:12px 0 0;font:600 clamp(15.5px,1.2vw,17px)/1.45 var(--sans)}
+.contact a{color:var(--red)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,88px);align-items:center;margin-top:clamp(26px,2.7vw,40px)}
+.creed{font:italic 400 clamp(30px,3.4vw,49px)/1.1 var(--serif);margin:0;letter-spacing:-.005em;text-wrap:balance}
+.lede{font-size:clamp(18.5px,1.42vw,20.5px);line-height:1.55;margin:0;color:var(--ink2)}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin:clamp(22px,2vw,30px) 0 0;align-items:center}
 .acts .dl{font:600 15px/1.4 var(--sans);color:var(--red);margin-left:6px}
 
-/* what became of the recommendations: the count, as a bar */
-.tally{margin:clamp(24px,2.2vw,32px) 0 0;background:var(--wash);border-radius:10px;padding:clamp(20px,2.1vw,28px) clamp(20px,2.4vw,32px)}
-.ty-top{display:flex;align-items:center;justify-content:space-between;gap:16px 40px}
-.ty-h{margin:0;font:500 clamp(18px,1.6vw,22px)/1.38 var(--sans);max-width:62ch;text-wrap:pretty}
+/* the count of recommendations acted on, as a bar, beside six figures; the same two columns as above */
+.proof{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,88px);align-items:stretch;margin:clamp(26px,2.5vw,36px) 0 0}
+.tally{display:flex;flex-direction:column;background:var(--wash);border-radius:10px;padding:clamp(18px,1.7vw,24px) clamp(18px,1.9vw,26px)}
+.ty-h{margin:0;font:500 clamp(17px,1.32vw,19px)/1.42 var(--sans);text-wrap:pretty}
 .ty-h b{font-weight:750}
-.tally .btn{flex:none;gap:11px}
-.tally .sq{display:inline-flex;gap:2px}
-.tally .sq i{width:8px;height:8px;border-radius:2px;background:#fff}
-.tally .sq i:nth-child(2){opacity:.8}.tally .sq i:nth-child(3){opacity:.6}.tally .sq i:nth-child(4){opacity:.42}
-.ty-bar{display:flex;gap:2px;height:16px;margin:20px 0 0}
+.ty-bar{display:flex;gap:2px;height:16px;margin:16px 0 0}
 .ty-bar i{display:block;flex:1 1 0;min-width:4px}
 .ty-bar i:first-child{border-radius:4px 0 0 4px}.ty-bar i:last-child{border-radius:0 4px 4px 0}
 .ty-bar .d{background:#13734F}.ty-bar .p{background:#56A86F}.ty-bar .o{background:#C3CBD3}
-.ty-key{list-style:none;display:flex;gap:2px;margin:8px 0 0;padding:0;font:500 14px/1.35 var(--sans);color:var(--mute)}
-.ty-key li{flex:1 1 0;min-width:0}
+.ty-key{list-style:none;display:flex;gap:2px;margin:7px 0 0;padding:0;font:500 13.5px/1.35 var(--sans);color:var(--mute)}
+.ty-key li{flex:1 1 0;min-width:0;white-space:nowrap}
 .ty-key b{color:var(--ink);font-weight:700}
-.ty-n{margin:12px 0 0;font:500 13.5px/1.5 var(--sans);color:var(--mute)}
-
-.ledger{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:clamp(36px,4vw,56px) 0 0;border-top:2px solid var(--ink)}
-.ledger div{padding:16px 18px 0 0}
-.ledger div+div{padding-left:18px;border-left:1px solid var(--line)}
-.ledger b{display:block;font:800 clamp(38px,4vw,56px)/.95 var(--sans);font-stretch:66%;letter-spacing:-.01em}
-.ledger span{display:block;font:500 14px/1.35 var(--sans);color:var(--mute);margin-top:8px;max-width:19ch}
+.ty-foot{display:flex;align-items:center;gap:12px 20px;margin:auto 0 0;padding-top:16px}
+.ty-foot .pill{flex:none;gap:10px;min-height:44px}
+.ty-foot .sq{display:inline-flex;gap:2px}
+.ty-foot .sq i{width:7px;height:7px;border-radius:2px;background:#fff}
+.ty-foot .sq i:nth-child(2){opacity:.8}.ty-foot .sq i:nth-child(3){opacity:.6}.ty-foot .sq i:nth-child(4){opacity:.42}
+.ty-foot span:last-child{font:500 13px/1.45 var(--sans);color:var(--mute);text-wrap:pretty}
+.ledger{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;border-top:2px solid var(--ink)}
+.ledger div{padding:15px 14px 14px 0}
+.ledger div:not(:nth-child(3n+1)){padding-left:18px;border-left:1px solid var(--line)}
+.ledger div:nth-child(n+4){border-top:1px solid var(--line)}
+.ledger b{display:block;font:800 clamp(38px,3.7vw,52px)/.95 var(--sans);font-stretch:66%;letter-spacing:-.01em}
+.ledger span{display:block;font:500 13.5px/1.35 var(--sans);color:var(--mute);margin-top:7px;max-width:19ch}
 
 /* sections */
 section{padding:clamp(56px,6.6vw,96px) 0}
@@ -132,6 +132,14 @@ html.modal{overflow:hidden}
 .sm-name{font:850 clamp(42px,7.4vh,88px)/.84 var(--sans);font-stretch:62%;letter-spacing:-.012em;margin:0}
 .sm-who p{margin:0;font:500 clamp(15px,2.05vh,19px)/1.35 var(--sans);max-width:46ch}
 .sm-who .sm-role2{color:var(--mute)}
+.sm-who .sm-mail{font-weight:600;margin-top:6px}
+.sm-mail a{display:inline-block;color:var(--red);margin-right:20px}
+@media (min-width:1061px){
+  .sm-head{flex-wrap:nowrap}
+  .sm-who{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(24px,3vw,56px);align-items:end}
+  .sm-who .sm-mail{grid-column:2;grid-row:1/span 2;margin:0;text-align:right}
+  .sm-mail a{display:block;margin:0}
+}
 .sm-rule{display:block;width:clamp(90px,10vw,140px);height:8px;background:var(--red);margin:clamp(9px,1.5vh,18px) 0}
 .sm-ledger{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:2px solid var(--ink)}
 .sm-ledger div{padding:clamp(8px,1.4vh,12px) 14px 0 0}
@@ -243,7 +251,9 @@ html.modal{overflow:hidden}
 .js .cvpanel{position:sticky;top:88px;max-height:calc(100vh - 112px);overflow:auto;scrollbar-width:thin}
 
 /* ---------- visualise the reports ---------- */
-.shelf{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+#visualise{padding-top:clamp(44px,4.4vw,64px);padding-bottom:clamp(48px,5vw,72px)}
+#visualise .intro{max-width:92ch}
+.shelf{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .brief{position:relative;display:flex;flex-direction:column;background:var(--cb);color:var(--cf);border-radius:8px;font-family:var(--sans);transition:box-shadow .2s}
 .brief .motif{display:block;width:100%;height:auto;padding:14px 12px 4px}
 .bbody{display:flex;flex-direction:column;flex:1;padding:6px 18px 18px}
@@ -256,7 +266,7 @@ html.modal{overflow:hidden}
 .brief:hover,.brief:has(.bt a:focus-visible){box-shadow:0 0 0 3px var(--ch)}
 .brief:hover .bt a{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--ch);text-underline-offset:5px}
 .bt a:focus-visible{outline:none}
-.more{display:grid;gap:12px;margin-top:30px}
+.more{display:grid;gap:12px;margin-top:22px}
 .more p{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
 .more .lbl{font:600 14px/1.3 var(--sans);color:var(--mute);min-width:104px}
 .chip{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:8px 16px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font:600 14.5px/1.2 var(--sans);text-decoration:none;color:var(--ink)}
@@ -287,12 +297,13 @@ html.modal{overflow:hidden}
 .feat h4{font:650 14px/1.3 var(--sans);color:var(--fh);margin:0 0 4px}
 .feat .fh p+h4{margin-top:16px}
 .feat .fr h4{margin-bottom:14px}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:36px}
 .pair .feat{margin:0}
+.wide{margin-top:18px}
 .half .fin{grid-template-columns:1fr;gap:26px;padding:clamp(22px,2.4vw,32px);height:100%;align-content:start}
 .feat .fh .fp{font-size:14.5px}
-.half .fmotif{width:min(100%,360px);margin:-4px 0 14px -6px}
-.half h3{font-size:clamp(27px,2.4vw,35px)}
+.half .fmotif,.wide .fmotif{width:min(100%,360px);margin:-4px 0 14px -6px}
+.half h3,.wide h3{font-size:clamp(27px,2.4vw,35px)}
 .half .fh p{font-size:18px}
 .half .fs p:not(.fw){font-size:17px}
 @supports (grid-template-rows:subgrid){
@@ -401,7 +412,8 @@ html.modal{overflow:hidden}
 .words .m p{font-size:21px;line-height:1.55;margin:0 0 16px;color:var(--ink2)}
 .words .m p:first-child{color:var(--ink)}
 .cta{border-top:2px solid var(--ink);padding-top:18px}
-.cta p{font:italic 400 28px/1.25 var(--serif);margin:0 0 22px}
+.cta p{font:italic 400 28px/1.25 var(--serif);margin:0 0 16px}
+.cta .contact{display:grid;gap:6px;margin:0 0 22px;font:600 17px/1.4 var(--sans)}
 .cta .alt{display:block;font:500 14px/1.5 var(--sans);color:var(--mute);margin-top:16px}
 
 footer{padding:36px 0 56px;border-top:1px solid var(--line);font:400 13.5px/1.6 var(--sans);color:var(--mute)}
@@ -409,9 +421,9 @@ footer p{margin:0 0 6px;max-width:92ch}
 
 @media (max-width:1180px){.bar nav .x{display:none}}
 @media (max-width:1100px){
-  .ledger{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .ledger div:nth-child(4){border-left:0;padding-left:0}
-  .ledger div:nth-child(n+4){margin-top:18px;border-top:1px solid var(--line)}
+  .proof{gap:clamp(24px,3.4vw,40px)}
+  .acts .dl{margin-left:0}
+  .ty-foot{flex-wrap:wrap}
   .shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fin{grid-template-columns:1fr}
   .trk{grid-template-columns:1fr}
@@ -436,12 +448,12 @@ footer p{margin:0 0 6px;max-width:92ch}
 }
 @media (max-width:860px){
   .bar nav{display:none}
-  .hero .grid{grid-template-columns:1fr;gap:28px}
+  .hero .grid,.proof{grid-template-columns:1fr;gap:28px}
+  .ty-foot{flex-wrap:nowrap}
   .qts,.words,.pair,.does,.fqs{grid-template-columns:1fr}
   .pair{grid-template-rows:none;row-gap:18px}
   .does{gap:26px}
   .fqs{gap:26px}
-  .ty-top{flex-direction:column;align-items:flex-start}
   .lt thead{display:none}
   .lt,.lt tbody,.lt tr,.lt td{display:block}
   .lt tr{border-bottom:1px solid var(--line);padding:12px 0}
@@ -468,11 +480,12 @@ footer p{margin:0 0 6px;max-width:92ch}
 @media (max-width:560px){
   body{font-size:18px}
   .ledger{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ledger div{border-left:0!important;padding-left:0!important}
-  .ledger div:nth-child(n+3){margin-top:16px;border-top:1px solid var(--line)}
-  .ledger div:nth-child(even){padding-left:16px!important;border-left:1px solid var(--line)!important}
+  .ledger div:nth-child(n){border-left:0;padding-left:0}
+  .ledger div:nth-child(n+3){border-top:1px solid var(--line)}
+  .ledger div:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
+  .ty-foot{flex-wrap:wrap}
   .grp li{grid-template-columns:96px minmax(0,1fr)}
-  .acts .btn,.tally .btn,.trk .btn{width:100%;justify-content:center;text-align:center}
+  .acts .btn,.ty-foot .pill,.trk .btn{width:100%;justify-content:center;text-align:center}
   .acts .dl{margin:4px 0 0}
   .ty-key{display:block}
   .ty-key li+li{margin-top:2px}
@@ -500,7 +513,7 @@ footer p{margin:0 0 6px;max-width:92ch}
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar" id="bar"><div class="wrap">
 <a class="me" href="#top">Thomas Hornigold</a>
-<nav aria-label="Sections"><a href="#followed">Impact</a><a href="#people">Leading</a><a href="#cv">The CV</a><a href="#visualise">Visualise</a><a href="#tools">The site</a><a class="x" href="#hansard">Hansard</a><a class="x" href="#threads">Through-lines</a></nav>
+<nav aria-label="Sections"><a class="top" href="#cv">The CV</a><a href="#visualise">Visualise</a><a href="#followed">Impact</a><a href="#people">Leading</a><a href="#tools">The site</a><a class="x" href="#hansard">Hansard</a><a class="x" href="#threads">Through-lines</a></nav>
 <button type="button" class="st" data-start aria-haspopup="dialog">Start here</button>
 <a class="li" href="https://www.linkedin.com/in/thomas-hornigold-876057107">LinkedIn</a>
 </div></header>
@@ -510,25 +523,18 @@ footer p{margin:0 0 6px;max-width:92ch}
 <h1>Thomas Hornigold</h1>
 <span class="rule" aria-hidden="true"></span>
 <p class="role">Policy Analyst, House of Lords Science and Technology Committee, since June 2021. <span>DPhil in climate physics, University of Oxford.</span></p>
+<p class="contact"><!--EMAILS--></p>
 <div class="grid">
-<div class="result">
-<p class="rs">In November 2025 the committee called on Innovate UK to vouch for the UK’s best tech firms to investors. By March, that was its strategy.</p>
-<p class="rn">The report was <cite>Bleeding to death</cite>, on why UK tech companies go abroad to grow. Its themes have since reached the Budget, UKRI’s strategy to 2031 and the Government’s ten-year plan. <a href="#case-bleeding-to-death">What followed it</a></p>
+<p class="creed">Science and technology policy is the question for governments this century.</p>
+<p class="lede">For five and a half years I have conducted the House of Lords Science and Technology Committee’s inquiries. I led the drafting of its eight reports, wrote its letters to ministers, and arranged and briefed more than 150 evidence sessions, with Secretaries of State among the witnesses. The subjects run from peat bogs and pumped hydro to forensic laboratories, NHS genomics and the companies the UK fails to keep.</p>
 </div>
-<div>
-<p class="lede">I led the drafting of that report, and of the seven others the committee has published since I joined. I scope each inquiry, find and brief the witnesses, weigh the evidence, draft the recommendations for the committee to agree and track what the Government does with them. The subjects run from peat bogs to forensic laboratories, NHS genomics and the companies the UK fails to keep.</p>
-<p class="lede">I also manage and teach: three research fellows, and some 60 colleagues on the course I deliver in scoping and horizon scanning.</p>
-</div>
-</div>
-<p class="acts"><button type="button" class="btn" data-start aria-haspopup="dialog">Start here: everything on one slide</button><a class="btn ghost" href="#cv">Read my CV, annotated</a><a class="btn ghost" href="__ROOT__science-and-technology/">Explore the committee’s work at a glance</a><a class="dl" href="__PDF__" download>Download as a PDF</a></p>
+<p class="acts"><a class="btn" href="#cv">Read my CV, annotated</a><button type="button" class="btn ghost" data-start aria-haspopup="dialog">Start here: everything on one slide</button><a class="btn ghost" href="__ROOT__science-and-technology/">Explore the committee’s work at a glance</a><a class="dl" href="__PDF__" download>Download as a PDF</a></p>
+<div class="proof">
 <div class="tally">
-<div class="ty-top">
 <p class="ty-h">The eight reports make {{rec}} recommendations, and the Government has answered {{n_answered}} so far. It has carried out <b>{{n_done}} in full</b> and <b>{{n_part}} in part</b>.</p>
-<a class="btn" href="__ROOT__science-and-tech-impact/"><span class="sq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Open the impact tracker</a>
-</div>
 <div class="ty-bar" aria-hidden="true"><i class="d" style="flex-grow:{{n_done}}"></i><i class="p" style="flex-grow:{{n_part}}"></i><i class="o" style="flex-grow:{{n_other}}"></i></div>
 <ul class="ty-key" aria-hidden="true"><li style="flex-grow:{{n_done}};--k:#13734F"><b>{{n_done}}</b> in full</li><li style="flex-grow:{{n_part}};--k:#56A86F"><b>{{n_part}}</b> in part</li><li style="flex-grow:{{n_other}};--k:#C3CBD3"><b>{{n_other}}</b> not, or not yet</li></ul>
-<p class="ty-n">My own reading of the public record to {{run_date}}. The tracker shows the evidence for each one.</p>
+<p class="ty-foot"><a class="pill" href="__ROOT__science-and-tech-impact/"><span class="sq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Open the impact tracker</a><span>My own reading of the public record to {{run_date}}, with the evidence for each one.</span></p>
 </div>
 <div class="ledger">
 <div><b>{{reports}}</b><span>reports, as lead drafter</span></div>
@@ -538,7 +544,36 @@ footer p{margin:0 0 6px;max-width:92ch}
 <div><b>60</b><span>or so colleagues trained</span></div>
 <div><b>{{mentions}}</b><span>Lords speeches thanking me by name</span></div>
 </div>
+</div>
 </div></div>
+
+<section class="wash" id="visualise" aria-labelledby="h-vis"><div class="wrap">
+<h2 id="h-vis">Visualise the reports</h2>
+<p class="intro">Each of the eight reports has an interactive presentation that I built: the evidence, what the committee concluded and what it wants done. {{vizletters_W}} of the letters have one too.</p>
+<!--TILES-->
+<div class="more">
+<!--CHIPS-->
+</div>
+</div></section>
+
+<section class="cvsec" id="cv" aria-labelledby="h-cv"><div class="wrap">
+<h2 id="h-cv">The CV, annotated</h2>
+<p class="intro">My CV, with my address and phone number taken out. <span class="w">Scroll through it, or choose any part, and the note alongside gives the evidence behind the line, with links to the work itself.</span><span class="n">Tap any part of it for the evidence behind the line, with links to the work itself.</span></p>
+<p class="cvstart"><button type="button" class="btn" id="cvstart">Read the {{zones}} notes in order</button></p>
+<div class="cvgrid">
+<div class="sheets">
+<!--SHEETS-->
+</div>
+<aside class="cvpanel" id="cvpanel" aria-label="Notes on the CV" tabindex="-1">
+<button type="button" class="cvclose" id="cvclose">Close</button>
+<div id="cvnotes" aria-live="off">
+<!--NOTES-->
+</div>
+<div class="cvnav"><button type="button" id="cvprev" aria-label="Previous note">Previous</button><button type="button" id="cvnext" aria-label="Next note">Next</button><span class="keys">Or use the arrow keys on the CV</span></div>
+</aside>
+<svg class="lead" aria-hidden="true" focusable="false"><path d="M0 0" fill="none"/><circle cx="0" cy="0" r="5"/></svg>
+</div>
+</div></section>
 
 <section class="wash" id="followed" aria-labelledby="h-followed"><div class="wrap">
 <h2 id="h-followed">Three reports, and what changed</h2>
@@ -559,34 +594,6 @@ footer p{margin:0 0 6px;max-width:92ch}
 <!--FELLOWS-->
 </div>
 <p class="fl"><a href="__FELLOWSURL__">Read their recommendations in full on LinkedIn</a></p>
-</div></section>
-
-<section class="cvsec" id="cv" aria-labelledby="h-cv"><div class="wrap">
-<h2 id="h-cv">The CV, annotated</h2>
-<p class="intro">My CV, with my contact details taken out. <span class="w">Scroll through it, or choose any part, and the note alongside gives the evidence behind the line, with links to the work itself.</span><span class="n">Tap any part of it for the evidence behind the line, with links to the work itself.</span></p>
-<p class="cvstart"><button type="button" class="btn" id="cvstart">Read the {{zones}} notes in order</button></p>
-<div class="cvgrid">
-<div class="sheets">
-<!--SHEETS-->
-</div>
-<aside class="cvpanel" id="cvpanel" aria-label="Notes on the CV" tabindex="-1">
-<button type="button" class="cvclose" id="cvclose">Close</button>
-<div id="cvnotes" aria-live="off">
-<!--NOTES-->
-</div>
-<div class="cvnav"><button type="button" id="cvprev" aria-label="Previous note">Previous</button><button type="button" id="cvnext" aria-label="Next note">Next</button><span class="keys">Or use the arrow keys on the CV</span></div>
-</aside>
-<svg class="lead" aria-hidden="true" focusable="false"><path d="M0 0" fill="none"/><circle cx="0" cy="0" r="5"/></svg>
-</div>
-</div></section>
-
-<section id="visualise" aria-labelledby="h-vis"><div class="wrap">
-<h2 id="h-vis">Visualise the reports</h2>
-<p class="intro">Every report I worked on has an interactive presentation of its own: the evidence, what the committee concluded and what it wants done. Each tile draws the report’s numbered conclusions and recommendations the way its presentation does. {{vizletters_W}} of the letters have presentations too.</p>
-<!--TILES-->
-<div class="more">
-<!--CHIPS-->
-</div>
 </div></section>
 
 <section class="wash" id="tools" aria-labelledby="h-tools"><div class="wrap">
@@ -651,6 +658,7 @@ footer p{margin:0 0 6px;max-width:92ch}
 </div>
 <div class="cta">
 <p>If you’re interested in science and technology policy, get in touch.</p>
+<div class="contact"><!--EMAILS--></div>
 <a class="btn" href="https://www.linkedin.com/in/thomas-hornigold-876057107">Message me on LinkedIn</a>
 <span class="alt"><a href="__PDF__" download>Download this page as a PDF</a>, to read offline or send on.</span>
 <span class="alt">Or find my writing on <a href="https://singularityhub.com/author/thornigold/">Singularity Hub</a> and my podcast, <a href="https://podcasts.apple.com/us/podcast/physical-attraction/id1253678242">Physical Attraction</a>.</span>
@@ -665,7 +673,7 @@ footer p{margin:0 0 6px;max-width:92ch}
 </dialog>
 
 <footer><div class="wrap">
-<p>A personal page, not a Parliament publication. The reports and letters belong to the House of Lords Science and Technology Committee, whose members agree them; I was the committee’s policy analyst. The CV is shown without my address, phone number and email.</p>
+<p>A personal page, not a Parliament publication. The reports and letters belong to the House of Lords Science and Technology Committee, whose members agree them; I am the committee’s policy analyst. The CV is shown without my address and phone number.</p>
 <p>Figures come from the committee’s publications and <a href="__ROOT__science-and-technology/">the site’s tracker</a>; what followed each report comes from the sources linked, and the count of recommendations acted on is my own reading of them. Quotes from Hansard and the reports contain Parliamentary information licensed under the Open Parliament Licence v3.0. Typefaces: Archivo and Newsreader (SIL Open Font License). Updated December 2026.</p>
 </div></footer>
 

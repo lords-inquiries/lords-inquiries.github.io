@@ -1,5 +1,6 @@
 {
  "_about": "What the second version of Thomas Hornigold's unlisted career page (/thomas-hornigold-2/) changes. cv2_build.py starts from cv/thomas-hornigold.json, so the two versions share their letters, sessions, quotes and through-lines, and applies this file on top. The words of the page are in cv2_template.html. 'followed' dates are things that happened after the committee asked; the page gives the sequence and does not claim the committee caused them. Quotes are verbatim and short: check any new one against its source before adding it.",
+ "emails": ["thomasa2z@hotmail.com", "hornigoldt@parliament.uk"],
  "cv_files": ["cv-1.webp", "cv-2.webp", "cv-3-v2.webp"],
  "_cv_files": "Page 3 has one line brought up to date, on the 2019 workshop paper (https://www.climatechange.ai/papers/icml2019/33).",
  "zones": {
@@ -18,7 +19,7 @@
    "links": [["Leading and teaching", "#people"]]
   },
   "impact": {
-   "body": "<p>After each report I analysed the Government’s response and what changed. The clearest case is <cite>Bleeding to death</cite>: it recommended that Innovate UK become a ‘due diligence’ body, and within five months Innovate UK had set out to be <q>a trusted due diligence engine</q>.</p>",
+   "body": "<p>After each report I analysed the Government’s response and what changed. Three examples follow on this page: a department for science, six months after the <cite>superpower</cite> report; a target range for energy storage, nine months after a report asked for a target; and a new direction for Innovate UK, after <cite>Bleeding to death</cite>. Many others pushed for each of them.</p>",
    "links": [["Three reports, and what changed", "#followed"], ["The impact tracker", "../science-and-tech-impact/"]]
   },
   "people": {
@@ -32,20 +33,6 @@
   }
  },
  "cases": [
-  {
-   "from": "bleeding-to-death",
-   "title": "Bleeding to death, and a new direction for Innovate UK",
-   "question": "Why do the UK’s science and technology companies go abroad to grow? The report called it a <q>national crisis of growth</q> and set out reforms to pensions, public investment, procurement and visas.",
-   "part": "I scoped the inquiry, arranged and briefed its {{oral}} evidence sessions, analysed {{written}} written submissions and led the drafting. Several witnesses, Innovate UK’s own chair among them, wanted its grants to work as due diligence that investors could rely on. The report turned that into a recommendation, with measures to track it.",
-   "steps": [
-    {"when": "5 November 2025", "what": "The report: Innovate UK should become <q>a ‘due diligence’ body with grants that are widely respected</q>, and move to fewer but faster programmes.", "src": "Recommendations 33 and 35", "url": "../recommendations/bleeding-to-death/explore/#r=35"},
-    {"when": "26 November 2025", "what": "The Budget announces two market reforms the report had backed: a three-year stamp duty exemption for newly listed companies and a lower limit on cash ISAs.", "src": "Budget speech", "url": "https://www.gov.uk/government/speeches/budget-2025-speech"},
-    {"when": "3 February 2026", "what": "The Government replies that it welcomes and agrees with most of the committee’s recommendations.", "src": "The response", "url": "https://committees.parliament.uk/publications/51379/documents/285273/default/"},
-    {"when": "19 March 2026", "what": "Innovate UK’s new prospectus: it will become <q>a trusted due diligence engine</q> for UK deep tech, so that investors know the technical work has been done.", "src": "UKRI", "url": "https://www.ukri.org/news/new-plan-to-help-the-next-generation-of-tech-businesses-thrive/"},
-    {"when": "July 2026", "what": "UKRI’s strategy to 2031 sets out to help companies <q>start, scale and stay in the UK</q>. Lord Ranger tells its chief executive that the new approach <q>echoes much of what was said in our Bleeding to death report</q>.", "src": "The transcript", "url": "https://committees.parliament.uk/oralevidence/17976/html/"},
-    {"when": "17 December 2026", "what": "The Government’s ten-year plan announces a second British Growth Partnership fund, of more than £1 billion, to bring pension money into UK venture and growth funds. The report had asked for larger follow-on funds.", "src": "Hope for Britain", "url": "https://www.gov.uk/government/publications/hope-for-britain"}
-   ]
-  },
   {
    "from": "science-and-technology-superpower",
    "title": "Science superpower, and a department for science",
@@ -70,6 +57,19 @@
     {"when": "13 December 2024", "what": "The new Government’s Clean Power 2030 plan sets a target range: 4 to 6 GW of long-duration storage by 2030.", "src": "GOV.UK", "url": "https://www.gov.uk/government/publications/clean-power-2030-action-plan/clean-power-2030-action-plan-a-new-era-of-clean-electricity-main-report"},
     {"when": "March 2025", "what": "The support scheme is finalised, with an indicative range of 2.7 to 7.7 GW up to 2035.", "src": "Ofgem", "url": "https://www.ofgem.gov.uk/sites/default/files/2025-03/Long%20Duration%20Electricity%20Storage%20Technical%20Decision%20Document.pdf"},
     {"when": "4 December 2026", "what": "Ofgem approves the first 16 projects, 7.65 GW in all.", "src": "Ofgem", "url": "https://ofgem.gov.uk/press-release/ofgem-gives-green-light-first-wave-long-duration-electricity-storage-projects"}
+   ]
+  },
+  {
+   "from": "bleeding-to-death",
+   "title": "Bleeding to death, and a new direction for Innovate UK",
+   "question": "Why do the UK’s science and technology companies go abroad to grow? The report called it a <q>national crisis of growth</q> and set out reforms to pensions, public investment, procurement and visas.",
+   "part": "I scoped the inquiry, arranged and briefed its {{oral}} evidence sessions, analysed {{written}} written submissions and led the drafting. Several witnesses, Innovate UK’s own chair among them, wanted its grants to work as due diligence that investors could rely on. The report turned that into a recommendation, with measures to track it.",
+   "steps": [
+    {"when": "5 November 2025", "what": "The report: Innovate UK should become <q>a ‘due diligence’ body with grants that are widely respected</q>, and move to fewer but faster programmes.", "src": "Recommendations 33 and 35", "url": "../recommendations/bleeding-to-death/explore/#r=35"},
+    {"when": "3 February 2026", "what": "The Government replies that it welcomes and agrees with most of the committee’s recommendations.", "src": "The response", "url": "https://committees.parliament.uk/publications/51379/documents/285273/default/"},
+    {"when": "19 March 2026", "what": "Innovate UK’s new prospectus: it will become <q>a trusted due diligence engine</q> for UK deep tech, so that investors know the technical work has been done.", "src": "UKRI", "url": "https://www.ukri.org/news/new-plan-to-help-the-next-generation-of-tech-businesses-thrive/"},
+    {"when": "July 2026", "what": "UKRI’s strategy to 2031 sets out to help companies <q>start, scale and stay in the UK</q>. Lord Ranger tells its chief executive that the new approach <q>echoes much of what was said in our Bleeding to death report</q>.", "src": "The transcript", "url": "https://committees.parliament.uk/oralevidence/17976/html/"},
+    {"when": "17 December 2026", "what": "The Government’s ten-year plan announces a second British Growth Partnership fund, of more than £1 billion, to bring pension money into UK venture and growth funds. The report had asked for larger follow-on funds.", "src": "Hope for Britain", "url": "https://www.gov.uk/government/publications/hope-for-britain"}
    ]
   }
  ],

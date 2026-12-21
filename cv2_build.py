@@ -8,16 +8,16 @@ A version to compare with the original (/thomas-hornigold/, cv_build.py), which 
 Like the original it is UNLISTED: no page on the site links here, and it asks search engines not
 to index it, but its address is public and so is this repository.
 
-What is different: it opens with a result and with how many of the committee's recommendations have
-been acted on; it adds three case studies and a section on managing and teaching; the site comes
-straight after the report visualisers; and the timeline of every recommendation and the register
-of the eight reports are gone. Some facts are brought up to date.
+What is different: it opens with email addresses and with how many of the committee's recommendations
+have been acted on; the report visualisers and the annotated CV come next; it adds three case studies
+and a section on managing and teaching; and the timeline of every recommendation and the register of
+the eight reports are gone. Some facts are brought up to date.
 
   cv2_template.html            the words and the design of the page
   cv2_summary.html             its one-slide summary ("Start here"), also the PDF's first page
   cv2_print_template.html      its A4 edition, which the workflow prints to the PDF
   cv/thomas-hornigold-2.json   what changes from the original's data: notes on the CV, the case
-                               studies and the fellows' recommendations
+                               studies, the fellows' recommendations and the email addresses
   cv/cv-3-v2.webp              page 3 of the CV, with one line brought up to date
   cv/thomas-hornigold-2.pdf    a copy of the PDF, used if the daily build cannot print one
   impact/<slug>.json           the reading of each recommendation, counted for the opening
@@ -60,7 +60,7 @@ def load_cv():
             zones[k].update(patch)
         else:
             errs.append(f"no note called {k!r} on the CV")
-    for k in ("cases", "fellows", "fellows_url"):
+    for k in ("cases", "fellows", "fellows_url", "emails"):
         cv[k] = new[k]
     return cv, errs
 
@@ -77,7 +77,7 @@ def outcomes():
 
 # ---------- three reports, and what changed ----------
 
-def case_html(case, data, lead):
+def case_html(case, data, shape):
     rep = next(r for r in data["reports"] if r["id"] == case["from"])
     motif, col = "", {"bg": "#0F2A26", "fg": "#EAF2EF", "mute": "#95AEA8", "hi": "#FF4155"}
     try:
@@ -97,7 +97,7 @@ def case_html(case, data, lead):
 
     steps = "".join(f'<li><p class="fw">{e(s["when"])}</p><p>{s["what"]} <a class="src" href="{e(s["url"])}">{e(s["src"])}</a></p></li>'
                     for s in case["steps"])
-    return f'''<article class="feat{'' if lead else ' half'}" id="case-{e(case["from"])}" style="--fb:{e(col["bg"])};--ff:{e(col["fg"])};--fm:{e(col["mute"])};--fh:{e(col.get("link", col["hi"]))}">
+    return f'''<article class="feat {shape}" id="case-{e(case["from"])}" style="--fb:{e(col["bg"])};--ff:{e(col["fg"])};--fm:{e(col["mute"])};--fh:{e(col.get("link", col["hi"]))}">
 <div class="fin"><div class="fh">{motif}<p class="fp">{e(rep["paper"])}, {v1.month(rep["date"])}</p><h3>{e(case["title"])}</h3>
 <h4>The question</h4><p>{fill(case["question"])}</p>
 <h4>My part</h4><p>{fill(case["part"])}</p>
@@ -106,9 +106,10 @@ def case_html(case, data, lead):
 
 
 def cases_html(cv, data):
-    first, *rest = cv["cases"]
-    return (case_html(first, data, True) + '\n<div class="pair">\n'
-            + "\n".join(case_html(c, data, False) for c in rest) + "\n</div>")
+    """In date order: two side by side, then the latest across the full width."""
+    *pair, last = cv["cases"]
+    return ('<div class="pair">\n' + "\n".join(case_html(c, data, "half") for c in pair) + "\n</div>\n"
+            + case_html(last, data, "wide"))
 
 
 # ---------- leading and teaching ----------
@@ -117,6 +118,11 @@ def fellows_html(cv):
     return "\n".join(
         f'<figure class="fq"><blockquote><q>{e(f["text"])}</q></blockquote>'
         f'<figcaption><b>{e(f["who"])}</b> <span>{e(f["role"])}, {e(f["date"])}</span></figcaption></figure>' for f in cv["fellows"])
+
+
+def emails_html(cv):
+    """Each address as a link, with its @ written as an entity to put off the simplest harvesters."""
+    return "".join(f'<a href="mailto:{a}">{a}</a>' for a in (e(x).replace("@", "&#64;") for x in cv["emails"]))
 
 
 # ---------- the one-slide summary ----------
@@ -157,7 +163,7 @@ def build(out):
     tiles, chips = v1.shelf_html(cv, data, doms)
     th_intro, th_rows = v1.threads_html(cv)
     shared = {
-        "<!--CASES-->": cases_html(cv, data), "<!--FELLOWS-->": fellows_html(cv),
+        "<!--CASES-->": cases_html(cv, data), "<!--FELLOWS-->": fellows_html(cv), "<!--EMAILS-->": emails_html(cv),
         "<!--THREADSINTRO-->": th_intro, "<!--THREADS-->": th_rows, "<!--SESSIONS-->": v1.sessions_html(data),
         "<!--LETTERS-->": v1.letters_html(data), "<!--QUOTES-->": v1.quotes_html(cv), "<!--MISSION-->": v1.mission_html(cv),
     }

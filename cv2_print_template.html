@@ -10,7 +10,7 @@
 /*
   The print edition of the career page's second version, at /thomas-hornigold-2/print/. The daily
   build prints it to the PDF that page offers (see cv2_build.py and the workflow). A4, links made
-  absolute. The summary is cv2_summary.html. Contact is by LinkedIn only.
+  absolute. The summary is cv2_summary.html.
 */
 @font-face{font-family:"Archivo";src:url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2-variations"),url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
 @font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2");font-weight:200 800;font-style:normal}
@@ -44,6 +44,9 @@ h3{break-after:avoid}
 .sm-name{font:850 48pt/.84 var(--sans);font-stretch:62%;letter-spacing:-.012em;margin:0;white-space:nowrap}
 .sm-who p{margin:0;font:500 10.4pt/1.35 var(--sans)}
 .sm-who .sm-role2{color:var(--mute)}
+.sm-who .sm-mail{margin-top:1.2mm;font-size:9pt;font-weight:600}
+.sm-mail a{display:inline-block;color:var(--red);margin-right:3mm}
+.sm-mail a:last-child{margin-right:0}
 .sm-rule{display:block;width:32mm;height:2.6mm;background:var(--red);margin:4.5mm 0}
 .sm-ledger{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1.2pt solid var(--ink)}
 .sm-ledger div{padding:2.6mm 2.6mm 0 0}
@@ -104,10 +107,11 @@ h3.sub{font:750 13pt/1.05 var(--sans);font-stretch:74%;margin:6mm 0 0}
 .feat h4{font:650 7.8pt/1.3 var(--sans);color:var(--fh);margin:0 0 .8mm}
 .feat .fh p+h4{margin-top:2.6mm}
 .feat .fr h4{margin-bottom:2.4mm}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm;margin-top:4mm;break-inside:avoid}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm;margin-top:2mm;break-inside:avoid}
 .pair .feat{margin:0}
 .half .fin{grid-template-columns:1fr;gap:4mm;height:100%;align-content:start}
-.half h3{font-size:14pt}
+.half h3,.wide h3{font-size:14pt}
+.wide{margin-top:4mm}
 .feat .fh .fp{font-size:7.6pt}
 .feat .pill{color:var(--fb)}
 .feat .pill.ghost{color:var(--ff)}
@@ -195,6 +199,8 @@ h3.sub{font:750 13pt/1.05 var(--sans);font-stretch:74%;margin:6mm 0 0}
 .words .m p:first-child{color:var(--ink)}
 .cta{border-top:1.2pt solid var(--ink);padding-top:3mm}
 .cta p{font:italic 400 14pt/1.25 var(--serif);margin:0 0 3mm}
+.cta .contact{display:grid;gap:1mm;margin:0 0 4mm;font:600 9.4pt/1.4 var(--sans)}
+.cta .contact a{color:var(--red)}
 .cta .go{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font:600 9pt/1 var(--sans);padding:2.4mm 4.5mm;border-radius:999px}
 .cta .alt{display:block;font:500 7.8pt/1.5 var(--sans);color:var(--mute);margin-top:3mm}
 .fine{margin-top:8mm;font:400 7pt/1.5 var(--sans);color:var(--mute)}
@@ -241,6 +247,18 @@ h3.sub{font:750 13pt/1.05 var(--sans);font-stretch:74%;margin:6mm 0 0}
 </div>
 
 <div class="blk keep">
+<h2 id="h-before">Before Parliament</h2>
+<ul class="bg">
+<li><b>DPhil, University of Oxford</b><span>Linacre College, 2017 to 2023</span>Climate modelling of stratospheric aerosol geoengineering, with Professor Myles Allen and the climateprediction.net team; an honourable mention at a workshop of the International Conference on Machine Learning, 2019, for <a href="https://arxiv.org/abs/1905.07366">a joint paper</a> on deep reinforcement learning.</li>
+<li><b>Parliamentary Office of Science and Technology</b><span>Fellowship, 2020</span>A briefing on the marine renewables industry, from interviews with more than 25 people in academia, industry and government.</li>
+<li><b>Singularity Hub</b><span>2017 to 2021</span>More than 80 articles on artificial intelligence, energy, climate policy, robotics and existential risk.</li>
+<li><b><cite>Physical Attraction</cite></b><span>Podcast, 2017 to 2022</span>Some 250 episodes on physics, climate, technology and the future.</li>
+<li><b>Foundation for Science and Technology</b><span>Future Leader, 2022</span>One of 30 people chosen from research, industry and the public sector for a year of discussion with senior figures.</li>
+<li><b>MPhys, University of Oxford</b><span>Merton College</span>First-class honours, third in the cohort in Part A finals.</li>
+</ul>
+</div>
+
+<div class="blk keep">
 <h2 id="h-ministers">Ministers and science leaders</h2>
 <p class="intro">Beyond its inquiries, the committee questions the people who run UK science, and I arranged and briefed those sessions: {{sessions}} since June 2021, five of them with Secretaries of State.</p>
 <div class="grps">
@@ -275,18 +293,6 @@ h3.sub{font:750 13pt/1.05 var(--sans);font-stretch:74%;margin:6mm 0 0}
 </div>
 
 <div class="blk keep">
-<h2 id="h-before">Before Parliament</h2>
-<ul class="bg">
-<li><b>DPhil, University of Oxford</b><span>Linacre College, 2017 to 2023</span>Climate modelling of stratospheric aerosol geoengineering, with Professor Myles Allen and the climateprediction.net team; an honourable mention at a workshop of the International Conference on Machine Learning, 2019, for <a href="https://arxiv.org/abs/1905.07366">a joint paper</a> on deep reinforcement learning.</li>
-<li><b>Parliamentary Office of Science and Technology</b><span>Fellowship, 2020</span>A briefing on the marine renewables industry, from interviews with more than 25 people in academia, industry and government.</li>
-<li><b>Singularity Hub</b><span>2017 to 2021</span>More than 80 articles on artificial intelligence, energy, climate policy, robotics and existential risk.</li>
-<li><b><cite>Physical Attraction</cite></b><span>Podcast, 2017 to 2022</span>Some 250 episodes on physics, climate, technology and the future.</li>
-<li><b>Foundation for Science and Technology</b><span>Future Leader, 2022</span>One of 30 people chosen from research, industry and the public sector for a year of discussion with senior figures.</li>
-<li><b>MPhys, University of Oxford</b><span>Merton College</span>First-class honours, third in the cohort in Part A finals.</li>
-</ul>
-</div>
-
-<div class="blk keep">
 <h2 id="h-words">Why I do this</h2>
 <div class="words">
 <div class="m">
@@ -294,11 +300,12 @@ h3.sub{font:750 13pt/1.05 var(--sans);font-stretch:74%;margin:6mm 0 0}
 </div>
 <div class="cta">
 <p>If you’re interested in science and technology policy, get in touch.</p>
+<div class="contact"><!--EMAILS--></div>
 <a class="go" href="https://www.linkedin.com/in/thomas-hornigold-876057107">Message me on LinkedIn</a>
 <span class="alt">The full version of this page, with my CV annotated and presentations of every report: <a href="__URL__">lords-inquiries.github.io/thomas-hornigold-2</a></span>
 </div>
 </div>
-<p class="fine">A personal document, not a Parliament publication. The reports and letters belong to the House of Lords Science and Technology Committee, whose members agree them; I was the committee’s policy analyst. Quotes from Hansard and the reports contain Parliamentary information licensed under the Open Parliament Licence v3.0. Typefaces: Archivo and Newsreader (SIL Open Font License).</p>
+<p class="fine">A personal document, not a Parliament publication. The reports and letters belong to the House of Lords Science and Technology Committee, whose members agree them; I am the committee’s policy analyst. Quotes from Hansard and the reports contain Parliamentary information licensed under the Open Parliament Licence v3.0. Typefaces: Archivo and Newsreader (SIL Open Font License).</p>
 </div>
 
 </main>
