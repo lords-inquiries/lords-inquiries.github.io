@@ -8,9 +8,9 @@
 <link rel="canonical" href="__URL__">
 <style>
 /*
-  The print edition of the career page's second version, at /thomas-hornigold-2/print/. The daily
-  build prints it to the PDF that page offers (see cv2_build.py and the workflow). A4, links made
-  absolute. The summary is cv2_summary.html.
+  The career page's print edition, at /thomas-hornigold/print/. The daily build prints it to the
+  PDF that page offers (see cv2_build.py and the workflow). A4, links made absolute. The summary
+  is cv2_summary.html.
 */
 @font-face{font-family:"Archivo";src:url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2-variations"),url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
 @font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2");font-weight:200 800;font-style:normal}
@@ -35,6 +35,7 @@ section.sum{break-after:page}
 p,li{orphans:3;widows:3}
 .thh{break-after:avoid}
 .blk.first{margin-top:0}
+.blk.page{break-before:page;margin-top:0}  /* starts a new page: its heading must not be left behind */
 h2{font:800 25pt/.95 var(--sans);font-stretch:68%;letter-spacing:-.005em;margin:0 0 3mm;break-after:avoid}
 h3{break-after:avoid}
 .intro{margin:0 0 4mm;color:var(--ink2);font-size:10.2pt;max-width:165mm;break-after:avoid}
@@ -203,6 +204,7 @@ h3.sub{font:750 13pt/1.05 var(--sans);font-stretch:74%;margin:6mm 0 0}
 .cta .contact a{color:var(--red)}
 .cta .go{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font:600 9pt/1 var(--sans);padding:2.4mm 4.5mm;border-radius:999px}
 .cta .alt{display:block;font:500 7.8pt/1.5 var(--sans);color:var(--mute);margin-top:3mm}
+.cta .alt a{white-space:nowrap}
 .fine{margin-top:8mm;font:400 7pt/1.5 var(--sans);color:var(--mute)}
 </style>
 </head>
@@ -213,14 +215,7 @@ h3.sub{font:750 13pt/1.05 var(--sans);font-stretch:74%;margin:6mm 0 0}
 </section>
 
 <main>
-<div class="blk first">
-<h2 id="h-followed">Three reports, and what changed</h2>
-<p class="intro">A select committee can only recommend, and many others pushed for each of these changes. What it can do is gather the evidence, make the case in public and keep asking. This is what each report asked for, what I did and what followed.</p>
-<!--CASES-->
-<p class="also"><b>Elsewhere,</b> the 2025 Industrial Strategy named engineering biology one of six frontier technologies and put <a href="https://www.gov.uk/government/news/tech-innovators-backed-to-set-up-and-scale-up-in-britain-through-industrial-strategy">£380 million</a> behind it, five months after <a href="__ROOT__recommendations/engineering-biology/">a report</a> that Lord Vallance, the science minister, had called <a href="https://hansard.parliament.uk/Lords/2025-04-28/debates/0F8D0DE8-25EF-4674-A429-20BBE42E5B26/EngineeringBiology(ScienceAndTechnologyCommitteeReport)"><q>exactly what we need</q></a>. And the <a href="https://www.gov.uk/government/publications/10-year-health-plan-for-england-fit-for-the-future/fit-for-the-future-10-year-health-plan-for-england-accessible-version">10 Year Health Plan</a> promised to reverse the fall in clinical academics, which the committee had raised in <a href="__ROOT__letters/clinical-academics/">a letter</a> to the Health Secretary in 2023.</p>
-</div>
-
-<div class="blk keep">
+<div class="blk keep first">
 <h2 id="h-people">Leading and teaching</h2>
 <div class="does">
 <div><h3>Three fellows managed</h3><p>I have line-managed three PhD researchers, for three months each, on placement with the committee through the Parliamentary Office of Science and Technology (POST).</p></div>
@@ -234,7 +229,7 @@ h3.sub{font:750 13pt/1.05 var(--sans);font-stretch:74%;margin:6mm 0 0}
 </div>
 
 <div class="blk keep">
-<h2 id="h-tools">One website for every Lords committee</h2>
+<h2 id="h-tools">One website to monitor every Lords Committee</h2>
 <p class="intro">For the first time, Lords committees can follow on one website what every committee across the office is doing, and the Science and Technology Committee’s reports can be explored as interactive presentations. It was entirely extracurricular: an idea of mine, built on my own initiative alongside the day job.</p>
 <div class="trk"><h3><a href="__ROOT__">Every committee, at a glance</a></h3>
 <p>Each one’s chair, current inquiries, open calls for evidence, next public session and latest report, updated every morning from Parliament’s own data. It is free and unofficial. I write it with generative AI and check what it writes against the sources. <a href="__ROOT__">lords-inquiries.github.io</a></p></div>
@@ -244,6 +239,13 @@ h3.sub{font:750 13pt/1.05 var(--sans);font-stretch:74%;margin:6mm 0 0}
 <li><a href="__ROOT__science-and-tech-impact/">The impact tracker</a><p>What became of every recommendation in the eight reports, with the evidence for each. Of the {{n_answered}} the Government has answered, it has carried out {{n_done}} in full and {{n_part}} in part, on my own reading of the public record to {{run_date}}.</p></li>
 <li><a href="__ROOT__inquiries/">Open inquiries</a><p>Every open Lords inquiry and call for evidence, with a countdown to each deadline.</p></li>
 </ul>
+</div>
+
+<div class="blk page">
+<h2 id="h-followed">Three reports, and what changed</h2>
+<p class="intro">A select committee can only recommend, and many others pushed for each of these changes. What it can do is gather the evidence, make the case in public and keep asking. This is what each report asked for, what I did and what followed.</p>
+<!--CASES-->
+<p class="also"><b>Elsewhere,</b> the 2025 Industrial Strategy named engineering biology one of six frontier technologies and put <a href="https://www.gov.uk/government/news/tech-innovators-backed-to-set-up-and-scale-up-in-britain-through-industrial-strategy">£380 million</a> behind it, five months after <a href="__ROOT__recommendations/engineering-biology/">a report</a> that Lord Vallance, the science minister, had called <a href="https://hansard.parliament.uk/Lords/2025-04-28/debates/0F8D0DE8-25EF-4674-A429-20BBE42E5B26/EngineeringBiology(ScienceAndTechnologyCommitteeReport)"><q>exactly what we need</q></a>. And the <a href="https://www.gov.uk/government/publications/10-year-health-plan-for-england-fit-for-the-future/fit-for-the-future-10-year-health-plan-for-england-accessible-version">10 Year Health Plan</a> promised to reverse the fall in clinical academics, which the committee had raised in <a href="__ROOT__letters/clinical-academics/">a letter</a> to the Health Secretary in 2023.</p>
 </div>
 
 <div class="blk keep">
@@ -302,7 +304,7 @@ h3.sub{font:750 13pt/1.05 var(--sans);font-stretch:74%;margin:6mm 0 0}
 <p>If you’re interested in science and technology policy, get in touch.</p>
 <div class="contact"><!--EMAILS--></div>
 <a class="go" href="https://www.linkedin.com/in/thomas-hornigold-876057107">Message me on LinkedIn</a>
-<span class="alt">The full version of this page, with my CV annotated and presentations of every report: <a href="__URL__">lords-inquiries.github.io/thomas-hornigold-2</a></span>
+<span class="alt">The full version of this page, with my CV annotated and presentations of every report: <a href="__URL__">__SHORTURL__</a></span>
 </div>
 </div>
 <p class="fine">A personal document, not a Parliament publication. The reports and letters belong to the House of Lords Science and Technology Committee, whose members agree them; I am the committee’s policy analyst. Quotes from Hansard and the reports contain Parliamentary information licensed under the Open Parliament Licence v3.0. Typefaces: Archivo and Newsreader (SIL Open Font License).</p>

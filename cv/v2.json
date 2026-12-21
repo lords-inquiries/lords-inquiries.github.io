@@ -1,5 +1,5 @@
 {
- "_about": "What the second version of Thomas Hornigold's unlisted career page (/thomas-hornigold-2/) changes. cv2_build.py starts from cv/thomas-hornigold.json, so the two versions share their letters, sessions, quotes and through-lines, and applies this file on top. The words of the page are in cv2_template.html. 'followed' dates are things that happened after the committee asked; the page gives the sequence and does not claim the committee caused them. Quotes are verbatim and short: check any new one against its source before adding it.",
+ "_about": "What the second and current version of Thomas Hornigold's unlisted career page (/thomas-hornigold/) changes. cv2_build.py starts from cv/thomas-hornigold.json, so the two versions share their letters, sessions, quotes and through-lines, and applies this file on top. The words of the page are in cv2_template.html. 'followed' dates are things that happened after the committee asked; the page gives the sequence and does not claim the committee caused them. Quotes are verbatim and short: check any new one against its source before adding it.",
  "emails": ["thomasa2z@hotmail.com", "hornigoldt@parliament.uk"],
  "cv_files": ["cv-1.webp", "cv-2.webp", "cv-3-v2.webp"],
  "_cv_files": "Page 3 has one line brought up to date, on the 2019 workshop paper (https://www.climatechange.ai/papers/icml2019/33).",

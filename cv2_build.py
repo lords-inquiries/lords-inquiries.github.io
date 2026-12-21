@@ -1,31 +1,31 @@
 #!/usr/bin/env python3
-"""Build the second version of Thomas Hornigold's unlisted career page, at /thomas-hornigold-2/.
+"""Build Thomas Hornigold's unlisted career page, at /thomas-hornigold/.
 
-    python cv2_build.py --out site/thomas-hornigold-2
+    python cv2_build.py --out site/thomas-hornigold
     python cv2_build.py --check          # validate only, write nothing
 
-A version to compare with the original (/thomas-hornigold/, cv_build.py), which it leaves alone.
-Like the original it is UNLISTED: no page on the site links here, and it asks search engines not
-to index it, but its address is public and so is this repository.
+This is the page's second version, and the current one. The first (cv_build.py) is kept as a backup
+at /thomas-hornigold-2/. To swap them, exchange PATH in the two builders and the --out folders in
+the workflow. Like the first it is UNLISTED: no page on the site links here, and it asks search
+engines not to index it, but its address is public and so is this repository.
 
-What is different: it opens with email addresses and with how many of the committee's recommendations
-have been acted on; the report visualisers and the annotated CV come next; it adds three case studies
-and a section on managing and teaching; and the timeline of every recommendation and the register of
-the eight reports are gone. Some facts are brought up to date.
+What differs from the first: it opens with email addresses and with how many of the committee's
+recommendations have been acted on; the report visualisers and the annotated CV come next; it adds a
+section on managing and teaching and three case studies; and the timeline of every recommendation and
+the register of the eight reports are gone. Some facts are brought up to date.
 
   cv2_template.html            the words and the design of the page
   cv2_summary.html             its one-slide summary ("Start here"), also the PDF's first page
   cv2_print_template.html      its A4 edition, which the workflow prints to the PDF
-  cv/thomas-hornigold-2.json   what changes from the original's data: notes on the CV, the case
+  cv/v2.json                   what changes from the first version's data: notes on the CV, the case
                                studies, the fellows' recommendations and the email addresses
   cv/cv-3-v2.webp              page 3 of the CV, with one line brought up to date
-  cv/thomas-hornigold-2.pdf    a copy of the PDF, used if the daily build cannot print one
+  cv/v2.pdf                    a copy of the PDF, used if the daily build cannot print one
   impact/<slug>.json           the reading of each recommendation, counted for the opening
 
-Everything else (letters, sessions, quotes, through-lines, report cards) comes from cv_build.py, so
-the two versions stay in step. To retire this version, delete the cv2_* files, the three files in
-cv/ named above and its two steps in the workflow (impact/ belongs to the impact review and stays).
-Standard library only.
+Everything else (letters, sessions, quotes, through-lines, report cards) comes from cv_build.py and
+cv/thomas-hornigold.json, so the two versions stay in step. To stop publishing the backup, delete its
+two steps in the workflow, but keep those two files. Standard library only.
 """
 import argparse
 import collections
@@ -41,17 +41,18 @@ import cv_build as v1
 from impact_build import RUN_DATE  # the date of the last full reading of the recommendations
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "cv", "thomas-hornigold-2.json")
+SRC = os.path.join(HERE, "cv", "v2.json")
 TEMPLATE = os.path.join(HERE, "cv2_template.html")
 PRINT_TEMPLATE = os.path.join(HERE, "cv2_print_template.html")
 SUMMARY = os.path.join(HERE, "cv2_summary.html")
-PDF = os.path.join(HERE, "cv", "thomas-hornigold-2.pdf")
-PAGE_URL = f"{v1.SITE_URL}/thomas-hornigold-2/"
+PDF = os.path.join(HERE, "cv", "v2.pdf")
+PATH = "thomas-hornigold"  # where this version is published; the workflow builds it there
+PAGE_URL = f"{v1.SITE_URL}/{PATH}/"
 e = html.escape
 
 
 def load_cv():
-    """The original's data with this version's changes on top. Returns (cv, errors)."""
+    """The first version's data with this version's changes on top. Returns (cv, errors)."""
     cv, new, errs = v1.load(v1.SRC), v1.load(SRC), []
     cv["cv_pages"]["files"] = new["cv_files"]
     zones = {z["id"]: z for z in cv["zones"]}
@@ -169,20 +170,20 @@ def build(out):
     }
     words = {"{{zones}}": str(len(cv["zones"])), "{{vizletters_w}}": v1.NUM.get(nviz, str(nviz)),
              "{{vizletters_W}}": v1.NUM.get(nviz, str(nviz)).capitalize(), "{{run_date}}": v1.long_date(RUN_DATE),
-             "__FELLOWSURL__": e(cv["fellows_url"]), "__URL__": PAGE_URL, "__OG__": f"{PAGE_URL}og.png", "__PDF__": v1.PDF_NAME}
+             "__FELLOWSURL__": e(cv["fellows_url"]), "__URL__": PAGE_URL, "__SHORTURL__": v1.short_url(PAGE_URL), "__OG__": f"{PAGE_URL}og.png", "__PDF__": v1.PDF_NAME}
     for k in ("answered", "done", "part", "other"):
         words["{{n_" + k + "}}"] = str(n[k])
     for k, v in t.items():
         words["{{" + k + "}}"] = f"{v:,}"
         words["{{" + k + "_w}}"] = v1.NUM.get(v, f"{v:,}")
-    # the page: links are relative to /thomas-hornigold-2/
+    # the page: links are relative to its own address
     fills = {"<!--SUMMARY-->": summary_html(cv, data, doms, "../", ""), "<!--SHEETS-->": sheets, "<!--NOTES-->": notes,
              "<!--TILES-->": tiles, "<!--CHIPS-->": chips, **shared, "__FONTS__": "../recommendations/fonts/", "__ROOT__": "../", **words}
     with open(TEMPLATE, encoding="utf-8") as f:
         page, left = v1.fill(f.read(), fills)
     if left:
         return None, [f"unfilled placeholders in the template: {left}"]
-    # the print edition, at /thomas-hornigold-2/print/: every link made absolute, for the PDF
+    # the print edition, at print/ below the page: every link made absolute, for the PDF
     pfills = {"<!--SUMMARY-->": summary_html(cv, data, doms, f"{v1.SITE_URL}/", PAGE_URL), **shared,
               "__FONTS__": "../../recommendations/fonts/", "__ROOT__": f"{v1.SITE_URL}/", **words}
     with open(PRINT_TEMPLATE, encoding="utf-8") as f:
@@ -212,7 +213,7 @@ def build(out):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="site/thomas-hornigold-2")
+    ap.add_argument("--out", default=f"site/{PATH}")
     ap.add_argument("--check", action="store_true", help="validate only, write nothing")
     a = ap.parse_args()
     n, errs = build(None if a.check else a.out)

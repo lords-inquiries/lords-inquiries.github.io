@@ -73,18 +73,19 @@ jobs:
         run: python letters_build.py --out site/letters
 
       # An unlisted career page for the committee's policy analyst, at
-      # /thomas-hornigold/ (words in cv_template.html, data in cv/ and the
+      # /thomas-hornigold/ (words in cv2_template.html, data in cv/ and the
       # site's own data; fonts from the recommendations step). No page links to it.
+      # If it cannot be built, its first version takes its place, so the address
+      # always works.
       - name: Build the unlisted career page
         continue-on-error: true
-        run: python cv_build.py --out site/thomas-hornigold
+        run: python cv2_build.py --out site/thomas-hornigold || python cv_build.py --out site/thomas-hornigold
 
-      # A second version of the career page, to compare with the first, at
-      # /thomas-hornigold-2/ (words in cv2_template.html; the first one's data, with
-      # the changes in cv/thomas-hornigold-2.json). No page links to it either.
-      - name: Build the second version of the career page
+      # The page's first version, kept as a backup at /thomas-hornigold-2/ (words
+      # in cv_template.html). No page links to it either.
+      - name: Build the first version of the career page, as a backup
         continue-on-error: true
-        run: python cv2_build.py --out site/thomas-hornigold-2
+        run: python cv_build.py --out site/thomas-hornigold-2
 
       # A beta review of what followed the committee's reports, at
       # /science-and-tech-impact/ (readings in impact/, report data in reports/;
@@ -95,7 +96,7 @@ jobs:
 
       # The career page as a PDF: the runner's Chrome prints the page's print
       # edition (/thomas-hornigold/print/, served locally so its fonts load).
-      # If this fails, the page keeps the copy committed in cv/.
+      # If this fails, the page keeps the copy committed as cv/v2.pdf.
       - name: Print the career page PDF
         continue-on-error: true
         run: |
@@ -108,9 +109,9 @@ jobs:
           python cv_build.py --check-pdf /tmp/career.pdf
           cp /tmp/career.pdf site/thomas-hornigold/thomas-hornigold-science-policy.pdf
 
-      # The second version's PDF, printed in the same way. If this fails, that page
-      # keeps the copy committed as cv/thomas-hornigold-2.pdf.
-      - name: Print the PDF of the career page's second version
+      # The first version's PDF, printed in the same way. If this fails, that page
+      # keeps the copy committed as cv/v1.pdf.
+      - name: Print the PDF of the career page's first version
         continue-on-error: true
         run: |
           python -m http.server 8125 --directory site >/dev/null 2>&1 &

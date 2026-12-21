@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Build Thomas Hornigold's unlisted career page: <out>/index.html and <out>/og.png.
+"""Build the first version of Thomas Hornigold's unlisted career page, kept as a backup at /thomas-hornigold-2/.
 
-    python cv_build.py --out site/thomas-hornigold
+    python cv_build.py --out site/thomas-hornigold-2
     python cv_build.py --check          # validate only, write nothing
+
+The current version, at /thomas-hornigold/, is built by cv2_build.py, which imports this file and
+starts from the same data, so keep both.
 
 UNLISTED. No page on the site links here, and the page asks search engines not to
 index it, but its address is public and so is this repository.
@@ -14,7 +17,7 @@ the same data as the rest of the site, so they stay in step with it:
                              debate and coverage, the follow-up items, the Hansard quotes, the
                              notes on each part of the CV, the through-lines and the featured case
   cv/cv-N.webp               the CV's pages as pictures (contact details removed), copied as is
-  cv/thomas-hornigold.pdf    a copy of the PDF edition, used if the daily build cannot print one
+  cv/v1.pdf                  a copy of the PDF edition, used if the daily build cannot print one
 
 It writes the page, its print edition (print/index.html, A4, with links made absolute) and
 the PDF. The workflow then prints print/ to the PDF with the runner's Chrome; check it with
@@ -44,9 +47,10 @@ TEMPLATE = os.path.join(HERE, "cv_template.html")
 PRINT_TEMPLATE = os.path.join(HERE, "cv_print_template.html")  # the A4 edition the PDF is printed from
 SUMMARY = os.path.join(HERE, "cv_summary.html")    # the one-slide summary, in both
 RECORD_JS = os.path.join(HERE, "cv_record.js")     # the timeline, in both
-PDF = os.path.join(HERE, "cv", "thomas-hornigold.pdf")  # a fallback copy; the daily build prints a fresh one
+PDF = os.path.join(HERE, "cv", "v1.pdf")  # a fallback copy; the daily build prints a fresh one
 PDF_NAME = "thomas-hornigold-science-policy.pdf"
 SITE_URL = os.environ.get("SITE_URL", "https://lords-inquiries.github.io").rstrip("/")
+PATH = "thomas-hornigold-2"  # where this version is published; the workflow builds it there
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
           "September", "October", "November", "December"]
@@ -73,6 +77,11 @@ def short(text, n=230):
         return t
     cut = t[:n].rsplit(" ", 1)[0].rstrip(",;:")
     return cut + "…"
+
+
+def short_url(url):
+    """An address as it is printed in the words of a page: no https://, no last slash."""
+    return url.split("//", 1)[-1].rstrip("/")
 
 
 def load(path):
@@ -576,7 +585,7 @@ def build(out):
     th_intro, th_rows = threads_html(cv)
     with open(RECORD_JS, encoding="utf-8") as f:
         record_js = f.read()
-    page_url = f"{SITE_URL}/thomas-hornigold/"
+    page_url = f"{SITE_URL}/{PATH}/"
     shared = {
         "<!--FEATURE-->": feature_html(cv, data), "<!--THREADSINTRO-->": th_intro, "<!--THREADS-->": th_rows,
         "<!--FOLLOWED-->": followed(cv, data, doms), "<!--SESSIONS-->": sessions_html(data),
@@ -587,11 +596,11 @@ def build(out):
              "{{followed_more}}": NUM.get(len(cv["followed"]), str(len(cv["followed"]))).capitalize(),
              "{{vizletters_w}}": NUM.get(nviz, str(nviz)), "{{vizletters_W}}": NUM.get(nviz, str(nviz)).capitalize(),
              "__DATA__": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
-             "__URL__": page_url, "__OG__": f"{page_url}og.png", "__PDF__": PDF_NAME}
+             "__URL__": page_url, "__SHORTURL__": short_url(page_url), "__OG__": f"{page_url}og.png", "__PDF__": PDF_NAME}
     for k, v in t.items():
         words["{{" + k + "}}"] = f"{v:,}"
         words["{{" + k + "_w}}"] = NUM.get(v, f"{v:,}")
-    # the page: links are relative to /thomas-hornigold/
+    # the page: links are relative to its own address
     fills = {"<!--SUMMARY-->": summary_html(cv, data, doms, "../", ""),
              "<!--SHEETS-->": sheets, "<!--NOTES-->": notes, "<!--TILES-->": tiles, "<!--CHIPS-->": chips,
              "<!--REGISTER-->": register(data, doms), **shared,
@@ -600,7 +609,7 @@ def build(out):
         page, left = fill(f.read(), fills)
     if left:
         return None, [f"unfilled placeholders in the template: {left}"]
-    # the print edition, at /thomas-hornigold/print/: every link made absolute, for the PDF
+    # the print edition, at print/ below the page: every link made absolute, for the PDF
     pfills = {"<!--SUMMARY-->": summary_html(cv, data, doms, f"{SITE_URL}/", page_url),
               "<!--PREPORTS-->": print_reports(data, doms), **shared,
               "__FONTS__": "../../recommendations/fonts/", "__ROOT__": f"{SITE_URL}/", **words}
@@ -626,7 +635,7 @@ def build(out):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="site/thomas-hornigold")
+    ap.add_argument("--out", default=f"site/{PATH}")
     ap.add_argument("--check", action="store_true", help="validate only, write nothing")
     ap.add_argument("--check-pdf", metavar="PDF", help="check a PDF printed from print/ and stop")
     a = ap.parse_args()
