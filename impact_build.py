@@ -28,6 +28,11 @@ Each report with a presentation (reports/<slug>.json) can have a reading in impa
 
 Statuses: done, part, accepted (shown as "Promised"), none, rejected, back, awaiting.
 
+Three interactive slides (sort, flow and clock) draw every answered recommendation from the readings
+and from impact_codes.json, which adds what the Government's response said, the size of the ask,
+whether the response named work already under way, and when action came. That file explains its fields.
+When a recommendation in a report with timings becomes done or part, add its timing there.
+
 RUN_DATE below is the date of the last comprehensive run, shown as "when this analysis was run".
 Change it only when every report has been re-read, not for a single correction.
 
@@ -49,6 +54,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, "impact_template.html")
+CODES_FILE = os.path.join(HERE, "impact_codes.json")
 RUN_DATE = "2026-12-15"  # the last comprehensive run: update only when every report is re-read
 # the slideshow of the analysis (what gets accepted and acted on, 2021 to 2026), linked from the opening slide
 SLIDESHOW = "https://claude.ai/artifact/LmJfsN4VXuwVxWs7B3qsbs"
@@ -84,6 +90,17 @@ ASKS = [
 ]
 AKEYS = [a[0] for a in ASKS]
 OLABEL = {o[0]: o[1] for o in OUTCOME}
+# what the Government's response said about each recommendation (impact_codes.json)
+RESPONSE = [
+    ("accept", "Accepted"),
+    ("partial", "In part or in principle"),
+    ("already", "Already doing it"),
+    ("note", "Noted, or will consider"),
+    ("other", "Another route, or no answer"),
+    ("reject", "Refused"),
+]
+RCODES = {"accept": "accept", "partial": "partial", "already": "already", "note": "note", "alt": "other", "none": "other", "reject": "reject"}
+SIZES = [("s", "Small"), ("m", "Medium"), ("l", "Large")]
 LABEL = {s[0]: s[1] for s in STATUS}
 LOWER = {"done": "done", "part": "in part", "accepted": "promised", "none": "with no sign found",
          "rejected": "turned down", "back": "gone backwards", "awaiting": "awaiting a response"}
@@ -629,6 +646,111 @@ def slide_asks(reports):
 </section>'''
 
 
+# ------------------------------------------------------------------- the three interactive slides
+
+def load_codes(reports):
+    """impact_codes.json, checked against the readings. Returns (rows, timed, errors): one row for every
+    answered recommendation, and the reports whose timings are coded."""
+    with open(CODES_FILE, encoding="utf-8") as f:
+        codes = json.load(f)
+    rows, timed, errs = [], [], []
+    for r in reports:
+        slug, imp = r["slug"], r["imp"]
+        if imp.get("awaiting"):
+            continue
+        c = codes.get(slug)
+        if not c:
+            errs.append(f"{slug}: no codes in impact_codes.json")
+            continue
+        has_t = any("t" in x for x in c["recs"].values())
+        if has_t:
+            obs = (dt.date.fromisoformat(RUN_DATE) - dt.date.fromisoformat(c["response"])).days / 30.44
+            timed.append({"slug": slug, "name": SHORT.get(slug, r["rep"]["title"]), "obs": round(obs, 1)})
+        for n in sorted(imp["recs"], key=int):
+            rd, x = imp["recs"][n], c["recs"].get(n)
+            if not x or x.get("r") not in RCODES:
+                errs.append(f"{slug} rec {n}: impact_codes.json needs what the response said (r)")
+                continue
+            acted = rd["s"] in ("done", "part")
+            t = x.get("t") if acted else None
+            if has_t and acted and not t:
+                errs.append(f"{slug} rec {n}: marked {rd['s']}, so impact_codes.json needs its timing (t)")
+            rows.append([f"{slug}:{n}", rd["a"]["k"], RCODES[x["r"]], rd["s"], (rd.get("o") or {}).get("v", ""),
+                         x.get("z", ""), x.get("v", ""), t or ""])
+    return rows, timed, errs
+
+
+def sort_groups(rows, reports):
+    """The ways to sort the squares: [key, button, index into a row, [[value, label], ...]]."""
+    coded = [r for r in rows if r[5]]
+    none = " and ".join(sorted({SHORT[r[0].split(":")[0]] for r in rows if not r[5]}))
+    blank = [["", f"Not coded ({none})"]] if len(coded) < len(rows) else []
+    slugs = [r["slug"] for r in reports if not r["imp"].get("awaiting")]
+    return [
+        ["resp", "The response", 2, [[k, l] for k, l in RESPONSE]],
+        ["ask", "Kind of ask", 1, [[k, l] for k, l, _ in ASKS]],
+        ["rep", "Report", 0, [[x, SHORT.get(x, x)] for x in slugs]],
+        ["later", "What followed", 3, [[k, LABEL[k]] for k in CODES if k != "awaiting"]],
+        ["size", "Size of the ask", 5, [[k, l] for k, l in SIZES] + blank],
+        ["veh", "Work already under way", 6, [[1, "Response named a scheme, strategy or Budget under way"], [0, "It did not"]] + blank],
+    ]
+
+
+def slide_sort(rows, groups):
+    c = {k: sum(1 for r in rows if r[3] == k) for k in CODES}
+    cells = "".join(f'<a class="c s-{r[3]}" href="#{r[0].replace(":", "-r")}" data-k="{r[0]}" data-i="{i}" tabindex="-1"></a>' for i, r in enumerate(rows))
+    btns = "".join(f'<button type="button" class="opt" data-by="{k}" aria-pressed="{"true" if i == 0 else "false"}">{e(l)}</button>'
+                   for i, (k, l, _, _) in enumerate(groups))
+    return f'''<section class="slide s-sort" id="sort" data-tone="light" data-name="Sort them yourself" aria-labelledby="h-sort">
+<div class="frame">
+<div class="vhead">
+<h2 id="h-sort">Sort them yourself</h2>
+<p class="lede">Every recommendation the Government has answered, all {len(rows)}, one square each. Choose how to group them and watch where each colour collects. Point at a square to read it; select it to open the report’s scorecard.</p>
+</div>
+<div class="tools"><div class="opts" id="by" role="group" aria-label="Group by">{btns}</div><label class="find"><span class="vh">Find recommendations that mention</span><input type="search" id="find" placeholder="Find, such as hydrogen" autocomplete="off"></label><span class="found" id="found" aria-live="polite"></span></div>
+<div class="sq cells" id="sq">{cells}</div>
+<div class="legend">{legend(c)}</div>
+<p class="meta"><span id="sqnote"></span> What the response said, the size of the ask and whether work was under way are our own reading, made with AI and not double-checked.</p>
+</div>
+</section>'''
+
+
+def slide_flow(rows):
+    c = {k: sum(1 for r in rows if r[3] == k) for k in CODES}
+    return f'''<section class="slide s-flow" id="flow" data-tone="light" data-name="From ask to outcome" aria-labelledby="h-flow">
+<div class="frame">
+<div class="vhead">
+<h2 id="h-flow">Follow any group from ask to outcome</h2>
+<p class="lede">Each strand runs from what was asked, through what the Government said in its response, to what followed and whether the problem has gone. Select any step to trace only the recommendations that went through it.</p>
+</div>
+<div class="tools"><p class="say" id="say" aria-live="polite"></p><button type="button" class="opt" id="flowall" hidden>Show all {len(rows)}</button></div>
+<div class="flowbox" id="flowbox"></div>
+<div class="legend">{legend(c)}</div>
+<p class="meta"><span class="swipe">Swipe the chart sideways to see it all. </span>Whether the problem has gone is judged only for recommendations done or done in part. What the response said is our own reading, made with AI and not double-checked.</p>
+</div>
+</section>'''
+
+
+def slide_clock(rows, timed):
+    slugs = {t["slug"] for t in timed}
+    c = {k: sum(1 for r in rows if r[3] == k and r[0].split(":")[0] in slugs) for k in CODES}
+    top = int(max(t["obs"] for t in timed) + 1)
+    panels = "".join(f'<div class="pn"><h3>{e(t["name"])}<span id="pc{i}"></span></h3><svg data-p="{i}" role="img" aria-label="{e(t["name"])}: when each recommendation saw action"></svg></div>'
+                     for i, t in enumerate(timed))
+    return f'''<section class="slide s-clock" id="clock" data-tone="light" data-name="When action came" aria-labelledby="h-clock">
+<div class="frame">
+<div class="vhead">
+<h2 id="h-clock">Press play to see when action came</h2>
+<p class="lede">The Government has two months to respond to a report. Much of what follows takes longer. For the {NUM.get(len(timed), len(timed))} reports up to 2024, each row is a recommendation and the clock starts at the response: an open dot is the first step after it, a filled one the step that brought it to where it stands now.</p>
+</div>
+<div class="tools clk"><button type="button" class="btn primary" id="play">Play</button><label class="vh" for="mth">Months after the response</label><input type="range" id="mth" min="0" max="{top}" step="1" value="{top}"><p class="say" id="now"></p></div>
+<div class="pns" id="pns">{panels}</div>
+<div class="legend">{legend(c)}<span class="lg"><span class="lk open"></span>First step</span><span class="lg"><span class="lk dash"></span>No action</span><span class="lg"><span class="lk ahead"></span>After {day(RUN_DATE)}</span></div>
+<p class="meta">Dots left of the line were already in hand at the response. Months come from the dates in our notes, read with AI and not double-checked, so treat them as approximate.</p>
+</div>
+</section>'''
+
+
 def slide_contents(reports, nums):
     """Contents: the cross-report slides, then each report and its slides, with slide numbers."""
     def num(i):
@@ -639,6 +761,9 @@ def slide_contents(reports, nums):
         ("overview", "Report by report", "Every report, what it asked and what followed"),
         ("solved", "Done is not the same as solved", "Which problems have actually gone away"),
         ("asks", "What kind of ask gets acted on?", "Publishing, plans, money, new bodies; and are they SMART?"),
+        ("sort", "Sort them yourself", "Regroup every recommendation, or search them"),
+        ("flow", "Follow any group from ask to outcome", "What was asked, what the Government said, what followed"),
+        ("clock", "Press play to see when action came", "How long after the response each step took"),
     ]
     alist = "".join(f'<li><a href="#{i}">{num(i)}<span class="ct">{e(t)}</span><span class="cd">{e(d)}</span></a></li>'
                     for i, t, d in across if i in nums)
@@ -911,7 +1036,12 @@ def build(out):
         asks = slide_asks(reports)
     except ValueError as x:
         return None, [str(x)]
-    slides = [slide_title(reports, tot, as_of), slide_key_changes(reports), slide_overview(reports, tot), slide_solved(reports, tot), asks]
+    rows, timed, errs = load_codes(reports)
+    if errs:
+        return None, errs
+    groups = sort_groups(rows, reports)
+    slides = [slide_title(reports, tot, as_of), slide_key_changes(reports), slide_overview(reports, tot), slide_solved(reports, tot), asks,
+              slide_sort(rows, groups), slide_flow(rows), slide_clock(rows, timed)]
     for i, r in enumerate(reports, 1):
         slides.append(slide_opener(r, i, len(reports)))
         if not r["imp"].get("awaiting"):
@@ -925,7 +1055,9 @@ def build(out):
     nums = {sid: i for i, sid in enumerate(ids, 1)}
     slides.insert(1, slide_contents(reports, nums))
     status_css = "".join(f".s-{k}{{--sc:{col}}}" for k, _, col, _ in STATUS if col)
-    data = {"tips": tip_data(reports), "labels": LABEL, "olabels": OLABEL}
+    data = {"tips": tip_data(reports), "labels": LABEL, "olabels": OLABEL, "lower": LOWER, "codes": CODES[:-1],
+            "rows": rows, "timed": timed, "groups": groups, "resp": RESPONSE, "asks": [[k, l] for k, l, _ in ASKS],
+            "outcomes": [[k, l] for k, l, _ in OUTCOME], "asof": day(as_of)}
     with open(TEMPLATE, encoding="utf-8") as f:
         page = f.read()
     fills = {"<!--SLIDES-->": symbols() + "\n" + "\n\n".join(slides), "/*__STATUSCSS__*/": status_css,

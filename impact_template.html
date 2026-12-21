@@ -315,6 +315,56 @@ h3{font:650 15px var(--sans);margin:26px 0 8px}
 .yr .dir{display:flex;align-items:center;gap:4px;font:650 12.5px var(--sans);color:#FF9C8F;margin-bottom:1px}
 .yr .dir svg{width:12px;height:12px;position:absolute;left:-2px;top:.15em}
 
+/* three interactive slides: sort the squares, trace the flow, run the clock */
+.s-sort .vhead,.s-flow .vhead,.s-clock .vhead{margin-bottom:16px}
+.s-sort .vhead h2,.s-flow .vhead h2,.s-clock .vhead h2{max-width:17ch}
+.tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:16px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1.5px solid var(--line);border-radius:999px;padding:0 14px;min-height:38px;background:var(--bg);color:var(--fg);font:600 14px var(--sans);cursor:pointer;white-space:nowrap}
+.opt:hover{border-color:var(--fg)}
+.opt[aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.find input{min-height:38px;width:15em;max-width:100%;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--fg);font:400 16px var(--sans)}
+.found{font-size:14px;color:var(--mute)}
+.s-sort .tools{position:relative;margin-bottom:28px}
+@media (min-width:821px){.found{position:absolute;left:0;top:calc(100% + 3px);line-height:22px}}
+.say{margin:0;font:400 17px/1.4 var(--serif);min-height:1.4em;flex:1 1 24em}
+.say b{font:650 15.5px var(--sans)}
+.sq{position:relative}
+.js .sq{display:block;height:clamp(300px,calc(100svh - 430px),480px)}
+.js .sq .c{position:absolute;left:0;top:0;translate:var(--x,0) var(--y,0);transition:translate .75s cubic-bezier(.3,.7,.2,1),width .4s,opacity .2s,transform .12s}
+.sq.finding .c:not(.hit){opacity:.16}
+.sq .gl{position:absolute;font-size:13.5px;line-height:1.28;color:var(--mute)}
+.sq .gl b{display:block;font:650 14px/1.22 var(--sans);color:var(--fg)}
+.s-sort .legend,.s-flow .legend,.s-clock .legend{margin-top:14px}
+.s-sort .meta,.s-flow .meta,.s-clock .meta{font-size:13px;margin-top:10px;max-width:none}
+.swipe{display:none}
+.flowbox{height:clamp(330px,calc(100svh - 420px),500px);overflow-x:auto}
+.flowbox svg{display:block;min-width:760px;width:100%;height:100%}
+.flowbox text{font:500 14px var(--sans);fill:var(--fg);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.flowbox .n{font-weight:700}
+.flowbox .hd{font:650 13.5px var(--sans);fill:var(--mute)}
+.flowbox path{fill:var(--sc);fill-opacity:.72}
+.flowbox path.ghost{fill:#8C98A1;fill-opacity:.2}
+.flowbox .nd{cursor:pointer;outline:none}
+.flowbox .nd .b{fill:var(--fg)}
+.flowbox .nd:hover .n,.flowbox .nd[aria-pressed=true] text{text-decoration:underline;text-underline-offset:3px}
+.flowbox .nd:focus-visible .hit{stroke:var(--fg);stroke-width:2px}
+.clk{flex-wrap:nowrap}
+.clk input{flex:1 1 30%;min-width:120px;height:38px;accent-color:var(--fg);cursor:pointer}
+.clk .say{flex:1 1 46%}
+#play{min-width:92px;justify-content:center;min-height:40px}
+.pns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 26px}
+.pn h3{font:650 15px/1.25 var(--sans);margin:0 0 8px}
+.pn h3 span{display:block;font-weight:400;font-size:13.5px;color:var(--mute)}
+.pn svg{display:block;width:100%;height:clamp(270px,calc(100svh - 500px),430px)}
+.pn text{font:400 12.5px var(--sans);fill:var(--mute)}
+.pn .go{fill:var(--sc)}.pn .way{stroke:var(--sc)}.pn .st1{fill:var(--bg);stroke:var(--sc);stroke-width:2}
+.pn .rw rect{fill:transparent}.pn .rw:hover rect,.pn .rw.on rect{fill:var(--soft)}
+.lk{flex:none;display:inline-block;width:11px;height:11px;border-radius:50%}
+.lk.open{box-shadow:inset 0 0 0 2px var(--mute)}
+.lk.dash{height:3px;border-radius:0;background:var(--mute)}
+.lk.ahead{border-radius:2px;width:15px;height:15px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+
 /* contents */
 .s-toc .frame{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px clamp(36px,5vw,90px);align-items:start}
 .s-toc h2{margin:0 0 12px}
@@ -360,6 +410,10 @@ h3{font:650 15px var(--sans);margin:26px 0 8px}
   .yr ol{gap:10px}
   .yr .what{font-size:15px}
   .over td,.over tbody th{padding:8px 14px 8px 0}
+  .s-toc .lede{margin-bottom:12px}
+  .s-toc h3{margin:12px 0 4px}
+  .clist > li > a{padding:5px 0}
+  .creps li{padding-bottom:5px}
 }
 @media (max-width:1100px){
   .s-title .frame,.s-since .frame,.s-end .frame,.s-toc .frame,.ohead,.dhead,.vhead,.vbody,.abody{grid-template-columns:1fr}
@@ -396,6 +450,14 @@ h3{font:650 15px var(--sans);margin:26px 0 8px}
   .defs div{grid-template-columns:1fr;gap:6px}
   .dhead{grid-template-columns:1fr}
   .vmos .mrow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"lab vn" "cells cells"}
+  .js .sq{height:auto}
+  .clk{flex-wrap:wrap}.clk .say{flex-basis:100%}
+  .pns{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+  .pn svg{height:230px}
+  .flowbox{height:430px}
+  .flowbox svg{min-width:570px}
+  .swipe{display:inline}
+  .find,.find input{width:100%}
   .vmos .mlab{grid-area:lab}.vmos .vn{grid-area:vn}.vmos .cells{grid-area:cells}
   .filters .fl{margin-left:0}
   .db .r{display:block;padding:12px 0 14px 14px;box-shadow:inset 4px 0 0 var(--sc,var(--hollow))}
@@ -474,17 +536,17 @@ $$('.mrow').forEach((r,i)=>r.style.setProperty('--i',i));
 const tip=$('#tip');let tipOn=null;
 function chipHTML(s){const sw=document.querySelector(`.legend .lg .sw.s-${s}`);return `<span class="st s-${s}">${sw?`<svg class="ic" viewBox="0 0 12 12" aria-hidden="true">${sw.querySelector('svg').innerHTML}</svg>`:''}${esc(D.labels[s])}</span>`}
 function showTip(c){
-  const t=D.tips[c.dataset.k];if(!t)return;tipOn=c;$$('.c.on').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+  const t=D.tips[c.dataset.k];if(!t)return;if(tipOn)tipOn.classList.remove('on');tipOn=c;c.classList.add('on');
   const why=c.closest('#vmos')&&t[5]?`<div class="w"><b>${esc(D.olabels[t[5]])}.</b> ${esc(t[6])}</div>`:(t[4]?`<div class="w">${esc(t[4])}</div>`:'');
-  tip.innerHTML=`<div class="th"><span>${esc(t[0])}, recommendation ${t[1]}</span>${chipHTML(t[2])}</div><div class="x">${esc(t[3])}</div>${why}<div class="go">Select to open the scorecard</div>`;
+  tip.innerHTML=`<div class="th"><span>${esc(t[0])}, recommendation ${t[1]}</span>${chipHTML(t[2])}</div><div class="x">${esc(t[3])}</div>${c.closest('.s-sort,.s-clock')?more(c):''}${why}<div class="go">Select to open the scorecard</div>`;
   const b=c.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
   let x=b.left+b.width/2-tw/2,y=b.top-th-12;if(y<70)y=b.bottom+12;
   tip.style.left=Math.max(8,Math.min(innerWidth-tw-8,x))+'px';tip.style.top=Math.max(8,Math.min(innerHeight-th-8,y))+'px';tip.style.opacity=1;
 }
 function hideTip(){tip.style.opacity=0;if(tipOn)tipOn.classList.remove('on');tipOn=null}
-$$('#mosaic,#vmos').forEach(mos=>{
-  mos.addEventListener('pointerover',e=>{const c=e.target.closest('.c');if(c&&e.pointerType!=='touch')showTip(c)});
-  mos.addEventListener('pointerout',e=>{if(e.target.closest('.c'))hideTip()});
+$$('#mosaic,#vmos,#sq,#pns').forEach(mos=>{
+  mos.addEventListener('pointerover',e=>{const c=e.target.closest('.c,.rw');if(c&&e.pointerType!=='touch')showTip(c)});
+  mos.addEventListener('pointerout',e=>{if(e.target.closest('.c,.rw'))hideTip()});
 });
 addEventListener('scroll',hideTip,{passive:true});
 
@@ -517,6 +579,105 @@ document.addEventListener('click',e=>{
   if(toRow(id)){e.preventDefault();hideTip()}
 });
 addEventListener('beforeprint',()=>$$('.sc details').forEach(d=>d.open=true));
+
+/* ---------- sort, trace and time every answered recommendation ---------- */
+const X=D.rows.map((r,i)=>({i,k:r[0],slug:r[0].split(':')[0],ask:r[1],resp:r[2],s:r[3],o:r[4],t:r[7]||null}));
+const XK=Object.fromEntries(X.map(x=>[x.k,x])),many=(a,f)=>a.reduce((n,x)=>n+(f(x)?1:0),0),share=(a,b)=>b?Math.round(100*a/b)+'%':'';
+const mo=n=>`${n} month${n===1?'':'s'}`,acted=x=>x.s==='done'||x.s==='part',label=(l,k)=>(l.find(x=>x[0]===k)||['',''])[1];
+const tally=a=>{const b=D.codes.map(k=>[k,many(a,x=>x.s===k)]).filter(x=>x[1]).map(([k,n])=>`${n} ${D.lower[k]}`);return b.length<2?b.join(''):b.slice(0,-1).join(', ')+' and '+b[b.length-1]};
+function more(c){
+  const x=XK[c.dataset.k];if(!x)return '';let h=`<div class="w"><b>The response:</b> ${esc(label(D.resp,x.resp).toLowerCase())}.</div>`;
+  if(c.closest('.s-clock')&&x.t){const [a,b]=x.t,at=v=>v==='B'?'already in hand at the response':mo(v)+' after the response';
+    h+=`<div class="w"><b>When:</b> ${a===b?at(b):`first step ${at(a)}; where it stands now, ${at(b)}`}.</div>`}
+  return h;
+}
+$$('.s-sort,.s-flow,.s-clock').forEach(s=>s.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e.target.closest('button,[role=button]'))e.stopPropagation()}));
+
+// 1. sort
+const sq=$('#sq'),sqs=$$('.c',sq);let by=D.groups[0][0];
+function laySort(){
+  const W=sq.clientWidth;if(!W)return;
+  const [,,col,opts]=D.groups.find(g=>g[0]===by),val=x=>col?D.rows[x.i][col]:x.slug,wide=W>=700;
+  const gs=opts.map(([v,l])=>({l,a:X.filter(x=>val(x)===v).sort((p,q)=>D.codes.indexOf(p.s)-D.codes.indexOf(q.s)||p.i-q.i)})).filter(g=>g.a.length);
+  $$('.gl',sq).forEach(x=>x.remove());
+  const cw=W/gs.length,labs=gs.map(g=>{const d=document.createElement('div');d.className='gl';d.style.width=(wide?cw-14:W)+'px';
+    d.innerHTML=`<b>${esc(g.l)}</b>${g.a.length} · ${by==='later'?share(g.a.length,X.length):share(many(g.a,acted),g.a.length)}`;sq.append(d);return d});
+  const put=(x,px,py)=>{const el=sqs[x.i];el.style.setProperty('--x',px+'px');el.style.setProperty('--y',py+'px')};let p=24;
+  if(wide){
+    sq.style.height='';const base=sq.clientHeight-Math.max(...labs.map(d=>d.offsetHeight))-8;let per=1;
+    for(;p>5;p-=.5){per=Math.max(1,Math.floor((cw-18)/p));if(gs.every(g=>Math.ceil(g.a.length/per)*p<=base))break}
+    gs.forEach((g,c)=>{g.a.forEach((x,j)=>put(x,c*cw+j%per*p,base-(Math.floor(j/per)+1)*p));labs[c].style.left=c*cw+'px';labs[c].style.top=base+8+'px'});
+  }else{
+    const per=Math.max(12,Math.floor(W/18));p=W/per;let y=0;
+    gs.forEach((g,c)=>{labs[c].style.top=y+'px';y+=labs[c].offsetHeight+4;g.a.forEach((x,j)=>put(x,j%per*p,y+Math.floor(j/per)*p));y+=Math.ceil(g.a.length/per)*p+14});
+    sq.style.height=y+'px';
+  }
+  sqs.forEach(el=>el.style.width=p-3+'px');
+  $('#sqnote').textContent=by==='later'?'Percentages are shares of all '+X.length+'.':'Percentages are the share that saw some action, done or in part.';
+}
+$('#by').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;by=b.dataset.by;$$('#by button').forEach(x=>x.setAttribute('aria-pressed',x===b));hideTip();laySort()});
+$('#find').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase(),hit=X.filter(x=>{const t=D.tips[x.k];const h=q&&(t[0]+' '+t[3]+' '+t[4]).toLowerCase().includes(q);sqs[x.i].classList.toggle('hit',!!h);return h});
+  sq.classList.toggle('finding',!!q);$('#found').textContent=q?(hit.length?`${hit.length} found: ${tally(hit)}`:'None found: try a broader word'):'';
+});
+
+// 2. follow the flow
+const COLS=[['What was asked',x=>x.ask,D.asks],['What the Government said',x=>x.resp,D.resp],['What followed',x=>x.s,D.codes.map(k=>[k,D.labels[k]])],['Has the problem gone?',x=>x.o||null,D.outcomes]];
+const SHORTER={publish:'Publish',research:'Research',plan:'Plan or target',policy:'Policy or rule',money:'Spend more',practice:'Work differently',body:'New body',partial:'In part',already:'Already doing it',note:'Noted',other:'Other or none'};
+const fb=$('#flowbox');let on=null;
+function drawFlow(){
+  const small=fb.clientWidth<980,W=Math.max(small?570:760,fb.clientWidth),H=fb.clientHeight-2;if(!fb.clientWidth||H<120)return;
+  const L=small?130:236,Rt=112,nw=9,nm2=n=>small&&SHORTER[n.id]||n.l,top=30,gap=15,span=W-L-Rt-nw,xs=[L,L+span*.34,L+span*.7,W-Rt-nw],k=(H-top-gap*6-4)/X.length,inS=on?x=>COLS[on[0]][1](x)===on[1]:()=>true,nodes=[];
+  COLS.forEach(([,get,opts],c)=>{const g=c===3?gap*1.8:(H-top-4-X.length*k)/(opts.length-1);let y=top;opts.forEach(([id,l])=>{const n=many(X,x=>get(x)===id);nodes.push({c,id,l,n,y,h:n*k,a:y,b:y});y+=n*k+g})});
+  const N=(c,id)=>nodes.find(n=>n.c===c&&n.id===id);let back='',front='';
+  for(let c=0;c<3;c++){
+    const A=COLS[c],B=COLS[c+1],ls=[];
+    A[2].forEach(([a],i)=>B[2].forEach(([b],j)=>D.codes.forEach((s,q)=>{const m=X.filter(x=>x.s===s&&A[1](x)===a&&B[1](x)===b);if(m.length)ls.push({a:N(c,a),b:N(c+1,b),i,j,q,s,n:m.length,m:many(m,inS)})})));
+    ls.sort((p,q)=>p.i-q.i||p.j-q.j||p.q-q.q).forEach(l=>{l.y0=l.a.a;l.a.a+=l.n*k});
+    ls.sort((p,q)=>p.j-q.j||p.i-q.i||p.q-q.q).forEach(l=>{l.y1=l.b.b;l.b.b+=l.n*k});
+    const x0=xs[c]+nw,x1=xs[c+1],mx=(x0+x1)/2,rib=(l,n)=>`M${x0} ${l.y0}C${mx} ${l.y0} ${mx} ${l.y1} ${x1} ${l.y1}v${n*k}C${mx} ${l.y1+n*k} ${mx} ${l.y0+n*k} ${x0} ${l.y0+n*k}Z`;
+    ls.forEach(l=>{if(l.m<l.n)back+=`<path class="ghost" d="${rib(l,l.n)}"/>`;if(l.m)front+=`<path class="s-${l.s}" d="${rib(l,l.m)}"/>`});
+  }
+  fb.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Flow of ${X.length} recommendations, from what was asked to whether the problem has gone">${back}${front}${COLS.map((c,i)=>`<text class="hd" x="${i?i===3?W:xs[i]-2:L+nw}" y="13" text-anchor="${i===0||i===3?'end':'start'}">${small?['Asked','The response','What followed','Solved?'][i]:c[0]}</text>`).join('')}${nodes.map(n=>{
+    const m=on?many(X,x=>COLS[n.c][1](x)===n.id&&inS(x)):n.n,y=n.y+n.h/2+5,num=`<tspan class="n">${m}</tspan>`,hx=n.c?xs[n.c]-4:0,hw=n.c===0?L+nw+4:n.c===3?Rt+nw+4:nm2(n).length*7.4+nw+38;
+    return `<g class="nd" role="button" tabindex="0" data-c="${n.c}" data-id="${n.id}" aria-pressed="${!!on&&on[0]===n.c&&on[1]===n.id}" aria-label="${esc(n.l)}: ${n.n} recommendations"><rect class="hit" x="${hx}" y="${n.y+n.h/2-Math.max(n.h/2+3,11)}" width="${hw}" height="${Math.max(n.h+6,22)}" rx="4" fill="transparent"/><rect class="b" x="${xs[n.c]}" y="${n.y}" width="${nw}" height="${Math.max(2,n.h)}" rx="2"/>${n.c?`<text x="${xs[n.c]+nw+7}" y="${y}">${num} ${esc(nm2(n))}</text>`:`<text x="${L-8}" y="${y}" text-anchor="end">${esc(nm2(n))} ${num}</text>`}</g>`}).join('')}</svg>`;
+  const a=X.filter(inS),j=a.filter(x=>x.o),nm=on?label(COLS[on[0]][2],on[1]):'',yes=many(a,x=>x.resp==='accept'||x.resp==='partial'),no=many(a,x=>x.resp==='reject');
+  $('#say').innerHTML=!on?`<b>All ${X.length}:</b> ${tally(a)}.`:on[0]<2?`<b>${esc(nm)}, ${a.length}:</b> ${tally(a)}.${j.length?` The problem has gone in ${many(j,x=>x.o==='solved')||'none'} of the ${j.length} that saw action.`:''}`
+    :`<b>${esc(nm)}, ${a.length}:</b> the response had accepted ${yes||'none'} in whole or in part, and refused ${no||'none'}.`;
+  $('#flowall').hidden=!on;
+}
+const pick=g=>{const c=+g.dataset.c,id=g.dataset.id;on=on&&on[0]===c&&on[1]===id?null:[c,id];drawFlow();return [c,id]};
+fb.addEventListener('click',e=>{const g=e.target.closest('.nd');if(g)pick(g)});
+fb.addEventListener('keydown',e=>{const g=e.target.closest('.nd');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const [c,id]=pick(g);const n=fb.querySelector(`.nd[data-c="${c}"][data-id="${id}"]`);if(n)n.focus()}});
+$('#flowall').addEventListener('click',()=>{on=null;drawFlow()});
+
+// 3. run the clock
+const mth=$('#mth'),TOP=+mth.max,mv=v=>v==='B'?-1:v,PN=D.timed.map(t=>({...t,a:X.filter(x=>x.slug===t.slug).sort((p,q)=>(p.t?mv(p.t[1]):999)-(q.t?mv(q.t[1]):999)||(p.t?mv(p.t[0]):0)-(q.t?mv(q.t[0]):0)||p.i-q.i)})),TA=PN.flatMap(p=>p.a),rowsMax=Math.max(...PN.map(p=>p.a.length));
+let T=TOP,timer=0;
+function drawClock(){
+  PN.forEach((p,i)=>{
+    const g=$(`#pns svg[data-p="${i}"]`),W=g.clientWidth,H=g.clientHeight;if(!W||!H)return;
+    const foot=20,x0=24,x=m=>m<0?8:x0+(W-x0-8)*m/TOP,rh=(H-foot-4)/rowsMax,r=Math.min(rh*.36,6.5);let o='',h='';
+    if(p.obs<TOP-1)o+=`<rect x="${x(p.obs)}" y="0" width="${W-x(p.obs)}" height="${H-foot}" fill="var(--soft)"/>`;
+    for(let m=0;m<=TOP;m+=12)o+=`<line x1="${x(m)}" x2="${x(m)}" y1="0" y2="${H-foot}" stroke="var(--line)" stroke-width="${m?1:2}"/><text x="${x(m)}" y="${H-4}" text-anchor="middle">${m?m/12+(W>230?' yr':''):'0'}</text>`;
+    p.a.forEach((q,j)=>{const y=4+rh*(j+.5),c=`s-${q.s}`;h+=`<a class="rw ${c}" href="#${q.k.replace(':','-r')}" data-k="${q.k}" tabindex="-1"><rect x="0" y="${y-rh/2}" width="${W}" height="${rh}"/>`;
+      if(!q.t)h+=`<line class="way" x1="3" x2="14" y1="${y}" y2="${y}" stroke-width="3"/>`;
+      else{const a=mv(q.t[0]),b=mv(q.t[1]);if(a<=T&&a<b)h+=`<line class="way" x1="${x(a)}" x2="${x(Math.min(T,b))}" y1="${y}" y2="${y}" stroke-width="${r*.7}" stroke-opacity=".5"/><circle class="st1" cx="${x(a)}" cy="${y}" r="${r*.85}"/>`;if(b<=T)h+=`<circle class="go" cx="${x(b)}" cy="${y}" r="${r}"/>`}
+      h+='</a>'});
+    if(T<TOP)h+=`<line x1="${x(T)}" x2="${x(T)}" y1="0" y2="${H-foot}" stroke="var(--fg)" stroke-width="2" pointer-events="none"/>`;
+    g.setAttribute('viewBox',`0 0 ${W} ${H}`);g.innerHTML=o+h;
+    $('#pc'+i).textContent=`${many(p.a,q=>q.t&&mv(q.t[1])<=T)} of ${p.a.length} ${T>=TOP?'saw action':'so far'}`;
+  });
+  const n=many(TA,q=>q.t&&mv(q.t[1])<=T),f=many(TA,q=>q.t&&mv(q.t[0])<=T)-n;
+  $('#now').innerHTML=T>=TOP?`<b>By ${esc(D.asof)}:</b> ${n} of ${TA.length} had seen action; ${TA.length-n} had not.`:`<b>${T?mo(T)+' after':'At'} the response:</b> ${n} of ${TA.length} had got to where they stand now${f?`, and ${f} more had taken a first step`:''}.`;
+  mth.value=T;mth.setAttribute('aria-valuetext',$('#now').textContent);
+}
+const stop=()=>{clearInterval(timer);timer=0;$('#play').textContent='Play'};
+$('#play').addEventListener('click',()=>{if(timer)return stop();if(T>=TOP)T=0;hideTip();$('#play').textContent='Pause';drawClock();timer=setInterval(()=>{T=Math.min(TOP,T+(reduce?12:1));drawClock();if(T>=TOP)stop()},reduce?900:170)});
+mth.addEventListener('input',()=>{stop();T=+mth.value;drawClock()});
+const redraw=new ResizeObserver(es=>es.forEach(e=>e.target===sq?laySort():e.target===fb?drawFlow():drawClock()));
+[sq,fb,$('#pns')].forEach(x=>redraw.observe(x));
+if(document.fonts)document.fonts.ready.then(()=>{laySort();drawFlow()});
 
 /* ---------- start ---------- */
 if(location.hash&&!toRow(location.hash.slice(1),false)){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
