@@ -29,3 +29,7 @@ Run in this order (Python 3 with pandas, scipy and statsmodels):
    the size of each ask, whether it needed new money, and whether the response named a vehicle for it
    (`coding/part_patterns.json`, `size_2022on.json`, `vehicle_2022on.json`, `done_routes.json`), and
    writes `data/results_recent.json`.
+
+## Interactive views (`viz/`)
+
+`viz/build_explorer.py OUT` builds the recommendations explorer, one self-contained page with four views (sort, flow, clock, like), from the coded data and `viz/explorer_template.html`. `viz/build_slides.py SLIDES_DIR EXPLORER_URL blobs.json` writes the five slides at the end of the deck: `viz/sorts_embed.html`, which plays by itself, and four that show the explorer's views live, with a still picture (`blobs.json` gives each picture's address) for viewers who can't load them. Rebuild both if any code changes.

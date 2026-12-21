@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Recommendations explorer</title>
+<meta name="claude:search" content="An interactive data page on 260 recommendations from ten House of Lords Science and Technology Committee reports, 2021 to 2026. People sort one dot per recommendation by report, kind of ask or response, trace each group from ask to outcome in a flow diagram, move a month slider to see when action came, and look up past recommendations like one they are drafting. Cream page with blue and orange marks; a Sankey, a dot plot and a lookup tool.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+/* One light palette in both themes: the page is shown inside the slideshow, whose look it shares. */
+:root{color-scheme:light;--bg:#FAF7F2;--bg2:#F1ECE3;--ink:#1C2230;--body:#4A4F5C;--muted:#5E626D;--rule:#D9D2C5;--claret:#7E1F2E;--done:#1F5FA8;--part:#4C8FD9;--prom:#B8B1A6;--none:#D9622B}
+*{box-sizing:border-box;min-width:0}
+html{font-size:16px;scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,3vw)}
+h1,h2{font-family:"EB Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(26px,3vw,36px)}
+p{margin:0}.lede{color:var(--body);max-width:68ch;margin-top:10px}
+a{color:var(--claret)}:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+button,select,input{font:inherit;color:inherit}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.play{min-height:2.5rem;padding:.3rem .85rem;border:1.5px solid var(--rule);border-radius:999px;background:var(--bg);cursor:pointer;font-weight:600;font-size:.94rem}
+.seg button:hover{border-color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.94rem;color:var(--body)}
+.key span,.tag{display:inline-flex;align-items:center;gap:.45em;white-space:nowrap}
+.key i,.tag i{width:.8em;height:.8em;border-radius:3px;flex:none;background:var(--c)}
+.view{display:flex;flex-direction:column;gap:14px;background:var(--bg)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.plot{position:relative}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+section{padding:clamp(28px,4vw,52px) 0}
+section:nth-of-type(even){background:var(--bg2)}section:nth-of-type(even) .view{background:var(--bg2)}
+section .view{margin-top:20px}
+/* inside the slideshow the frame is wide and short: fill it, and size the type with it */
+@media (min-aspect-ratio:12/5) and (min-width:700px){html{font-size:1.44vw}.view{height:100vh;padding:.25rem .35rem .3rem;gap:.6rem;background:var(--bg)!important}.wrap{max-width:none}section{padding-top:0}section .view{margin-top:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap" style="padding-top:clamp(24px,4vw,48px)">
+<h1>260 recommendations, one dot each</h1>
+<p class="lede">What the House of Lords Science and Technology Committee asked for in ten reports since 2021, what the Government said, and what had happened by December 2026. Four ways to explore them: <a href="#sort">sort them</a>, <a href="#flow">trace them</a>, <a href="#clock">time them</a> or <a href="#like">look up ones like yours</a>.</p>
+</header>
+
+<section>
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1fr) 18rem;gap:1.4rem}
+#dots{height:clamp(340px,54vh,480px)}
+#dots button{position:absolute;left:0;top:0;padding:0;border:0;border-radius:22%;background:var(--c);cursor:pointer;transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .25s,width .4s,height .4s}
+#dots.find button:not(.hit){opacity:.16}
+#dots button.on{outline:3px solid var(--ink);outline-offset:1px;z-index:2}
+#dots .lab{position:absolute;font-size:.94rem;line-height:1.22;color:var(--body)}
+#dots .lab b{display:block;color:var(--ink)}#dots .tight{font-size:.76rem}
+.card{background:var(--bg2);border-radius:10px;padding:1rem 1.1rem;align-self:start;max-height:100%;overflow:auto}
+section:nth-of-type(even) .card{background:var(--bg)}
+.card h3{margin:0 0 .5rem;font-size:1.06rem;line-height:1.28}
+.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.16rem .8rem;margin:0 0 .6rem;font-size:.94rem;line-height:1.35}
+.card dt{color:var(--muted)}.card dd{margin:0}.card p{font-size:.94rem;line-height:1.4;color:var(--body)}
+#q{min-height:2.5rem;width:13rem;padding:.3rem .8rem;border:1.5px solid var(--rule);border-radius:999px;background:#fff;font-size:max(16px,.94rem)}
+@media (max-width:760px){.split{grid-template-columns:minmax(0,1fr)}#dots{height:auto}}
+@media (min-aspect-ratio:12/5) and (min-width:700px){.split{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) 16.5rem}#dots{height:auto}section .card{background:var(--bg2)!important}}
+</style>
+<div class="wrap">
+<h2>Sort them</h2>
+<p class="lede">Regroup the dots to see which kinds of recommendation went where. Point at a dot, or tap it, to read the recommendation.</p>
+<div class="view" id="sort" data-embeddable>
+<div class="bar"><div class="seg" id="by" role="group" aria-label="Group by"></div><label><span class="sr">Find recommendations containing</span><input id="q" type="search" placeholder="Find, e.g. hydrogen" autocomplete="off"></label></div>
+<div class="split"><div class="plot" id="dots"></div><div class="card" id="one" aria-live="polite"></div></div>
+<div class="key"><span id="k1" style="display:contents"></span><span id="pn"></span></div>
+</div>
+</div>
+</section>
+
+<section>
+<style>
+#flowbox{height:clamp(400px,58vh,540px);overflow-x:auto}
+#flowbox svg{display:block;min-width:640px;width:100%;height:100%}
+#flow text{font-size:.94rem;fill:var(--ink);paint-order:stroke;stroke:var(--bg2);stroke-width:5px;stroke-linejoin:round}
+#flow text .n{font-weight:700}
+#flow .hd{font-size:.94rem;font-weight:700;fill:var(--claret)}
+#flow .nd{cursor:pointer}#flow .nd rect.b{fill:var(--ink)}#flow .nd:hover rect.b,#flow .nd[aria-pressed=true] rect.b{fill:var(--claret)}
+#flow .nd:focus-visible{outline:none}#flow .nd:focus-visible rect.b{stroke:var(--claret);stroke-width:4px}
+#flow .s{fill-opacity:.78;transition:fill-opacity .25s}#flow .ghost{fill:#CFC8BB;fill-opacity:.45}
+#say{font-size:1.06rem;line-height:1.4;min-height:2.8em}
+@media (min-aspect-ratio:12/5) and (min-width:700px){#flowbox{height:auto;flex:1;min-height:0}#flow text{stroke:var(--bg)}#say{min-height:1.4em}}
+</style>
+<div class="wrap">
+<h2>Trace them</h2>
+<p class="lede">Each strand runs from what was asked, through what the Government said, to what happened and whether the problem went away. Pick any step to follow only the recommendations that passed through it.</p>
+<div class="view" id="flow" data-embeddable>
+<p id="say" aria-live="polite"></p>
+<div id="flowbox"></div>
+<div class="bar"><div class="key" id="k2"></div><div class="seg"><button type="button" id="flowall">Show all 260</button></div></div>
+</div>
+</div>
+</section>
+
+<section>
+<style>
+#panels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem;height:clamp(380px,56vh,500px)}
+#panels>div{display:flex;flex-direction:column;min-height:0}
+#panels h3{margin:0 0 .3rem;font-size:1rem;line-height:1.25}#panels h3 span{font-weight:400;color:var(--body);display:block;font-size:.94rem}
+#panels svg{flex:1;min-height:0;width:100%;display:block;touch-action:pan-y}
+#clock text{font-size:.84rem;fill:var(--muted)}
+#t{flex:1 1 12rem;height:2.5rem;accent-color:var(--claret);cursor:pointer}
+.play{background:var(--claret);border-color:var(--claret);color:#fff;min-width:6.2rem}
+.now{font-size:1.06rem;line-height:1.4}.now b{font-size:1.5rem;font-family:"EB Garamond",Georgia,serif;font-weight:600}
+#who{font-size:.94rem;color:var(--body);min-height:1.5em}
+@media (max-width:760px){#panels{grid-template-columns:repeat(2,minmax(0,1fr));height:760px}}
+@media (min-aspect-ratio:12/5) and (min-width:700px){#panels{height:auto;flex:1;min-height:0}}
+</style>
+<div class="wrap">
+<h2>Time them</h2>
+<p class="lede">The four reports from 2022 to 2024. Each row is one recommendation; the clock starts when the Government responded. An open dot is the first step after that, a filled one the step that brought it to where it is now.</p>
+<div class="view" id="clock" data-embeddable>
+<p class="now" id="now" aria-live="off"></p>
+<div class="bar" style="flex-wrap:nowrap"><button type="button" class="play" id="play">Play</button><label class="sr" for="t">Months after the response</label><input type="range" id="t" min="0" max="56" step="1" value="56"></div>
+<div id="panels"></div>
+<p id="who" aria-live="polite">Point at a row to see which recommendation it is.</p>
+<div class="key" id="k3"></div>
+</div>
+</div>
+</section>
+
+<section>
+<style>
+.like{display:grid;grid-template-columns:15rem minmax(0,1fr) minmax(0,1fr);gap:1.8rem;flex:1;min-height:0}
+.like form{display:grid;gap:.7rem;align-content:start}
+.like label{display:grid;gap:.15rem;font-weight:600;font-size:.94rem}
+.like select{min-height:2.6rem;padding:.2rem .6rem;border:1.5px solid var(--rule);border-radius:8px;background:#fff;font-size:max(16px,.94rem);font-weight:400;width:100%}
+#res h3,#mlist h3{margin:0;font-size:1rem}
+#res .big{font:600 2.6rem/1 "EB Garamond",Georgia,serif}
+#res .rows{display:grid;grid-template-columns:7.6rem minmax(0,1fr) 4.6rem;gap:.28rem .7rem;align-items:center;font-size:.94rem;margin:.4rem 0 .9rem}
+#res .rows span:nth-child(3n+2){background:var(--rule);border-radius:3px;overflow:hidden}
+#res .rows i{display:block;height:.95rem;border-radius:3px;background:var(--c);min-width:0}
+#res .rows span:nth-child(3n){font-variant-numeric:tabular-nums;white-space:nowrap}
+.warn{font-size:.94rem;color:var(--body);line-height:1.4}
+#mlist{display:flex;flex-direction:column;min-height:0;max-height:32rem}
+#mlist ul{list-style:none;margin:.4rem 0 0;padding:0 .6rem 0 0;overflow:auto;flex:1;min-height:0}
+#mlist li{display:grid;grid-template-columns:.8rem minmax(0,1fr);gap:.6rem;padding:.4rem 0;border-top:1px solid var(--rule);font-size:.94rem;line-height:1.35}
+#mlist li i{width:.8rem;height:.8rem;border-radius:3px;background:var(--c);margin-top:.25em}
+#mlist li small{display:block;font-size:.88rem;color:var(--muted)}
+@media (max-width:900px){.like{grid-template-columns:minmax(0,1fr)}.like form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-aspect-ratio:12/5) and (min-width:700px){.like{grid-template-columns:15rem minmax(0,1fr) minmax(0,1fr)}.like form{grid-template-columns:minmax(0,1fr)}#mlist{max-height:none}#res .rows{gap:.16rem .7rem;margin:.3rem 0 .6rem}}
+</style>
+<div class="wrap">
+<h2>Look up ones like yours</h2>
+<p class="lede">Describe a recommendation you are drafting to see what became of similar ones. It is a record of what happened, not a forecast.</p>
+<div class="view" id="like" data-embeddable>
+<div class="like">
+<form id="f">
+<label for="fa">What it asks for<select id="fa"></select></label>
+<label for="fs">Size of the ask<select id="fs"><option value="">Any size</option><option value="s">Small</option><option value="m">Medium</option><option value="l">Large</option></select></label>
+<label for="fm">Big new public money<select id="fm"><option value="">Either</option><option value="1">Needed</option><option value="0">Not needed</option></select></label>
+<label for="fo">Names who should act<select id="fo"><option value="">Either</option><option value="1">Yes</option><option value="0">No</option></select></label>
+<label for="fd">Sets a deadline<select id="fd"><option value="">Either</option><option value="1">Yes</option><option value="0">No</option></select></label>
+</form>
+<div id="res" aria-live="polite"></div>
+<div id="mlist"></div>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="wrap" style="padding-top:28px;padding-bottom:48px">
+<h2 style="font-size:24px">About the data</h2>
+<p class="lede" style="font-size:15px">Paraphrases are ours; the reports have the full wording. For the seven reports since 2022, the kind of ask, what happened and whether the problem was solved come from the <a href="https://lords-inquiries.github.io/science-and-tech-impact/">impact review</a>. The rest was coded by Claude, an AI model, from the Government’s responses and public sources, and has not been checked by a second coder. Size, money and vehicle are coded for the six reports since August 2022; months for the four from 2022 to 2024, from dates in the review’s notes, so treat them as approximate. Action after a recommendation does not show the recommendation caused it.</p>
+</footer>
+
+<script>
+{
+const D=__DATA__;
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const REP=D.reports,ASK={publish:'Publish or explain',research:'Research or monitor',plan:'Strategy, plan or target',policy:'Policy or rule',practice:'Work differently',money:'Spend more',body:'New or reformed body'};
+const RESP={accept:'Accepted',partial:'In part or in principle',already:'Already doing it',note:'Noted, will consider',alt:'Another route',none:'No answer',reject:'Refused'};
+const LAT={done:'Done',part:'Done in part',accepted:'Promised, not yet done',none:'No sign of action',rejected:'Turned down',back:'Gone backwards'};
+const ST={done:['Done','--done'],part:['Done in part','--part'],prom:['Promised, not yet done','--prom'],none:['Nothing: no sign, turned down or reversed','--none']},SK=Object.keys(ST);
+const PROB={solved:'Solved',partly:'Partly solved',not:'Not solved'},SIZE={s:'Small',m:'Medium',l:'Large'};
+const R=D.rows.map((a,i)=>{const [rep,n,ask,names,st,dated,later,prob,size,money,veh,first,cur,gist]=a;return {i,rep,n,ask,names,st,dated,later,prob,size,money,veh,first,cur,gist,s:later==='done'||later==='part'?later:later==='accepted'?'prom':'none'}});
+const col=s=>`var(${ST[s][1]})`,count=(a,f)=>a.reduce((k,x)=>k+(f(x)?1:0),0),pct=(a,b)=>b?Math.round(100*a/b)+'%':'–';
+const key=SK.map(s=>`<span><i style="--c:${col(s)}"></i>${ST[s][0]}</span>`).join('');$('#k1').innerHTML=$('#k2').innerHTML=key;
+const S={by:'later',q:'',sel:null,flow:null,t:56,like:{fa:'body',fs:'',fm:'',fo:'',fd:''}};
+
+/* ---------- sort ---------- */
+const BY={
+  later:['What happened',r=>r.s,SK.map(s=>[s,s==='none'?'Nothing':ST[s][0]])],
+  rep:['Report',r=>r.rep,REP.map((x,i)=>[i,x.name])],
+  ask:['Kind of ask',r=>r.ask,['publish','practice','policy','plan','research','money','body'].map(k=>[k,ASK[k]])],
+  st:['Response',r=>r.st,Object.entries(RESP)],
+  size:['Size of ask',r=>r.size||'x',[...Object.entries(SIZE),['x','Not coded (before August 2022)']]],
+  veh:['Work already under way',r=>r.veh===''?'x':r.veh,[[1,'Response named a scheme, strategy or Budget under way'],[0,'It did not'],['x','Not coded (before August 2022)']]]};
+const dots=$('#dots');
+$('#by').innerHTML=Object.entries(BY).map(([k,v])=>`<button type="button" data-k="${k}">${v[0]}</button>`).join('');
+dots.innerHTML=R.map(r=>`<button type="button" data-i="${r.i}" tabindex="-1" style="--c:${col(r.s)}" aria-label="${esc(REP[r.rep].name)} ${r.n}: ${esc(r.gist)}. ${RESP[r.st]}; ${LAT[r.later]}."></button>`).join('');
+const el=[...dots.querySelectorAll('button')];let order=[],pos=[],pitch=16;
+const hit=r=>{const q=S.q.trim().toLowerCase();return q&&(r.gist+' '+REP[r.rep].name).toLowerCase().includes(q)};
+function lay(){
+  const [,get,groups]=BY[S.by],W=dots.clientWidth,rem=parseFloat(getComputedStyle(document.documentElement).fontSize),wide=W>=620;
+  if(!W)return;
+  const gs=groups.map(([k,l])=>({l,a:R.filter(r=>get(r)===k).sort((a,b)=>SK.indexOf(a.s)-SK.indexOf(b.s)||a.i-b.i)}));
+  const lab=[];order=[];
+  const words=g=>`<b>${esc(g.l)}</b>${g.a.length}<span class="pc"> · ${S.by==='later'?pct(g.a.length,260):pct(count(g.a,r=>r.s==='done'||r.s==='part'),g.a.length)}</span>`;
+  if(wide){
+    dots.style.height='';const H=dots.clientHeight,lh=rem*(gs.length>4?5:4),cw=W/gs.length,gap=rem*.9;
+    for(pitch=rem*1.55;pitch>5;pitch-=.25){const per=Math.floor((cw-gap)/pitch);if(per>0&&gs.every(g=>Math.ceil(g.a.length/per)*pitch<=H-lh))break}
+    const per=Math.floor((cw-gap)/pitch);
+    gs.forEach((g,c)=>{g.a.forEach((r,j)=>{pos[r.i]=[c*cw+(j%per)*pitch,H-lh-(Math.floor(j/per)+1)*pitch];order.push(r.i)});lab.push(`<div class="lab${gs.length>7?' tight':''}" style="left:${c*cw}px;top:${H-lh+6}px;width:${cw-8}px">${words(g)}</div>`)});
+  }else{
+    let y=0;pitch=Math.min(17,W/20);const per=Math.floor(W/pitch);
+    gs.forEach(g=>{lab.push(`<div class="lab" style="left:0;top:${y}px;width:100%">${words(g).replace('</b>',' </b>').replace('<b>','<b style="display:inline">')}</div>`);y+=rem*(g.l.length>28?2.7:1.5);g.a.forEach((r,j)=>{pos[r.i]=[(j%per)*pitch,y+Math.floor(j/per)*pitch];order.push(r.i)});y+=Math.ceil(g.a.length/per)*pitch+rem*.9});
+    dots.style.height=y+'px';
+  }
+  dots.querySelectorAll('.lab').forEach(x=>x.remove());dots.insertAdjacentHTML('beforeend',lab.join(''));
+  const d=pitch*.84;el.forEach((b,i)=>{b.style.width=b.style.height=d+'px';b.style.transform=`translate(${pos[i][0]}px,${pos[i][1]}px)`;b.tabIndex=i===(S.sel??order[0])?0:-1});
+}
+function show(i){
+  S.sel=i;el.forEach((b,j)=>b.classList.toggle('on',j===i));
+  if(i==null){const h=R.filter(hit);$('#one').innerHTML=S.q.trim()?`<h3>${h.length} ${h.length===1?'recommendation mentions':'recommendations mention'} “${esc(S.q.trim())}”</h3><p>${h.length?`${count(h,r=>r.s==='done')} done, ${count(h,r=>r.s==='part')} in part, ${count(h,r=>r.s==='prom')} promised, ${count(h,r=>r.s==='none')} saw nothing.`:'Try a broader word. The search covers our short paraphrases and the report names.'}</p>`:`<h3>Pick a dot</h3><p>Each is one recommendation, coloured by what had happened to it by December 2026.</p>`;return}
+  const r=R[i],p=REP[r.rep],nm=[...r.names].map(c=>({O:'who should act',D:'a deadline',N:'a number'}[c]));
+  $('#one').innerHTML=`<h3>${esc(r.gist)}</h3><dl><dt>Report</dt><dd>${esc(p.name)}, ${p.year}</dd><dt>Ask</dt><dd>${ASK[r.ask]}${nm.length?'; names '+nm.join(' and '):''}</dd><dt>Response</dt><dd>${RESP[r.st]}${r.dated?', with a date':''}</dd><dt>Since then</dt><dd><span class="tag"><i style="--c:${col(r.s)}"></i>${LAT[r.later]}</span></dd>${r.prob?`<dt>Problem</dt><dd>${PROB[r.prob]}</dd>`:''}</dl>${p.slug?`<p><a target="_blank" rel="noopener" href="https://lords-inquiries.github.io/science-and-tech-impact/#${p.slug}-r${r.n}">Read it in full on the tracker</a></p>`:''}`;
+}
+function setBy(k){S.by=k;$('#pn').textContent=k==='later'?'%: share of all 260':'%: share done at least in part';document.querySelectorAll('#by button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));lay()}
+$('#by').onclick=e=>{const b=e.target.closest('button');if(b)setBy(b.dataset.k)};
+function find(){dots.classList.toggle('find',!!S.q.trim());el.forEach((b,i)=>b.classList.toggle('hit',!!hit(R[i])));show(null)}
+$('#q').oninput=e=>{S.q=e.target.value;find()};
+let pinned=false;
+dots.addEventListener('pointerover',e=>{const b=e.target.closest('button');if(b&&e.pointerType!=='touch'&&!pinned)show(+b.dataset.i)});
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){pinned=false;return}const i=+b.dataset.i;pinned=!(pinned&&S.sel===i);show(i)});
+dots.addEventListener('focusin',e=>{const b=e.target.closest('button');if(b&&b.matches(':focus-visible'))show(+b.dataset.i)});
+dots.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1,ArrowUp:1,ArrowDown:-1}[e.key];if(!d)return;e.preventDefault();const k=order.indexOf(+document.activeElement.dataset.i),n=order[(k+d+order.length)%order.length];el.forEach(b=>b.tabIndex=-1);el[n].tabIndex=0;el[n].focus();show(n)});
+
+/* ---------- flow ---------- */
+const other=r=>r.st==='alt'||r.st==='none'?'other':r.st;
+const COLS=[['What was asked',r=>r.ask,['publish','practice','policy','plan','research','money','body'].map(k=>[k,ASK[k]])],
+ ['What the Government said',other,[['accept','Accepted'],['partial','In part or in principle'],['already','Already doing it'],['note','Noted, will consider'],['other','Another route, or no answer'],['reject','Refused']]],
+ ['What happened',r=>r.s,[['done','Done'],['part','Done in part'],['prom','Promised'],['none','Nothing']]],
+ ['Has the problem gone?',r=>r.s==='done'||r.s==='part'?(r.prob||'nj'):null,[['solved','Solved'],['partly','Partly'],['not','No'],['nj','Not judged (2021)']]]];
+function drawFlow(){
+  const box=$('#flowbox'),rem=parseFloat(getComputedStyle(document.documentElement).fontSize),W=Math.max(640,box.clientWidth),H=box.clientHeight-2;if(!box.clientWidth||H<100)return;
+  const L=rem*12.6,Rt=rem*10.2,nw=rem*.62,top=rem*2,xs=[L,L+(W-L-Rt-nw)*.35,L+(W-L-Rt-nw)*.7,W-Rt-nw],gap=rem*1.0;
+  const k=(H-top-gap*6-4)/260,nodes=[],sel=S.flow,inS=sel?r=>COLS[sel[0]][1](r)===sel[1]:()=>true;
+  COLS.forEach(([,get,ns],c)=>{const tot=count(R,r=>get(r)!=null),free=H-top-4-tot*k,g=c===3?gap:free/(ns.length-1||1)*(c===2?.5:1);let y=top+(c===2?free*.25*0:0);ns.forEach(([id,l])=>{const n=count(R,r=>get(r)===id);nodes.push({c,id,l,n,y,h:n*k,out:y,inn:y});y+=n*k+(c===3?gap*1.6:g)})});
+  const N=(c,id)=>nodes.find(x=>x.c===c&&x.id===id);let paths='';
+  for(let c=0;c<3;c++){const A=COLS[c],B=COLS[c+1],ls=[];
+    A[2].forEach(([a],ai)=>B[2].forEach(([b],bi)=>SK.forEach((s,si)=>{const m=R.filter(r=>A[1](r)===a&&B[1](r)===b&&r.s===s);if(m.length)ls.push({a:N(c,a),b:N(c+1,b),ai,bi,si,s,n:m.length,m:count(m,inS)})})));
+    ls.sort((p,q)=>p.ai-q.ai||p.bi-q.bi||p.si-q.si).forEach(l=>{l.y0=l.a.out;l.a.out+=l.n*k});
+    ls.sort((p,q)=>p.bi-q.bi||p.ai-q.ai||p.si-q.si).forEach(l=>{l.y1=l.b.inn;l.b.inn+=l.n*k});
+    const x0=xs[c]+nw,x1=xs[c+1],mx=(x0+x1)/2,rib=(l,n)=>`M${x0} ${l.y0}C${mx} ${l.y0} ${mx} ${l.y1} ${x1} ${l.y1}V${l.y1+n*k}C${mx} ${l.y1+n*k} ${mx} ${l.y0+n*k} ${x0} ${l.y0+n*k}Z`;
+    ls.forEach(l=>{if(l.m<l.n)paths+=`<path class="ghost" d="${rib(l,l.n)}"/>`});
+    ls.forEach(l=>{if(l.m)paths+=`<path class="s" style="fill:${col(l.s)}" d="${rib(l,l.m)}"/>`});
+  }
+  const lab=n=>{const y=n.y+n.h/2+rem*.32,m=sel?count(R,r=>COLS[n.c][1](r)===n.id&&inS(r)):n.n,num=`<tspan class="n">${m}</tspan>`;
+    return n.c===0?`<text x="${xs[0]-8}" y="${y}" text-anchor="end">${esc(n.l)} ${num}</text>`:`<text x="${xs[n.c]+nw+8}" y="${y}">${num} ${esc(n.l)}</text>`};
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Flow of 260 recommendations from ask to response to outcome">${paths}${COLS.map((c,i)=>`<text class="hd" x="${i===0?xs[0]+nw:i===3?W:xs[i]+nw/2}" y="${rem*.9}" text-anchor="${i===0||i===3?'end':'middle'}">${c[0]}</text>`).join('')}${nodes.map(n=>`<g class="nd" role="button" tabindex="0" data-c="${n.c}" data-id="${n.id}" aria-pressed="${!!sel&&sel[0]===n.c&&sel[1]===n.id}" aria-label="${esc(n.l)}, ${n.n} recommendations"><rect x="${xs[n.c]-(n.c?6:L)}" y="${n.y-4}" width="${n.c===0?L+nw+6:n.c===3?Rt+nw:rem*11}" height="${Math.max(n.h+8,rem*1.3)}" fill="transparent"/><rect class="b" x="${xs[n.c]}" y="${n.y}" width="${nw}" height="${Math.max(2,n.h)}" rx="2"/>${lab(n)}</g>`).join('')}</svg>`;
+  const a=R.filter(inS),c=s=>count(a,r=>r.s===s),nm=sel?COLS[sel[0]][2].find(x=>x[0]===sel[1])[1]:'',j=a.filter(r=>r.prob),lead=!sel?'All 260 recommendations':`“${nm}”: ${a.length} recommendations`;
+  const mid=sel&&sel[0]>=2?`Before that, ${count(a,r=>r.st==='accept'||r.st==='partial')} had been accepted in whole or in part, and ${count(a,r=>r.st==='reject')||'none'} refused.`:`${c('done')} done, ${c('part')} done in part, ${c('prom')||'none'} promised; ${c('none')} (${pct(c('none'),a.length)}) saw nothing.`;
+  $('#say').innerHTML=`<b>${esc(lead)}.</b> ${mid}${j.length&&!(sel&&sel[0]===3)?` The problem was solved in ${count(j,r=>r.prob==='solved')} of the ${j.length} judged.`:''}`;
+  $('#flowall').setAttribute('aria-pressed',!sel);
+}
+function pick(g){const s=[+g.dataset.c,g.dataset.id];S.flow=S.flow&&S.flow[0]===s[0]&&S.flow[1]===s[1]?null:s;drawFlow();return s}
+$('#flowbox').addEventListener('click',e=>{const g=e.target.closest('.nd');if(g)pick(g)});
+$('#flowbox').addEventListener('keydown',e=>{const g=e.target.closest('.nd');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const s=pick(g);$(`#flowbox .nd[data-c="${s[0]}"][data-id="${s[1]}"]`).focus()}});
+$('#flowall').onclick=()=>{S.flow=null;drawFlow()};
+
+/* ---------- clock ---------- */
+$('#k3').innerHTML=`<span><i style="background:none;border:2px solid var(--done);border-radius:50%"></i>First step</span><span><i style="--c:var(--done);border-radius:50%"></i>Done</span><span><i style="--c:var(--part);border-radius:50%"></i>Done in part</span><span><i style="--c:var(--none);height:.2em"></i>Nothing</span><span>Left of 0: already in hand</span><span><i style="--c:#DDD9D3"></i>After December 2026</span>`;
+const mv=v=>v==='B'?-1:+v,TR=D.timed.map(t=>({...t,a:R.filter(r=>r.rep===t.rep).sort((p,q)=>(p.cur===''?999:mv(p.cur))-(q.cur===''?999:mv(q.cur))||(p.first===''?0:mv(p.first))-(q.first===''?0:mv(q.first))||p.i-q.i)}));
+$('#panels').innerHTML=TR.map((t,i)=>`<div><h3>${esc(REP[t.rep].name)}<span id="pc${i}"></span></h3><svg data-p="${i}"></svg></div>`).join('');
+const T=TR.flatMap(t=>t.a),moved=T.filter(r=>r.cur!==''),plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+function drawClock(){
+  const t=S.t,rem=parseFloat(getComputedStyle(document.documentElement).fontSize);
+  TR.forEach((p,i)=>{
+    const svg=document.querySelector(`#panels svg[data-p="${i}"]`),W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+    const foot=rem*1.5,x0=rem*1.3,x=m=>m<0?rem*.45:x0+(W-x0-rem*.5)*m/56,rh=(H-foot-4)/30,r=Math.min(rh*.36,rem*.42);let o='';
+    [0,12,24,36,48].forEach(m=>{o+=`<line x1="${x(m)}" x2="${x(m)}" y1="0" y2="${H-foot}" stroke="var(--rule)" stroke-width="${m?1:2}"/><text x="${x(m)}" y="${H-rem*.3}" text-anchor="middle">${m?m/12+' yr':'0'}</text>`});
+    if(p.obs<55.5)o+=`<rect x="${x(p.obs)}" y="0" width="${W-x(p.obs)}" height="${H-foot}" fill="#5E626D" fill-opacity=".1"/>`;
+    p.a.forEach((q,j)=>{const y=4+rh*(j+.5);if(q.cur===''){o+=`<line x1="${x(-1)-r}" x2="${x(-1)+r}" y1="${y}" y2="${y}" stroke="var(--none)" stroke-width="2.5"/>`;return}
+      const f=mv(q.first),c=mv(q.cur),k=col(q.s);if(f<=t&&f<c)o+=`<line x1="${x(f)}" x2="${x(Math.min(t,c))}" y1="${y}" y2="${y}" stroke="${k}" stroke-width="${r*.7}" stroke-opacity=".45"/><circle cx="${x(f)}" cy="${y}" r="${r*.82}" fill="var(--bg)" stroke="${k}" stroke-width="2"/>`;
+      if(c<=t)o+=`<circle cx="${x(c)}" cy="${y}" r="${r}" fill="${k}"/>`});
+    if(t<56)o+=`<line x1="${x(t)}" x2="${x(t)}" y1="0" y2="${H-foot}" stroke="var(--claret)" stroke-width="2.5"/>`;
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o;svg._rh=rh;
+    $('#pc'+i).textContent=`${count(p.a,q=>q.cur!==''&&mv(q.cur)<=t)} of ${p.a.length} ${t>=56?'saw action':'so far'}`;
+  });
+  const n=count(moved,q=>mv(q.cur)<=t),f=count(moved,q=>mv(q.first)<=t);
+  $('#now').innerHTML=`<b>${t===0?'When the Government responded':t>=56?'By December 2026':plural(t,'month')+' after the response'}</b>: ${t>=56?`${n} of ${T.length} recommendations had seen action, and ${T.length-n} had seen none.`:`${n} of ${T.length} recommendations had got to where they are now${f>n?`, and ${f-n} more had taken a first step`:''}.`}`;
+  $('#t').value=t;$('#t').setAttribute('aria-valuetext',`${plural(t,'month')} after the response: ${n} of ${T.length} at their current status`);
+}
+let tm=0;const stop=()=>{clearInterval(tm);tm=0;$('#play').textContent='Play'};
+$('#play').onclick=()=>{if(tm)return stop();if(S.t>=56)S.t=0;$('#play').textContent='Pause';drawClock();tm=setInterval(()=>{S.t++;drawClock();if(S.t>=56)stop()},220)};
+$('#t').oninput=e=>{stop();S.t=+e.target.value;drawClock()};
+$('#panels').addEventListener('pointermove',e=>{const s=e.target.closest('svg');if(!s)return;const b=s.getBoundingClientRect(),j=Math.floor(((e.clientY-b.top)*(s.viewBox.baseVal.height||b.height)/b.height-4)/s._rh),q=TR[+s.dataset.p].a[j];if(!q)return;
+  const w=v=>v==='B'?'already in hand':plural(+v,'month');$('#who').innerHTML=`<b>${esc(REP[q.rep].name)} ${q.n}: ${esc(q.gist)}.</b> ${q.cur===''?LAT[q.later]+'.':q.first===q.cur?`${LAT[q.later]}, ${q.cur==='B'?'already in hand':'at '+w(q.cur)}.`:`First step ${q.first==='B'?'already in hand':'at '+w(q.first)}; ${LAT[q.later].toLowerCase()} at ${w(q.cur)}.`}`});
+
+/* ---------- like ---------- */
+$('#fa').innerHTML='<option value="">Anything</option>'+Object.entries(ASK).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+function drawLike(){
+  const l=S.like,coded=l.fs!==''||l.fm!=='',base=coded?R.filter(r=>r.size):R,flag=(v,r,c)=>v===''||r.names.includes(c)===(v==='1');
+  const a=base.filter(r=>(!l.fa||r.ask===l.fa)&&(!l.fs||r.size===l.fs)&&(l.fm===''||String(r.money)===l.fm)&&flag(l.fo,r,'O')&&flag(l.fd,r,'D')),n=a.length,few=n<10;
+  const row=(t,k,c)=>`<span>${t}</span><span><i style="--c:${c};width:${n?100*k/n:0}%"></i></span><span><b>${k}</b>${few?'':' · '+pct(k,n)}</span>`;
+  const said=[['Accepted',['accept']],['In part',['partial']],['Already',['already']],['Noted, other',['note','alt','none']],['Refused',['reject']]];
+  $('#res').innerHTML=`<p><span class="big">${n}</span> of ${base.length} past recommendations match${coded?' (reports since August 2022)':''}</p>${n?`<h3 style="margin-top:.7rem">What the Government said</h3><div class="rows">${said.map(([t,k])=>row(t,count(a,r=>k.includes(r.st)),'#5E626D')).join('')}</div><h3>What had happened by December 2026</h3><div class="rows">${[['Done','done'],['In part','part'],['Promised','prom'],['Nothing','none']].map(([t,s])=>row(t,count(a,r=>r.s===s),col(s))).join('')}</div>`:''}<p class="warn">${!n?'Nothing matches. Set one of the choices back to “Any” or “Either”.':few?'Fewer than ten matches: read them as examples, not as odds.':'A record of past recommendations, not a forecast for yours.'}</p>`;
+  a.sort((p,q)=>SK.indexOf(p.s)-SK.indexOf(q.s)||q.rep-p.rep||p.n-q.n);
+  $('#mlist').innerHTML=n?`<h3>The matches, best outcome first</h3><ul tabindex="0" aria-label="Matching recommendations">${a.map(r=>`<li><i style="--c:${col(r.s)}"></i><span>${esc(r.gist)}<small>${esc(REP[r.rep].name)} ${r.n} · ${RESP[r.st]} · ${LAT[r.later]}</small></span></li>`).join('')}</ul>`:'';
+}
+$('#f').addEventListener('change',e=>{S.like[e.target.id]=e.target.value;drawLike()});$('#f').onsubmit=e=>e.preventDefault();
+addEventListener('claude:export',e=>e.detail.setRows('#mlist ul',R.map(r=>({Report:REP[r.rep].name,No:r.n,Recommendation:r.gist,Ask:ASK[r.ask],Response:RESP[r.st],'Since then':LAT[r.later]}))));
+
+function start(d){
+  if(d&&d.by&&BY[d.by])Object.assign(S,d);$('#q').value=S.q;for(const k in S.like)$('#'+k).value=S.like[k];
+  setBy(S.by);find();if(S.sel==null&&!S.q)show(R.findIndex(r=>r.rep===6&&r.n===42));el.forEach(b=>b.offsetWidth);drawFlow();drawClock();drawLike();
+  const ro=new ResizeObserver(()=>{lay();drawFlow();drawClock()});['#dots','#flowbox','#panels'].forEach(s=>ro.observe($(s)));
+  document.fonts?.ready.then(()=>{lay();drawFlow();drawClock()});
+}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+if(hot?.ready)hot.ready(start);else start(hot?.data??{});
+}
+</script>
+</body>
+</html>

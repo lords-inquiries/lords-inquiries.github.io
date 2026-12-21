@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>260 recommendations sorted four ways</title>
+<style>html,body{margin:0;background:#FAF7F2;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style></head><body>
+<canvas id="c" role="img" aria-label="260 squares, one per recommendation, regroup by report, kind of ask, Government response and what happened"></canvas>
+<script>
+{
+// each recommendation is four digits: report, ask, response, what happened (0 done, 1 in part, 2 promised, 3 nothing)
+const D="__CODES__",N=D.length/4,W=1664,H=672,LH=120,TOP=70;
+const C=["#1F5FA8","#4C8FD9","#B8B1A6","#D9622B"],L=["Done","Done in part","Promised, not yet done","Nothing"];
+const V=[["By report",["Ageing","Catapults","Battery strategy","Nature-based solutions","S&T superpower","Neglected pollutants","Long-duration storage","Engineering biology","Bleeding to death","Forensic science"]],
+["By what was asked",["Publish or explain","Work differently","Policy or rule","Strategy, plan or target","Research or monitor","Spend more","New or reformed body"]],
+["By what the Government said",["Accepted","In part or in principle","Already doing it","Noted, will consider","Another route","No answer","Refused"]],
+["By what happened",["Done","Done in part","Promised, not yet done","Nothing: no sign, turned down or reversed"]]];
+const F='"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif',d=(i,k)=>+D[i*4+k];
+const lay=V.map(([,g],k)=>{const cw=W/g.length,a=g.map((_,j)=>[...Array(N).keys()].filter(i=>d(i,k)===j).sort((p,q)=>d(p,3)-d(q,3)||p-q));let p=34,per;
+for(;p>6;p-=.5){per=Math.floor((cw-26)/p);if(a.every(x=>Math.ceil(x.length/per)*p<=H-LH-TOP))break}
+const xy=[];a.forEach((x,j)=>x.forEach((i,m)=>xy[i]=[j*cw+m%per*p,H-LH-(Math.floor(m/per)+1)*p]));
+return{p,xy,cw,n:a.map(x=>x.length),ok:a.map(x=>x.filter(i=>d(i,3)<2).length)}});
+const c=document.getElementById("c"),x=c.getContext("2d"),R=Math.min(2,Math.max(1,devicePixelRatio||1));c.width=W*R;c.height=H*R;
+const wrap=(t,w)=>{const o=[];let s="";for(const u of t.split(/ |(?<=-)/)){const n=s?s+(s.endsWith("-")?"":" ")+u:u;if(s&&x.measureText(n).width>w){o.push(s);s=u}else s=n}o.push(s);return o};
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function draw(a,b,t){ // t: 0 to 1.35, from view a to view b
+  x.setTransform(R,0,0,R,0,0);x.fillStyle="#FAF7F2";x.fillRect(0,0,W,H);
+  const A=lay[a],B=lay[b];
+  for(let i=0;i<N;i++){const e=ease(Math.min(1,Math.max(0,t-(i%26)*.013))),p=A.p+(B.p-A.p)*e,z=p*.84;x.fillStyle=C[d(i,3)];x.beginPath();x.roundRect(A.xy[i][0]+(B.xy[i][0]-A.xy[i][0])*e,A.xy[i][1]+(B.xy[i][1]-A.xy[i][1])*e,z,z,z*.22);x.fill()}
+  const f=Math.min(1,Math.max(0,(t-.9)/.4)),q=a===b?1:f;x.globalAlpha=q;x.textBaseline="top";
+  V[b][1].forEach((g,j)=>{x.font="700 24px "+F;x.fillStyle="#1C2230";const l=wrap(g,B.cw-12);l.forEach((s,m)=>x.fillText(s,j*B.cw,H-LH+8+m*27));x.font="400 24px "+F;x.fillStyle="#4A4F5C";x.fillText(B.n[j]+" · "+Math.round(100*(b===3?B.n[j]/N:B.ok[j]/B.n[j]))+"%",j*B.cw,H-LH+8+l.length*27)});
+  x.font="700 30px "+F;x.fillStyle="#7E1F2E";x.fillText(V[b][0],0,4);const tw=x.measureText(V[b][0]).width;x.font="400 24px "+F;x.fillStyle="#4A4F5C";x.fillText(b===3?"how many, and the share of all 260":"how many, and the share done at least in part",tw+18,9);
+  x.globalAlpha=1;let k=W;x.font="400 24px "+F;if(b!==3||q<1){for(let j=3;j>=0;j--){k-=x.measureText(L[j]).width;x.globalAlpha=b===3?1-q:1;x.fillStyle="#4A4F5C";x.fillText(L[j],k,9);k-=28;x.fillStyle=C[j];x.fillRect(k,13,18,18);k-=26}x.globalAlpha=1}
+}
+const HOLD=4600,MOVE=2000,m=matchMedia("(prefers-reduced-motion: reduce)");let t0=null,r=0;
+function tick(n){t0??=n;const s=n-t0,k=Math.floor(s/HOLD),u=s-k*HOLD,b=k%4;draw(k?(b+3)%4:b,b,k?Math.min(1.35,u/MOVE*1.35):1.35);r=requestAnimationFrame(tick)}
+function go(){cancelAnimationFrame(r);t0=null;if(m.matches)draw(3,3,1.35);else r=requestAnimationFrame(tick)}
+m.addEventListener("change",go);draw(0,0,1.35);go();
+}
+</script></body></html>
