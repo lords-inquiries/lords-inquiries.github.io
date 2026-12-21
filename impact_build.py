@@ -50,6 +50,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, "impact_template.html")
 RUN_DATE = "2026-12-15"  # the last comprehensive run: update only when every report is re-read
+# the slideshow of the analysis (what gets accepted and acted on, 2021 to 2026), linked from the opening slide
+SLIDESHOW = "https://claude.ai/artifact/LmJfsN4VXuwVxWs7B3qsbs"
 e = html.escape
 
 # status code, label, colour (checked with the dataviz palette validator against #F3F5F4), meaning
@@ -376,7 +378,7 @@ def slide_title(reports, tot, as_of):
 <p class="sub">{NUM.get(n_reports, n_reports).capitalize()} reports from the House of Lords Science and Technology Committee, {first} to {last}, and what has changed in policy since.</p>
 <p class="caveat">This is a high-level, initial, non-comprehensive reading of the public record intended to help track the government responses and impacts of reports. However, it is not systematic and may miss out important developments. When policy moves the way a report recommended, that does not show the report caused it: government, other committees, campaigners and events all play a part.</p>
 <p class="meta">Checked against government responses, policy papers and announcements up to {day(as_of)} when this analysis was run. A working page, not a Parliament publication.</p>
-<div class="acts"><button type="button" class="btn primary" data-next>Start</button><a class="btn" href="#contents">Contents</a></div>
+<div class="acts"><button type="button" class="btn primary" data-next>Start</button><a class="btn" href="#contents">Contents</a><a class="btn" href="{e(SLIDESHOW)}" target="_blank" rel="noopener">Slideshow: what gets acted on<span class="vh"> (opens in a new tab)</span></a></div>
 </div>
 <figure class="mosaic" id="mosaic" style="--cols:{max(len(r["imp"]["recs"]) for r in reports)}">
 <figcaption class="mcap">Every recommendation, one square each, in the order the reports made them</figcaption>
