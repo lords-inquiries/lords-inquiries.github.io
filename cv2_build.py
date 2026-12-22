@@ -118,7 +118,7 @@ def transcript_html(name, t, cv):
     quotes = [q for q in podcast_quotes(cv) if q["transcript"] == name]
     chips = "".join(f'<li><a href="#{e(q["id"])}">{e(q["on"])}</a></li>' for q in quotes)
     url = f"{PAGE_URL}transcripts/{name}/"
-    fills = {"<!--PARTS-->": parts, "<!--CHIPS-->": chips, "__TITLE__": e(t["title"]), "__ABOUT__": t["about"], "__INTRO__": t["intro"],
+    fills = {"<!--PARTS-->": parts, "<!--CHIPS-->": chips, "__TITLE__": e(t["title"]), "__INTRO__": t["intro"],
              "{{quotes_w}}": v1.NUM.get(len(quotes), str(len(quotes))), "__URL__": url, "__OG__": f"{PAGE_URL}og.png",
              "__FONTS__": "../../../recommendations/fonts/", "__CAREER__": "../../"}
     with open(TRANSCRIPT_TEMPLATE, encoding="utf-8") as f:
