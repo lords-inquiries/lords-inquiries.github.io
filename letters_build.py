@@ -278,6 +278,62 @@ def page(d):
             f'<figcaption class="qcount">{asks(d)["cover"]}</figcaption></figure>')
 
 
+CARD = {"bg": "#121B2E", "fg": "#EDF1F7", "mute": "#A8B2C4", "red": "#E5677A", "gold": "#E2B84E", "teal": "#45C29E", "ink": "#121B2E"}
+
+
+def drawing(d):
+    """A small drawing of a letter for its card in the gallery: the sheet, with a dark line for each area and a
+    gold one for each thing it asks; for a correspondence, the letters (red) and the replies (teal, set in)."""
+    c, out = CARD, [f'<rect width="200" height="112" fill="#1A2640"/>']
+    if d.get("docs"):
+        docs = sorted(d["docs"], key=lambda x: x["d"])
+        step = min(14.6, 100 / len(docs))
+        out.append(f'<path d="M50 8V{8 + step * (len(docs) - 1) + 8:.1f}" stroke="#3A4A6B" stroke-width="1.2"/>')
+        for i, x in enumerate(docs):
+            letter = x["kind"] == "letter"
+            y, x0, col = 7 + i * step, 60 if letter else 70, "#C22A41" if letter else "#1B8F75"
+            asks_here = sum(1 for q in d["questions"] if q.get("letter") == x["id"])
+            out.append(f'<circle cx="50" cy="{y + 5:.1f}" r="2.3" fill="{c["red"] if letter else c["teal"]}"/>'
+                       f'<rect x="{x0}" y="{y:.1f}" width="{150 - x0}" height="{step - 3.4:.1f}" rx="1" fill="#fff"/>'
+                       f'<rect x="{x0}" y="{y:.1f}" width="{150 - x0}" height="1.7" fill="{col}"/>'
+                       f'<rect x="{x0 + 5}" y="{y + 4:.1f}" width="{38 if letter else 46}" height="1.8" fill="#8C98AC"/>'
+                       + "".join(f'<rect x="{x0 + 5 + j * 6}" y="{y + 7.4:.1f}" width="4.4" height="1.9" fill="{c["gold"]}"/>' for j in range(min(asks_here, 12))))
+        return "".join(out)
+    out.append('<rect x="54" y="12" width="96" height="112" fill="#33436A"/><rect x="50" y="9" width="96" height="112" fill="#fff"/>'
+               '<rect x="58" y="17" width="34" height="2.2" fill="#A3172B"/><rect x="58" y="22" width="80" height="1" fill="#A3172B"/>')
+    Q, y = {q["n"]: q for q in d["questions"]}, 29.0
+    for i, t in enumerate(d["themes"]):
+        out.append(f'<rect x="58" y="{y:.1f}" width="{[46, 58, 40, 52, 48, 60][i % 6]}" height="2.4" fill="{c["ink"]}"/>')
+        y += 5.6
+        for n in t["questions"]:
+            out.append(f'<rect x="64" y="{y:.1f}" width="{min(74, 26 + len(Q[n]["q"]) / 4.2):.1f}" height="2.4" fill="{c["gold"]}"/>')
+            y += 5
+        y += 2.4
+        if y > 112:
+            break
+    return "".join(out)
+
+
+def cards(root="../"):
+    """A card for each letter with a presentation, newest first, for the gallery (see recs_build.py)."""
+    out = []
+    for path in glob.glob(os.path.join(HERE, "letters", "*.json")):
+        with open(path, encoding="utf-8") as fh:
+            d = json.load(fh)
+        if d.get("docs"):
+            ls = sorted(x["d"] for x in d["docs"] if x["kind"] == "letter")
+            rs = sorted(x["d"] for x in d["docs"] if x["kind"] == "reply")
+            when, meta = ls[-1], f"{num(len(ls), True)} letters and {num(len(rs))} replies, {ls[0][:4]} to {max(ls[-1], rs[-1])[:4]}"
+        else:
+            when = d["letter"]["dated"]
+            meta = f"To {d['letter']['to']}, " + fmt(when).replace(" ", "\u00a0")
+        out.append((when, d["slug"], f'''<li class="lcard" style="--cb:{CARD["bg"]};--cf:{CARD["fg"]};--cm:{CARD["mute"]};--ch:{CARD["red"]}">
+<svg class="motif" viewBox="0 0 200 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">{drawing(d)}</svg>
+<div class="bbody"><h3 class="bt"><a href="{root}letters/{e(d["slug"])}/">{e(d["title"])}<span class="vh">: visualise the letter</span></a></h3>
+<p class="bm">{e(meta)}</p></div></li>'''))
+    return sorted(out, reverse=True)
+
+
 def reply_by(R):
     """Who replied: a named minister and their role, or a department (set "department": true)."""
     return e(R["from"]) if R.get("department") or not R.get("from_role") else f'{e(R["from"])}, {e(R["from_role"])}'
@@ -806,6 +862,12 @@ def main():
         if os.path.exists(og):
             shutil.copy(og, os.path.join(out, "og.png"))
         print(f"letters: wrote {out}/index.html")
+    # /letters/ itself has no page of its own: the letters are on the gallery of presentations
+    to = "../recommendations/#letters"
+    with open(os.path.join(a.out, "index.html"), "w", encoding="utf-8") as fh:
+        fh.write(f'<!DOCTYPE html>\n<html lang="en-GB"><head><meta charset="utf-8"><title>Letters to ministers</title>'
+                 f'<meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{SITE_URL}recommendations/">\n'
+                 f'<script>location.replace("{to}")</script></head>\n<body><p><a href="{to}">The letters, visualised</a></p></body></html>\n')
 
 
 if __name__ == "__main__":

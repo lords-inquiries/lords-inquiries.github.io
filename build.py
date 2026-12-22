@@ -22,6 +22,8 @@ import urllib.request
 from email.utils import format_datetime
 from zoneinfo import ZoneInfo
 
+import site_common
+
 API = "https://committees-api.parliament.uk/api"
 LONDON = ZoneInfo("Europe/London")
 UTC = dt.timezone.utc
@@ -237,12 +239,15 @@ def write_site(data, out, now):
     with open(os.path.join(HERE, "template.html")) as f:
         tpl = f.read()
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    page = tpl.replace("/*__DATA__*/null", blob).replace("__REPO__", html.escape(REPO_URL))
+    page = (tpl.replace("<!--__HEAD__-->", site_common.head("inquiries", "../", SITE_URL))
+               .replace("/*__FONTS__*/", site_common.fonts("../"))
+               .replace("/*__DATA__*/null", blob).replace("__REPO__", html.escape(REPO_URL)))
+    site_common.copy_assets(out)
     # The page lives at /inquiries/; the home page is the committees dashboard
     # (committees_build.py). data.json and feed.xml stay at the root so links to them keep working.
     os.makedirs(os.path.join(out, "inquiries"), exist_ok=True)
     with open(os.path.join(out, "inquiries", "index.html"), "w") as f:
-        f.write(page)
+        f.write(site_common.prerender(page, SITE_URL + "inquiries/"))
     # Fallback home page, replaced by committees_build.py: if that step fails,
     # the home page forwards here rather than showing nothing.
     with open(os.path.join(out, "index.html"), "w") as f:

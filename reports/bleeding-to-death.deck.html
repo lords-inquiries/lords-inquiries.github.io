@@ -91,6 +91,7 @@ h2{font:700 clamp(32px,3.5vw,54px)/1 var(--sans);font-stretch:82%;letter-spacing
 h2.quote{font:400 clamp(34px,4vw,62px)/1.08 var(--serif);font-style:italic;letter-spacing:-.01em;max-width:18ch;margin-bottom:24px}
 h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
 .kicker{font:650 14.5px var(--sans);color:var(--hi);margin:0 0 10px}
+.slide[data-tone=dark] .kicker,.slide[data-tone=dark] .more{color:#FF5668}
 .sub{font:400 clamp(19px,1.5vw,23px)/1.4 var(--serif);margin:0 0 12px;max-width:36ch}
 .meta{font-size:14.5px;color:var(--mute);margin:0;max-width:52ch}
 .lede{font:400 clamp(18px,1.32vw,21px)/1.46 var(--serif);margin:0;max-width:44ch}
@@ -463,6 +464,8 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:22px 0 6px}
   .more{margin-top:8px}
   .more+.note{margin-top:5px}
 }
+/* tablets: the header has these two links already, and without them the text clears the drawing */
+@media screen and (min-width:821px) and (max-width:1199px){.s-title .side .acts .btn:not(.primary){display:none}.chrome .pills{flex:none}}
 </style>
 </head>
 <body data-tone="dark">

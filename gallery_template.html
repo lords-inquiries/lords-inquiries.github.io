@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--__HEAD__-->
+<style>
+/*
+VOICE: the caption under each frame in a small exhibition: what it is, when, and nothing more.
+IDEA: the committee's reports hung on one wall, each in its own presentation's colours; the letters on a smaller wall beside them.
+PICTURE: the eight drawings made from the reports' numbered paragraphs, as on the committee page and in the presentations.
+COLOUR and TYPE: as the rest of the site: white, ink, Lords red band, gold rule; Source Serif 4 titles, Libre Franklin text; the cards
+  keep their presentations' Archivo and colours, the letters their blue-black, red, gold and teal.
+LAYOUT: red band, four cards to a row, then six smaller ones, then a search across every report. Cards become a compact list on phones.
+*/
+/*__FONTS__*/
+@font-face{font-family:"Archivo";src:url(fonts/archivo-latin-wdth-normal.woff2) format("woff2-variations"),url(fonts/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141113);--ink:light-dark(#1b1517,#f1ecee);--mute:light-dark(#5e5458,#b3a8ac);--line:light-dark(#e6dfe1,#3a3034);--red:light-dark(#a3172b,#d4485b);--band:#8e1325;--gold:#c9a227;--card:light-dark(#fbf7f8,#1d181a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#fff;border-bottom:3px solid var(--gold)}
+header a{color:#fff}
+.crumb{font-size:14px;margin:0 0 12px;color:#f0c9d0}
+h1{font:600 clamp(32px,5vw,50px)/1.05 "Source Serif 4",Georgia,serif;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;max-width:64ch;color:#f6dfe3}
+h2{font:600 26px/1.15 "Source Serif 4",Georgia,serif;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 18px;font-size:15px;max-width:76ch}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* the reports: each card wears its presentation's colours (set per card) and draws the report's numbered paragraphs */
+.shelf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.brief,.lcard{position:relative;display:flex;flex-direction:column;background:var(--cb);color:var(--cf);border-radius:8px;box-shadow:0 0 0 1px light-dark(transparent,rgba(255,255,255,.08));transition:box-shadow .2s}
+.brief .motif{display:block;width:100%;height:auto;padding:14px 12px 4px}
+.bbody{display:flex;flex-direction:column;flex:1;padding:6px 18px 14px}
+.bt{font:700 23px/1.06 "Archivo",system-ui,sans-serif;font-stretch:78%;letter-spacing:-.005em;margin:0 0 8px;text-wrap:balance}
+.bt a{color:inherit;text-decoration:none}
+.bt a::after{content:"";position:absolute;inset:0;border-radius:8px}
+.bm{margin:0;font-size:13px;line-height:1.45;color:var(--cm)}
+.bx{margin:auto 0 0;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.bx .go{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:999px;background:var(--ch);color:var(--cb);font:600 13.5px/1.2 "Libre Franklin",system-ui,sans-serif}
+.ways{position:relative;z-index:1;align-self:flex-start;margin:6px 0 0 -6px;display:flex;flex-wrap:wrap;gap:0 6px;font-size:13px}
+.ways a{display:inline-flex;align-items:center;min-height:32px;padding:2px 6px;color:var(--cf);text-decoration-color:var(--cm);text-underline-offset:3px}
+.ways a:hover{text-decoration-color:var(--ch);text-decoration-thickness:2px}
+.brief:hover,.brief:has(.bt a:focus-visible),.lcard:hover,.lcard:has(.bt a:focus-visible){box-shadow:0 0 0 3px var(--ch)}
+.brief:hover .bt a,.lcard:hover .bt a{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--ch);text-underline-offset:5px}
+/* the letters: smaller, in the letter presentations' colours; the drawing is the letter's sheet, a gold line for each thing it asks */
+.letters{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.lcard .motif{display:block;width:100%;height:auto;border-radius:8px 8px 0 0}
+.lcard .bbody{padding:10px 14px 14px}
+.lcard .bt{font-size:18px;line-height:1.1;margin-bottom:6px}
+.lcard .bt a::after{border-radius:8px}
+.lcard .bm{font-size:12.5px}
+/* a quiet link under the reports, as on the committee page */
+.quiet{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.quiet a{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:7px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:600 14px/1.2 "Libre Franklin",system-ui,sans-serif;text-decoration:none}
+.quiet a:hover{border-color:var(--ink)}
+.quiet .sl{width:18px;height:11px;flex:none}
+/* the search */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:0 0 10px;max-width:860px}
+.toolbar label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px;flex:1 1 200px}
+.toolbar label.q{flex:2 1 300px}
+input,select{font:16px "Libre Franklin",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:8px 10px}
+.count{font-size:14px;color:var(--mute);margin:0 0 6px;min-height:1.55em}
+.hits{list-style:none;margin:0;padding:0;max-width:860px}
+.hits li{display:grid;grid-template-columns:172px minmax(0,1fr);gap:4px 22px;padding:15px 0;border-top:1px solid var(--line)}
+.hits .rp{display:flex;align-items:center;align-self:start;gap:8px;font-weight:600;font-size:14.5px;line-height:1.3}
+.hits .rp i{flex:none;width:12px;height:12px;border-radius:3px;background:var(--cb);box-shadow:inset 0 0 0 3px var(--cb),inset 0 0 0 9px var(--ch)}
+.hits a{color:var(--ink);font-weight:600;text-decoration-color:var(--red);text-underline-offset:3px}
+.hits p{margin:4px 0 0;max-width:70ch}
+.hits .pg{font-size:13.5px;color:var(--mute)}
+mark{background:light-dark(#ffe58a,#6b5300);color:inherit;padding:0 1px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:4px;font:600 15px "Libre Franklin",sans-serif;border:1px solid var(--line);color:var(--ink);background:var(--bg);cursor:pointer;margin-top:12px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer p{max-width:84ch;margin:0 0 8px}footer a{color:var(--ink)}
+@media(max-width:1060px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.letters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* phones: a compact list, the drawing cut down to a narrow swatch beside the title */
+@media(max-width:620px){
+  .shelf,.letters{grid-template-columns:1fr;gap:10px}
+  .brief,.lcard{display:grid;grid-template-columns:76px minmax(0,1fr);overflow:hidden}
+  .brief .motif,.lcard .motif{width:76px;height:100%;min-height:100%;padding:0;border-radius:0}
+  .bbody{padding:12px 14px 8px}.lcard .bbody{padding:12px 14px}
+  .bt{font-size:19px;margin-bottom:3px}
+  .bm{font-size:12.5px}.bc{display:none}
+  .bx{padding-top:9px}
+  .bx .go{min-height:30px;padding:4px 12px;font-size:13px}
+  .ways{margin-top:4px}.ways a{min-height:40px}
+  .hits li{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.brief,.lcard{transition:none}}
+</style>
+<noscript><style>#search{display:none}</style></noscript></head>
+<body>
+<header class="band"><div class="wrap">
+<p class="crumb"><a href="../science-and-technology/">← Science and Technology Committee reports</a> · <a href="../">Lords committees at a glance</a></p>
+<h1>The reports, visualised</h1>
+<p>__INTRO__</p>
+</div></header>
+
+<main>
+<section class="band" id="reports" aria-labelledby="h-reports"><div class="wrap">
+<h2 id="h-reports">Reports</h2>
+<p class="sub">Each drawing is made from the report itself, with a mark for every numbered conclusion and recommendation.</p>
+<ul class="shelf">__CARDS__</ul>
+<p class="quiet"><a href="summaries/"><svg class="sl" viewBox="0 0 18 11" aria-hidden="true"><rect x=".6" y=".6" width="16.8" height="9.8" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M.6,6.6H17.4V8.8A1.6,1.6 0 0 1 15.8,10.4H2.2A1.6,1.6 0 0 1 .6,8.8Z" fill="currentColor"/></svg>Slideshow: one slide per report</a></p>
+</div></section>
+
+<section class="band" id="letters" style="padding-top:0" aria-labelledby="h-letters"><div class="wrap">
+<h2 id="h-letters">Letters to ministers</h2>
+<p class="sub">The committee also writes to ministers between reports. Each of these shows what it asked for and how the Government replied.</p>
+<ul class="letters">__LETTERS__</ul>
+</div></section>
+
+<section class="band" id="search" style="padding-top:0" aria-labelledby="h-search"><div class="wrap">
+<h2 id="h-search">Search all __N__ conclusions and recommendations</h2>
+<p class="sub">The full text of every numbered paragraph in the reports above.</p>
+<div class="toolbar">
+<label class="q">Search<input id="q" type="search" placeholder="e.g. visas, procurement, regulators" autocomplete="off"></label>
+<label>Show<select id="k"><option value="">Both</option><option value="rec">Recommendations</option><option value="con">Conclusions</option></select></label>
+</div>
+<p class="count" id="count" aria-live="polite"></p>
+<ol class="hits" id="hits"></ol>
+<button class="btn" id="more" type="button" hidden>Show more</button>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+<p>The text is the committee’s own, transcribed from its reports. Reports are published by the House of Lords under the Open Parliament Licence.</p>
+<p>An unofficial tool, not a Parliament service. A personal project maintained by Thomas Hornigold, Lords Science &amp; Technology Committee Policy Analyst.</p>
+<p>Built with generative AI, which may introduce mistakes: always check the underlying report or website for complete accuracy.</p>
+<p>Contact: <a href="mailto:hornigoldt@parliament.uk">hornigoldt@parliament.uk</a></p>
+<p><a href="../science-and-technology/">Science and Technology Committee reports tracker</a> · <a href="../inquiries/">Open inquiries and calls for evidence</a> · <a href="all.json">Download the text (JSON)</a></p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const q=$('#q'),k=$('#k'),count=$('#count'),hits=$('#hits'),more=$('#more');
+let data=null,loading=null,found=[],shown=0,timer=0,words=[];
+const load=()=>loading||(loading=fetch('all.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{data=d;d.items.forEach(x=>x.low=plain(x.text))}).catch(()=>{loading=null;count.textContent='The text could not be loaded. Please try again.'}));
+// straight and curly quotes, and hyphens and dashes, count as the same
+const plain=s=>s.toLowerCase().replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[‐‑–—]/g,'-');
+// each word becomes the spellings that count as a match: a plural finds the singular too, unless it is in quotes
+const forms=w=>/[^aeiou]ies$/.test(w)&&w.length>4?[w,w.slice(0,-3)+'y']:/[^sui]s$/.test(w)&&w.length>3?[w.replace(/'?s$/,'')]:[w];
+const terms=s=>{const out=[];plain(s).replace(/"([^"]+)"|(\S+)/g,(_,a,b)=>{const t=(a||b||'').replace(/^"|"$/g,'').trim();if(t)out.push(a?[t]:forms(t))});return out};
+const n=(x,one,many)=>x+' '+(x===1?one:many);
+function excerpt(x){
+  let a=0,b=x.text.length;const first=Math.min(...words.flat().map(w=>x.low.indexOf(w)).filter(i=>i>=0));
+  if(b>340){a=Math.max(0,first-120);b=Math.min(x.text.length,a+320);if(a)a=x.text.indexOf(' ',a)+1;if(b<x.text.length)b=x.text.lastIndexOf(' ',b)}
+  const spans=[];words.flat().forEach(w=>{let i=a-1;while((i=x.low.indexOf(w,i+1))>=0&&i<b)if(i>=a)spans.push([i,Math.min(b,i+w.length)])});
+  spans.sort((p,r)=>p[0]-r[0]);let o='',at=a;spans.forEach(([i,j])=>{if(i<at)i=at;if(j<=i)return;o+=esc(x.text.slice(at,i))+'<mark>'+esc(x.text.slice(i,j))+'</mark>';at=j});
+  return (a?'… ':'')+o+esc(x.text.slice(at,b))+(b<x.text.length?' …':'');
+}
+function row(x){const r=data.reports[x.r];
+  return `<li><div class="rp" style="--cb:${esc(r.bg)};--ch:${esc(r.hi)}"><i aria-hidden="true"></i><span>${esc(r.short)}</span></div><div><a href="${esc(r.slug)}/explore/#r=${x.n}">${x.kind==='rec'?'Recommendation':'Conclusion'} ${x.n}<span class="vh">, ${esc(r.title)}</span></a> <span class="pg">paragraph ${x.para}, ${esc(r.year)}</span><p>${excerpt(x)}</p></div></li>`}
+function page(add){const next=found.slice(shown,shown+20);shown+=next.length;const h=next.map(row).join('');if(add)hits.insertAdjacentHTML('beforeend',h);else hits.innerHTML=h;more.hidden=shown>=found.length}
+async function run(){
+  const text=q.value.trim();history.replaceState(null,'',text?'#q='+encodeURIComponent(text):location.pathname+location.search);
+  words=terms(text);found=[];shown=0;
+  if(!words.length||words.flat().every(w=>w.length<2)){hits.innerHTML='';count.textContent='';more.hidden=true;return}
+  await load();if(!data||text!==q.value.trim())return;
+  found=data.items.filter(x=>(!k.value||x.kind===k.value)&&words.every(f=>f.some(w=>x.low.includes(w))));
+  const reps=new Set(found.map(x=>x.r)).size;
+  count.textContent=found.length?`${n(found.length,'paragraph','paragraphs')} in ${n(reps,'report','reports')}${reps>1?', newest report first':''}`:'None found. Try a broader or shorter word.';
+  page(false);
+}
+q.addEventListener('focus',load,{once:true});
+q.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(run,120)});
+k.addEventListener('input',run);
+more.addEventListener('click',()=>page(true));
+const m=/^#q=(.+)$/.exec(location.hash);if(m){q.value=decodeURIComponent(m[1]);run().then(()=>$('#search').scrollIntoView())}
+}
+</script>
+</body>
+</html>

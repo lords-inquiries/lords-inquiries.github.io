@@ -5,10 +5,13 @@ For each report: the report itself, the inquiry's written and oral evidence,
 the Government response(s), and any Lords debate on the report (found by
 searching Hansard for "(Science and Technology Committee Report)" debate titles).
 
+The committee's current inquiry is at the top of the page: any inquiry it has not reported on yet, from
+the main page's data.json (--data), with its call for evidence and its sessions so far.
+
 Sources: UK Parliament Committees API and Hansard API. Standard library only.
 
 Usage:
-    python st_build.py --out site/science-and-technology
+    python st_build.py --data site/data.json --out site/science-and-technology
     python st_build.py --sample tests/st_sample.json --out /tmp/st   # offline test
     python st_build.py --debug ...                                  # print raw API samples
 """
@@ -24,6 +27,8 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+
+import site_common
 
 COMMITTEES_API = "https://committees-api.parliament.uk/api"
 HANSARD_API = "https://hansard-api.parliament.uk"
@@ -357,14 +362,19 @@ def witness(a):
     name = pick(a, "name", "displayName")
     if not name and isinstance(pick(a, "person"), dict):
         name = pick(a["person"], "name", "displayName")
-    orgs = []
+    orgs, names = [], []
     for o in pick(a, "organisations", default=[]) or []:
         org = pick(o, "name")
         role = pick(o, "role")
         if org or role:
             orgs.append(", ".join(x for x in (role, org) if x))
+        if org:
+            names.append(org)
     ctx = pick(a, "additionalContext")
-    return {"n": (name or "").strip() or None, "o": "; ".join(orgs) or (ctx or None)}
+    w = {"n": (name or "").strip() or None, "o": "; ".join(orgs) or (ctx or None)}
+    if names:
+        w["g"] = "; ".join(dict.fromkeys(names))  # the organisations alone
+    return w
 
 
 def shape_event(e):
@@ -500,7 +510,7 @@ def uk_to_local_hm(s):
 
 # ---------- build ----------
 
-def build(src, now):
+def build(src, now, items=()):
     raw_reports = src.publications([1, 12])
     raw_responses = src.publications([2])
     gov_by_id = {r["id"]: r for r in raw_responses}
@@ -654,9 +664,13 @@ def build(src, now):
     apply_overrides(reports)
     reports.sort(key=lambda r: r["d"] or "", reverse=True)
 
+    current = current_inquiries(items, reports)
     events = []
     try:
+        # the last four months, or the whole of the current inquiry if it is older than that
         since = (now - dt.timedelta(days=120)).strftime("%Y-%m-%d")
+        opened = min([x["o"] for x in current if x.get("o")], default=since)
+        since = min(since, max(opened, (now - dt.timedelta(days=540)).strftime("%Y-%m-%d")))
         for e in src.events(since):
             se = shape_event(e)
             if se:
@@ -669,12 +683,47 @@ def build(src, now):
     except Exception as ex:
         log(f"Events failed, continuing without them: {ex}")
 
+    for x in current:
+        x["s"] = [e["id"] for e in events if not e["x"] and squash(x["t"]) in {squash(t) for t in e["inq"]}]
+        try:
+            x["we"] = src.evidence_count("WrittenEvidence", x["i"])
+        except Exception as ex:
+            log(f"Written evidence count failed for {x['t'][:50]!r}: {ex}")
+        log(f"Current inquiry: {x['t']!r}, {len(x['s'])} sessions, {x.get('we') or 0} submissions published, "
+            + (f"call open until {x['d']}" if x.get("d") else "no open call"))
+
     return {"generated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "committee": COMMITTEE_NAME, "committeeId": COMMITTEE_ID,
-            "reports": reports, "events": events}
+            "current": current, "reports": reports, "events": events}
 
 
 def squash(s):
     return re.sub(r"[^a-z0-9]", "", (s or "").lower())
+
+
+def current_inquiries(items, reports=()):
+    """The committee's inquiries that have not reported yet, from the main page's data.json: those with an open
+    call for evidence first, then the newest. The API has no short account of an inquiry, so one can be written
+    by hand in st_overrides.json ("inquiries"); without it the page shows the title, dates and sessions."""
+    out = [{k: x[k] for k in ("i", "t", "o", "d", "x") if x.get(k)} for x in items
+           if COMMITTEE_ID in [x.get("c"), *x.get("a", [])] and not x.get("r")
+           and not any(r.get("bid") == x["i"] and r["kind"] == "Report" and (r["d"] or "") >= (x.get("o") or "") for r in reports)]
+    out.sort(key=lambda x: x.get("o") or "", reverse=True)
+    out.sort(key=lambda x: not x.get("d"))
+    try:
+        with open(os.path.join(HERE, "st_overrides.json"), encoding="utf-8") as f:
+            notes = {squash(n.get("title")): n for n in json.load(f).get("inquiries", [])}
+    except Exception as e:
+        log(f"st_overrides.json could not be read, so the current inquiry has no description: {e}")
+        notes = {}
+    for x in out:
+        n = notes.pop(squash(x["t"]), None) or {}
+        for k in ("about", "call", "source"):
+            if n.get(k):
+                x[k] = str(n[k])
+    if out:
+        for n in notes.values():
+            log(f"st_overrides.json: {n.get('title')!r} is not a current inquiry, so its entry can be deleted")
+    return out
 
 
 def apply_overrides(reports):
@@ -1270,10 +1319,11 @@ def briefs_html():
         return ""
     k = len(cards)
     count = NUMBER_WORDS[k] if k < len(NUMBER_WORDS) else str(k)
-    return f'''<section class="band briefs" aria-labelledby="h-briefs"><div class="wrap">
+    return f'''<section class="band briefs" id="briefs" aria-labelledby="h-briefs"><div class="wrap">
 <h2 id="h-briefs">The reports in brief</h2>
-<p class="sub">Interactive guides to Science and Technology Committee reports: the evidence, the committee’s conclusions and what it wants done. See more report visualisers by clicking “Explore its conclusions and recommendations” on a report below.</p>
+<p class="sub">Interactive guides to Science and Technology Committee reports: the evidence, the committee’s conclusions and what it wants done.</p>
 <ul class="shelf">{"".join(c for _, _, c in cards)}</ul>
+<p class="impact"><a href="../recommendations/"><span class="tiles" aria-hidden="true">{"<i></i>" * 8}</span>Visualise all reports</a></p>
 </div></section>'''
 
 
@@ -1281,12 +1331,20 @@ def main():
     global DEBUG
     ap = argparse.ArgumentParser()
     ap.add_argument("--sample")
+    ap.add_argument("--data", help="the main page's data.json, for the committee's current inquiries")
     ap.add_argument("--out", default="site/science-and-technology")
     ap.add_argument("--debug", action="store_true")
     a = ap.parse_args()
     DEBUG = a.debug
     now = dt.datetime.now(UTC).replace(microsecond=0)
-    data = build(Sample(a.sample) if a.sample else Live(), now)
+    items = []
+    if a.data:
+        try:
+            with open(a.data, encoding="utf-8") as f:
+                items = json.load(f)["items"]
+        except Exception as e:
+            log(f"{a.data} could not be read, so the page has no current inquiry: {e}")
+    data = build(Sample(a.sample) if a.sample else Live(), now, items)
     cur = curated()
     if not a.sample:
         try:
@@ -1314,8 +1372,11 @@ def main():
     with open(os.path.join(HERE, "st_template.html")) as f:
         tpl = f.read()
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    page = (tpl.replace("<!--__HEAD__-->", site_common.head("science-and-technology", "../", SITE_URL.rsplit("science-and-technology/", 1)[0]))
+               .replace("/*__FONTS__*/", site_common.fonts("../"))
+               .replace("<!--__BRIEFS__-->", briefs_html()).replace("/*__DATA__*/null", blob))
     with open(os.path.join(a.out, "index.html"), "w") as f:
-        f.write(tpl.replace("/*__DATA__*/null", blob).replace("<!--__BRIEFS__-->", briefs_html()))
+        f.write(site_common.prerender(page, SITE_URL))
     with open(os.path.join(a.out, "data.json"), "w") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
     with open(os.path.join(a.out, "sessions.ics"), "w", newline="") as f:

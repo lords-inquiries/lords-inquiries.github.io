@@ -21,6 +21,7 @@ import re
 import sys
 
 import build  # shared API helpers from the main page
+import site_common
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UTC = dt.timezone.utc
@@ -324,7 +325,9 @@ def main():
         tpl = f.read()
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     with open(os.path.join(a.out, "index.html"), "w") as f:
-        f.write(tpl.replace("/*__DATA__*/null", blob))
+        page = (tpl.replace("<!--__HEAD__-->", site_common.head("home", "", build.SITE_URL))
+                   .replace("/*__FONTS__*/", site_common.fonts("")).replace("/*__DATA__*/null", blob))
+        f.write(site_common.prerender(page, build.SITE_URL))
     with open(os.path.join(a.out, "committees", "data.json"), "w") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
     # The page used to live at /committees/: forward old links to the home page.

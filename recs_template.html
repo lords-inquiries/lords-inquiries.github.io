@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
 <meta name="description" content="__DESC__">
+<meta property="og:type" content="website">
+<meta property="og:title" content="__OGTITLE__">
+<meta property="og:description" content="__DESC__">
+<meta property="og:url" content="__URL__">
+<meta property="og:image" content="__OG__">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="__ROOT__icon.svg" type="image/svg+xml">
 <link rel="preload" href="__FONTS__archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="__FONTS__newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -543,6 +550,12 @@ function drawNet(){
     links.map(l=>`<path class="lk" fill="none" d="${curve(l)}"/>`).join('')+
     recs.map(p=>`<g class="rn" data-n="${p.rec.n}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})"><rect x="-10" y="-6" width="20" height="12" rx="6"/><text text-anchor="middle" dy="3.3">${p.rec.n}</text></g>`).join('')+
     bodies.map(b=>{const right=b.side>0;return `<g class="bn" data-id="${b.id}" transform="translate(${b.x.toFixed(1)},${b.y.toFixed(1)})"><circle r="${b.r.toFixed(1)}"/><text class="cnt" text-anchor="middle" dy="4">${b.c}</text><text class="lab" x="${right?b.r+7:-(b.r+7)}" dy="4" text-anchor="${right?'start':'end'}">${esc(b.a.name)}</text></g>`}).join('');
+  bodies.forEach((b,i)=>{ // a name too long for the space beside its body runs onto a second line
+    const t=svg.querySelectorAll('.bn .lab')[i],room=(b.side>0?W-b.x:b.x)-b.r-9,w=b.a.name.split(' ');
+    if(t.getComputedTextLength()<=room||w.length<2)return;
+    const k=w.map((_,j)=>j).slice(1).reduce((m,j)=>{const d=j=>Math.abs(w.slice(0,j).join(' ').length-w.slice(j).join(' ').length);return d(j)<d(m)?j:m},1),x=t.getAttribute('x');
+    t.setAttribute('dy','-3');t.innerHTML=`<tspan x="${x}">${esc(w.slice(0,k).join(' '))}</tspan><tspan x="${x}" dy="14">${esc(w.slice(k).join(' '))}</tspan>`;
+  });
   NET.svg=svg;NET.linkEls=[...svg.querySelectorAll('.lk')];
   NET.gEls=Object.fromEntries([...svg.querySelectorAll('g')].map(g=>[g.dataset.id||('r'+g.dataset.n),g]));
   paintNet(lit());
@@ -695,6 +708,7 @@ if(!reduce&&!startItem&&!st.hl){
     b.addEventListener('transitionend',function f(e){if(e.propertyName==='clip-path'){b.style.transition='';b.style.clipPath='';b.removeEventListener('transitionend',f)}})})));
 }
 buildNet();
+if(document.fonts)document.fonts.ready.then(()=>{if(NET.svg)drawNet()}); // the names' widths are known once the fonts are in
 paint();
 if(startItem)openItem(startItem,{fromHash:true});
 let rT,lastW=map.clientWidth;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(Math.abs(map.clientWidth-lastW)<2)return;lastW=map.clientWidth;layout(false);buildNet()},150)});

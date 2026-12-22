@@ -83,6 +83,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
 .btn:hover{background:var(--fg);color:var(--bg)}
 .btn.primary{background:var(--hi);border-color:var(--hi);color:#fff}
 .btn.primary:hover{background:var(--hi);color:#fff;filter:brightness(1.1)}
+.slide[data-tone=dark] .btn.primary,.slide[data-tone=dark] .btn.primary:hover{color:#16232E}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
 /* the opening and closing slides keep their content above the trace along the foot of the screen */
 @media (min-width:821px){
@@ -314,6 +315,8 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
   #next .small{margin-top:10px;font-size:11.5px;line-height:1.4}
   #next .small p{margin-top:3px}
 }
+/* tablets: the header has these two links already, and without them the text clears the drawing */
+@media screen and (min-width:821px) and (max-width:1199px){.s-title .side .acts .btn:not(.primary){display:none}.chrome .pills{flex:none}}
 </style>
 </head>
 <body data-tone="dark">

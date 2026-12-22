@@ -20,6 +20,11 @@ the paragraphs in its body. For each report this writes:
                                      it with ?paper to see it); the workflow prints it afresh, and
                                      reports/<slug>.slides.pdf is the fallback copy
 
+the gallery of every presentation, with a search across all the reports' text:
+
+    <out>/index.html                 a card for each report and each letter (gallery_template.html)
+    <out>/all.json                   the text the search reads
+
 and, from every report that has a summary, oldest first:
 
     <out>/summaries/index.html       a slideshow of all the summaries, from reports/summaries.html:
@@ -205,8 +210,11 @@ def main():
         n_rec = sum(r["kind"] == "rec" for r in d["recs"])
         desc = (f"Explore the {len(d['recs'])} conclusions and recommendations of the {d['committee']} report "
                 f"{d['title']} ({d['paper']}): where they fall, who they ask to act ({n_rec} recommendations), and each in full.")
+        home = f"{SITE_URL}recommendations/{slug}/"
         page = (tpl.replace("__TITLE__", html.escape(d["title"] + ": the conclusions and recommendations"))
+                   .replace("__OGTITLE__", html.escape(f"{d['title']}: all {len(d['recs'])} conclusions and recommendations"))
                    .replace("__DESC__", html.escape(desc))
+                   .replace("__URL__", home + "explore/").replace("__OG__", home + "og.png")
                    .replace("__FONTS__", "../../fonts/")
                    .replace("__ROOT__", "../../../")
                    .replace("/*__DATA__*/null", blob))
@@ -256,6 +264,7 @@ def main():
             extra += ", slides.pdf"
         print(f"Wrote {dest}/ (" + ("presentation" if os.path.exists(deck_src) else "redirect") + f", explore/{extra})")
     write_slideshow(a, reports)
+    write_gallery(a, reports)
 
 
 MONTHS = ("January February March April May June July August September October November December").split()
@@ -283,7 +292,9 @@ def write_slideshow(a, reports):
     span = f"{month(items[0][0])} to {month(items[-1][0])}"
     lst = json.dumps([{"slug": slug, "title": d["title"], "published": pub} for pub, slug, d in items],
                      ensure_ascii=False).replace("</", "<\\/")
+    import site_common
     page = (page.replace("__FONTS__", "../fonts/").replace("__ROOT__", "../../")
+                .replace("<!--__PREVIEW__-->", site_common.preview("summaries", SITE_URL))
                 .replace("__URL__", f"{SITE_URL}recommendations/summaries/")
                 .replace("__COUNT__", WORDS.get(n, str(n))).replace("__WORD__", WORDS.get(n, str(n)))
                 .replace("__SPAN__", span).replace("__ROWS__", str((n + 1) // 2)).replace("__TOTAL__", str(n + 1))
@@ -298,6 +309,47 @@ def write_slideshow(a, reports):
     if os.path.exists(pdf):
         shutil.copy(pdf, os.path.join(dest, "all.pdf"))
     print(f"Wrote {dest}/ (a slideshow of {n} summaries, {span}" + (", and all.pdf" if os.path.exists(pdf) else "") + ")")
+
+
+def write_gallery(a, reports):
+    """The gallery at /recommendations/: every report's card, as on the committee page, the letters' smaller
+    cards, and a search across the reports' numbered paragraphs, whose text is loaded when someone uses it."""
+    import impact_build  # for the reports' short names
+    import letters_build  # for the letters' cards
+    import site_common
+    import st_build  # for the reports' cards
+    by_slug = {slug: d for slug, d, _ in reports}
+    cards = []
+    for _, slug, li, _ in st_build.report_cards():
+        if slug not in by_slug:
+            continue
+        ways = [(f"{slug}/summary/", "On one slide")] if os.path.exists(os.path.join(a.src, slug + ".summary.html")) else []
+        ways.append((f"{slug}/explore/", f"All {len(by_slug[slug]['recs'])} points"))
+        name = html.escape(by_slug[slug]["title"])
+        links = "".join(f'<a href="{u}">{t}<span class="vh">: {name}</span></a>' for u, t in ways)
+        li = li.replace(f'href="../recommendations/{slug}/"', f'href="{slug}/"')
+        cards.append(li.replace("</div></li>", f'<p class="ways">{links}</p></div></li>'))
+    letters = letters_build.cards("../")
+    newest = sorted(reports, key=lambda x: x[1]["published"], reverse=True)
+    items = [{"r": i, "n": r["n"], "kind": r["kind"], "para": r["para"], "text": re.sub(r"\s+", " ", r["text"]).strip()}
+             for i, (_, d, _) in enumerate(newest) for r in d["recs"]]
+    small = lambda n: WORDS.get(n, str(n))
+    intro = (f"{small(len(cards))} reports and {small(len(letters)).lower()} letters from the House of Lords Science and Technology "
+             "Committee, each as an interactive presentation: the evidence, what the committee concluded and what it asked for.")
+    with open(os.path.join(HERE, "gallery_template.html"), encoding="utf-8") as f:
+        page = f.read()
+    page = (page.replace("<!--__HEAD__-->", site_common.head("recommendations", "../", SITE_URL))
+                .replace("/*__FONTS__*/", site_common.fonts("../")).replace("__INTRO__", html.escape(intro))
+                .replace("__CARDS__", "\n".join(cards)).replace("__LETTERS__", "\n".join(li for _, _, li in letters))
+                .replace("__N__", str(len(items))))
+    with open(os.path.join(a.out, "index.html"), "w", encoding="utf-8") as f:
+        f.write(page)
+    with open(os.path.join(a.out, "all.json"), "w", encoding="utf-8") as f:
+        json.dump({"about": "Every numbered conclusion (con) and recommendation (rec) in the reports; r is the report's place in the list",
+                   "reports": [{"slug": s, "title": d["title"], "short": impact_build.SHORT.get(s, d["title"]), "year": d["published"][:4],
+                                "bg": (d.get("card") or {}).get("bg", "#17202A"), "hi": (d.get("card") or {}).get("hi", "#FFFFFF")} for s, d, _ in newest],
+                   "items": items}, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"Wrote {a.out}/ (a gallery of {len(cards)} reports and {len(letters)} letters, and a search of {len(items)} paragraphs)")
 
 
 def check_pdf(path, want=1):

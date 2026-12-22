@@ -81,6 +81,7 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
 .btn:hover{background:var(--fg);color:var(--bg)}
 .btn.primary{background:var(--hi);border-color:var(--hi);color:#fff}
 .btn.primary:hover{background:var(--hi);color:#fff;filter:brightness(1.1)}
+.slide[data-tone=dark] .btn.primary,.slide[data-tone=dark] .btn.primary:hover{color:#16232E}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 0}
 .s-title .frame,.s-next .frame{max-width:none;margin:0;width:min(54vw,760px)}
 .s-title h1{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
@@ -311,6 +312,8 @@ h3{font:600 14px var(--sans);color:var(--mute);margin:24px 0 6px}
   .ill svg{max-height:29vh}
   #next .small{margin-top:10px;font-size:11.5px;line-height:1.4}
 }
+/* tablets: keep the header links whole */
+@media screen and (min-width:821px) and (max-width:1199px){.chrome .pills{flex:none}}
 </style>
 </head>
 <body data-tone="dark">
