@@ -1,5 +1,5 @@
 {
- "_about": "What the second and current version of Thomas Hornigold's unlisted career page (/thomas-hornigold/) changes. cv2_build.py starts from cv/thomas-hornigold.json, so the two versions share their letters, sessions, quotes and through-lines, and applies this file on top. The words of the page are in cv2_template.html. 'followed' dates are things that happened after the committee asked; the page gives the sequence and does not claim the committee caused them. Quotes are verbatim and short: check any new one against its source before adding it.",
+ "_about": "What the second and current version of Thomas Hornigold's unlisted career page (/thomas-hornigold/) changes. cv2_build.py starts from cv/thomas-hornigold.json, so the two versions share their letters, sessions, quotes and through-lines, and applies this file on top. The words of the page are in cv2_template.html. 'followed' dates are things that happened after the committee asked; the page gives the sequence and does not claim the committee caused them. Quotes are verbatim and short: check any new one against its source before adding it. 'thread_quotes' are lines from the podcast, listed under the through-line they belong to; each must be word for word in its transcript (cv/transcripts/), which gives it its date and its link.",
  "emails": ["thomasa2z@hotmail.com", "hornigoldt@parliament.uk"],
  "cv_files": ["cv-1.webp", "cv-2.webp", "cv-3-v2.webp"],
  "_cv_files": "Page 3 has one line brought up to date, on the 2019 workshop paper (https://www.climatechange.ai/papers/icml2019/33).",
@@ -93,5 +93,30 @@
    "text": "Thomas’s attention to detail and work ethic were a model to work to, and I heard from many others how much they valued his input. If you want something done thoroughly, then look no further."
   }
  ],
- "fellows_url": "https://www.linkedin.com/in/thomas-hornigold-876057107/details/recommendations"
+ "fellows_url": "https://www.linkedin.com/in/thomas-hornigold-876057107/details/recommendations",
+ "thread_quotes": {
+  "Artificial intelligence and the future of work": {
+   "label": "From the podcast in 2018, more than four years before ChatGPT",
+   "items": [
+    {
+     "on": "On entry-level jobs",
+     "text": "Some of these “dull, routine” parts of the job were traditionally how people getting into the field learned the ropes: paralegals used to look through case law, but AI may render them obsolete.",
+     "transcript": "the-future-of-work",
+     "id": "entry-level-jobs"
+    },
+    {
+     "on": "On how fast AI would spread",
+     "text": "If someone develops an algorithm tomorrow that can, say, analyse medical scans better, or, god forbid, script more entertaining podcasts… there really aren’t that many limits to adoption. Everyone could download it and start using it tomorrow.",
+     "transcript": "the-future-of-work",
+     "id": "how-fast"
+    },
+    {
+     "on": "On which jobs it would take",
+     "text": "It’s not the “easy jobs” or the “low-skilled jobs” that will be replaced. It’s the formulaic jobs, the algorithmic jobs, the jobs that can be turned into a repetitive list of instructions, or cracked by brute-force algorithms.",
+     "transcript": "the-future-of-work",
+     "id": "which-jobs"
+    }
+   ]
+  }
+ }
 }

@@ -165,14 +165,14 @@ h3.sub{font:750 13pt/1.05 var(--sans);font-stretch:74%;margin:6mm 0 0}
 .qt figcaption{margin-top:1.4mm;font:400 7.4pt/1.45 var(--sans);color:var(--mute)}
 .qt figcaption b{color:var(--ink);font-weight:650;margin-right:1mm}
 .qt figcaption a{display:block;color:var(--mute)}
-.thr{--tc:minmax(0,.7fr) minmax(0,1.1fr) 8mm minmax(0,1.1fr);border-top:1.2pt solid var(--ink)}
+.thr{--tc:minmax(0,.62fr) minmax(0,1.14fr) 8mm minmax(0,1.14fr);border-top:1.2pt solid var(--ink)}
 .thh{display:grid;grid-template-columns:var(--tc);column-gap:3.5mm;padding:1.8mm 0;font:600 7.4pt/1.3 var(--sans);color:var(--mute);border-bottom:.5pt solid var(--line)}
 .thh span:last-child{grid-column:4}
-.trow{display:grid;grid-template-columns:var(--tc);column-gap:3.5mm;padding:2.6mm 0 1mm;border-bottom:.5pt solid var(--line);align-items:start;break-inside:avoid}
+.trow{display:grid;grid-template-columns:var(--tc);column-gap:3.5mm;padding:2.1mm 0 .6mm;border-bottom:.5pt solid var(--line);align-items:start;break-inside:avoid}
 .trow h3{font:750 10pt/1.15 var(--sans);font-stretch:80%;margin:0}
 .trow h3,.grp h3,.sm h3,.feat h3,.does h3{break-after:auto}  /* a title inside a one-row grid would pass "avoid" up to the whole block */
 .trow ul{list-style:none;margin:0;padding:0}
-.trow li{padding:0 0 1.8mm;font:400 8.6pt/1.35 var(--serif)}
+.trow li{padding:0 0 1.5mm;font:400 8.5pt/1.28 var(--serif)}
 .trow li b{font-weight:400}
 .trow li span{display:block;font:500 7pt/1.35 var(--sans);color:var(--mute);margin-top:.3mm}
 .tnow li a{font-weight:500}
@@ -180,6 +180,15 @@ h3.sub{font:750 13pt/1.05 var(--sans);font-stretch:74%;margin:6mm 0 0}
 .tx{position:relative;align-self:stretch}
 .tx::before{content:"";position:absolute;left:1mm;right:1.6mm;top:2.4mm;height:.6mm;background:var(--red)}
 .tx::after{content:"";position:absolute;right:0;top:1.5mm;width:2.4mm;height:2.4mm;border-radius:50%;background:var(--red)}
+/* quotes from the podcast: across the whole row, so the section stays on one page */
+.tqs{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 5mm;margin:1mm 0 2mm}
+.tqs h4{grid-column:1/-1;font:600 7.4pt/1.3 var(--sans);color:var(--mute);margin:0 0 1.2mm}
+.tq{margin:0;display:flex;flex-direction:column;border-top:1pt solid var(--red);padding-top:1.4mm}
+.tq .on{font:650 7.8pt/1.3 var(--sans);margin:0 0 .6mm}
+.tq blockquote{margin:0 0 1mm;font:italic 400 8.6pt/1.33 var(--serif)}
+.tq figcaption{margin-top:auto;font:500 7pt/1.4 var(--sans);color:var(--mute)}
+.tq figcaption b{color:var(--ink);font-weight:650;margin-right:1.4mm}
+.tq figcaption a{color:var(--red);font-weight:600}
 
 /* ---------- tools, background, why ---------- */
 .trk{background:var(--red);color:#fff;border-radius:2.5mm;padding:5mm 6mm;margin:1mm 0 3mm;break-inside:avoid}
@@ -286,7 +295,7 @@ h3.sub{font:750 13pt/1.05 var(--sans);font-stretch:74%;margin:6mm 0 0}
 </div>
 </div>
 <div class="blk keep">
-<h2 id="h-threads">Same questions, different rooms</h2>
+<h2 id="h-threads">Same questions explored in different contexts</h2>
 <p class="intro"><!--THREADSINTRO--></p>
 <div class="thr">
 <div class="thh" aria-hidden="true"><span></span><span>Then: the podcast, my writing and research</span><span>Now: the committee</span></div>

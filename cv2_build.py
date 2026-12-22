@@ -18,7 +18,11 @@ the register of the eight reports are gone. Some facts are brought up to date.
   cv2_summary.html             its one-slide summary ("Start here"), also the PDF's first page
   cv2_print_template.html      its A4 edition, which the workflow prints to the PDF
   cv/v2.json                   what changes from the first version's data: notes on the CV, the case
-                               studies, the fellows' recommendations and the email addresses
+                               studies, the fellows' recommendations, quotes from the podcast and
+                               the email addresses
+  cv/transcripts/<name>.json   scripts of the podcast episodes quoted, each published on a page of its
+                               own at transcripts/<name>/ below this one, with the quotes marked
+  cv2_transcript_template.html the design of those pages
   cv/cv-3-v2.webp              page 3 of the CV, with one line brought up to date
   cv/v2.pdf                    a copy of the PDF, used if the daily build cannot print one
   impact/<slug>.json           the reading of each recommendation, counted for the opening
@@ -45,6 +49,7 @@ SRC = os.path.join(HERE, "cv", "v2.json")
 TEMPLATE = os.path.join(HERE, "cv2_template.html")
 PRINT_TEMPLATE = os.path.join(HERE, "cv2_print_template.html")
 SUMMARY = os.path.join(HERE, "cv2_summary.html")
+TRANSCRIPT_TEMPLATE = os.path.join(HERE, "cv2_transcript_template.html")
 PDF = os.path.join(HERE, "cv", "v2.pdf")
 PATH = "thomas-hornigold"  # where this version is published; the workflow builds it there
 PAGE_URL = f"{v1.SITE_URL}/{PATH}/"
@@ -63,7 +68,61 @@ def load_cv():
             errs.append(f"no note called {k!r} on the CV")
     for k in ("cases", "fellows", "fellows_url", "emails"):
         cv[k] = new[k]
+    rows = {r["title"]: r for r in cv["threads"]["rows"]}
+    for k, quotes in new["thread_quotes"].items():
+        if k in rows:
+            rows[k]["quotes"] = quotes
+        else:
+            errs.append(f"no through-line called {k!r} for the podcast quotes")
     return cv, errs
+
+
+# ---------- quotes from the podcast, and the transcripts they come from ----------
+
+def podcast_quotes(cv):
+    return [q for r in cv["threads"]["rows"] for q in (r.get("quotes") or {}).get("items", [])]
+
+
+def place_quotes(cv):
+    """Find each quote in its transcript, word for word, mark it there, and give it its date and its link.
+    Returns ({name: transcript}, errors)."""
+    trans = {os.path.basename(p)[:-5]: v1.load(p) for p in sorted(glob.glob(os.path.join(HERE, "cv", "transcripts", "*.json")))}
+    errs = []
+    for q in podcast_quotes(cv):
+        words = html.escape(q["text"], quote=False)
+        parts = trans.get(q["transcript"], {}).get("parts", [])
+        spots = [(p, i) for p in parts for i, b in enumerate(p["body"]) if isinstance(b, str) and words in b]
+        if len(spots) != 1:
+            errs.append(f"the quote {q['id']!r} is in {len(spots)} paragraphs of cv/transcripts/{q['transcript']}.json, not one")
+            continue
+        part, i = spots[0]
+        part["body"][i] = part["body"][i].replace(words, f'<mark id="{e(q["id"])}">{words}</mark>', 1)
+        q["date"], q["href"] = part["date"], f"transcripts/{q['transcript']}/#{q['id']}"
+    return trans, errs
+
+
+def transcript_html(name, t, cv):
+    def block(b):
+        if isinstance(b, str):
+            return f"<p>{b}</p>"
+        if "note" in b:
+            return f'<p class="ed">[{e(b["note"])}]</p>'
+        if "quote" in b:
+            return "<blockquote>" + "".join(f"<p>{x}</p>" for x in b["quote"]) + "</blockquote>"
+        return "<ul>" + "".join(f"<li>{x}</li>" for x in b["list"]) + "</ul>"
+
+    parts = "\n".join(
+        f'<article class="part" id="{e(p["id"])}" aria-labelledby="h-{e(p["id"])}"><header><p class="when">{e(p["title"])}, {v1.long_date(p["date"])}</p>'
+        f'<h2 id="h-{e(p["id"])}">{e(p["subtitle"])}</h2><p class="hear"><a href="{e(p["listen"])}">Listen to the episode</a></p></header>\n'
+        '<div class="txt">\n' + "\n".join(block(b) for b in p["body"]) + "\n</div></article>" for p in t["parts"])
+    quotes = [q for q in podcast_quotes(cv) if q["transcript"] == name]
+    chips = "".join(f'<li><a href="#{e(q["id"])}">{e(q["on"])}</a></li>' for q in quotes)
+    url = f"{PAGE_URL}transcripts/{name}/"
+    fills = {"<!--PARTS-->": parts, "<!--CHIPS-->": chips, "__TITLE__": e(t["title"]), "__ABOUT__": t["about"], "__INTRO__": t["intro"],
+             "{{quotes_w}}": v1.NUM.get(len(quotes), str(len(quotes))), "__URL__": url, "__OG__": f"{PAGE_URL}og.png",
+             "__FONTS__": "../../../recommendations/fonts/", "__CAREER__": "../../"}
+    with open(TRANSCRIPT_TEMPLATE, encoding="utf-8") as f:
+        return v1.fill(f.read(), fills)
 
 
 def outcomes():
@@ -148,8 +207,9 @@ def summary_html(cv, data, doms, root, page):
 
 def build(out):
     cv, errs = load_cv()
+    trans, lost = place_quotes(cv)
     data, more = v1.gather(cv)
-    errs += more + v1.check_cv(cv)
+    errs += lost + more + v1.check_cv(cv)
     n = outcomes()
     if n["total"] != data["totals"]["rec"]:
         errs.append(f"the impact review reads {n['total']} recommendations, but the reports have {data['totals']['rec']}")
@@ -163,9 +223,10 @@ def build(out):
     nviz = len({l["viz"] for l in data["letters"] if l["viz"]})  # one presentation covers three visa letters
     tiles, chips = v1.shelf_html(cv, data, doms)
     th_intro, th_rows = v1.threads_html(cv)
+    _, th_print = v1.threads_html(cv, PAGE_URL)
     shared = {
         "<!--CASES-->": cases_html(cv, data), "<!--FELLOWS-->": fellows_html(cv), "<!--EMAILS-->": emails_html(cv),
-        "<!--THREADSINTRO-->": th_intro, "<!--THREADS-->": th_rows, "<!--SESSIONS-->": v1.sessions_html(data),
+        "<!--THREADSINTRO-->": th_intro, "<!--SESSIONS-->": v1.sessions_html(data),
         "<!--LETTERS-->": v1.letters_html(data), "<!--QUOTES-->": v1.quotes_html(cv), "<!--MISSION-->": v1.mission_html(cv),
     }
     words = {"{{zones}}": str(len(cv["zones"])), "{{vizletters_w}}": v1.NUM.get(nviz, str(nviz)),
@@ -178,13 +239,14 @@ def build(out):
         words["{{" + k + "_w}}"] = v1.NUM.get(v, f"{v:,}")
     # the page: links are relative to its own address
     fills = {"<!--SUMMARY-->": summary_html(cv, data, doms, "../", ""), "<!--SHEETS-->": sheets, "<!--NOTES-->": notes,
-             "<!--TILES-->": tiles, "<!--CHIPS-->": chips, **shared, "__FONTS__": "../recommendations/fonts/", "__ROOT__": "../", **words}
+             "<!--TILES-->": tiles, "<!--CHIPS-->": chips, "<!--THREADS-->": th_rows, **shared,
+             "__FONTS__": "../recommendations/fonts/", "__ROOT__": "../", **words}
     with open(TEMPLATE, encoding="utf-8") as f:
         page, left = v1.fill(f.read(), fills)
     if left:
         return None, [f"unfilled placeholders in the template: {left}"]
     # the print edition, at print/ below the page: every link made absolute, for the PDF
-    pfills = {"<!--SUMMARY-->": summary_html(cv, data, doms, f"{v1.SITE_URL}/", PAGE_URL), **shared,
+    pfills = {"<!--SUMMARY-->": summary_html(cv, data, doms, f"{v1.SITE_URL}/", PAGE_URL), "<!--THREADS-->": th_print, **shared,
               "__FONTS__": "../../recommendations/fonts/", "__ROOT__": f"{v1.SITE_URL}/", **words}
     with open(PRINT_TEMPLATE, encoding="utf-8") as f:
         pr, left = v1.fill(f.read(), pfills)
@@ -196,12 +258,22 @@ def build(out):
     dead = sorted({h for h in re.findall(r'href="#([^"]+)"', page) if h not in ids})
     if dead:
         return None, [f"links to parts of the page that do not exist: {dead}"]
+    # the transcripts, each on a page of its own
+    tpages = {}
+    for name, t in trans.items():
+        tpages[name], left = transcript_html(name, t, cv)
+        if left:
+            return None, [f"unfilled placeholders in the transcript {name!r}: {left}"]
     if out:
         os.makedirs(os.path.join(out, "print"), exist_ok=True)
         with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
             f.write(page)
         with open(os.path.join(out, "print", "index.html"), "w", encoding="utf-8") as f:
             f.write(pr)
+        for name, tpage in tpages.items():
+            os.makedirs(os.path.join(out, "transcripts", name), exist_ok=True)
+            with open(os.path.join(out, "transcripts", name, "index.html"), "w", encoding="utf-8") as f:
+                f.write(tpage)
         if os.path.exists(v1.OG):
             shutil.copy(v1.OG, os.path.join(out, "og.png"))
         if os.path.exists(PDF):

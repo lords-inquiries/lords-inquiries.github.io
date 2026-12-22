@@ -366,7 +366,7 @@ html.modal{overflow:hidden}
 .qt figcaption b{color:var(--ink);font-weight:650;margin-right:4px}
 .qt figcaption a{display:block;color:var(--mute)}
 
-/* same questions, different rooms */
+/* same questions explored in different contexts */
 .thr{--tc:minmax(0,.78fr) minmax(0,1.1fr) 64px minmax(0,1.1fr);margin-top:36px;border-top:2px solid var(--ink)}
 .thh{display:grid;grid-template-columns:var(--tc);column-gap:22px;padding:14px 0 12px;font:600 13.5px/1.3 var(--sans);color:var(--mute);border-bottom:1px solid var(--line)}
 .thh span:last-child{grid-column:4}
@@ -383,6 +383,15 @@ html.modal{overflow:hidden}
 .tx{position:relative;align-self:stretch}
 .tx::before{content:"";position:absolute;left:4px;right:6px;top:11px;height:2px;background:linear-gradient(90deg,color-mix(in oklab,var(--red) 30%,transparent),var(--red))}
 .tx::after{content:"";position:absolute;right:0;top:7px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+/* quotes from the podcast, under a row's two lists */
+.tqs{grid-column:2/-1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,2.4vw,32px);margin:12px 0 16px}
+.tqs h4{grid-column:1/-1;font:600 13.5px/1.3 var(--sans);color:var(--mute);margin:0 0 12px}
+.tq{margin:0;display:flex;flex-direction:column;border-top:2px solid var(--red);padding-top:12px}
+.tq .on{font:650 15px/1.3 var(--sans);margin:0 0 7px}
+.tq blockquote{margin:0 0 12px;font:italic 400 18.5px/1.4 var(--serif)}
+.tq figcaption{margin-top:auto;font:500 13.5px/1.45 var(--sans);color:var(--mute)}
+.tq figcaption b{color:var(--ink);font-weight:650}
+.tq figcaption a{display:block;width:fit-content;color:var(--red);font-weight:600}
 
 /* tools */
 .trk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);gap:clamp(24px,3.4vw,52px);align-items:center;background:var(--red);color:#fff;border-radius:10px;padding:clamp(22px,2.8vw,38px);margin-top:32px;overflow:hidden}
@@ -464,6 +473,8 @@ footer p{margin:0 0 6px;max-width:92ch}
   .tl-lbl{position:static;width:auto;height:auto;clip:auto;white-space:normal;font:600 13px/1.3 var(--sans);color:var(--mute);margin:0 0 6px}
   .tnow{border-left:3px solid var(--red);padding-left:14px}
   .tnow .tl-lbl{color:var(--red)}
+  .tqs{grid-column:auto;grid-row:auto;grid-template-columns:1fr;row-gap:22px;margin:0 0 10px}
+  .tqs h4{margin-bottom:-8px}
 }
 @media (max-width:620px){
   .shelf{grid-template-columns:1fr;gap:10px}
@@ -502,7 +513,7 @@ footer p{margin:0 0 6px;max-width:92ch}
   .cvsec h2,.note h3{color:var(--ink)}
   .js .note{display:block;padding:0 0 18px}
   .js .cvpanel{position:static;max-height:none;overflow:visible}
-  .feat,.fq,.qt,.trow,.sheet,.note{break-inside:avoid}
+  .feat,.fq,.qt,.trow,.tq,.sheet,.note{break-inside:avoid}
   a{text-decoration:none}
   body{font-size:12pt}
 }
@@ -641,7 +652,7 @@ footer p{margin:0 0 6px;max-width:92ch}
 </div></section>
 
 <section class="wash" id="threads" aria-labelledby="h-threads"><div class="wrap">
-<h2 id="h-threads">Same questions, different rooms</h2>
+<h2 id="h-threads">Same questions explored in different contexts</h2>
 <p class="intro"><!--THREADSINTRO--></p>
 <div class="thr">
 <div class="thh" aria-hidden="true"><span></span><span>Then: the podcast, my writing and research</span><span>Now: the committee</span></div>

@@ -54,6 +54,7 @@ PATH = "thomas-hornigold-2"  # where this version is published; the workflow bui
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
           "September", "October", "November", "December"]
+INNER = str.maketrans("“”", "‘’")  # quote marks inside a quote
 NUM = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
 
 
@@ -466,9 +467,10 @@ def feature_html(cv, data):
 <ol class="fs">{steps}</ol></div></article>'''
 
 
-# ---------- same questions, different rooms ----------
+# ---------- same questions explored in different contexts ----------
 
-def threads_html(cv):
+def threads_html(cv, page=""):
+    """The through-lines. 'page' goes in front of the links to transcripts: the PDF needs the whole address."""
     t = cv.get("threads") or {}
 
     def items(xs):
@@ -478,10 +480,19 @@ def threads_html(cv):
             out.append(f'<li>{name}<span>{e(when)}</span></li>')
         return "".join(out)
 
+    def said(qs):  # quotes from the podcast, each with its date and its place in the transcript (cv2_build.py)
+        if not qs:
+            return ""
+        figs = "".join(
+            f'<figure class="tq"><p class="on">{e(q["on"])}</p><blockquote><q>{e(q["text"].translate(INNER))}</q></blockquote>'
+            f'<figcaption><b>{long_date(q["date"])}</b> <a href="{e(page + q["href"])}">Read it in the transcript<span class="vh">: {e(q["on"][:1].lower() + q["on"][1:])}</span></a></figcaption></figure>'
+            for q in qs["items"])
+        return f'\n<div class="tqs"><h4>{e(qs["label"])}</h4>{figs}</div>'
+
     rows = []
     for r in t.get("rows", []):
         rows.append(f'''<div class="trow"><h3>{e(r["title"])}</h3>
-<div class="tthen"><h4 class="tl-lbl">Then</h4><ul>{items(r["then"])}</ul></div><span class="tx" aria-hidden="true"></span>
+<div class="tthen"><h4 class="tl-lbl">Then</h4><ul>{items(r["then"])}</ul></div>{said(r.get("quotes"))}<span class="tx" aria-hidden="true"></span>
 <div class="tnow"><h4 class="tl-lbl">Now</h4><ul>{items(r["now"])}</ul></div></div>''')
     return e(t.get("intro", "")), "\n".join(rows)
 
