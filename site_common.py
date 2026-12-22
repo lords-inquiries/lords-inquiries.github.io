@@ -31,8 +31,8 @@ PAGES = {
                   "first and the time left to respond. Updated daily.",
                   "inquiries.png", "Open House of Lords inquiries and calls for evidence, beside a list of inquiries and their stages"),
     "science-and-technology": ("science-and-technology/", "Lords Science and Technology Committee: reports tracker",
-                               "The House of Lords Science and Technology Committee’s current inquiry, and every report since "
-                               "2016 with its evidence, the Government’s response and the Lords debate. Updated daily.",
+                               "Interactive guides to the House of Lords Science and Technology Committee’s reports, and every report "
+                               "since 2016 with its evidence, the Government’s response and the Lords debate. Updated daily.",
                                "science-and-technology.png", "The committee’s reports tracker, showing each report’s four stages from evidence to debate"),
     "recommendations": ("recommendations/", "Lords Science and Technology Committee: the reports, visualised",
                         "Interactive presentations of the House of Lords Science and Technology Committee’s reports and letters: "

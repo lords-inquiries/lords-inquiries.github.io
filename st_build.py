@@ -5,8 +5,8 @@ For each report: the report itself, the inquiry's written and oral evidence,
 the Government response(s), and any Lords debate on the report (found by
 searching Hansard for "(Science and Technology Committee Report)" debate titles).
 
-The committee's current inquiry is at the top of the page: any inquiry it has not reported on yet, from
-the main page's data.json (--data), with its call for evidence and its sessions so far.
+The committee's current inquiry is a drop-down below the report cards: any inquiry it has not reported on
+yet, from the main page's data.json (--data), with its call for evidence and its sessions so far.
 
 Sources: UK Parliament Committees API and Hansard API. Standard library only.
 

@@ -9,9 +9,9 @@
 /*
 VOICE: a committee clerk's progress board: exact, quiet, every fact one tap away.
 IDEA: the report's life in the House: published, evidence, Government reply, debated.
-PICTURE: the current inquiry first, as an open file with its deadline; then each report as a row with a four-stage track, and above them a shelf of the reports in brief, each card in its own presentation's look.
+PICTURE: a shelf of the reports in brief first, each card in its own presentation's look; the current inquiry as one line that opens; then each report as a row with a four-stage track.
 COLOUR and TYPE: white, ink, Lords red band, gold rule; red for done stages, grey for waiting; Source Serif 4 titles, Libre Franklin text.
-LAYOUT: red band, a menu that stays at the top, the current inquiry, report cards, filter bar, stacked report rows; stages and cards stack on phones.
+LAYOUT: red band, a menu that stays at the top, report cards, the current inquiry's line, filter bar, stacked report rows; stages and cards stack on phones.
 */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#141113);--ink:light-dark(#1b1517,#f1ecee);--mute:light-dark(#5e5458,#b3a8ac);--line:light-dark(#e6dfe1,#3a3034);--red:light-dark(#a3172b,#d4485b);--band:#8e1325;--gold:#c9a227;--card:light-dark(#fbf7f8,#1d181a);--wait:light-dark(#f1eeef,#272123)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -38,33 +38,34 @@ header p{margin:0;max-width:68ch;color:#f6dfe3}
 .menu a[aria-current]{color:var(--red);border-color:var(--red)}
 .menu a:focus-visible{outline-offset:-3px}
 @media(max-width:900px){.menu ul{padding-right:40px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}}
-#sessions,#reports,#policy-letters,#one-off-sessions,#evidence-search{scroll-margin-top:74px}#current,#briefs{scroll-margin-top:22px}
-#current h2{margin-bottom:14px}
-/* the current inquiry: what it asks and the call for evidence on the left, the sessions so far on the right */
-.inqy{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px clamp(28px,4vw,56px);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:6px;background:var(--card);padding:clamp(18px,2.4vw,30px)}
-.inqy+.inqy{margin-top:20px}
-.inqy h3{font:600 clamp(24px,2.6vw,31px)/1.15 "Source Serif 4",Georgia,serif;margin:0 0 10px;text-wrap:balance}
-.inqy h3 a{color:var(--ink);text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:5px}
-.inqy .ab{margin:0;max-width:62ch}
-.inqy .src{margin:8px 0 0;font-size:14px}.inqy .src a{color:var(--mute)}
-.call{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
-.call .days{flex:none;font:600 54px/.9 "Source Serif 4",Georgia,serif;color:var(--red)}
-.call .days small{display:block;margin-top:8px;font:500 14px/1.2 "Libre Franklin",sans-serif;color:var(--mute)}
-.call .days.w{font-size:34px}
-.call .c{flex:1 1 230px}
-.call .c p{margin:0 0 12px}
-.call .c b{display:block}
-.call .c a:not(.btn){color:var(--ink);text-underline-offset:3px}
-.inqy h4{font:600 16px/1.3 "Libre Franklin",sans-serif;margin:0 0 4px}
+#current,#sessions,#reports,#policy-letters,#one-off-sessions,#evidence-search{scroll-margin-top:74px}#briefs{scroll-margin-top:22px}
+/* the current inquiry: one line that opens to what it asks, the call for evidence and the sessions so far */
+.inq{border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:15px;line-height:1.5}
+.inq+.inq{margin-top:10px}
+.inq>summary{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 12px;padding:11px 46px 11px 16px;cursor:pointer;list-style:none;border-radius:8px}
+.inq>summary::-webkit-details-marker{display:none}
+.inq>summary::after{content:"";position:absolute;right:19px;top:18px;width:8px;height:8px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.inq[open]>summary::after{transform:translateY(4px) rotate(225deg)}
+.inq>summary:hover .it{text-decoration:underline;text-underline-offset:3px}
+.inq .il,.inq .iw{color:var(--mute)}
+.inq .it{font-weight:600}
+.inq .iw{margin-left:auto}
+.inq .iw b{font-weight:600;color:var(--red)}
+.inq .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px clamp(24px,4vw,52px);padding:16px 16px 18px;border-top:1px solid var(--line)}
+.inq .in p{margin:0 0 10px;max-width:62ch}
+.inq .src{color:var(--mute)}
+.inq .act{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0!important}
+.inq h3{font:600 15px/1.4 "Libre Franklin",sans-serif;margin:0 0 6px}
 .sofar{list-style:none;margin:0;padding:0}
-.sofar li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:2px 14px;padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
-.sofar .od{font:600 17px/1.3 "Source Serif 4",Georgia,serif;color:var(--red)}
+.sofar li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:0 12px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45}
+.sofar .od{font-weight:600;color:var(--red)}
 .sofar .g{color:var(--mute)}
-.sofar .links{margin-top:4px}
-.inqy details summary{cursor:pointer;font-weight:600;font-size:14.5px;padding:9px 0;border-top:1px solid var(--line)}
-.inqy .nx{margin:0;padding-top:11px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mute)}
-.inqy .nx b{color:var(--ink)}
-@media(max-width:860px){.inqy{grid-template-columns:1fr}}
+.sofar .links{margin-top:2px}
+.inq .in details summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0;border-top:1px solid var(--line)}
+.inq .in .nx{margin:0;padding-top:8px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);max-width:none}
+.inq .nx b{color:var(--ink)}
+@media(max-width:860px){.inq .in{grid-template-columns:1fr}}
+@media(max-width:620px){.inq .il{flex:1 0 100%;font-size:13.5px}.inq .iw{margin-left:0;font-size:13.5px}}
 /* the reports in brief: each card wears its presentation's colours (set per card) and draws the report's numbered paragraphs */
 .shelf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .brief{position:relative;display:flex;flex-direction:column;background:var(--cb);color:var(--cf);border-radius:8px;box-shadow:0 0 0 1px light-dark(transparent,rgba(255,255,255,.08));transition:box-shadow .2s}
@@ -194,19 +195,19 @@ footer p{max-width:84ch;margin:0 0 8px}footer a{color:var(--ink)}
 <header class="band"><div class="wrap">
 <p class="crumb"><a href="../">← Lords committees at a glance</a> · <a href="../inquiries/">Open inquiries and calls for evidence</a></p>
 <h1>House of Lords Science and Technology Committee: reports tracker</h1>
-<p>The committee's current inquiry, and every report it has published since 2016, with links to the evidence behind it, the Government's response and any debate on it in the House of Lords.</p>
+<p>Every report the committee has published since 2016, with links to the evidence behind it, the Government's response and any debate on it in the House of Lords.</p>
 <p class="meta" id="meta"></p>
 </div></header>
 
 <nav class="menu" id="menu" aria-label="On this page"><ul id="menulist"></ul></nav>
 
 <main>
-<section class="band" id="current" style="padding-bottom:0" hidden><div class="wrap">
-<h2 id="curhead">Current inquiry</h2>
+<!--__BRIEFS__-->
+
+<section class="band" id="current" aria-labelledby="curhead" style="padding-top:0" hidden><div class="wrap">
+<h2 class="vh" id="curhead">Current inquiry</h2>
 <div id="inquiry"></div>
 </div></section>
-
-<!--__BRIEFS__-->
 
 <section class="band" style="padding-top:0" id="sessions"><div class="wrap">
 <h2>Evidence sessions</h2>
@@ -348,7 +349,7 @@ function sess(e,past){
 }
 
 // ----- the current inquiry: facts only, from Parliament's data and the committee's announcement -----
-const CUR=DATA.current||[];
+const CUR=DATA.current||[],openInquiry=()=>{const d=$('#inquiry details');if(d)d.open=true};
 if(CUR.length){
   const nowIso=new Date().toISOString();
   const ukDay=t=>Date.parse(new Intl.DateTimeFormat('en-CA',tz).format(t)+'T00:00:00Z'); // whole UK calendar days, as on the open inquiries page
@@ -360,18 +361,19 @@ if(CUR.length){
   const inquiry=x=>{
     const work='https://committees.parliament.uk/work/'+x.i+'/',isOpen=x.d==='none'||(x.d&&x.d>nowIso),ev=(x.s||[]).map(id=>EV.find(e=>e.id===id)).filter(Boolean);
     const past=ev.filter(e=>(e.e||e.s)<nowIso).reverse(),next=ev.filter(e=>(e.e||e.s)>=nowIso);
-    const sent=x.we?`<a href="${work}default/publications/written-evidence/">${x.we===1?'One submission':x.we+' submissions'}</a> published so far.`:'';
+    const sent=x.we?` <a href="${work}default/publications/written-evidence/">${x.we===1?'One submission':x.we+' submissions'}</a> published so far.`:'';
     const d=isOpen&&x.d!=='none'?Math.round((ukDay(new Date(x.d))-ukDay(new Date()))/864e5):null;
-    const days=d===null?'':d<=0?'<div class="days w">Today<small>is the last day to respond</small></div>':d===1?'<div class="days w">Tomorrow<small>is the last day to respond</small></div>':`<div class="days">${d}<small>days left to respond</small></div>`;
-    const call=isOpen?`<div class="call">${days}<div class="c"><p><b>The call for evidence is open</b>${x.d==='none'?'No closing date is listed.':'It closes on '+esc(closes(x.d))+'.'} ${sent}</p><a class="btn pri" href="${esc(x.call||work)}">Read the call for evidence</a></div></div>`
-      :`<div class="call"><div class="c"><p><b>The call for evidence has closed</b>${x.x?'It closed on '+esc(fmt(x.x))+'. ':''}${sent}</p></div></div>`;
+    const left=!isOpen?'Call for evidence closed':d===null?'Call for evidence open':'Call for evidence '+(d<=0?'<b>closes today</b>':d===1?'<b>closes tomorrow</b>':`open, <b>${d} days left</b>`);
+    const call=isOpen?(x.d==='none'?'The call for evidence is open, with no closing date listed.':'The call for evidence closes on '+esc(closes(x.d))+'.'):'The call for evidence '+(x.x?'closed on '+esc(fmt(x.x)):'has closed')+'.';
     const more=past.slice(3);
-    return `<article class="inqy"><div><h3><a href="${work}">${esc(x.t)}</a></h3>${x.about?`<p class="ab">${esc(x.about)}</p>`:''}${x.source?`<p class="src"><a href="${esc(x.source)}">From the committee’s announcement</a></p>`:''}${call}</div>
-  <div><h4>${past.length?(past.length===1?'One public evidence session so far':past.length+' public evidence sessions so far'):'No public evidence sessions yet'}</h4>${past.length?`<ol class="sofar">${past.slice(0,3).map(held).join('')}</ol>`:''}${more.length?`<details><summary>${more.length} earlier ${more.length===1?'session':'sessions'}</summary><ol class="sofar">${more.map(held).join('')}</ol></details>`:''}
-  <p class="nx">${next.length?`<b>Next: ${esc(dLong(next[0].s))}, ${esc(hm(next[0].s))}.</b> ${next[0].a.some(a=>a.w.length)?who(next[0]):'Witnesses to be announced.'}`:past.length?'No more are scheduled yet.':'None are scheduled yet.'}</p></div></article>`;
+    return `<details class="inq"><summary><span class="il">Current inquiry</span><span class="it">${esc(x.t)}</span><span class="iw">${left}</span></summary><div class="in"><div>${x.about?`<p>${esc(x.about)}${x.source?` <a class="src" href="${esc(x.source)}">From the committee’s announcement</a>`:''}</p>`:''}<p>${call}${sent}</p>
+  <p class="act">${isOpen?`<a class="btn pri" href="${esc(x.call||work)}">Read the call for evidence</a>`:''}<a class="btn" href="${work}">Inquiry page</a></p></div>
+  <div><h3>${past.length?(past.length===1?'One public evidence session so far':past.length+' public evidence sessions so far'):'No public evidence sessions yet'}</h3>${past.length?`<ol class="sofar">${past.slice(0,3).map(held).join('')}</ol>`:''}${more.length?`<details><summary>${more.length} earlier ${more.length===1?'session':'sessions'}</summary><ol class="sofar">${more.map(held).join('')}</ol></details>`:''}
+  <p class="nx">${next.length?`<b>Next: ${esc(dLong(next[0].s))}, ${esc(hm(next[0].s))}.</b> ${next[0].a.some(a=>a.w.length)?who(next[0]):'Witnesses to be announced.'}`:past.length?'No more are scheduled yet.':'None are scheduled yet.'}</p></div></div></details>`;
   };
   if(CUR.length>1)$('#curhead').textContent='Current inquiries';
   $('#inquiry').innerHTML=CUR.map(inquiry).join('');$('#current').hidden=false;
+  if(location.hash==='#current')openInquiry();
 }
 
 // ----- policy letters and one-off sessions (beta; picked by hand in st_letters_sessions.json) -----
@@ -402,10 +404,11 @@ if(CUR.length){
 
 // ----- the menu -----
 {
-  const items=[['current',CUR.length>1?'Current inquiries':'Current inquiry'],['briefs','Reports in brief'],['sessions','Evidence sessions'],['reports','All reports'],['policy-letters','Policy letters'],['one-off-sessions','One-off sessions'],['evidence-search','Search the evidence']].filter(([id])=>id!=='current'||CUR.length);
+  const items=[['briefs','Reports in brief'],['current',CUR.length>1?'Current inquiries':'Current inquiry'],['sessions','Evidence sessions'],['reports','All reports'],['policy-letters','Policy letters'],['one-off-sessions','One-off sessions'],['evidence-search','Search the evidence']].filter(([id])=>id!=='current'||CUR.length);
   const list=$('#menulist');
   list.innerHTML=items.map(([id,t])=>`<li><a href="#${id}">${t}</a></li>`).join('');
   const links=[...list.querySelectorAll('a')],secs=items.map(([id])=>document.getElementById(id));
+  links.forEach((a,i)=>{if(items[i][0]==='current')a.addEventListener('click',openInquiry)});
   let on=-1;
   const mark=()=>{ // the last section whose top has passed under the menu
     let k=-1;secs.forEach((s,i)=>{if(s&&!s.hidden&&s.getBoundingClientRect().top<=120)k=i});
