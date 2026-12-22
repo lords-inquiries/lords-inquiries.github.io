@@ -2,18 +2,20 @@ name: Update site
 
 on:
   schedule:
-    # GitHub sometimes delays or skips scheduled runs, so there are three
-    # morning slots (times are UTC). Each run rebuilds from scratch, so
-    # extra runs are harmless.
+    # These are the back-up. The main daily update is started at 6:05am UK time by a
+    # job at cron-job.org (see "The 6:05am update" in HANDOVER.md), because GitHub runs
+    # its own schedule hours late or skips it. Hence three slots (times are UTC). Each
+    # run rebuilds from scratch, so extra runs are harmless.
     - cron: "17 5 * * *"
     - cron: "43 6 * * *"
     - cron: "11 8 * * *"
-  workflow_dispatch:        # "Run workflow" button for a manual refresh
+  workflow_dispatch:        # started by cron-job.org each morning, or by the "Run workflow" button
   push:
     branches: [main]
 
 permissions:
   contents: read
+  actions: read             # to check that the 6:05am trigger is still running
   pages: write
   id-token: write
 
@@ -34,7 +36,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Offline test (sample data)
+      # If a change to the repository has broken something, stop here: yesterday's site stays up
+      # and GitHub emails whoever last edited the schedule above.
+      - name: Tests (sample data, no network)
+        run: python -m unittest discover tests
+
+      - name: Offline build (sample data, used by the steps below)
         run: python build.py --sample tests/sample.json --now 2026-11-25T23:30:00Z --out /tmp/test-site
 
       - id: pages
@@ -205,6 +212,12 @@ jobs:
           path: .evidence-cache
           key: evidence-v1-${{ github.run_id }}
 
+      # Publishing replaces the whole site, so a page that failed to build above would disappear.
+      # This copies yesterday's version back from the live site; the last step then reports it.
+      - name: Put back yesterday's copy of any page that failed to build
+        continue-on-error: true
+        run: python site_check.py --site site --restore
+
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
@@ -237,3 +250,38 @@ jobs:
             sleep 30
           done
           echo "::warning::Live site still shows $live, expected $built"
+
+      - name: List what needs a person
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python site_check.py --live
+
+      # The site has been published by now. This turns the run red, and so sends an email, if any
+      # page had to be put back or is missing, or if cron-job.org has stopped starting the morning run.
+      - name: Say if part of the site did not build, or the morning trigger has stopped
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python site_check.py --report
+
+  # GitHub switches this workflow off after 60 days with no commits, and cron-job.org can't start a
+  # workflow that is switched off. If nobody has changed anything for 45 days, this makes a one-line
+  # commit so that the daily updates carry on.
+  keep-running:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          last=$(git log -1 --format=%ct)
+          if [ $(( ($(date +%s) - last) / 86400 )) -ge 45 ]; then
+            date -u +"Last kept running on %Y-%m-%d" > .github/keep-running.txt
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add .github/keep-running.txt
+            git commit -m "Keep the daily updates running"
+            git push
+          fi

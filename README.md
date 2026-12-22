@@ -8,7 +8,7 @@ A free, unofficial website listing every current inquiry run by a House of Lords
 
 - `build.py` queries the public [UK Parliament Committees API](https://committees-api.parliament.uk) for every Lords and joint committee, collects their open committee business, and keeps inquiries plus anything with an open written-evidence period. One-off and regular evidence sessions are left out.
 - It writes a static site to `site/`: `index.html` (the page), `data.json` (the data, for reuse) and `feed.xml` (an RSS feed of open calls).
-- A GitHub Actions workflow (`.github/workflows/update.yml`) runs every morning (three scheduled slots between about 5am and 8am UTC, in case GitHub skips one), rebuilds the site and publishes it with GitHub Pages. If the API returns suspiciously little data, the build stops and yesterday's site stays up.
+- A GitHub Actions workflow (`.github/workflows/update.yml`) runs every morning, rebuilds the site and publishes it with GitHub Pages. A job at [cron-job.org](https://cron-job.org) starts it at 6:05am UK time; GitHub's own schedule (three slots) is the back-up, because it often runs hours late. If the API returns suspiciously little data, the build stops and yesterday's site stays up.
 - The three main pages (the home page, `/inquiries/` and `/science-and-technology/`) keep their data in one script, which draws their lists in the browser. The build runs the same script with Node (`prerender.js`) and writes the lists into the page, so they can be read with JavaScript off and by search engines. If there is no Node, or it fails, the build log says so and the page is published without them; browsers still draw it.
 - `site_common.py` holds what those pages share: each page's title, description and link-preview image, and the typefaces (Libre Franklin and Source Serif 4, SIL Open Font License, in `assets/fonts/`), so nothing is loaded from other sites. The preview images are in `assets/previews/`; `python assets/previews/make.py` redraws them (it needs Chrome).
 
@@ -42,7 +42,11 @@ Each `reports/<name>.json` is transcribed from the report's summary of conclusio
 python build.py                    # live data -> site/
 python build.py --sample tests/sample.json --now 2026-11-25T23:30:00Z --out /tmp/site   # offline test
 python recs_build.py --out site/recommendations   # report presentations and explorers
+python -m unittest discover tests  # offline tests of the data files and every page
+python site_check.py --live        # what needs a person, and what is coming up
 ```
+
+The workflow runs the tests first, so a change that breaks something is not published. If one page fails to build on the day, `site_check.py` puts back yesterday's copy from the live site and the run is marked as failed. **[HANDOVER.md](HANDOVER.md)** is the guide to looking after the site.
 
 To refresh the site straight away, open the **Actions** tab, choose **Update site**, then **Run workflow**.
 
