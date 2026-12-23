@@ -104,7 +104,7 @@ class HandKeptFiles(unittest.TestCase):
                                      f"reports/{s}.json has a Government response, but impact/{s}.json is still awaiting one")
 
     def test_the_builders_own_checks_pass(self):
-        for script in ("recs_build.py", "impact_build.py", "letters_build.py", "evidence_explorer_build.py"):
+        for script in ("recs_build.py", "impact_build.py", "letters_build.py", "evidence_explorer_build.py", "thesis_build.py"):
             with self.subTest(script=script):
                 r = run(script, "--check")
                 self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
@@ -135,6 +135,7 @@ class TheWholeSite(unittest.TestCase):
             ("recs_build.py", "--out", f"{s}/recommendations"),
             ("letters_build.py", "--out", f"{s}/letters"),
             ("impact_build.py", "--out", f"{s}/science-and-tech-impact"),
+            ("thesis_build.py", "--out", f"{s}/thesis"),
         ]
         cls.runs = {a[0]: run(*a) for a in steps}
 

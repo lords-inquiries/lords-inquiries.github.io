@@ -161,7 +161,7 @@ def to_do(today, live=None):
 def key_pages():
     pages = ["index.html", "inquiries/index.html", "data.json", "feed.xml",
              "science-and-technology/index.html", "science-and-technology/data.json", "science-and-technology/sessions.ics",
-             "recommendations/index.html", "science-and-tech-impact/index.html"]
+             "recommendations/index.html", "science-and-tech-impact/index.html", "thesis/index.html"]
     for s in slugs("reports"):
         pages += [f"recommendations/{s}/index.html", f"recommendations/{s}/explore/index.html"]
     return pages + [f"letters/{s}/index.html" for s in slugs("letters")]

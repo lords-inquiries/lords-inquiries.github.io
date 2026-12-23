@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Can geoengineering be optimised? A thesis you can play with</title>
+<meta name="description" content="An interactive guide to Thomas Hornigold’s doctoral thesis on solar geoengineering: shave the peak, run a climate model in your browser, move the shade around, and see whether anyone can be suited at once.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Can geoengineering be optimised?">
+<meta property="og:description" content="An interactive guide to Thomas Hornigold’s doctoral thesis (University of Oxford, 2023), chapter by chapter.">
+<meta property="og:url" content="__URL__">
+<meta property="og:image" content="__OG__">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="preload" href="__FONTS__archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="__FONTS__newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/*
+BRIEF: an interactive companion to the DPhil thesis "Can geoengineering be optimised?" (Hornigold, 2023), chapter by chapter, with most
+  of the weight on chapters 1 to 4. It uses the same deck as the committee report pages.
+IDEA: the climate model in the thesis divides the planet into 73 bands of latitude, and the thesis is a search for the best shade to put
+  over each. So the page draws the planet as 73 bands under a veil of haze. It opens as a globe that the reader can shade. Then the
+  globe unrolls into a strip along the foot of the screen, South Pole to North Pole, and keeps showing what the current slide is doing
+  to every band: where a volcano's haze went, which half is shaded, what the reader's own mix of injections leaves behind.
+PALETTE: the sky seen from the stratosphere (ultramarine) for the dark slides, and a whitened sky for the light ones. Sulphur yellow is
+  only ever haze, or the one thing to press. Blue to red is temperature; brown to teal is rain.
+TYPE: Archivo and Newsreader, shared with the other pages, but Archivo is set wide here, like the bands.
+MOTION: one orchestrated moment: the bands draw in hot, the haze wraps round and they cool. Everything else answers the reader.
+DATA: thesis/data.json, read from the thesis's figures and tables (see thesis_build.py). FaIR runs live in the page.
+*/
+@font-face{font-family:"Archivo";src:url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2-variations"),url(__FONTS__archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-normal.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2-variations"),url(__FONTS__newsreader-latin-opsz-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+:root{--sans:"Archivo",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;--padX:max(5vw,24px);--bar:0px}
+[data-tone=light]{--bg:#E3EAF6;--fg:#15184A;--mute:#4D5585;--line:#BFC9E2;--hi:#2A2FB4;--onhi:#fff;--glass:#D2DBEF;--soft:#7883B4;--haze:#F1D72C;--hazeln:#8D7800;--hot:#C4372C;--wet:#0F766E;--dry:#8A5514;--land:#CBD5EA;color-scheme:light}
+[data-tone=dark]{--bg:#16184C;--fg:#EEF0FB;--mute:#AAB0DE;--line:#353A7C;--hi:#F3E255;--onhi:#16184C;--glass:#212468;--soft:#7278BC;--haze:#F3E255;--hazeln:#F3E255;--hot:#FF8E78;--wet:#6FD3C6;--dry:#E0AC62;--land:#272B72;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+@media (min-width:821px) and (min-height:640px){html{scroll-snap-type:y mandatory}}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--sans);font-stretch:100%;overflow-x:clip;transition:background-color .5s}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+button,input,select{font-family:inherit}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skiplink{position:absolute;left:12px;top:-60px;z-index:60;background:var(--bg);padding:8px 12px;border:2px solid var(--hi)}
+.skiplink:focus{top:12px}
+
+/* fixed chrome */
+.chrome{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px var(--padX);font-size:14px;color:var(--fg);pointer-events:none;transition:color .4s}
+.chrome a{pointer-events:auto}
+.chrome .home{text-decoration:none;font-weight:600}
+.chrome .home:hover{text-decoration:underline}
+.chaps{display:flex;gap:4px;align-items:center;margin:0;padding:0;list-style:none}
+.chaps a{display:block;padding:6px 11px;border-radius:999px;text-decoration:none;font-weight:600;border:1.5px solid transparent}
+.chaps a:hover{border-color:currentColor}
+.chaps a[aria-current]{background:var(--fg);color:var(--bg)}
+.pager{position:fixed;left:var(--padX);bottom:16px;z-index:40;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--fg);transition:color .4s}
+.pager button{width:38px;height:38px;border-radius:50%;border:1.5px solid currentColor;background:var(--bg);color:inherit;cursor:pointer;font:400 18px/1 var(--sans);transition:background-color .4s}
+.pager button:hover:not(:disabled){background:var(--fg);color:var(--bg)}
+.pager button:disabled{opacity:.3;cursor:default}
+.pager #count{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* the planet: a globe, then a strip of 73 bands */
+#motif{position:fixed;left:0;top:0;z-index:20;pointer-events:none}
+#striphit{position:fixed;z-index:21;cursor:crosshair}
+#stripcap{position:fixed;z-index:21;font-size:12.5px;line-height:1.3;color:var(--mute);text-align:right;pointer-events:none;transition:opacity .4s,color .4s}
+#stripcap b{color:var(--fg);font-weight:600;display:block}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--fg);color:var(--bg);padding:6px 10px;font-size:13px;line-height:1.35;border-radius:4px;opacity:0;transition:opacity .1s;white-space:nowrap}
+#bed{display:none}
+
+/* slides */
+.slide{overflow-x:clip;position:relative;min-height:100vh;min-height:100svh;display:grid;align-items:center;padding:78px var(--padX) 104px;background:var(--bg);color:var(--fg);scroll-snap-align:start}
+.frame{width:100%;max-width:max(1280px,min(1500px,80vw));margin:0 auto}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px clamp(32px,4.6vw,76px);align-items:center}
+.two>.say{align-self:center}
+.lab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"say fig" "knobs fig";grid-template-rows:auto auto;gap:18px clamp(32px,4.6vw,76px);align-content:center}
+.lab>.say{grid-area:say;align-self:end}.lab>.knobs{grid-area:knobs;align-self:start}.lab>.ill{grid-area:fig;align-self:center}
+h1{margin:0 0 20px;font:760 clamp(33px,4.5vw,79px)/1.02 var(--sans);font-stretch:125%;letter-spacing:-.022em}
+h2{font:690 clamp(26px,2.75vw,48px)/1.08 var(--sans);font-stretch:112%;letter-spacing:-.018em;margin:0 0 16px;text-wrap:balance;max-width:19ch}
+.kicker{font:600 14px/1.3 var(--sans);color:var(--hi);margin:0 0 10px}
+.sub{font:400 clamp(20px,1.62vw,25px)/1.38 var(--serif);margin:0 0 14px;max-width:34ch}
+.meta{font-size:14.5px;color:var(--mute);margin:0;max-width:52ch}
+.lede{font:400 clamp(17.5px,1.28vw,22.5px)/1.46 var(--serif);margin:0;max-width:46ch}
+.lede+.lede{margin-top:11px}
+.ref{font:400 .78em var(--sans);color:var(--mute);white-space:nowrap}
+.facts{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line);max-width:52ch}
+.facts li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.42;align-items:baseline}
+.facts b{font:700 19px/1.1 var(--sans);font-stretch:108%;font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--fg);background:transparent;color:var(--fg);font:600 15.5px var(--sans);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--fg);color:var(--bg)}
+.btn.primary{background:var(--hi);border-color:var(--hi);color:var(--onhi)}
+.btn.primary:hover{background:var(--hi);color:var(--onhi);filter:brightness(1.08)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}
+.small{font-size:12.5px;line-height:1.5;color:var(--mute);margin:18px 0 0;max-width:112ch}
+
+/* start and end: words beside the globe */
+.s-globe .frame{max-width:max(1440px,80vw);display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px clamp(28px,4vw,72px);align-items:center}
+.globebox{display:grid;gap:12px;justify-items:center}
+.slot{width:min(100%,60vh);aspect-ratio:1;position:relative}
+.slot canvas{display:none}
+.slot.last{width:min(100%,50vh)}
+.slots .slot canvas{display:block;position:absolute;left:-14%;top:-14%}
+.dimmer{width:min(100%,430px)}
+.dimmer .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;font-weight:600}
+.dimmer output{font:760 22px/1 var(--sans);font-stretch:118%;font-variant-numeric:tabular-nums}
+.dimmer .under{font-size:13.5px;line-height:1.42;color:var(--mute);margin:4px 0 0;min-height:2.9em}
+input[type=range]{accent-color:var(--hi);width:100%;min-height:30px;margin:2px 0;touch-action:pan-y}
+
+/* chapter cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 34px;margin-top:22px}
+.card{display:grid;grid-template-columns:2.1em minmax(0,1fr);gap:4px 10px;align-content:start;text-align:left;border:0;border-top:2px solid var(--fg);background:none;color:inherit;padding:14px 0 16px;text-decoration:none}
+.card .cn{font:760 34px/.9 var(--sans);font-stretch:118%;grid-row:span 2}
+.card .ct{font:660 18.5px/1.18 var(--sans);font-stretch:106%}
+.card .cs{font:400 16.5px/1.42 var(--serif);color:var(--fg)}
+.card:hover .ct,.card:focus-visible .ct{text-decoration:underline;text-decoration-color:var(--hi);text-decoration-thickness:2px}
+
+/* illustrations: drawn by the script at the size of their box, so lettering is the same size on every screen */
+.ill{margin:0}
+.plot{position:relative;height:clamp(290px,50vh,600px);touch-action:pan-y}
+.plot svg{display:block;position:absolute;inset:0;overflow:visible}
+.plot canvas{position:absolute;display:block}
+.plot text{font:400 12.5px var(--sans);fill:var(--mute)}
+.plot text.f{fill:var(--fg)}
+.plot text.b{fill:var(--fg);font-weight:650}
+.plot text.h{fill:var(--hi);font-weight:650}
+.plot text.big{font:760 24px var(--sans);font-stretch:112%;fill:var(--fg)}
+.plot text.halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.plot .gl{stroke:var(--line);stroke-width:1;fill:none}
+.plot .ax{stroke:var(--mute);stroke-width:1.2;fill:none}
+.plot .haze{fill:var(--haze);stroke:var(--hazeln);stroke-width:1}
+.ill figcaption{font-size:13.5px;line-height:1.45;color:var(--mute);margin-top:10px;max-width:72ch;min-height:2.9em}
+.ill figcaption b{color:var(--fg);font-weight:650}
+.ctitle{font-size:14px;font-weight:600;margin:0 0 8px;max-width:64ch}
+.ctitle.split{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 16px;max-width:none}
+.ctitle.split .key{margin:0;font-weight:400;flex:0 1 210px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 10px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--fg);border-radius:20px;padding:2px}
+.seg button{border:0;background:none;color:var(--fg);border-radius:999px;padding:5px 13px;font:500 13.5px var(--sans);cursor:pointer;min-height:34px}
+.seg button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.seg button:hover:not([aria-pressed=true]){background:var(--glass)}
+.mini{border:1.5px solid var(--fg);border-radius:999px;background:none;color:var(--fg);padding:5px 14px;font:500 13.5px var(--sans);cursor:pointer;min-height:36px}
+.mini:hover{background:var(--glass)}
+.mini.go{background:var(--hi);border-color:var(--hi);color:var(--onhi);font-weight:600}
+.mini.go:hover{filter:brightness(1.08)}
+.mini[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.range{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:baseline;font-size:14px}
+.range output{font-weight:680;font-variant-numeric:tabular-nums;white-space:nowrap}
+.range input{grid-column:1/-1}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin:0 0 8px}
+.legend i{display:inline-block;width:18px;height:0;border-top:3px solid;margin-right:7px;vertical-align:4px}
+.legend i.dash{border-top-style:dashed}
+.legend i.box{width:11px;height:11px;border:0;vertical-align:-1px}
+.key{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);margin-top:8px}
+.key span{white-space:nowrap;flex:none}
+.plot.regions{aspect-ratio:360/146;height:auto;max-height:46vh}
+.plot.world{aspect-ratio:2/1;height:auto;max-height:50vh}
+[hidden]{display:none!important}
+#ill-rain figcaption{min-height:4.4em}
+.key i{flex:0 1 190px;min-width:40px;height:10px;border-radius:2px;border:1px solid var(--line)}
+.result{font:400 clamp(17px,1.3vw,20px)/1.35 var(--serif);margin:0 0 8px;min-height:2.7em}
+.result b{font:760 1.32em/1 var(--sans);font-stretch:110%;font-variant-numeric:tabular-nums}
+.rule{font:400 clamp(17px,1.25vw,19.5px)/1.4 var(--serif);font-style:italic;margin:14px 0 0;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:46ch}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
+/* the mixing desk */
+.desk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-width:440px}
+.fader{display:grid;justify-items:center;gap:4px;font-size:12.5px;text-align:center}
+.fader input{writing-mode:vertical-lr;direction:rtl;width:30px;height:clamp(84px,15vh,132px);min-height:0;margin:0;touch-action:none}
+.fader output{font-weight:650;font-variant-numeric:tabular-nums}
+
+/* unit rows: every completed simulation */
+.runs{display:grid;gap:0;border-top:1px solid var(--line)}
+.runs button{display:grid;grid-template-columns:minmax(0,13.6em) minmax(0,1fr) 2em;gap:12px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;padding:0 4px;font:400 min(13.5px,1.78vh)/1.2 var(--sans);cursor:pointer;height:clamp(17px,2.56vh,25px)}
+.runs button:hover{background:var(--glass)}
+.runs button[aria-pressed=true]{background:var(--glass)}
+.runs button[aria-pressed=true] .rn{font-weight:680}
+.runs .dots{height:9px;width:calc(var(--n)*7px);max-width:100%;background:radial-gradient(circle at 3.5px 4.5px,var(--dot,var(--soft)) 2.6px,transparent 3px) 0 0/7px 9px repeat-x}
+.runs button[aria-pressed=true] .dots{--dot:var(--hi)}
+.runs .rc{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+
+/* verdict */
+.verdict{border-collapse:collapse;width:100%;max-width:1080px;margin-top:4px}
+.verdict th,.verdict td{text-align:left;padding:11px 18px 11px 0;border-bottom:1px solid var(--line);vertical-align:baseline;font-size:15px;line-height:1.42}
+.verdict thead th{font-size:13px;font-weight:500;color:var(--mute);padding-top:0}
+.verdict tbody th{font:660 17.5px/1.25 var(--sans);font-stretch:106%;width:17em}
+.verdict .ans{font:760 21px/1 var(--sans);font-stretch:115%;white-space:nowrap;width:7.4em}
+.verdict .ans span{display:block;height:7px;margin-top:8px;border:1px solid var(--hazeln);background:linear-gradient(90deg,var(--haze) var(--p),transparent var(--p));width:92px}
+.quote{font:400 clamp(30px,3.7vw,60px)/1.1 var(--serif);font-style:italic;letter-spacing:-.01em;max-width:17ch;margin:0 0 18px;font-stretch:normal}
+
+.pop{fill:var(--bg);stroke:var(--fg);stroke-width:1}
+.hand{cursor:grab}.hand:active{cursor:grabbing}
+.reg{stroke:var(--bg);stroke-width:1.5;cursor:pointer;transition:fill .35s}
+.reg.on{stroke:var(--fg);stroke-width:2.5}
+.reg:focus{outline:none}.reg:focus-visible{stroke:var(--hi);stroke-width:4}
+.coast{fill:none;stroke:var(--fg);stroke-width:.8;opacity:.55;pointer-events:none}
+
+@media (max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.chrome .home{display:none}}
+/* shorter laptop screens */
+@media (min-width:821px) and (min-height:640px) and (max-height:900px){
+  .slide{padding-top:max(58px,7.6vh);padding-bottom:max(92px,11.5vh)}
+  h1{font-size:min(4.5vw,8.6vh)}
+  h2{font-size:min(2.75vw,4.9vh);margin-bottom:min(14px,1.7vh)}
+  .lede{font-size:max(15px,min(1.28vw,2.36vh))}
+  .lede+.lede{margin-top:min(11px,1.3vh)}
+  .sub{font-size:min(1.62vw,2.9vh)}
+  .plot{height:clamp(270px,47vh,440px)}
+  .facts{margin-top:min(16px,1.7vh)}
+  .facts li{padding:min(8px,.85vh) 0;font-size:min(14.5px,1.95vh)}
+  .cards{margin-top:min(22px,2.2vh)}
+  .card .cs{font-size:min(16.5px,2.2vh)}
+  .verdict th,.verdict td{padding-top:min(11px,1.25vh);padding-bottom:min(11px,1.25vh);font-size:min(15px,2vh)}
+  .result{margin-bottom:4px}
+  .ill figcaption{margin-top:6px;font-size:13px}
+  .small{margin-top:min(18px,1.8vh)}
+  .slot{width:min(100%,56vh)}
+}
+/* phones, and anything too short for a deck: slides run on, and the bands sit in a bar at the foot */
+@media (max-width:820px),(max-height:639px){
+  :root{--bar:calc(74px + env(safe-area-inset-bottom))}
+  .chrome{position:absolute}
+  .pager,#motif,#striphit,#stripcap{display:none}
+  #bed{display:block;position:fixed;left:0;right:0;bottom:0;height:var(--bar);background:var(--bg);border-top:1px solid var(--line);z-index:30;transition:background-color .4s,transform .5s,visibility 0s}
+  #bed.away{transform:translateY(110%)}
+  #bed canvas{position:absolute;left:14px;top:19px}
+  #bed p{position:absolute;left:14px;right:14px;top:3px;margin:0;font-size:11.5px;line-height:1.2;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .slide{min-height:auto}
+  .slide.s-globe{min-height:100svh}
+}
+@media (min-width:821px) and (max-height:639px){
+  .slide{padding:62px var(--padX) 112px}
+  .slide.s-globe{padding-bottom:28px}
+  h1{font-size:clamp(30px,4.5vw,54px)}
+  .sub{font-size:19px}
+  .two,.lab{align-items:start;align-content:start}
+  .two>.say,.lab>.say{align-self:start}
+  .plot{height:clamp(270px,60vh,340px)}
+  .plot.world{height:auto;max-height:none}
+  .slot{width:min(100%,52vh)}
+  .plot.regions{max-height:none}
+  .fader input{height:96px}
+  .runs button{font-size:13px;height:auto;min-height:25px}
+}
+@media (max-width:820px){
+  #rain-map{height:auto;aspect-ratio:2/1}
+  #ill-rain figcaption{min-height:0}
+  .chrome{position:absolute;padding:12px 16px}
+  .chaps{gap:0}
+  .chaps a{padding:6px 10px}
+  .slide{padding:44px 20px 104px;min-height:auto}
+  #start{padding-top:66px}
+  .two,.lab,.s-globe .frame{grid-template-columns:minmax(0,1fr)}
+  /* chart and controls together, notes after them */
+  .lab{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .lab>.ill{display:contents}
+  .lab .say{order:1}.lab .result{order:2;margin-top:18px}.lab .plot{order:3}.lab .knobs{order:4;margin-top:10px}.lab figcaption{order:5;margin-top:16px}
+  .lab .plot{height:322px!important}
+  .two>.say,.lab>.say{align-self:start}
+  .slot{width:min(74vw,320px)}
+  .slot.last{width:min(60vw,260px)}
+  .s-globe .globebox{order:0}
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .plot{height:300px}
+  .ill{margin-inline:-6px}
+  .say .ill{margin-inline:0}
+  .two>.ill>figcaption,.two>.ill>.ctl,.two>.ill>.ctitle,.two>.ill>.result,.two>.ill>.legend,.two>.ill>.key,.two>.ill>.range{padding-inline:6px}
+  .desk{max-width:none}
+  .fader input{height:112px}
+  .runs button{grid-template-columns:minmax(0,1fr) 1.9em;gap:2px 10px;padding:5px 4px;height:auto;min-height:38px;font-size:14px}
+  .runs #run-note{padding:8px 4px 10px;margin:0;border-bottom:1px solid var(--line);background:var(--glass)}
+  .runs .dots{grid-row:2;grid-column:1/-1;width:min(100%,calc(var(--n)*6.05px));background-size:6.05px 9px}
+  .runs .rc{grid-row:1;grid-column:2}
+  .facts li{grid-template-columns:5.2em minmax(0,1fr)}
+  .verdict,.verdict tbody,.verdict tr,.verdict th,.verdict td{display:block;width:auto!important}
+  .verdict thead{display:none}
+  .verdict tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .verdict th,.verdict td{border:0;padding:0}
+  .verdict td:last-child{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:0s!important}}
+@media print{.chrome,.pager,#motif,#bed,#tip,#stripcap{display:none!important}.slide{min-height:auto;break-after:page}}
+</style>
+</head>
+<body data-tone="dark">
+<a class="skiplink" href="#chapters">Skip to the chapters</a>
+<header class="chrome"><a class="home" href="#start" data-to="start">Can geoengineering be optimised?</a>
+<nav aria-label="Chapters"><ul class="chaps" id="chaps"></ul></nav></header>
+
+<main id="deck">
+
+<section class="slide s-globe" id="start" data-tone="dark" data-name="Start" aria-labelledby="h-start">
+<div class="frame">
+<div class="say">
+<h1 id="h-start">Can geoengineering be optimised?</h1>
+<p class="sub">If the world dimmed the sun a little to hide some of its warming, where should the shade go, how thick should it be, and how long would it have to stay?</p>
+<p class="meta">An interactive guide to Thomas Hornigold’s doctoral thesis, University of Oxford, 2023.</p>
+<noscript><p class="meta" style="margin-top:14px">The pictures on this page need JavaScript.</p></noscript>
+<div class="acts"><button type="button" class="btn primary" data-next>Start</button><a class="btn" href="#chapters" data-to="chapters">Go to a chapter</a></div>
+</div>
+<div class="globebox">
+<div class="slot" id="slot-start" role="img" aria-label="The Earth drawn as 73 bands of latitude, coloured by how much warmer each is with four times the pre-industrial carbon dioxide. A yellow veil of haze around it thickens as the slider moves, and the bands cool."><canvas></canvas></div>
+<div class="dimmer"><div class="top"><label for="dim">Dim the sun</label><output id="dim-out" for="dim">+2.7 °C</output></div>
+<input type="range" id="dim" min="0" max="39" value="39" step="1" aria-describedby="dim-note">
+<p class="under" id="dim-note" aria-live="polite"></p></div>
+</div>
+</div>
+</section>
+
+<section class="slide" id="chapters" data-tone="light" data-name="Chapters" aria-labelledby="h-chapters">
+<div class="frame">
+<h2 id="h-chapters" style="max-width:none">Six chapters, one question</h2>
+<p class="lede" style="max-width:78ch">Solar geoengineering would reflect a little sunlight back to space, most likely with a fine haze of sulphate high in the stratosphere. It would hide some of the warming from greenhouse gases without removing them. The thesis asks how well that could work, and whether the haze could be tailored to suit everybody.</p>
+<div class="cards">
+<a class="card" href="#volcanoes" data-to="volcanoes"><span class="cn">1</span><span class="ct">Volcanoes tried it first</span><span class="cs">Big eruptions cool the world for a while. Copying them on purpose comes with known catches.</span></a>
+<a class="card" href="#napkin" data-to="napkin"><span class="cn">2</span><span class="ct">Shaving the peak</span><span class="cs">‘Temporary’ shade usually turns out to mean about a century.</span></a>
+<a class="card" href="#runs" data-to="runs"><span class="cn">3</span><span class="ct">Moving the shade around</span><span class="cs">Hundreds of simulations on volunteers’ computers show that temperature adds up neatly. Rain does not.</span></a>
+<a class="card" href="#desk" data-to="desk"><span class="cn">4</span><span class="ct">The search for the best shade</span><span class="cs">An optimiser can even out temperature by latitude. It has much less to offer place by place, and least of all on rain.</span></a>
+<a class="card" href="#extremes" data-to="extremes"><span class="cn">5</span><span class="ct">Extremes</span><span class="cs">Hot spells, downpours and dry months shift with whatever warming and drying is left over.</span></a>
+<a class="card" href="#verdict" data-to="verdict"><span class="cn">6</span><span class="ct">The answer</span><span class="cs">Up to a point, and with a great deal of humility.</span></a>
+</div>
+</div>
+</section>
+
+<section class="slide" id="volcanoes" data-tone="dark" data-ch="1" data-name="Volcanoes tried it first" aria-labelledby="h-volcanoes">
+<div class="frame two">
+<div class="say">
+<p class="kicker">Chapter 1: what was already known</p>
+<h2 id="h-volcanoes">Volcanoes tried it first</h2>
+<p class="lede">Large eruptions can put around ten million tonnes of sulphate into the stratosphere, where it reflects sunlight. After Pinatubo, in 1991, the world cooled by as much as 0.5 °C <span class="ref">(p. 8)</span>, and rainfall over land fell by about 6% <span class="ref">(p. 9)</span>.</p>
+<p class="lede">The haze never spreads evenly. Where it goes depends on where and when the eruption happens <span class="ref">(p. 10)</span>. That is the opening for this thesis: if haze can be placed, perhaps it can be placed well.</p>
+</div>
+<figure class="ill" id="ill-volc"><div class="ctitle split"><span>Haze in the stratosphere, by latitude and year</span><span class="key" id="volc-key"></span></div>
+<div class="plot" role="img" aria-label="Heat map of stratospheric haze from 1850 to 2012 by latitude, with a line of the world average below. Peaks follow Krakatoa in 1883, Santa María in 1902, Agung in 1963, El Chichón in 1982 and Pinatubo in 1991. All stay well below 0.39, the even layer used in the thesis."></div>
+<label class="range" for="volc-t"><span>Move through the record</span><output id="volc-out">1850</output><input type="range" id="volc-t" min="0" max="650" value="568" aria-describedby="volc-cap"></label>
+<figcaption id="volc-cap" aria-live="polite"></figcaption></figure>
+</div>
+</section>
+
+<section class="slide" id="catches" data-tone="dark" data-ch="1" data-name="The catches" aria-labelledby="h-catches">
+<div class="frame two">
+<div class="say">
+<h2 id="h-catches" style="max-width:22ch">A dimmer sun does not undo a thicker blanket</h2>
+<p class="lede">Carbon dioxide traps heat day and night, in every season, everywhere. A haze can only reflect the sunlight that is there. Set one against the other and the world average can come out right while the details do not.</p>
+<ul class="facts">
+<li><b>+1 °C</b><span>is left at the poles, and the tropics end up about 0.3 °C too cool, on average across earlier models <span class="ref">(p. 16)</span></span></li>
+<li><b>−4.5%</b><span>rainfall worldwide, with temperature back to normal <span class="ref">(p. 16)</span></span></li>
+<li><b>Years</b><span>is all it takes for the hidden warming to return if the shade stops suddenly <span class="ref">(p. 8)</span></span></li>
+<li><b>No help</b><span>or very little, for the acidifying oceans <span class="ref">(p. 28)</span></span></li>
+</ul>
+</div>
+<figure class="ill" id="ill-sun" data-state="a">
+<div class="ctl"><div class="seg" role="group" aria-label="Show"><button type="button" data-state="a">Where a haze can work</button><button type="button" data-state="b">Where extra CO₂ works</button></div></div>
+<div class="plot" role="img" aria-label="Map of latitude against month. Sunlight peaks in each hemisphere's summer and vanishes near the poles in winter, so haze has nothing to reflect there. Extra carbon dioxide acts at every latitude in every month."></div>
+<figcaption aria-live="polite"></figcaption></figure>
+</div>
+</section>
+
+<section class="slide" id="napkin" data-tone="light" data-ch="2" data-name="An idea on a napkin" aria-labelledby="h-napkin">
+<div class="frame two">
+<div class="say">
+<p class="kicker">Chapter 2: shaving the peak</p>
+<h2 id="h-napkin">An idea on a napkin</h2>
+<p class="lede">One case for solar geoengineering is as a stopgap. Hold the line at 1.5 °C while emissions fall and carbon is taken out of the air, then stop. The best-known picture of it is a sketch, the ‘Shepherd Napkin Diagram’ <span class="ref">(p. 28)</span>.</p>
+<p class="lede">The thesis turns the sketch into arithmetic. Emissions reach net zero at the top of the curve, so shade that starts on the way up is still needed all the way down.</p>
+<p class="rule">Years of shade = 4 × the height of the peak ÷ the rate of warming <span class="ref">(p. 30)</span></p>
+</div>
+<figure class="ill" id="ill-nap">
+<div class="ctl" style="font-size:14px"><span>Cooling, next to warming:</span><div class="seg" role="group" aria-label="Speed of cooling, next to warming"><button type="button" data-v="1">as fast</button><button type="button" data-v="0.5">half as fast</button><button type="button" data-v="0.25">a quarter as fast</button></div></div>
+<p class="result" id="nap-res" aria-live="polite"></p>
+<div class="plot"></div>
+<label class="range" for="nap-t"><span>Height of the peak above 1.5 °C</span><output id="nap-out"></output><input type="range" id="nap-t" min="10" max="150" value="50" step="5"></label>
+<figcaption id="nap-cap">Warming at today’s 0.25 °C a decade <span class="ref">(p. 31)</span>. Drag the top of the curve, or use the slider. Slower cooling follows equation 2.3 <span class="ref">(p. 32)</span>. Real climates lag, so this is likely to be an underestimate.</figcaption></figure>
+</div>
+</section>
+
+<section class="slide" id="run" data-tone="light" data-ch="2" data-name="Try to keep it short" aria-labelledby="h-run">
+<div class="frame lab">
+<div class="say">
+<h2 id="h-run">Try to keep it short</h2>
+<p class="lede">The thesis tests the rule with FaIR, a small climate model that turns emissions into temperature. It is quick enough to run here, in your browser. Decide when the world acts, and how hard.</p>
+</div>
+<figure class="ill" id="ill-run">
+<p class="result" id="run-res" aria-live="polite"></p>
+<div class="plot" style="height:clamp(300px,56vh,560px)" role="img" aria-label="Two charts over time: temperature above pre-industrial, with the part above 1.5 degrees shaded, and yearly carbon dioxide emissions, falling below zero as carbon is removed."></div>
+<figcaption>FaIR run by this page with CO₂ alone, following the thesis’s method <span class="ref">(pp. 39–42)</span>. It lands close to the thesis’s results, not exactly on them. Emissions follow a high-emissions path until cuts begin.<span id="run-more"></span></figcaption></figure>
+<div class="knobs">
+<label class="range" for="run-y"><span>Emissions start to fall in</span><output id="run-y-o"></output><input type="range" id="run-y" min="2020" max="2060" step="1" value="2040"></label>
+<label class="range" for="run-r"><span>Each year, emit less by</span><output id="run-r-o"></output><input type="range" id="run-r" min="1" max="23" step="1" value="12"></label>
+<label class="range" for="run-f"><span>Most CO₂ removed in a year</span><output id="run-f-o"></output><input type="range" id="run-f" min="7" max="60" step="1" value="37"></label>
+<div class="ctl" style="margin:8px 0 0"><div class="seg" role="group" aria-label="How sensitive the climate is" id="run-s"><button type="button" data-v="0">Default climate</button><button type="button" data-v="1">Very sensitive climate</button></div><button type="button" class="mini" id="run-stop" aria-pressed="false">Stop the shade halfway</button></div>
+<div class="presets" id="run-presets"></div>
+</div>
+</div>
+</section>
+
+<section class="slide" id="futures" data-tone="light" data-ch="2" data-name="Five thousand futures" aria-labelledby="h-futures">
+<div class="frame two">
+<div class="say">
+<h2 id="h-futures">Five thousand futures, and no short cut</h2>
+<p class="lede">The thesis ran 5,000 versions of that experiment, with the start date, the speed of the cuts and the limit on removal drawn at random <span class="ref">(pp. 41–42)</span>. Your browser is repeating it now. Each dot is a future that passes 1.5 °C and later comes back.</p>
+<p class="lede">The corner everyone would like, a big peak hidden for a short time, stays empty. In the default climate, even with the fastest cuts and the most removal, hiding half a degree takes more than 80 years <span class="ref">(p. 48)</span>.</p>
+<p class="meta" id="fut-count" style="margin-top:14px" aria-live="polite"></p>
+</div>
+<figure class="ill" id="ill-fut">
+<div class="ctl"><div class="seg" role="group" aria-label="How sensitive the climate is"><button type="button" data-v="0">Default climate</button><button type="button" data-v="1">Very sensitive climate</button></div></div>
+<div class="plot" role="img" aria-label="Scatter chart. Across is years of shade, from 0 to 450. Up is the peak hidden, in degrees. Dots run from the bottom left to the top right, and the top left corner is empty."></div>
+<div class="key"><span>Removal limit: 3.5</span><i style="background:linear-gradient(90deg,#A9B4DF,#5D67C6,#1B1F86)"></i><span>30 billion tonnes a year</span></div>
+<figcaption id="fut-cap" aria-live="polite"></figcaption></figure>
+</div>
+</section>
+
+<section class="slide" id="delay" data-tone="light" data-ch="2" data-name="Waiting" aria-labelledby="h-delay">
+<div class="frame two">
+<div class="say">
+<h2 id="h-delay">Waiting costs more than not knowing</h2>
+<p class="lede">Two things decide how long the shade must last: how sensitive the climate turns out to be, and when emissions start to fall. Not knowing the first makes a difference of only around 50 years. Starting to cut in 2040 instead of 2020 adds around a century <span class="ref">(p. 44)</span>.</p>
+<p class="lede">If the climate is very sensitive and the cuts wait until 2040, the shade is needed for up to 170 years. At its height it has to offset about 2 watts per square metre, when everything humanity had added by 2019 came to 2.7 <span class="ref">(p. 44)</span>.</p>
+</div>
+<figure class="ill" id="ill-delay"><p class="ctitle">Temperature above pre-industrial if cuts start in 2020 or in 2040, °C</p>
+<div class="plot" role="img" aria-label="Two shaded ranges of temperature from 2020 to 2250. With cuts from 2020, the top of the range peaks at about 2 degrees and is back at 1.5 by about 2100. With cuts from 2040, it peaks at about 2.8 degrees and is back at 1.5 by about 2200."></div>
+<figcaption>Each band covers the 66% confidence range for how sensitive the climate is. Read from Figure 2.3, so values are approximate.</figcaption></figure>
+</div>
+</section>
+
+<section class="slide" id="runs" data-tone="dark" data-ch="3" data-name="546 planets" aria-labelledby="h-runs">
+<div class="frame two">
+<div class="say">
+<p class="kicker">Chapter 3: moving the shade around</p>
+<h2 id="h-runs">546 planets on borrowed computers</h2>
+<p class="lede">A small model cannot say who gets the rain. For that the thesis uses HadCM3, a full climate model, run on volunteers’ home computers through climateprediction.net. It divides the planet into 73 bands of latitude, and the haze over each can be set separately <span class="ref">(p. 68)</span>.</p>
+<p class="lede">Most runs simulate 20 years. Batches of 50 went out, and 20 to 30 usually came back within three months <span class="ref">(p. 70)</span>.</p>
+<figure class="ill" id="ill-pat" style="margin-top:14px"><div class="plot" style="height:104px" role="img" aria-label="The haze pattern of the selected experiment, by latitude"></div></figure>
+</div>
+<div>
+<p class="ctitle">Each dot is one completed simulation. Choose an experiment to see its haze.</p>
+<div class="runs" id="runlist" role="group" aria-label="Experiments"></div>
+<p class="meta" id="run-note" style="font-size:13.5px;margin-top:8px;min-height:3em;max-width:80ch;color:var(--fg)" aria-live="polite"></p>
+<p class="meta" style="font-size:12.5px;max-width:80ch">Counts from Tables 3.1 and 4.1 and p. 76. The total is this page’s tally.</p>
+</div>
+</div>
+</section>
+
+<section class="slide" id="even" data-tone="dark" data-ch="3" data-name="An even shade" aria-labelledby="h-even">
+<div class="frame two">
+<div class="say">
+<h2 id="h-even">An even shade nearly works</h2>
+<p class="lede">Start with the simplest case. Quadruple the CO₂ overnight, then lay the same haze over the whole planet. At an optical depth of 0.39, the world’s average temperature is nearly back to normal <span class="ref">(p. 72)</span>. Pinatubo’s haze peaked at 0.35 <span class="ref">(p. 8)</span>; this one is thicker, everywhere, all the time.</p>
+<ul class="facts">
+<li><b>0.5 °C</b><span>of warming is left on land, against 0.06 °C at sea <span class="ref">(p. 81)</span></span></li>
+<li><b>17 of 22</b><span>regions have rainfall closer to normal than with no shade <span class="ref">(p. 86)</span></span></li>
+<li><b>−6.4%</b><span>rainfall worldwide: dim the sun and less water evaporates <span class="ref">(p. 82)</span></span></li>
+</ul>
+</div>
+<figure class="ill" id="ill-even">
+<div class="ctl"><div class="seg" role="group" aria-label="Show"><button type="button" data-v="T_uni">Temperature</button><button type="button" data-v="P_uni">Rain</button><button type="button" data-v="P_4x">Rain, no shade</button></div></div>
+<div class="plot hand" style="height:clamp(290px,52vh,560px)" role="img" aria-label="A globe of the changes that remain under an even shade. Drag to turn it."></div>
+<div class="key" id="even-key"></div>
+<figcaption id="even-cap" aria-live="polite"></figcaption></figure>
+</div>
+</section>
+
+<section class="slide" id="halves" data-tone="dark" data-ch="3" data-name="One half" aria-labelledby="h-halves">
+<div class="frame two">
+<div class="say">
+<h2 id="h-halves">Shade one half and the rain moves</h2>
+<p class="lede">Now put all the haze over one hemisphere, twice as thick. The tropical rain belt retreats from the shaded half: 4.7° south when the north is shaded, 3.6° north when the south is <span class="ref">(p. 93)</span>.</p>
+<p class="lede">The world’s average temperature differs by only 0.3 °C between the two. In South Asia, rainfall drops by about two thirds in one and more than doubles in the other. Volcanoes can do a version of this: El Chichón’s haze stayed mostly in one hemisphere <span class="ref">(p. 74)</span>.</p>
+</div>
+<figure class="ill" id="ill-halves">
+<div class="ctl" style="font-size:14px"><span>Shade</span><div class="seg" role="group" aria-label="Where the shade goes"><button type="button" data-v="2">the north</button><button type="button" data-v="1">all of it</button><button type="button" data-v="3">the south</button></div></div>
+<p class="ctitle">Change in yearly rainfall on land, compared with the pre-industrial climate</p>
+<div class="plot regions"></div>
+<div class="key" id="halves-key"></div>
+<figcaption id="halves-cap" aria-live="polite"></figcaption></figure>
+</div>
+</section>
+
+<section class="slide" id="pieces" data-tone="dark" data-ch="3" data-name="Do the pieces add up?" aria-labelledby="h-pieces">
+<div class="frame two">
+<div class="say">
+<h2 id="h-pieces">Temperature adds up. Rain does not.</h2>
+<p class="lede">An optimiser needs a climate that adds up: if you know what each patch of haze does, you should know what any mixture does. To test it, the thesis cut the sky into seven stripes, shaded them one at a time, and summed the results <span class="ref">(p. 104)</span>.</p>
+<p class="lede">For temperature, the seven parts make the whole. For rain in the tropics they overshoot it, by more than half, because each stripe pushes the rain belt around in its own way.</p>
+<p class="meta" style="margin-top:14px">Choose stripes to add or remove them.</p>
+</div>
+<figure class="ill" id="ill-pieces">
+<div class="legend" aria-hidden="true"><span><i style="border-color:var(--hi)"></i>The stripes you have added together</span><span><i class="dash" style="border-color:var(--fg)"></i>One even layer</span></div>
+<div class="plot" style="height:clamp(340px,56vh,560px)" role="group" aria-label="Two charts by latitude, one for temperature and one for rain, each comparing the sum of the chosen stripes with one even layer"></div>
+<figcaption id="pieces-cap" aria-live="polite"></figcaption></figure>
+</div>
+</section>
+
+<section class="slide" id="desk" data-tone="light" data-ch="4" data-name="The mixing desk" aria-labelledby="h-desk">
+<div class="frame lab">
+<div class="say">
+<p class="kicker">Chapter 4: the search for the best shade</p>
+<h2 id="h-desk">The mixing desk</h2>
+<p class="lede">Haze cannot be painted on in stripes. It drifts from wherever it is released. So the thesis takes six injection sites, each with its own spread of haze from a model of the stratosphere <span class="ref">(p. 120)</span>, and mixes them like channels on a desk. Move the faders to flatten the red curve. Then let the optimiser try.</p>
+</div>
+<figure class="ill" id="ill-desk">
+<p class="result" id="desk-res" aria-live="polite"></p>
+<div class="plot" style="height:clamp(310px,57vh,580px)" role="img" aria-label="Two charts by latitude: the haze made by the six injections, and the temperature it leaves compared with the pre-industrial climate"></div>
+<figcaption id="desk-cap" aria-live="polite"></figcaption></figure>
+<div class="knobs">
+<div class="desk" id="faders" role="group" aria-label="How much haze to inject at each latitude"></div>
+<div class="presets"><button type="button" class="mini go" id="desk-opt">Let the optimiser try</button><button type="button" class="mini" id="desk-zero">Clear</button><button type="button" class="mini" data-mix="land">Best for land</button><button type="button" class="mini" data-mix="rain">Best for rain</button></div>
+</div>
+</div>
+</section>
+
+<section class="slide" id="result" data-tone="light" data-ch="4" data-name="Did it work?" aria-labelledby="h-result">
+<div class="frame two">
+<div class="say">
+<h2 id="h-result">Did it work?</h2>
+<p class="lede">By latitude, yes. When the model was run with the optimiser’s mix, the typical miss in each band fell by nearly two thirds compared with an even shade.</p>
+<p class="lede">On the map, much less. The haze circles the globe, so land and sea at the same latitude get the same shade. The averages come right by cooling the oceans too much and the land too little <span class="ref">(p. 128)</span>. The Amazon and Congo basins stay hot whatever the recipe <span class="ref">(pp. 131–132)</span>.</p>
+<div class="ill" id="ill-bars" style="margin-top:12px"><div class="plot" style="height:116px" role="img" aria-label="Bars comparing the typical miss by latitude band and place by place, on land and at sea"></div>
+<p class="meta" style="font-size:12.5px;margin-top:4px">Typical miss in °C, for an even shade, the best by latitude and the best for land (a forecast). Worked out by this page from Figures 4.1, 4.8 and 4.9 and the mixing desk.</p></div>
+</div>
+<figure class="ill" id="ill-result">
+<div class="ctl"><div class="seg" role="group" aria-label="Shade"><button type="button" data-v="T_uni">Even shade</button><button type="button" data-v="T_opt">Best by latitude</button><button type="button" data-v="T_land">Best for land</button></div></div>
+<p class="ctitle">Temperature left over, compared with the pre-industrial climate</p>
+<div class="plot world" role="img" aria-label="World map of the temperature that remains"></div>
+<div class="key" id="result-key"></div>
+<figcaption id="result-cap" aria-live="polite"></figcaption></figure>
+</div>
+</section>
+
+<section class="slide" id="rain" data-tone="light" data-ch="4" data-name="Rain" aria-labelledby="h-rain">
+<div class="frame two">
+<div class="say">
+<h2 id="h-rain">Rain is much harder to optimise</h2>
+<p class="lede">Aim the same optimiser at rainfall and it asks for much less haze, most of it in the north, to drag the rain belt back towards the equator <span class="ref">(pp. 137–138)</span>. It does beat an even shade, by latitude <span class="ref">(p. 140)</span>:</p>
+<ul class="facts" id="rain-scores">
+<li><b>1.66</b><span>error with four times the CO₂ and no shade</span></li>
+<li><b>1.77</b><span>with an even shade</span></li>
+<li><b>1.17</b><span>with the mix that is best for rain</span></li>
+</ul>
+<p class="lede" style="margin-top:14px">But it is a patchy win. In around half of the bands, the forecast lies outside the range of what the model went on to do <span class="ref">(p. 139)</span>. On the map, much of the gain is wet errors cancelling dry ones at the same latitude, and over land it is hard to find a region that benefits <span class="ref">(p. 141)</span>.</p>
+</div>
+<figure class="ill" id="ill-rain" data-state="a">
+<div class="ctl"><div class="seg" role="group" aria-label="Show"><button type="button" data-state="a">The forecast</button><button type="button" data-state="b">The result</button><button type="button" data-state="c">On the map</button></div></div>
+<p class="ctitle" id="rain-t"></p>
+<div class="legend" aria-hidden="true"><span><i style="border-color:var(--hot)"></i>No shade</span><span><i style="border-color:var(--soft)"></i>Even shade</span><span><i style="border-color:var(--hi)"></i>Best for rain</span></div>
+<div class="plot" role="img" aria-label="Line chart of rainfall change by latitude for no shade, even shade and the rain-optimised mix"></div>
+<div class="plot" id="rain-map" role="img" aria-label="World map of the change in rainfall under the mix that is best for rain" hidden></div>
+<div class="key" id="rain-key" hidden></div>
+<figcaption aria-live="polite"></figcaption></figure>
+</div>
+</section>
+
+<section class="slide" id="moves" data-tone="light" data-ch="4" data-name="Four moves" aria-labelledby="h-moves">
+<div class="frame two">
+<div class="say">
+<h2 id="h-moves">The climate knows only a few moves</h2>
+<p class="lede">Why is it so hard to steer? The thesis fed the model 18 very different patterns of haze and looked for what their effects on temperature had in common. Four shapes, mixed in different amounts, account for 98.7% of the differences <span class="ref">(p. 145)</span>.</p>
+<p class="lede">However intricate the recipe, the answer comes back in these shapes. Tailoring that does not work through them is likely to be wasted <span class="ref">(p. 218)</span>.</p>
+<div class="ill" id="ill-eof" style="margin-top:14px"><div class="plot" style="height:172px" role="group" aria-label="How much of the variation each pattern explains"></div></div>
+</div>
+<figure class="ill" id="ill-moves">
+<p class="ctitle" id="moves-t"></p>
+<div class="plot world" role="img" aria-label="World map of the selected pattern"></div>
+<div class="key"><span>One way</span><i id="moves-ramp"></i><span>the other</span></div>
+<figcaption id="moves-cap" aria-live="polite"></figcaption></figure>
+</div>
+</section>
+
+<section class="slide" id="thermostat" data-tone="light" data-ch="4" data-name="Whose thermostat?" aria-labelledby="h-thermostat">
+<div class="frame two">
+<div class="say">
+<h2 id="h-thermostat">Whose hand on the thermostat?</h2>
+<p class="lede">Even with one even layer, somebody has to decide how thick. Every region’s rainfall ends up closer to normal with some shade than with none. They do not agree on how much <span class="ref">(p. 165)</span>.</p>
+<p class="lede">Each mark on the slider is the setting that suits one region best. Set it for the world’s average temperature, at 0.39, and some would want less while others would want more.</p>
+</div>
+<figure class="ill" id="ill-th">
+<p class="result" id="th-res" aria-live="polite"></p>
+<p class="ctitle">Rainfall error in each region, compared with no shade at all</p>
+<div class="plot regions"></div>
+<div class="key" id="th-key"></div>
+<div class="plot" id="th-pins" style="height:64px;margin-top:8px"></div>
+<label class="range" for="th-t"><span>Thickness of an even layer</span><output id="th-out"></output><input type="range" id="th-t" min="0" max="80" value="39"></label>
+<figcaption id="th-cap" aria-live="polite"></figcaption></figure>
+</div>
+</section>
+
+<section class="slide" id="selfish" data-tone="light" data-ch="4" data-name="Every region for itself" aria-labelledby="h-selfish">
+<div class="frame two">
+<div class="say">
+<h2 id="h-selfish">Every region for itself</h2>
+<p class="lede">Suppose one region could set the recipe to suit its own temperature, counting itself as much as the rest of the world put together. It can do a little better for itself. Everyone else does worse <span class="ref">(pp. 161–162)</span>.</p>
+<div class="ctl" style="margin:16px 0 4px"><label for="sf-pick" style="font-size:14px">Hand the desk to</label><select id="sf-pick" style="font-size:15px;min-height:38px;padding:4px 8px;background:var(--bg);color:var(--fg);border:1.5px solid var(--fg);border-radius:6px;max-width:100%"></select></div>
+<div class="ill" id="ill-sfb"><div class="plot" style="height:150px" role="img" aria-label="Bars of the temperature error left in the region and in the rest of the world"></div></div>
+<p class="meta" id="sf-note" style="margin-top:8px"></p>
+</div>
+<figure class="ill" id="ill-sf">
+<div class="plot regions" style="max-height:38vh"></div>
+<p class="ctitle" style="margin:12px 0 4px" id="sf-t"></p>
+<div class="plot" id="sf-mix" style="height:clamp(120px,18vh,170px)" role="img" aria-label="The haze this region would choose, by latitude, compared with the mix that suits the world's land best"></div>
+<figcaption id="sf-cap">Outline: the mix that is best for land everywhere. Filled: this region’s choice. Choose a region on the map or in the list. Read from Figures 4.28 and 4.34 to 4.36.</figcaption></figure>
+</div>
+</section>
+
+<section class="slide" id="extremes" data-tone="dark" data-ch="5" data-name="Extremes" aria-labelledby="h-extremes">
+<div class="frame two">
+<div class="say">
+<p class="kicker">Chapter 5: extremes</p>
+<h2 id="h-extremes">Back to average is not back to normal</h2>
+<p class="lede">Climate change does much of its damage through extremes <span class="ref">(p. 182)</span>. With hundreds of simulated years to count, the thesis can ask how often rare events come round under an even shade.</p>
+<p class="lede">Mostly, the extremes shift with whatever is left over. Places still too warm get hotter hot spells, and places left too dry get drier dry months, though most of these changes are far smaller than with no shade <span class="ref">(p. 212)</span>. Whether the odds of the very worst change in other ways, the thesis cannot say <span class="ref">(p. 213)</span>.</p>
+</div>
+<figure class="ill" id="ill-ext">
+<div class="ctl"><div class="seg" role="group" aria-label="Kind of extreme"><button type="button" data-v="hot">Hot spell</button><button type="button" data-v="wet">Wettest day</button><button type="button" data-v="dry">Driest month</button></div></div>
+<p class="result" id="ext-res" style="min-height:0" aria-live="polite"></p>
+<div class="plot" style="height:clamp(250px,42vh,500px)" role="img" aria-label="Curves of how severe an event is against how rarely it happens, before and under an even shade"></div>
+<label class="range" for="ext-t"><span>How rare, before</span><output id="ext-out"></output><input type="range" id="ext-t" min="0" max="100" value="60"></label>
+<figcaption id="ext-cap"></figcaption></figure>
+</div>
+</section>
+
+<section class="slide" id="verdict" data-tone="light" data-ch="6" data-name="The answer" aria-labelledby="h-verdict">
+<div class="frame">
+<p class="kicker">Chapter 6: the answer</p>
+<h2 id="h-verdict" style="max-width:none">So, can it be optimised?</h2>
+<table class="verdict">
+<thead><tr><th scope="col">Goal</th><th scope="col">In this model</th><th scope="col">Why</th></tr></thead>
+<tbody>
+<tr><th scope="row">Average temperature</th><td class="ans">Yes<span style="--p:100%"></span></td><td>One even layer brings the world’s average back to within about 0.3 °C, even against four times the CO₂ <span class="ref">(p. 72)</span>.</td></tr>
+<tr><th scope="row">Temperature by latitude</th><td class="ans">Largely<span style="--p:75%"></span></td><td>Temperature adds up, so injections can be mixed to even it out from pole to pole <span class="ref">(pp. 126–128)</span>.</td></tr>
+<tr><th scope="row">Temperature place by place</th><td class="ans">Partly<span style="--p:40%"></span></td><td>Oceans end up too cool and land too warm, above all in the Amazon, the Congo and European Russia <span class="ref">(p. 216)</span>.</td></tr>
+<tr><th scope="row">Rainfall</th><td class="ans">Hardly<span style="--p:15%"></span></td><td>It does not add up, and changes over land are not much reduced by any mix tried <span class="ref">(pp. 139–143, 216)</span>.</td></tr>
+<tr><th scope="row">Suiting everyone at once</th><td class="ans">No<span style="--p:0%"></span></td><td>Regions want different amounts in different places, and what one gains the rest lose <span class="ref">(pp. 174, 217)</span>.</td></tr>
+<tr><th scope="row">Being done with it quickly</th><td class="ans">No<span style="--p:0%"></span></td><td>Hiding half a degree takes around a century, and tens of billions of tonnes of CO₂ removed every year <span class="ref">(p. 215)</span>.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="slide s-globe" id="end" data-tone="dark" data-ch="6" data-name="Humility" aria-labelledby="h-end">
+<div class="frame">
+<div class="say">
+<h2 class="quote" id="h-end">“In this context, humility is extremely important”</h2>
+<p class="lede" style="max-width:52ch">There is still a great deal that nobody knows, the thesis concludes <span class="ref">(p. 220)</span>. The best answer to climate change remains cutting emissions to net zero as soon as possible, “a view also held by this author”. But emissions had yet to fall when it was written, and to ignore the idea would be to leave it to others: “Decision-makers of the future will want the best evidence that we can provide” <span class="ref">(p. 221)</span>.</p>
+<div class="acts"><a class="btn primary" href="https://ora.ox.ac.uk/objects/uuid:b35ade36-3aa3-4b48-9d02-6f37eb7e43fa">Read the thesis</a><a class="btn" href="https://arxiv.org/abs/2108.00096">An earlier version of chapter 2</a><a class="btn" href="#start" data-to="start">Back to the start</a></div>
+</div>
+<div class="globebox">
+<div class="slot last" id="slot-end" role="img" aria-label="The Earth as 73 bands of latitude, nearly back to normal under the thesis's best mix of haze, which is thickest away from the equator"><canvas></canvas></div>
+<p class="meta" style="font-size:13.5px;text-align:center">The planet under the thesis’s best mix for temperature.</p>
+</div>
+<p class="small" style="grid-column:1/-1">A guide to a personal doctoral thesis, not connected with the House of Lords or its committees. Page numbers are those printed in the thesis. The thesis works in kelvin; a change of 1 K is a change of 1 °C. Curves, maps and dots were read from the thesis’s figures, so values are approximate, and calculations marked as this page’s own are not in the thesis. The climate model FaIR is by Chris Smith, Richard Millar, Zebedee Nicholls and Myles Allen (Apache License 2.0); this page runs its own short version, for CO₂ only. Coastlines from Natural Earth. Typefaces: Archivo and Newsreader (SIL Open Font License). Built with generative AI, which may introduce mistakes: always check the thesis.</p>
+</div>
+</section>
+
+</main>
+
+<nav class="pager" aria-label="Slides"><button type="button" id="prev" aria-label="Previous slide">‹</button><span id="count">1 of 21</span><button type="button" id="next-btn" aria-label="Next slide">›</button></nav>
+<div id="bed" aria-hidden="true"><p id="bedcap"></p><canvas></canvas></div>
+<canvas id="motif" aria-hidden="true"></canvas>
+<div id="striphit" aria-hidden="true"></div>
+<p id="stripcap" aria-hidden="true"></p>
+<div id="tip" aria-hidden="true"></div>
+<script>
+(()=>{
+'use strict';
+const D=/*__DATA__*/null;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+const el=(tag,attrs,parent,text)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!==undefined)e.textContent=text;if(parent)parent.appendChild(e);return e};
+const set=(e,attrs)=>{for(const k in attrs)e.setAttribute(k,attrs[k])};
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k;
+const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+const lin=(a,b,c,d)=>v=>c+(v-a)/(b-a)*(d-c);
+const num=(v,d=1)=>{const s=Math.abs(v).toFixed(d);return (v<0&&+s?'−':'')+s},signed=(v,d=1)=>{const s=Math.abs(v).toFixed(d);return +s?(v<0?'−':'+')+s:s};
+const thou=n=>String(n).replace(/\B(?=(\d{3})+$)/g,',');
+const line=(xs,ys)=>{let d='';for(let i=0;i<xs.length;i++)d+=(i?'L':'M')+xs[i].toFixed(1)+','+ys[i].toFixed(1);return d};
+function animate(ms,fn,done){if(reduce||document.hidden){fn(1);done&&done();return()=>{}}let id,t0=performance.now();const step=now=>{const k=clamp((now-t0)/ms);fn(k);if(k<1)id=requestAnimationFrame(step);else done&&done()};id=requestAnimationFrame(step);return()=>cancelAnimationFrame(id)}
+function rng(seed){let s=(seed>>>0)||1;return()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296}}
+/* draw when the box has a size, and again whenever it changes */
+function sized(node,fn){let w=0,h=0;const go=()=>{const W=Math.round(node.clientWidth),H=Math.round(node.clientHeight);if(W&&H&&(W!==w||H!==h)){w=W;h=H;fn(W,H)}};new ResizeObserver(go).observe(node);go()}
+const fresh=(node,W,H)=>{node.querySelectorAll('svg').forEach(s=>s.remove());return el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`},node)};
+const cssVar=(n,from=document.body)=>getComputedStyle(from).getPropertyValue(n).trim();
+const plotOf=id=>$('#'+id+' .plot');
+/* a row of buttons where one is pressed */
+function choices(root,attr,fn){const bs=[...root.querySelectorAll('button')];const pick=v=>{bs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[attr]===String(v))));fn(v)};bs.forEach(b=>b.addEventListener('click',()=>pick(b.dataset[attr])));return pick}
+/* follow a pointer over a chart: hover with a mouse, drag with a finger */
+function follow(node,move,leave){let down=false;node.addEventListener('pointerdown',e=>{down=true;try{node.setPointerCapture(e.pointerId)}catch(_){}move(e,true)});node.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||down)move(e,down)});['pointerup','pointercancel'].forEach(t=>node.addEventListener(t,e=>{down=false;if(e.pointerType!=='mouse'&&leave)leave(e)}));node.addEventListener('pointerleave',e=>{if(!down&&leave)leave(e)})}
+const at=(e,node)=>{const r=node.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+
+/* ================= the 73 bands ================= */
+const N=73,LAT=Array.from({length:N},(_,i)=>-90+2.5*i),RAD=Math.PI/180;
+const COS=LAT.map(l=>Math.max(0,Math.cos(l*RAD))),CSUM=COS.reduce((a,b)=>a+b);
+const worldMean=a=>{let s=0;for(let i=0;i<N;i++)s+=a[i]*COS[i];return s/CSUM};
+const rms=a=>{let s=0;for(let i=0;i<a.length;i++)s+=a[i]*a[i];return Math.sqrt(s/a.length)};
+const latName=l=>Math.abs(l)<.01?'the equator':(Math.round(Math.abs(l)*10)/10)+'°'+(l>0?'N':'S');
+const Z=D.z,INJ=['50S','30S','15S','15N','30N','50N'],INJL=['50°S','30°S','15°S','15°N','30°N','50°N'];
+const UT=INJ.map(k=>D.ut[k]),UA=INJ.map(k=>D.ua[k].map(v=>v/1e4));
+const mixHaze=c=>LAT.map((_,b)=>c.reduce((s,v,i)=>s+v*UA[i][b],0));
+const mixTemp=c=>LAT.map((_,b)=>c.reduce((s,v,i)=>s+v*UT[i][b],Z.t4[b]));
+/* Table 4.2, in the order of INJ */
+const MIX={temp:[.200,0,.549,.079,.454,.024],land:[.167,.092,.441,.445,.051,.162],rain:[.080,.073,.069,.167,.144,.111]};
+const flat=v=>new Array(N).fill(v),EVEN=.39;
+const evenTemp=x=>LAT.map((_,b)=>Z.t4[b]+(Z.tu[b]-Z.t4[b])*x/EVEN);
+
+/* colour */
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const ramp=st=>{const s=st.map(([v,c])=>[v,hex(c)]);return v=>{if(v<=s[0][0])return s[0][1];for(let i=1;i<s.length;i++)if(v<=s[i][0]){const k=(v-s[i-1][0])/(s[i][0]-s[i-1][0]),a=s[i-1][1],b=s[i][1];return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k]}return s[s.length-1][1]}};
+const css=c=>`rgb(${c[0]|0},${c[1]|0},${c[2]|0})`;
+const C={
+  T8:ramp([[-2,'#2F62B5'],[-.6,'#A9C7EE'],[0,'#F4F1EC'],[.6,'#F8D0BD'],[1.6,'#EF9675'],[3,'#D64B31'],[5,'#9E1B2D'],[8,'#5C0E2C']]),
+  T2:ramp([[-1.6,'#22509F'],[-.8,'#7FAAE0'],[-.2,'#D8E4F3'],[0,'#F4F1EC'],[.2,'#F9E1D4'],[.8,'#EE9472'],[1.6,'#BE2A2C']]),
+  P:ramp([[-2.1,'#6E3F0C'],[-1,'#BE8F4B'],[-.25,'#EBDDBF'],[0,'#F4F1EC'],[.25,'#CFE8E3'],[1,'#57AFA5'],[2.1,'#0B5A55']]),
+  PZ:ramp([[-1,'#6E3F0C'],[-.4,'#BE8F4B'],[-.1,'#EBDDBF'],[0,'#F4F1EC'],[.1,'#CFE8E3'],[.4,'#57AFA5'],[1,'#0B5A55']]),
+  PC:ramp([[-70,'#6E3F0C'],[-30,'#BE8F4B'],[-6,'#EBDDBF'],[0,'#F4F1EC'],[6,'#CFE8E3'],[30,'#57AFA5'],[90,'#0B5A55']]),
+  E:ramp([[-1,'#22509F'],[-.5,'#7FAAE0'],[-.12,'#D8E4F3'],[0,'#F4F1EC'],[.12,'#F9E1D4'],[.5,'#EE9472'],[1,'#BE2A2C']]),
+  H:ramp([[0,'#1B1E58'],[.0045,'#262964'],[.012,'#44456F'],[.03,'#77755F'],[.07,'#B0A750'],[.15,'#E6D64D'],[.25,'#FBF3A8']]),
+  SUN:ramp([[0,'#0B0C2E'],[40,'#23265F'],[180,'#6E6C60'],[330,'#C2B54B'],[450,'#F0E052'],[560,'#FFF9C9']]),
+  W:ramp([[1,'#F6E6D4'],[1.5,'#F2BC9E'],[2,'#EA8F6E'],[2.6,'#D64B31'],[3.6,'#9E1B2D'],[5,'#5C0E2C']]),
+  R:ramp([[.3,'#1B1F86'],[.6,'#5963C4'],[.9,'#BCC5E9'],[1,'#F1F2F6'],[1.15,'#F3CDBD'],[1.6,'#E07A5F'],[2.4,'#A5262A']])
+};
+const gradient=(f,a,b,n=14)=>`linear-gradient(90deg,${Array.from({length:n+1},(_,i)=>css(f(a+(b-a)*i/n))).join(',')})`;
+const key=(id,l,f,a,b,r)=>{const k=$(id);if(k)k.innerHTML=`<span>${l}</span><i style="background:${gradient(f,a,b)}"></i><span>${r}</span>`};
+
+/* coastlines: rings of steps of 0.2 degrees */
+const COAST=D.coast.map(a=>{const r=[];let x=0,y=0;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];r.push([x/5,y/5])}return r});
+/* rings made continuous across the date line, for flat maps */
+const LOOPS=COAST.filter(r=>r.some(p=>p[1]>-58)).map(r=>{let o=0,p=r[0][0];return r.map(([x,y])=>{const d=x+o-p;if(d>180)o-=360;else if(d<-180)o+=360;p=x+o;return[p,y]})});
+const COAST3=COAST.map(r=>{const o=new Float32Array(r.length*3);r.forEach(([x,y],i)=>{o[i*3]=x*RAD;o[i*3+1]=Math.sin(y*RAD);o[i*3+2]=Math.cos(y*RAD)});return o});
+function coastOnGlobe(ctx,cx,cy,R,rot,tilt=0){const st=Math.sin(tilt),ct=Math.cos(tilt);ctx.beginPath();for(const r of COAST3){let pen=false;for(let i=0;i<r.length;i+=3){const l=r[i]-rot,cl=r[i+2]*Math.cos(l),z=ct*cl+st*r[i+1];if(z>0){const x=cx+R*r[i+2]*Math.sin(l),y=cy-R*(ct*r[i+1]-st*cl);pen?ctx.lineTo(x,y):ctx.moveTo(x,y);pen=true}else pen=false}}ctx.stroke()}
+
+/* ================= the planet: globe and strip ================= */
+const motif=$('#motif'),bed=$('#bed'),bedCanvas=bed.querySelector('canvas'),hit=$('#striphit'),capEl=$('#stripcap'),bedCap=$('#bedcap'),tip=$('#tip');
+const B={rgb:Array.from({length:N},()=>[200,200,215]),a:new Array(N).fill(0),v:null,unit:null,k:0,rev:1};
+let phone=false,slotMode=false,dpr=1,geo=null,rot=-.35,stopBands=()=>{},stopMorph=()=>{};
+const tone=()=>document.body.dataset.tone;
+const INKS={light:{ink:'#15184A',haze:'#F1D72C',edge:'#8D7800',none:'#A9B3D6'},dark:{ink:'#EEF0FB',haze:'#F3E255',edge:'#F3E255',none:'#474D96'}};
+const fit=(cv,w,h)=>{const W=Math.round(w*dpr),H=Math.round(h*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}cv.style.width=w+'px';cv.style.height=h+'px';const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);return c};
+/* one drawing for both shapes. k runs from the globe (0) to the strip (1) */
+function planet(ctx,g,k,o={}){
+  const ink=INKS[o.tone||tone()],P1=[],P2=[],kb=new Array(N+1),rev=o.rev===undefined?1:o.rev;
+  const edge=i=>clamp(-91.25+2.5*i,-90,90)*RAD;
+  for(let i=0;i<=N;i++){const s=edge(i),q=Math.abs(i-36.5)/36.5,t=ease(clamp(k*1.45-.45*q));kb[i]=t;
+    const w=g.R*Math.cos(s),y=g.cy-g.R*Math.sin(s),x=g.x0+i*g.cw;
+    P1.push([lerp(g.cx-w,x,t),lerp(y,g.y0,t)]);P2.push([lerp(g.cx+w,x,t),lerp(y,g.y0+g.h,t)])}
+  for(let i=0;i<N;i++){const q=Math.abs(i-36)/36,al=clamp(rev*1.7-.7*q);if(al<=0)continue;ctx.globalAlpha=al;const c=css(B.rgb[i]);ctx.fillStyle=c;ctx.strokeStyle=c;ctx.lineWidth=.8;
+    ctx.beginPath();ctx.moveTo(P1[i][0],P1[i][1]);ctx.lineTo(P2[i][0],P2[i][1]);ctx.lineTo(P2[i+1][0],P2[i+1][1]);ctx.lineTo(P1[i+1][0],P1[i+1][1]);ctx.closePath();ctx.fill();ctx.stroke()}
+  ctx.globalAlpha=1;
+  const f=1-clamp(k*2.2);
+  if(f>0&&g.R>4){
+    ctx.save();ctx.beginPath();ctx.arc(g.cx,g.cy,g.R+.4,0,7);ctx.clip();
+    const sh=ctx.createRadialGradient(g.cx-g.R*.35,g.cy-g.R*.4,g.R*.2,g.cx,g.cy,g.R*1.02);sh.addColorStop(0,'rgba(255,255,255,.10)');sh.addColorStop(.6,'rgba(20,16,60,0)');sh.addColorStop(1,'rgba(20,16,60,.34)');
+    ctx.globalAlpha=f*rev;ctx.fillStyle=sh;ctx.fillRect(g.cx-g.R-2,g.cy-g.R-2,g.R*2+4,g.R*2+4);ctx.restore();
+    ctx.globalAlpha=f*.62*rev;ctx.strokeStyle='#1A1440';ctx.lineWidth=1;ctx.lineJoin='round';coastOnGlobe(ctx,g.cx,g.cy,g.R-.5,rot);ctx.globalAlpha=1}
+  /* the veil: outward from the left limb, which becomes the top of the strip; the right limb folds away */
+  const inner=[],outer=[],inR=[],outR=[];
+  for(let i=0;i<N;i++){const s=LAT[i]*RAD,t=(kb[i]+kb[i+1])/2,a=B.a[i],w=Math.cos(s),yy=Math.sin(s),x=g.x0+(i+.5)*g.cw,tg=a*g.R*.3,ts=Math.min(a*g.vs,g.vmax);
+    inner.push([lerp(g.cx-g.R*w,x,t),lerp(g.cy-g.R*yy,g.y0,t)]);outer.push([lerp(g.cx-(g.R+tg)*w,x,t),lerp(g.cy-(g.R+tg)*yy,g.y0-ts,t)]);
+    const tr=tg*(1-t);inR.push([lerp(g.cx+g.R*w,x,t),lerp(g.cy-g.R*yy,g.y0+g.h,t)]);outR.push([lerp(g.cx+(g.R+tr)*w,x,t),lerp(g.cy-(g.R+tr)*yy,g.y0+g.h,t)])}
+  const last=N-1,e0=kb[0],e1=kb[N],end=(p,i,dx)=>{const x=i?g.x0+N*g.cw:g.x0,t=i?e1:e0;return[lerp(p[0]+dx,x,t),p[1]]};
+  for(const[q,dx]of[[inner,1.2],[outer,1.2],[inR,-1.2],[outR,-1.2]]){q.unshift(end(q[0],0,dx));q.push(end(q[q.length-1],1,dx))}
+  const veil=(a,b)=>{ctx.beginPath();a.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));for(let i=b.length-1;i>=0;i--)ctx.lineTo(b[i][0],b[i][1]);ctx.closePath();ctx.fillStyle=ink.haze;ctx.globalAlpha=rev;ctx.fill();if(ink.edge!==ink.haze){ctx.beginPath();b.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.strokeStyle=ink.edge;ctx.lineWidth=1;ctx.stroke()}ctx.globalAlpha=1};
+  if(B.a.some(a=>a>.002)){veil(inner,outer);if(k<.98)veil(inR,outR)}
+  if(k>.75){ctx.globalAlpha=clamp((k-.75)*4)*(o.alpha??1);ctx.strokeStyle=ink.ink;ctx.lineWidth=1;ctx.strokeRect(g.x0-.5,g.y0-.5,g.cw*N+1,g.h+1);
+    if(g.labels){ctx.fillStyle=ink.ink;ctx.font='500 11.5px Archivo,system-ui,sans-serif';ctx.textBaseline='top';const y=g.y0+g.h+5;[['South Pole',0,'left'],['Equator',.5,'center'],['North Pole',1,'right']].forEach(([s,p,a])=>{ctx.textAlign=a;ctx.fillText(s,g.x0+g.cw*N*p,y)})}
+    ctx.globalAlpha=1}
+}
+function measure(){
+  const W=innerWidth,H=innerHeight;phone=W<=820||H<640;slotMode=phone;dpr=Math.min(devicePixelRatio||1,phone?2.5:2);
+  document.documentElement.classList.toggle('slots',slotMode);
+  const pad=Math.max(W*.05,24),x0=Math.round(W*.42),L=W-pad-x0;
+  geo={W,H,x0,cw:L/N,y0:H-46,h:20,vs:27,vmax:34,labels:true,cx:0,cy:0,R:0};
+}
+measure();
+/* where the globe sits on a globe slide */
+function slotGeo(s){const slot=s&&s.querySelector('.slot');if(!slot)return;const r=slot.getBoundingClientRect(),t=s.getBoundingClientRect();geo.cx=r.left+r.width/2;geo.cy=r.top-t.top+r.height/2;geo.R=r.width*.43}
+let globeSlide=null;
+function drawMotif(){
+  const s=slides[active]||slides[0],isGlobe=s.classList.contains('s-globe');
+  if(phone){
+    const w=innerWidth-28,h=46,c=fit(bedCanvas,w,h);c.clearRect(0,0,w,h);planet(c,{cx:0,cy:0,R:0,x0:14,cw:(w-28)/N,y0:27,h:15,vs:20,vmax:25},1);c.fillStyle=INKS[tone()].ink;c.font='600 11.5px Archivo,system-ui,sans-serif';c.textBaseline='middle';c.textAlign='left';c.fillText('S',1,35);c.textAlign='right';c.fillText('N',w-1,35);
+  }else{
+    const c=fit(motif,innerWidth,innerHeight);c.clearRect(0,0,innerWidth,innerHeight);
+    if(slotMode){if(!isGlobe)planet(c,geo,1)}else planet(c,geo,B.k,{rev:B.rev});
+  }
+  if(slotMode&&isGlobe)drawSlot(s);
+}
+function drawSlot(s){const slot=s.querySelector('.slot'),cv=slot.querySelector('canvas'),w=slot.clientWidth*1.28;if(!w)return;const c=fit(cv,w,w);c.clearRect(0,0,w,w);planet(c,{cx:w/2,cy:w/2,R:slot.clientWidth*.45,x0:0,cw:0,y0:0,h:0,vs:0,vmax:0},0,{rev:B.rev,tone:s.dataset.tone})}
+/* what the bands show: v values coloured by scale f, a haze */
+function bands(o,ms=650){
+  const f=o.f&&C[o.f],to=LAT.map((_,i)=>f&&o.v?f(o.v[i]):hex(INKS[slides[active]?slides[active].dataset.tone:'dark'].none)),ta=o.a||flat(0),r0=B.rgb.map(c=>c.slice()),a0=B.a.slice();
+  B.v=o.v||null;B.unit=o.unit||null;
+  if(o.cap){capEl.innerHTML=`<b>${o.cap[0]}</b>${o.cap[1]||''}`;bedCap.textContent=o.cap[0]+(o.cap[1]?': '+o.cap[1]:'')}
+  stopBands();
+  const put=k=>{const e=ease(k);for(let i=0;i<N;i++){const p=r0[i],q=to[i],c=B.rgb[i];c[0]=lerp(p[0],q[0],e);c[1]=lerp(p[1],q[1],e);c[2]=lerp(p[2],q[2],e);B.a[i]=lerp(a0[i],ta[i],e)}drawMotif()};
+  if(!ms){put(1);return}stopBands=animate(ms,put);
+}
+function morph(to,ms=1100){stopMorph();const from=B.k;if(from===to){drawMotif();return}stopMorph=animate(ms,k=>{B.k=lerp(from,to,k);drawMotif()})}
+/* continents drift slowly under the bands while a globe is on screen */
+let spin=0,lastSpin=0;
+function spinLoop(now){spin=0;const s=slides[active];if(!s||!s.classList.contains('s-globe')||reduce||document.hidden)return;if(now-lastSpin>32){rot+=Math.min(.05,(now-lastSpin)/1000*.09);lastSpin=now;if(B.k<.02||slotMode)drawMotif()}spin=requestAnimationFrame(spinLoop)}
+const startSpin=()=>{if(!spin){lastSpin=performance.now();spin=requestAnimationFrame(spinLoop)}};
+/* read a band off the strip */
+const describe=i=>{const a=B.a[i],h=`haze ${a.toFixed(2)}`,l=latName(LAT[i]);if(!B.v)return`${l}: ${h}`;const v=B.v[i];return `${l}: `+(B.unit==='T'?`${signed(v)} °C, ${h}`:B.unit==='P'?`${signed(v,2)} mm of rain a day, ${h}`:B.unit==='W'?`${num(v)} °C above pre-industrial, like everywhere else`:h)};
+hit.addEventListener('pointermove',e=>{const i=clamp(Math.floor((e.clientX-geo.x0)/geo.cw),0,N-1);showTip(describe(i),geo.x0+(i+.5)*geo.cw,geo.y0-40)});
+hit.addEventListener('pointerleave',()=>hideTip());
+function showTip(t,x,y){tip.textContent=t;const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=clamp(x-w/2,8,innerWidth-w-8)+'px';tip.style.top=clamp(y-h,8,innerHeight-h-8)+'px';tip.style.opacity=1}
+const hideTip=()=>{tip.style.opacity=0};
+addEventListener('input',()=>hideTip());
+function placeStrip(){const s=slides[active],g=s&&s.classList.contains('s-globe');set(hit,{style:`left:${geo.x0}px;top:${geo.y0-34}px;width:${geo.cw*N}px;height:${geo.h+36}px;display:${phone||g?'none':'block'}`});
+  capEl.style.cssText=`right:${geo.W-geo.x0+16}px;bottom:${geo.H-geo.y0-geo.h-2}px;max-width:${Math.max(120,geo.x0-Math.max(geo.W*.05,24)-215)}px;opacity:${phone||g?0:1}`;bed.classList.toggle('away',!!g)}
+
+/* ================= slides ================= */
+const slides=$$('.slide'),hooks={};let active=-1;
+const CH=[['volcanoes','Volcanoes tried it first'],['napkin','Shaving the peak'],['runs','Moving the shade around'],['desk','The search for the best shade'],['extremes','Extremes'],['verdict','The answer']];
+$('#chaps').innerHTML='<li class="full" style="margin-right:4px;color:var(--mute)">Chapter</li>'+CH.map(([id,t],i)=>`<li><a href="#${id}" data-to="${id}" data-ch="${i+1}" title="Chapter ${i+1}: ${t}"><span class="vh">Chapter </span>${i+1}<span class="vh">: ${t}</span></a></li>`).join('');
+function activate(i){
+  if(i===active)return;const prev=slides[active];active=i;const s=slides[i],g=s.classList.contains('s-globe');
+  document.body.dataset.tone=s.dataset.tone;
+  $('#count').textContent=`${i+1} of ${slides.length}`;$('#prev').disabled=i===0;$('#next-btn').disabled=i===slides.length-1;
+  $$('#chaps a').forEach(a=>a.dataset.ch===s.dataset.ch?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+  if(g&&!slotMode)slotGeo(s);
+  hideTip();placeStrip();
+  slides.forEach((x,j)=>{const h=hooks[x.id];if(!h)return;if(j===i){h.on=true;h.strip&&bands(h.strip(),prev?700:0);h.start&&h.start()}else if(h.on){h.on=false;h.stop&&h.stop()}});
+  if(!slotMode)morph(g?0:1);else drawMotif();
+  if(g)startSpin();
+  try{history.replaceState(null,'',i?'#'+s.id:location.pathname+location.search)}catch(_){}
+}
+/* a hook calls this when the reader has changed what the bands should show */
+const refresh=(id,ms=0)=>{const h=hooks[id];if(h&&h.on)bands(h.strip(),ms)};
+const snapOn=()=>matchMedia('(min-width:821px) and (min-height:640px)').matches;
+function goTo(i){i=clamp(i,0,slides.length-1);const s=slides[i];s.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});const h=s.querySelector('h1,h2');if(h){h.setAttribute('tabindex','-1');setTimeout(()=>h.focus({preventScroll:true}),reduce?0:700)}}
+$('#prev').addEventListener('click',()=>goTo(active-1));$('#next-btn').addEventListener('click',()=>goTo(active+1));
+document.addEventListener('click',e=>{if(e.target.closest('[data-next]')){goTo(active+1);return}const a=e.target.closest('[data-to]');if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();goTo(slides.findIndex(s=>s.id===a.dataset.to))}});
+addEventListener('keydown',e=>{
+  if(!snapOn()||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,select,textarea,.reg,.move'))return;
+  const k=e.key;let d=0;
+  if(k==='ArrowDown'||k==='ArrowRight'||k==='PageDown'||(k===' '&&!e.shiftKey&&!e.target.closest('button,a')))d=1;
+  else if(k==='ArrowUp'||k==='ArrowLeft'||k==='PageUp'||(k===' '&&e.shiftKey&&!e.target.closest('button,a')))d=-1;
+  else if(k==='Home'){e.preventDefault();goTo(0);return}else if(k==='End'){e.preventDefault();goTo(slides.length-1);return}
+  if(!d)return;e.preventDefault();const b=slides[active].getBoundingClientRect(),beh=reduce?'auto':'smooth';
+  if(d>0&&b.bottom>innerHeight+4){scrollBy({top:Math.min(b.bottom-innerHeight,innerHeight*.8),behavior:beh});return}
+  if(d<0&&b.top<-4){scrollBy({top:Math.max(b.top,-innerHeight*.8),behavior:beh});return}
+  goTo(active+d)});
+
+/* ================= maps ================= */
+const A64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/',D64={};[...A64].forEach((c,i)=>D64[c]=i);
+const MAPS={};for(const k in D.maps){const{v,d}=D.maps[k],a=new Float32Array(N*96);for(let i=0;i<a.length;i++)a[i]=(D64[d[i]]/31.5-1)*v;MAPS[k]=a}
+function sample(m,lat,lon){const r=clamp((lat+90)/2.5,0,72),r0=Math.min(71,Math.floor(r)),fr=r-r0,c=((lon%360+360)%360)/3.75,c0=Math.floor(c)%96,fc=c-Math.floor(c),c1=(c0+1)%96,p=r0*96,q=p+96;return(m[p+c0]*(1-fc)+m[p+c1]*fc)*(1-fr)+(m[q+c0]*(1-fc)+m[q+c1]*fc)*fr}
+const lutOf=(f,v)=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){const c=f((i/127.5-1)*v);t[i]=(255<<24)|((c[2]|0)<<16)|((c[1]|0)<<8)|(c[0]|0)}return t};
+const zonal=m=>LAT.map((_,r)=>{let s=0;for(let c=0;c<96;c++)s+=m[r*96+c];return s/96});
+const place=(lat,lon)=>{lon=((lon+180)%360+360)%360-180;return `${Math.round(Math.abs(lat))}°${lat>=0?'N':'S'}, ${Math.round(Math.abs(lon))}°${lon>=0?'E':'W'}`};
+/* the whole world, equal-area (Eckert IV) */
+const EX=2/Math.sqrt(Math.PI*(4+Math.PI)),EY=2*Math.sqrt(Math.PI/(4+Math.PI)),EK=2+Math.PI/2;
+function eckert(lon,lat){const s=EK*Math.sin(lat*RAD);let t=lat*RAD/2;for(let i=0;i<8;i++){const st=Math.sin(t),ct=Math.cos(t);t-=(t+st*ct+2*st-s)/(1+ct*ct-st*st+2*ct||1e-9)}return[EX*lon*RAD*(1+Math.cos(t)),EY*Math.sin(t)]}
+function flatMap(node,opt={}){
+  const cv=document.createElement('canvas'),over=document.createElement('canvas');node.append(cv,over);let W=0,H=0,s=1,n=0,m=0,ix=null,from=null,to=null,lut=null,V=1,img=null,stop=()=>{};
+  const prep=()=>{s=Math.min(W/(4*EX*Math.PI),H/(2*EY));n=Math.min(900,Math.round(4*EX*Math.PI*s*Math.min(2,dpr)));m=Math.round(n/2);cv.width=n;cv.height=m;const w=4*EX*Math.PI*s,h=2*EY*s;for(const c of[cv,over]){c.style.width=w+'px';c.style.height=h+'px';c.style.left=(W-w)/2+'px';c.style.top=(H-h)/2+'px'}
+    ix=[];const r=new Int16Array(n*m).fill(-1),fr=new Float32Array(n*m),c0=new Uint8Array(n*m),fc=new Float32Array(n*m);
+    for(let j=0;j<m;j++){const y=1-2*(j+.5)/m,t=Math.asin(y),ct=Math.cos(t),lat=Math.asin(clamp((t+y*ct+2*y)/EK,-1,1))/RAD,rr=clamp((lat+90)/2.5,0,71.999),half=(1+ct)/2;
+      for(let i=0;i<n;i++){const u=(2*(i+.5)/n-1)/half;if(u<-1||u>1)continue;const p=j*n+i,c=((u*180+360)%360)/3.75;r[p]=rr|0;fr[p]=rr-(rr|0);c0[p]=(c|0)%96;fc[p]=c-(c|0)}}
+    ix={r,fr,c0,fc};img=cv.getContext('2d').createImageData(n,m);
+    const c=fit(over,w,h);c.clearRect(0,0,w,h);const P=(lo,la)=>{const[a,b]=eckert(lo,la);return[w/2+a*s,h/2-b*s]};
+    c.strokeStyle='#1A1440';c.globalAlpha=.7;c.lineWidth=.9;c.lineJoin='round';c.beginPath();COAST.forEach(g=>g.forEach(([x,y],i)=>{const p=P(x,y);i&&Math.abs(x-g[i-1][0])<180?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])}));c.stroke();
+    c.globalAlpha=.45;c.beginPath();for(let k=0;k<=1;k++)for(let la=-90;la<=90;la+=3){const p=P(k?180:-180,k?-la:la);(la===-90&&!k)?c.moveTo(p[0],p[1]):c.lineTo(p[0],p[1])}c.closePath();c.stroke()};
+  const paint=k=>{if(!ix||!to)return;const px=new Uint32Array(img.data.buffer),{r,fr,c0,fc}=ix,q=127.5/V;
+    for(let p=0;p<px.length;p++){const a=r[p];if(a<0){px[p]=0;continue}const A=a*96,c=c0[p],d=(c+1)%96,x=fc[p],y=fr[p],g=mm=>(mm[A+c]*(1-x)+mm[A+d]*x)*(1-y)+(mm[A+96+c]*(1-x)+mm[A+96+d]*x)*y;const v=k>=1?g(to):g(from)*(1-k)+g(to)*k;const i=(v+V)*q;px[p]=lut[i<0?0:i>255?255:i|0]}
+    cv.getContext('2d').putImageData(img,0,0)};
+  sized(node,(w,h)=>{W=w;H=h;prep();paint(1)});
+  if(opt.say)follow(node,e=>{const[x,y]=at(e,over),w=over.clientWidth,h=over.clientHeight,yy=1-2*y/h;if(Math.abs(yy)>1||!to)return hideTip();const t=Math.asin(yy),lat=Math.asin(clamp((t+yy*Math.cos(t)+2*yy)/EK,-1,1))/RAD,u=(2*x/w-1)/((1+Math.cos(t))/2);if(Math.abs(u)>1)return hideTip();showTip(opt.say(sample(to,lat,u*180),lat,u*180),e.clientX,e.clientY-14)},hideTip);
+  return{show(name,f,v,ms=600){from=to||MAPS[name];to=MAPS[name];V=v;lut=lutOf(f,v);stop();if(from===to){paint(1);return}stop=animate(ms,k=>paint(ease(k)))}}
+}
+/* a globe to turn by hand */
+function globe(node,opt={}){
+  const cv=document.createElement('canvas'),over=document.createElement('canvas');node.append(cv,over);
+  let W=0,H=0,R=0,n=0,ix=null,img=null,from=null,to=null,lut=null,V=1,k=1,tilt=.32,turn=.35,raf=0,last=0,idle=0,on=false,stop=()=>{};
+  const prep=()=>{const q=R*2;n=Math.min(440,Math.round(q*Math.min(dpr,2)));if(cv.width!==n){cv.width=n;cv.height=n;img=cv.getContext('2d').createImageData(n,n)}
+    const r=new Int16Array(n*n).fill(-1),fr=new Float32Array(n*n),lo=new Float32Array(n*n),sh=new Uint8Array(n*n),st=Math.sin(tilt),ct=Math.cos(tilt);
+    for(let j=0;j<n;j++){const y=1-2*(j+.5)/n;for(let i=0;i<n;i++){const x=2*(i+.5)/n-1,d=x*x+y*y;if(d>1)continue;const z=Math.sqrt(1-d),sl=y*ct+z*st,cz=z*ct-y*st,p=j*n+i,rr=clamp((Math.asin(sl)/RAD+90)/2.5,0,71.999);r[p]=rr|0;fr[p]=rr-(rr|0);lo[p]=Math.atan2(x,cz)/RAD/3.75+192;sh[p]=clamp(1.04-.34*Math.pow(1-z,1.6)+.05*(y-x)*z,0,1)*255}}
+    ix={r,fr,lo,sh}};
+  const paint=()=>{if(!ix||!to||!img)return;const o=img.data,{r,fr,lo,sh}=ix,q=127.5/V,tc=turn/RAD/3.75,e=ease(k);
+    for(let p=0,w=0;p<r.length;p++,w+=4){const a=r[p];if(a<0){o[w+3]=0;continue}let c=lo[p]+tc;c-=96*Math.floor(c/96);const c0=c|0,x=c-c0,d=c0===95?0:c0+1,A=a*96,y=fr[p];
+      const g=mm=>(mm[A+c0]*(1-x)+mm[A+d]*x)*(1-y)+(mm[A+96+c0]*(1-x)+mm[A+96+d]*x)*y;const v=k>=1?g(to):g(from)*(1-e)+g(to)*e,i=(v+V)*q,L=lut[i<0?0:i>255?255:i|0],s=sh[p]/255;o[w]=(L&255)*s;o[w+1]=(L>>8&255)*s;o[w+2]=(L>>16&255)*s;o[w+3]=255}
+    cv.getContext('2d').putImageData(img,0,0);
+    const c=fit(over,W,H);c.clearRect(0,0,W,H);
+    if(opt.haze){const h=opt.haze();c.fillStyle=INKS.dark.haze;if(h){c.beginPath();c.arc(W/2,H/2,R*(1+h*.22),0,2*Math.PI);c.moveTo(W/2+R,H/2);c.arc(W/2,H/2,R,0,2*Math.PI,true);c.fill('evenodd')}}
+    c.strokeStyle='#1A1440';c.globalAlpha=.75;c.lineWidth=1;c.lineJoin='round';coastOnGlobe(c,W/2,H/2,R-.5,turn,tilt);c.globalAlpha=1};
+  const loop=t=>{raf=0;if(!on)return;if(t-idle>2500&&t-last>40){turn+=Math.min(.06,(t-last)/1000*.12);last=t;paint()}raf=requestAnimationFrame(loop)};
+  sized(node,(w,h)=>{W=w;H=h;R=Math.min(w/2-16,h/2*.9);cv.style.width=cv.style.height=2*R+'px';cv.style.left=W/2-R+'px';cv.style.top=H/2-R+'px';prep();paint()});
+  const geoAt=(x,y)=>{const a=(x-W/2)/R,b=(H/2-y)/R,d=a*a+b*b;if(d>1)return null;const z=Math.sqrt(1-d),st=Math.sin(tilt),ct=Math.cos(tilt);return[Math.asin(b*ct+z*st)/RAD,(Math.atan2(a,z*ct-b*st)+turn)/RAD]};
+  let drag=null;
+  node.style.touchAction='none';
+  node.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,t:turn,l:tilt,m:0};try{node.setPointerCapture(e.pointerId)}catch(_){}});
+  node.addEventListener('pointermove',e=>{const[x,y]=at(e,node);idle=performance.now();
+    if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m=Math.max(drag.m,Math.abs(dx)+Math.abs(dy));turn=drag.t-dx/R;const l=clamp(drag.l+dy/R,-1.35,1.35);if(Math.abs(l-tilt)>.004){tilt=l;prep()}paint();hideTip();return}
+    const g=geoAt(x,y);if(g&&to&&opt.say)showTip(opt.say(sample(to,g[0],g[1]),g[0],g[1]),e.clientX,e.clientY-14);else hideTip()});
+  ['pointerup','pointercancel'].forEach(t=>node.addEventListener(t,e=>{if(drag&&drag.m<6&&opt.say&&to){const[x,y]=at(e,node),g=geoAt(x,y);if(g)showTip(opt.say(sample(to,g[0],g[1]),g[0],g[1]),e.clientX,e.clientY-14)}drag=null;idle=performance.now()}));
+  node.addEventListener('pointerleave',()=>{if(!drag)hideTip()});
+  return{show(name,f,v,ms=600){from=to||MAPS[name];to=MAPS[name];V=v;lut=lutOf(f,v);stop();if(from===to){k=1;paint();return}stop=animate(ms,q=>{k=q;paint()})},
+    start(){on=true;last=performance.now();if(!reduce&&!raf)raf=requestAnimationFrame(loop)},stop(){on=false;cancelAnimationFrame(raf);raf=0}}
+}
+/* 22 regions on a plain map */
+const REG=D.reg,RBY=Object.fromEntries(REG.map(r=>[r.id,r]));
+function regionMap(node,o){
+  let parts=null;const api={on:null,
+    paint(ms){if(!parts)return;REG.forEach(r=>{const p=parts.r[r.id];p.style.fill=o.fill(r);p.classList.toggle('on',api.on===r.id);const t=parts.t[r.id];if(t&&o.label){t.textContent=o.label(r);const m=/(\d+),(\d+),(\d+)/.exec(o.fill(r)),dark=m&&(.3*m[1]+.59*m[2]+.11*m[3])<120;t.style.fill=dark?'#fff':'#15184A';t.style.stroke=dark?'rgba(0,0,0,.25)':'rgba(255,255,255,.55)'}});if(api.on)parts.g.appendChild(parts.r[api.on]);o.extra&&o.extra(parts)},
+    select(id){api.on=id;api.paint()}};
+  sized(node,(W,H)=>{const s=Math.min(W/360,H/146),ox=(W-360*s)/2,oy=(H-146*s)/2,X=l=>ox+(l+180)*s,Y=l=>oy+(87-l)*s,svg=fresh(node,W,H),cid='m'+Math.random().toString(36).slice(2,8);
+    el('rect',{x:X(-180),y:Y(87),width:360*s,height:146*s},el('clipPath',{id:cid},el('defs',{},svg)));
+    const world=LOOPS.map(r=>{const lo=Math.min(...r.map(p=>p[0])),hi=Math.max(...r.map(p=>p[0]));return[0,hi>180?-360:null,lo<-180?360:null].filter(v=>v!==null).map(o=>line(r.map(p=>X(p[0]+o)),r.map(p=>Y(p[1])))+'Z').join('')}).join('');
+    el('path',{d:world,style:'fill:var(--land)','clip-path':`url(#${cid})`},svg);
+    const g=el('g',{},svg),r={},t={};REG.forEach(q=>{const[a,b,c,d]=q.b,e=el('rect',{class:'reg',x:X(a).toFixed(1),y:Y(d).toFixed(1),width:((c-a)*s).toFixed(1),height:((d-b)*s).toFixed(1),tabindex:o.pick?0:-1,role:o.pick?'button':'presentation','aria-label':q.n},g);r[q.id]=e;
+      if(o.pick){e.addEventListener('click',()=>o.pick(q.id));e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();ev.stopPropagation();o.pick(q.id)}})}
+      if(o.say){e.addEventListener('pointermove',ev=>{if(ev.pointerType==='mouse')showTip(o.say(q),ev.clientX,ev.clientY-14)});e.addEventListener('pointerleave',hideTip)}});
+    el('path',{class:'coast',d:world,'clip-path':`url(#${cid})`},svg);const extra=el('g',{},svg);
+    if(o.label&&s>1.35)REG.forEach(q=>{const[a,b,c,d]=q.b;t[q.id]=el('text',{x:X((a+c)/2),y:Y((b+d)/2)+4,'text-anchor':'middle',style:'fill:#15184A;font-weight:650;pointer-events:none;paint-order:stroke;stroke:rgba(255,255,255,.55);stroke-width:2.5px'},svg)});
+    parts={svg,g,r,t,X,Y,s,W,H,ox,oy,extra};api.paint()});
+  return api;
+}
+
+/* ================= start and end: the globe ================= */
+hooks.start=(()=>{
+  const inp=$('#dim'),out=$('#dim-out'),note=$('#dim-note');let x=0,played=false;
+  const put=(v,ms)=>{x=v;const t=evenTemp(v),m=worldMean(t);out.textContent=`${signed(m)} °C`;
+    note.textContent=v<.02?'World average, with four times the pre-industrial CO₂ and no shade. The Arctic warms most.':v<.375?`World average. The haze has an optical depth of ${v.toFixed(2)}.`:'Close to normal on average, but not evenly: the poles stay too warm. Haze of 0.39, everywhere.';
+    if(hooks.start.on)bands({v:t,f:'T8',a:flat(v),unit:'T',cap:['Warming by latitude','with an even shade']},ms||0)};
+  inp.addEventListener('input',()=>{played=true;put(inp.value/100)});
+  note.textContent='World average, with four times the pre-industrial CO₂ and no shade. The Arctic warms most.';
+  return{strip(){const t=evenTemp(x);return{v:t,f:'T8',a:flat(x),unit:'T',cap:['Warming by latitude','with an even shade']}},
+    start(){if(played)return;played=true;if(reduce||slides[0]!==slides[active]){x=EVEN;put(EVEN);inp.value=39;return}
+      put(0);inp.value=0;B.rev=0;animate(1100,k=>{B.rev=ease(k);drawMotif()},()=>{B.rev=1;let moved=false;inp.addEventListener('pointerdown',()=>{moved=true},{once:true});setTimeout(()=>animate(2600,k=>{if(moved)return;const v=EVEN*ease(k);inp.value=Math.round(v*100);put(v)}),900)})}}
+})();
+hooks.end=hooks.verdict={strip:()=>({v:Z.to,f:'T8',a:mixHaze(MIX.temp),unit:'T',cap:['Warming left over, by latitude','under the best mix for temperature']})};
+hooks.end={...hooks.end};
+hooks.chapters={strip:()=>({v:evenTemp(EVEN),f:'T8',a:flat(EVEN),unit:'T',cap:['The planet, unrolled','73 bands from pole to pole, under an even haze']})};
+
+/* ================= chapter 1: volcanoes ================= */
+hooks.volcanoes=(()=>{
+  const V=D.volc,T=V.d[0].length,node=plotOf('ill-volc'),inp=$('#volc-t'),out=$('#volc-out'),cap=$('#volc-cap');
+  const w24=V.d.map((_,i)=>Math.cos((-90+7.5*(i+.5))*RAD)),ws=w24.reduce((a,b)=>a+b),val=(i,t)=>V.cls[+V.d[i][t]];
+  const gm=Array.from({length:T},(_,t)=>w24.reduce((s,w,i)=>s+w*val(i,t),0)/ws);
+  const off=document.createElement('canvas');off.width=T;off.height=24;{const c=off.getContext('2d'),im=c.createImageData(T,24);for(let i=0;i<24;i++)for(let t=0;t<T;t++){const q=C.H(+V.d[23-i][t]?val(23-i,t):0),p=(i*T+t)*4;im.data[p]=q[0];im.data[p+1]=q[1];im.data[p+2]=q[2];im.data[p+3]=255}c.putImageData(im,0,0)}
+  const cv=document.createElement('canvas');node.append(cv);let t=0,G=null,played=false,stop=()=>{};
+  key('#volc-key','None',C.H,0,.25,'0.25 or more');
+  const ER=[[1883.75,'Krakatoa'],[1902.9,'Santa María'],[1963.3,'Agung'],[1982.4,'El Chichón'],[1991.6,'Pinatubo']],QN=['January to March','April to June','July to September','October to December'];
+  sized(node,(W,H)=>{
+    const L=38,R=W-8,h1=Math.round(H*.52),gap=44,y1=h1+gap,y2=H-20,X=lin(0,T,L,R),Y=lin(0,.44,y2,y1),svg=fresh(node,W,H);
+    const c=fit(cv,R-L,h1-6);cv.style.left=L+'px';cv.style.top='6px';c.imageSmoothingEnabled=false;c.drawImage(off,0,0,R-L,h1-6);
+    [['90°N',0],['Equator',.5],['90°S',1]].forEach(([s,p])=>el('text',{x:L-6,y:6+(h1-6)*p+(p===0?9:p===1?0:4),'text-anchor':'end','font-size':11,style:'font-size:11px'},svg,s==='Equator'?'0°':s));
+    for(let y=1860;y<=2000;y+=W<480?40:20)el('text',{x:X((y-V.y0)*4),y:H-4,'text-anchor':'middle'},svg,y);
+    el('line',{class:'gl',x1:L,x2:R,y1:Y(0),y2:Y(0)},svg);[.1,.2,.3].forEach(v=>{el('line',{class:'gl',x1:L,x2:R,y1:Y(v),y2:Y(v)},svg);el('text',{x:L-6,y:Y(v)+4,'text-anchor':'end'},svg,v.toFixed(1))});
+    el('path',{class:'haze',d:line(gm.map((_,i)=>X(i+.5)),gm.map(Y))+`L${R},${Y(0)}L${L},${Y(0)}Z`},svg);
+    el('line',{x1:L,x2:R,y1:Y(EVEN),y2:Y(EVEN),style:'stroke:var(--fg);stroke-width:1.5;stroke-dasharray:6 4'},svg);
+    el('text',{class:'b halo',x:L+6,y:Y(EVEN)+16},svg,W<520?'0.39: the thesis’s even layer':'0.39: the even layer the thesis sets against four times the CO₂');
+    let edge=-99;ER.forEach(([y,n])=>{const x=X((y-V.y0)*4),half=n.length*3.6+4,cx=Math.min(x,R-26),low=cx-half<edge;if(!low)edge=cx+half;el('line',{class:'ax',x1:x,x2:x,y1:h1,y2:h1+(low?20:6)},svg);el('text',{class:'f halo',x:Math.min(x,R-26),y:h1+(low?31:18),'text-anchor':'middle'},svg,n)});
+    const cur=el('line',{y1:6,y2,style:'stroke:var(--fg);stroke-width:1.5'},svg),dot=el('circle',{r:4.5,style:'fill:var(--fg);stroke:var(--bg);stroke-width:2'},svg);
+    G={X,Y,L,R,cur,dot};put(t,false)});
+  const prof=q=>LAT.map(l=>val(Math.min(23,Math.floor((l+90)/7.5)),q));
+  function put(q,cap2=true){t=clamp(Math.round(q),0,T-1);inp.value=t;const yr=V.y0+Math.floor(t/4),g=gm[t];out.textContent=yr;
+    if(G){const x=G.X(t+.5);set(G.cur,{x1:x,x2:x});set(G.dot,{cx:x,cy:G.Y(g)})}
+    if(cap2!==false){let m=0;for(let i=1;i<24;i++)if(val(i,t)>val(m,t))m=i;const lat=-90+7.5*(m+.5);
+      cap.innerHTML=`<b>${QN[t%4]} ${yr}.</b> World average ${g<.01?'below 0.01':'about '+g.toFixed(2)}${g>.03?`, thickest near ${latName(Math.round(lat/5)*5)}`:''}. Offsetting four times the CO₂ takes 0.39 over the whole planet, without a break <span class="ref">(p. 72)</span>. Read from Figure 1.2 (Sato and others).`}
+    refresh('volcanoes')}
+  inp.addEventListener('input',()=>{stop();put(+inp.value)});
+  follow(node,e=>{stop();const[x]=at(e,node);if(G)put((x-G.L)/(G.R-G.L)*T)});
+  return{strip(){const p=prof(t);return{v:p,f:'H',a:p,unit:'H',cap:['Haze by latitude',`${V.y0+Math.floor(t/4)}`]}},start(){if(played)return;played=true;stop=animate(3200,k=>put(568*ease(k)))}}
+})();
+
+/* the catches: sunlight by month and latitude */
+hooks.catches=(()=>{
+  const node=plotOf('ill-sun'),fig=$('#ill-sun'),cap=fig.querySelector('figcaption');
+  const Q=(lat,d)=>{const p=lat*RAD,s=23.44*RAD*Math.sin(2*Math.PI*(d-80)/365.25),c=-Math.tan(p)*Math.tan(s),h=c>=1?0:c<=-1?Math.PI:Math.acos(c);return 1361/Math.PI*(h*Math.sin(p)*Math.sin(s)+Math.cos(p)*Math.cos(s)*Math.sin(h))};
+  const mk=f=>{const c=document.createElement('canvas');c.width=183;c.height=90;const x=c.getContext('2d'),im=x.createImageData(183,90);for(let j=0;j<90;j++)for(let i=0;i<183;i++){const q=f(89-2*j,i*2+1),p=(j*183+i)*4;im.data[p]=q[0];im.data[p+1]=q[1];im.data[p+2]=q[2];im.data[p+3]=255}x.putImageData(im,0,0);return c};
+  const sun=mk((l,d)=>C.SUN(Q(l,d))),co=mk(()=>[214,92,64]),cv=document.createElement('canvas');node.append(cv);let k=0,G=null,stop=()=>{};
+  const paint=()=>{if(!G)return;const{c,w,h}=G;c.imageSmoothingEnabled=true;c.globalAlpha=1;c.drawImage(sun,0,0,w,h);c.globalAlpha=k;c.drawImage(co,0,0,w,h);c.globalAlpha=1;G.a.style.opacity=1-k;G.b.style.opacity=k};
+  sized(node,(W,H)=>{const L=42,R=W-4,B2=H-22,w=R-L,h=B2-4,c=fit(cv,w,h);cv.style.left=L+'px';cv.style.top='4px';const svg=fresh(node,W,H),X=lin(0,12,L,R),Y=lin(90,-90,4,4+h);
+    [90,60,30,0,-30,-60,-90].forEach(l=>{if(Math.abs(l)<90)el('line',{x1:L,x2:R,y1:Y(l),y2:Y(l),style:'stroke:#fff;opacity:.13'},svg);el('text',{x:L-6,y:Y(l)+(l===90?9:l===-90?0:4),'text-anchor':'end'},svg,l?`${Math.abs(l)}°${l>0?'N':'S'}`:'0°')});
+    'JFMAMJJASOND'.split('').forEach((m,i)=>el('text',{x:X(i+.5),y:H-5,'text-anchor':'middle'},svg,m));
+    const a=el('g',{},svg),b=el('g',{},svg),lab=(g,x,y,s,st='#fff',an='middle')=>el('text',{x,y,'text-anchor':an,style:`fill:${st};font-weight:600;font-size:13px`},g,s);
+    lab(a,X(6),Y(-81)+4,'Polar night: nothing to reflect');lab(a,L+10,Y(81)+4,'Polar night','#fff','start');lab(a,R-10,Y(81)+4,'Polar night','#fff','end');lab(a,X(6),Y(28),'Most sunlight, most effect','#15184A');
+    lab(b,X(6),Y(6),'Heat trapped everywhere, all year');lab(b,X(6),Y(6)+19,'day and night');
+    G={c,w,h,a,b};paint()});
+  const caps={a:'<b>Sunlight arriving, by month and latitude.</b> Worked out by this page from the Earth’s tilt. In the thesis, the mismatch leaves warmth behind in the polar winters, while the tropics end up slightly too cool <span class="ref">(pp. 80–81)</span>.',b:'<b>Extra CO₂, for comparison.</b> A sketch, not data. The gas is well mixed, so it goes on trapping heat in the dark, where no amount of haze can balance it <span class="ref">(p. 90)</span>.'};
+  const pick=choices(fig.querySelector('.seg'),'state',s=>{cap.innerHTML=caps[s];const f=k,to=s==='b'?1:0;stop();stop=animate(600,q=>{k=lerp(f,to,ease(q));paint()})});pick('a');
+  return{strip:()=>({v:Z.tu,f:'T2',a:flat(EVEN),unit:'T',cap:['Warmth an even haze leaves behind','most of it at the poles']})}
+})();
+
+/* ================= the climate model ================= */
+/* FaIR, CO2 only: Millar et al. (2017), as in FaIR 1.6.4 with useMultigas=False. Emissions in GtCO2 a year. */
+const FAIR=(()=>{
+  const A=[.2173,.2240,.2824,.2763],TAU=[1e6,394.4,36.54,4.304],D=[239,4.1],PPM=2.1288833966171903,C0=278,F2=3.71,R0=35,RC=.019,RT=4.165,IMAX=97,G=44.01/12.011;
+  const DEC=D.map(d=>Math.exp(-1/d));
+  const coef=(tcr,ecs)=>{const k=D.map(d=>1-(d/69.661)*(1-Math.exp(-69.661/d))),m=1/F2/(k[0]-k[1]);return[m*(tcr-ecs*k[1])*(1-DEC[0]),m*(ecs*k[0]-tcr)*(1-DEC[1])]};
+  const start=(e,q)=>{const s={r:A.map(a=>a*e/G/PPM),t0:0,t1:0,acc:0,c:0,al:.16,e:e/G,q,T:0,F:0};s.c=s.r[0]+s.r[1]+s.r[2]+s.r[3]+C0;s.F=F2/Math.LN2*Math.log(s.c/C0);s.t0=q[0]*s.F;s.t1=q[1]*s.F;s.T=s.t0+s.t1;return s};
+  /* one year. cap: hold the temperature at or below this by adding (negative) sunlight-reflecting forcing */
+  function step(s,eCO2,cap){
+    const e=eCO2/G,I=Math.min(R0+RC*s.acc+RT*s.T,IMAX);let al=s.al;
+    for(let n=0;n<20;n++){let f=0,g=0;for(let i=0;i<4;i++){const x=100/(TAU[i]*al),ex=Math.exp(-x),w=A[i]*TAU[i];f+=w*(1-ex);g+=w*(1-ex-ex*x)}
+      const d=(al*f-I)/g;al-=d;if(al<1e-3)al=1e-3;if(Math.abs(d)<1e-10*al)break}
+    s.al=al;const r=s.r;let c=C0;for(let i=0;i<4;i++){r[i]=r[i]*Math.exp(-1/(TAU[i]*al))+A[i]*e/PPM;c+=r[i]}
+    s.acc+=.5*(e+s.e)-(c-s.c)*PPM;s.c=c;s.e=e;
+    let F=F2/Math.LN2*Math.log(Math.max(c,1)/C0);const a=s.t0*DEC[0],b=s.t1*DEC[1],q=s.q;s.srm=0;
+    if(cap!==undefined){const need=(cap-a-b)/(q[0]+q[1]);if(need<F){s.srm=need-F;F=need}}
+    s.F=F;s.t0=a+q[0]*F;s.t1=b+q[1]*F;s.T=s.t0+s.t1;return s}
+  const copy=s=>({...s,r:s.r.slice()});
+  return{coef,start,step,copy,G};
+})();
+
+/* ================= chapter 2: the napkin ================= */
+/* FaIR and the napkin have one temperature for the whole world, so all 73 bands move together */
+const oneWorld=(T,need,cap)=>({v:flat(T),f:'W',a:flat(need*.55),unit:'W',cap});
+hooks.napkin=(()=>{
+  const node=plotOf('ill-nap'),inp=$('#nap-t'),out=$('#nap-out'),res=$('#nap-res'),RW=.025,XM={1:260,.5:400,.25:650};
+  let pk=.5,c=1,xm=XM[1],G=null,stop=()=>{};
+  const up=()=>2*pk/RW,down=()=>2*pk/(RW*c),years=()=>up()+down();
+  function draw(){if(!G)return;const{W,H,g}=G,L=40,R=W-10,T=14,Bt=H-40,X=lin(-26,xm,L,R),Y=lin(.95,3.15,Bt,T);g.textContent='';
+    [1,1.5,2,2.5,3].forEach(v=>{el('line',{class:'gl',x1:L,x2:R,y1:Y(v),y2:Y(v)},g);el('text',{x:L-7,y:Y(v)+4,'text-anchor':'end'},g,v.toFixed(1))});el('text',{x:L-34,y:T-2},g,'°C');
+    const step=xm>450?100:50;for(let v=0;v<=xm;v+=step)el('text',{x:X(v),y:Bt+17,'text-anchor':'middle'},g,v);el('text',{x:R,y:Bt+34,'text-anchor':'end'},g,'Years since passing 1.5 °C');
+    const tp=up(),td=down(),D0=tp+td,f=t=>t<=0?1.5+RW*t:t<=tp?1.5+pk*(1-(1-t/tp)**2):t<=D0?1.5+pk*(1-((t-tp)/td)**2):1.5;
+    const xs=[];for(let i=0;i<=160;i++)xs.push(D0*i/160);
+    el('path',{class:'haze',style:'stroke:none',d:line(xs.map(X),xs.map(t=>Y(f(t))))+'Z'},g);
+    const all=[];for(let i=0;i<=40;i++)all.push(-26+26*i/40);all.push(...xs);
+    el('path',{d:line(all.map(X),all.map(t=>Y(f(t)))),style:'fill:none;stroke:var(--hot);stroke-width:2.6;stroke-linejoin:round'},g);
+    el('path',{d:`M${X(-26)},${Y(f(-26))}L${X(0)},${Y(1.5)}H${R}`,style:'fill:none;stroke:var(--fg);stroke-width:2.6'},g);
+    el('line',{x1:X(tp),x2:X(tp),y1:Y(1.5+pk),y2:Bt,style:'stroke:var(--fg);stroke-width:1;stroke-dasharray:3 3'},g);
+    const nz=`Net zero, year ${Math.round(tp)}`;el('text',{class:'b halo',x:X(tp)+8,y:Bt-8},g,nz);
+    const yb=Y(1.5)+17;el('path',{class:'ax',d:`M${X(0)},${yb-5}v10M${X(0)},${yb}H${X(Math.min(D0,xm))}M${X(Math.min(D0,xm))},${yb-5}v10`,style:'stroke:var(--fg)'},g);
+    el('text',{class:'b halo',x:(X(0)+X(Math.min(D0,xm)))/2,y:yb+17,'text-anchor':'middle'},g,`${Math.round(D0)} years of shade`);
+    const room=(X(D0)-X(0))*.86;if(pk>.28&&room>60)el('text',{x:X(tp+(td-tp)*.46),y:Y(1.5+pk*.16)-1,'text-anchor':'middle',style:'fill:#15184A;font-weight:650'},g,room>135?'hidden by the shade':'hidden')
+    el('circle',{cx:X(tp),cy:Y(1.5+pk),r:22,style:'fill:transparent;cursor:ns-resize'},g);el('circle',{cx:X(tp),cy:Y(1.5+pk),r:9,style:'fill:var(--hi);stroke:var(--bg);stroke-width:3;pointer-events:none'},g);
+    G.Y=Y;G.X=X;G.tp=tp}
+  const say=()=>{const D0=Math.round(years());res.innerHTML=`<b>${D0} years</b> of shade to hide a peak of <b>${num(pk,2)} °C</b>. Emissions reach net zero after ${Math.round(up())}.`;out.textContent=`${num(pk,2)} °C`;inp.value=Math.round(pk*100);inp.setAttribute('aria-valuetext',`${num(pk,2)} degrees, ${D0} years of shade`);refresh('napkin')};
+  sized(node,(W,H)=>{const s=fresh(node,W,H);G={W,H,g:el('g',{},s)};draw()});
+  inp.addEventListener('input',()=>{pk=inp.value/100;draw();say()});
+  let grab=false;node.addEventListener('pointerdown',e=>{if(!G)return;const[x,y]=at(e,node);if(Math.hypot(x-G.X(G.tp),y-G.Y(1.5+pk))<34){grab=true;node.setPointerCapture(e.pointerId);e.preventDefault()}});
+  node.addEventListener('pointermove',e=>{if(!grab)return;const[,y]=at(e,node),inv=.95+(3.15-.95)*(G.H-40-y)/(G.H-40-14);pk=clamp(Math.round((inv-1.5)*20)/20,.1,1.5);draw();say()});
+  ['pointerup','pointercancel'].forEach(t=>node.addEventListener(t,()=>{grab=false}));
+  node.addEventListener('touchmove',e=>{if(grab)e.preventDefault()},{passive:false});
+  choices($('#ill-nap .seg'),'v',v=>{const c0=c,x0=xm;c=+v;const x1=XM[v],c1=c;stop();stop=animate(700,k=>{const q=ease(k);xm=lerp(x0,x1,q);c=1/lerp(1/c0,1/c1,q);draw()},()=>{c=c1;xm=x1;draw();say()});say()})(1);
+  return{strip:()=>oneWorld(1.5+pk,pk,['One world, one temperature','this rule has no map'])}
+})();
+
+/* ================= chapter 2: FaIR, live ================= */
+const YR0=1765,YEND=2514,GT=v=>num(v,1);
+const SIM=[[1.53,2.86],[2.7,5.4]].map(p=>{const q=FAIR.coef(...p),b=D.base,st={};let s=FAIR.start(b[0],q);const T=[s.T];for(let y=YR0+1;y<=2060;y++){FAIR.step(s,b[y-YR0]);T.push(s.T);if(y>=2010)st[y]=FAIR.copy(s)}
+  let off=0;for(let y=1850;y<=1900;y++)off+=T[y-YR0]/51;let first=0;for(let y=2015;y<=2060;y++)if(T[y-YR0]-off>1.5){first=y;break}return{T:T.map(t=>t-off),st,off,first}});
+/* one future: cuts start after year y0, rate r a year, removal capped at f. Returns when 1.5 is passed and when it comes back */
+function overshoot(si,y0,r,f){const S=SIM[si];let s=FAIR.copy(S.st[y0]),e=D.base[y0-YR0],first=S.first&&S.first<=y0?S.first:0,peak=0,prev=S.T[y0-YR0];
+  if(first)for(let y=first;y<=y0;y++)peak=Math.max(peak,S.T[y-YR0]);
+  for(let y=y0+1;y<=YEND;y++){e=Math.max(e-r,-f);FAIR.step(s,e);const T=s.T-S.off;if(T>1.5){if(!first)first=y;if(T>peak)peak=T}else if(first)return{first,end:y,n:y-first,peak:peak-1.5};else if(e<=-f&&T<prev)return{first:0,n:0,peak:0};prev=T}
+  return first?{first,end:0,n:0,peak:peak-1.5}:{first:0,n:0,peak:0}}
+const RUN={y:2040,r:1.2,f:18.5,s:0};
+hooks.run=(()=>{
+  const node=plotOf('ill-run'),res=$('#run-res'),iy=$('#run-y'),ir=$('#run-r'),io=$('#run-f'),bs=$('#run-stop');let halt=false,F=null,G=null,cur=null;
+  function trace(){const S=SIM[RUN.s],o=overshoot(RUN.s,RUN.y,RUN.r,RUN.f),end=o.end||0,last=o.first?(end?Math.min(YEND,Math.max(2150,end+30)):YEND):2150,ys=[],T=[],e=[];
+    for(let y=1980;y<=RUN.y;y++){ys.push(y);T.push(S.T[y-YR0]);e.push(D.base[y-YR0])}
+    let s=FAIR.copy(S.st[RUN.y]),em=D.base[RUN.y-YR0],nz=0,top=0;for(let y=RUN.y+1;y<=last;y++){const over=end&&y>end;em=over?0:Math.max(em-RUN.r,-RUN.f);if(!o.first){top=Math.max(top,s.T-S.off);if(s.T-S.off<top-.12)em=Math.max(em,0)}if(!nz&&em<=0)nz=y;FAIR.step(s,em);ys.push(y);T.push(s.T-S.off);e.push(em)}
+    F={...o,ys,T,e,nz,last,stopAt:0,B:null};
+    /* the same emissions with the shade switched on, then off halfway through */
+    if(halt&&o.first){const stopAt=Math.round((o.first+(end||YEND))/2);let q=FAIR.copy(S.st[Math.min(o.first-1,RUN.y)]),m=D.base[Math.min(o.first-1,RUN.y)-YR0];const by=[],bT=[];for(let y=Math.min(o.first-1,RUN.y)+1;y<=last;y++){m=y<=RUN.y?D.base[y-YR0]:end&&y>end?0:Math.max(m-RUN.r,-RUN.f);FAIR.step(q,m,y<=stopAt?1.5+S.off:undefined);if(y>=stopAt){by.push(y);bT.push(q.T-S.off)}}F.stopAt=stopAt;F.B={y:by,T:bT}}
+  }
+  function draw(){if(!G||!F)return;const{W,H,g}=G,L=40,R=W-12,small=W<480,h1=Math.round(H*.63),y0=16,y1=h1,z0=h1+44,z1=H-20,x1=F.last,X=lin(1980,x1,L,R),top=Math.max(2.4,Math.max(...F.T)+.2),Y=lin(.4,top,y1,y0),eMax=Math.max(60,Math.max(...F.e)*1.05),E=lin(-34,eMax,z1,z0);g.textContent='';
+    const st=top>5?2:top>3.2?1:.5;for(let v=st===.5?.5:st;v<=top;v+=st){el('line',{class:'gl',x1:L,x2:R,y1:Y(v),y2:Y(v)},g);el('text',{x:L-7,y:Y(v)+4,'text-anchor':'end'},g,st<1?v.toFixed(1):v)}
+    el('text',{class:'f',x:L-34,y:y0-4},g,small?'°C above pre-industrial':'Temperature, °C above pre-industrial');
+    const xs=x1>2350?100:50;for(let v=2000;v<=x1;v+=xs)if(X(v)<R-8)el('text',{x:X(v),y:H-4,'text-anchor':'middle'},g,v);
+    const px=F.ys.map(X),i0=F.first?F.ys.indexOf(F.first)-1:-1,i1=F.first?(F.end?F.ys.indexOf(F.end):F.ys.length-1):-1;
+    if(F.first){const lim=F.stopAt?F.ys.indexOf(F.stopAt):i1,a=[],b=[];for(let i=i0;i<=lim;i++){a.push(px[i]);b.push(Y(Math.max(1.5,F.T[i])))}el('path',{class:'haze',style:'stroke:none',d:line(a,b)+`L${a[a.length-1]},${Y(1.5)}L${a[0]},${Y(1.5)}Z`},g)}
+    el('line',{x1:L,x2:R,y1:Y(1.5),y2:Y(1.5),style:'stroke:var(--fg);stroke-width:1.2;stroke-dasharray:4 4'},g);
+    el('path',{d:line(px,F.T.map(Y)),style:'fill:none;stroke:var(--hot);stroke-width:2.4;stroke-linejoin:round'},g);
+    if(F.first){const a=X(F.first),b=X(F.stopAt||F.end||x1);el('line',{x1:a,x2:b,y1:Y(1.5),y2:Y(1.5),style:'stroke:var(--fg);stroke-width:3'},g)}
+    if(F.B){el('path',{d:line(F.B.y.map(X),F.B.T.map(Y)),style:'fill:none;stroke:var(--hi);stroke-width:2.8;stroke-linejoin:round'},g);const sx=X(F.stopAt);el('circle',{cx:sx,cy:Y(1.5),r:5,style:'fill:var(--hi);stroke:var(--bg);stroke-width:2'},g);el('text',{class:'h halo',x:sx+(sx>W*.6?-8:8),y:Y(1.5)+20,'text-anchor':sx>W*.6?'end':'start'},g,`Shade stops, ${F.stopAt}`)}
+    /* emissions below */
+    el('text',{class:'f',x:L-34,y:z0-10},g,small?'Billion tonnes of CO₂ a year':'Emissions, billion tonnes of CO₂ a year');[-30,0,30,60,90].filter(v=>v<=eMax).forEach(v=>{el('line',{class:v?'gl':'ax',x1:L,x2:R,y1:E(v),y2:E(v)},g);el('text',{x:L-7,y:E(v)+4,'text-anchor':'end'},g,num(v,0))});
+    const ex=F.ys.map(X),ey=F.e.map(E);el('path',{d:line(ex,ey.map(v=>Math.min(v,E(0))))+`L${ex[ex.length-1]},${E(0)}L${ex[0]},${E(0)}Z`,style:'fill:var(--soft);opacity:.45'},g);el('path',{d:line(ex,ey.map(v=>Math.max(v,E(0))))+`L${ex[ex.length-1]},${E(0)}L${ex[0]},${E(0)}Z`,style:'fill:var(--wet);opacity:.5'},g);el('path',{d:line(ex,ey),style:'fill:none;stroke:var(--fg);stroke-width:1.6'},g);
+    if(F.nz){el('line',{x1:X(F.nz),x2:X(F.nz),y1:Y(Math.max(...F.T)),y2:z1,style:'stroke:var(--fg);stroke-width:1;stroke-dasharray:3 3'},g);el('text',{class:'b halo',x:X(F.nz)+6,y:z0+4},g,`Net zero, ${F.nz}`)}
+    G.X=X;G.Y=Y;G.E=E;G.z1=z1;G.y0=y0;G.cur=el('g',{style:'display:none'},g);el('line',{style:'stroke:var(--fg);stroke-width:1'},G.cur);el('circle',{r:4,style:'fill:var(--hot);stroke:var(--bg);stroke-width:2'},G.cur)}
+  function say(){let s;if(!F.first)s='This future never passes 1.5 °C. <b>No shade needed.</b>';else if(!F.end)s=`Still needed in <b>${YEND}</b>, when the run ends. Carbon comes out too slowly to bring the temperature back.`;else s=`<b>${F.n} years</b> of shade, from ${F.first} to ${F.end}, to hide a peak of <b>${num(F.peak,F.peak<.1?2:1)} °C</b>.`;
+    if(F.B){const i=Math.min(10,F.B.T.length-1),d=F.B.T[i]-1.5,x=d/i/.025;s=`Stop in ${F.stopAt} and <b>${num(d,2)} °C</b> returns within ${i} years${x>1.15?`, ${num(x,1)} times today’s rate of warming`:''}.`}
+    res.innerHTML=s}
+  function go(){$('#run-y-o').textContent=RUN.y;$('#run-r-o').textContent=`${GT(RUN.r)} billion tonnes`;$('#run-f-o').textContent=`${GT(RUN.f)} billion tonnes`;iy.value=RUN.y;ir.value=Math.round(RUN.r*10);io.value=Math.round(RUN.f*2);ir.setAttribute('aria-valuetext',$('#run-r-o').textContent);io.setAttribute('aria-valuetext',$('#run-f-o').textContent);bs.setAttribute('aria-pressed',String(halt));$('#run-more').textContent=RUN.s?` At this sensitivity the model passes 1.5 °C in ${SIM[1].first}, ahead of the real world.`:'';trace();draw();say();cur=null;refresh('run');hooks.futures&&hooks.futures.mark&&hooks.futures.mark()}
+  sized(node,(W,H)=>{const s=fresh(node,W,H);G={W,H,g:el('g',{},s)};draw()});
+  iy.addEventListener('input',()=>{RUN.y=+iy.value;go()});ir.addEventListener('input',()=>{RUN.r=ir.value/10;go()});io.addEventListener('input',()=>{RUN.f=io.value/2;go()});
+  bs.addEventListener('click',()=>{halt=!halt;go()});
+  const sens=choices($('#run-s'),'v',v=>{RUN.s=+v;go()});
+  const PRE=[['The thesis’s standard case',2040,1.2,18.5,0],['Fastest cuts, started late',2050,2.3,30,0],['Slow and small',2040,.5,6,0]];
+  $('#run-presets').innerHTML=PRE.map((p,i)=>`<button type="button" class="mini" data-i="${i}">${p[0]}</button>`).join('');
+  $('#run-presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=PRE[b.dataset.i];[RUN.y,RUN.r,RUN.f]=[p[1],p[2],p[3]];halt=false;sens(p[4])});
+  follow(node,e=>{if(!G||!F)return;const[x]=at(e,node),y=Math.round(clamp(1980+(x-40)/(G.W-52)*(F.last-1980),1980,F.last)),i=F.ys.indexOf(y);if(i<0)return;cur=i;G.cur.style.display='';const cx=G.X(y);set(G.cur.firstChild,{x1:cx,x2:cx,y1:G.y0,y2:G.z1});set(G.cur.lastChild,{cx,cy:G.Y(F.T[i])});const r=node.getBoundingClientRect();showTip(`${y}: ${num(F.T[i],2)} °C, ${num(F.e[i],1)} billion tonnes`,r.left+cx,r.top+16);refresh('run')},()=>{hideTip();cur=null;if(G&&G.cur)G.cur.style.display='none';refresh('run',300)});
+  sens(0);
+  return{load(p){[RUN.y,RUN.r,RUN.f]=[p.y,p.r,p.f];halt=false;sens(p.s)},
+    strip(){const i=cur??F.T.indexOf(Math.max(...F.T)),T=F.T[i],n=Math.max(0,T-1.5);return oneWorld(T,n,[`${num(T,1)} °C in ${F.ys[i]}`,n>0?'thicker haze for a bigger overshoot':'no haze needed'])}}
+})();
+
+/* ================= chapter 2: 5,000 futures, simulated here ================= */
+hooks.futures=(()=>{
+  const node=plotOf('ill-fut'),cnt=$('#fut-count'),cap=$('#fut-cap'),TOTAL=5000,XM=450,YM=[3,5];
+  const r=rng(2023),SET=Array.from({length:TOTAL},()=>({y:2020+Math.floor(r()*40),r:.1+2.2*r(),f:3.5+26.5*r()}));
+  const runs=[[],[]],col=ramp([[3.5,'#A9B4DF'],[16,'#5D67C6'],[30,'#1B1F86']]),cv=document.createElement('canvas');node.append(cv);
+  let si=0,G=null,raf=0,drawn=0,pick=null,on=false;
+  const X=()=>lin(0,XM,G.L,G.R),Y=()=>lin(0,YM[si],G.B,G.T);
+  function dots(from){const x=X(),y=Y(),c=G.c,R=runs[si],rad=G.W<480?1.7:2.1;for(let i=from;i<R.length;i++){const o=R[i];if(!o.n||o.n>XM||o.peak>YM[si])continue;const q=col(o.f);c.fillStyle=`rgba(${q[0]|0},${q[1]|0},${q[2]|0},.78)`;c.beginPath();c.arc(x(o.n),y(o.peak),rad,0,6.3);c.fill()}drawn=R.length}
+  function frame(){const g=G.g;g.textContent='';const x=X(),y=Y();for(let v=0;v<=YM[si];v+=si?1:.5){el('line',{class:v?'gl':'ax',x1:G.L,x2:G.R,y1:y(v),y2:y(v)},g);el('text',{x:G.L-7,y:y(v)+4,'text-anchor':'end'},g,si?v:v.toFixed(1))}
+    for(let v=0;v<=XM;v+=G.W<480?100:50)el('text',{x:x(v),y:G.B+17,'text-anchor':'middle'},g,v);el('text',{class:'f',x:G.R,y:G.B+34,'text-anchor':'end'},g,'Years of shade');el('text',{class:'f',x:4,y:12},g,'Peak hidden, °C');
+    G.top.textContent='';const t=G.top,yl=y(YM[si]*.86);el('text',{class:'b halo',x:G.L+12,y:yl},t,'A big peak hidden');el('text',{class:'b halo',x:G.L+12,y:yl+16},t,'for a short time:');el('text',{class:'b halo',x:G.L+12,y:yl+32},t,'nothing here');
+    mark()}
+  function mark(){if(!G)return;G.m.textContent='';const o=overshoot(RUN.s,RUN.y,RUN.r,RUN.f);if(RUN.s!==si||!o.n||o.n>XM||o.peak>YM[si])return;const x=X()(o.n),y=Y()(o.peak);el('circle',{cx:x,cy:y,r:8,style:'fill:none;stroke:var(--fg);stroke-width:2.4'},G.m);el('text',{class:'b halo',x:x+(x>G.W-90?-13:13),y:y+4.5,'text-anchor':x>G.W-90?'end':'start'},G.m,'Your run')}
+  function count(){const R=runs[si],never=R.filter(o=>!o.first).length,stay=R.filter(o=>o.first&&!o.end).length,n=R.length-never-stay;cnt.textContent=R.length<TOTAL?`${thou(R.length)} of 5,000 simulated…`:`${thou(n)} shown. ${never?thou(never)+' never pass 1.5 °C, and ':''}${thou(stay)} pass it and are not back by ${YEND}.`}
+  function rest(){const R=runs[si];const q=R.filter(o=>o.n&&o.peak>=.5),lo=q.length?Math.min(...q.map(o=>o.n)):0;cap.innerHTML=(R.length<TOTAL?'Simulating with FaIR. ':`<b>The quickest way to hide half a degree or more took ${lo} years.</b> `)+(si?'A very sensitive climate runs hotter on the same emissions, so each degree hidden costs fewer years, and there are more degrees to hide <span class="ref">(p. 47)</span>. ':'')+'Choose a dot to see its settings. This page’s own runs, with the ranges on p. 42.'}
+  function work(){raf=0;if(!on||!G)return;const R=runs[si],t0=performance.now();while(R.length<TOTAL&&performance.now()-t0<11){for(let k=0;k<8&&R.length<TOTAL;k++){const p=SET[R.length];R.push({...p,s:si,...overshoot(si,p.y,p.r,p.f)})}}dots(drawn);count();if(R.length<TOTAL)raf=requestAnimationFrame(work);else rest()}
+  function redraw(){if(!G)return;G.c.clearRect(0,0,G.W,G.H);drawn=0;frame();dots(0);count();rest();if(on&&!raf&&runs[si].length<TOTAL)raf=requestAnimationFrame(work)}
+  sized(node,(W,H)=>{const c=fit(cv,W,H),s=fresh(node,W,H);G={W,H,c,L:38,R:W-8,T:22,B:H-40,g:el('g',{},s),top:null};node.insertBefore(s,cv);const s2=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`},node);G.top=el('g',{},s2);G.m=el('g',{},s2);G.p=el('g',{},s2);redraw()});
+  choices($('#ill-fut .seg'),'v',v=>{si=+v;pick=null;if(G)G.p.textContent='';redraw()})(0);
+  const near=e=>{const[x,y]=at(e,node),fx=X(),fy=Y();let b=null,bd=15*15;for(const o of runs[si]){if(!o.n||o.n>XM)continue;const d=(fx(o.n)-x)**2+(fy(o.peak)-y)**2;if(d<bd){bd=d;b=o}}return b};
+  const show=o=>{pick=o;G.p.textContent='';if(!o){rest();return}el('circle',{cx:X()(o.n),cy:Y()(o.peak),r:5,style:'fill:var(--hot);stroke:var(--bg);stroke-width:2'},G.p);cap.innerHTML=`<b>${o.n} years to hide ${num(o.peak,2)} °C.</b> Cuts start after ${o.y}, ${GT(o.r)} billion tonnes a year faster every year, with up to ${GT(o.f)} billion tonnes removed. <a href="#run" data-load>Open this future in the model</a>`};
+  node.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&G){const o=near(e);if(o&&o!==pick)show(o)}});node.addEventListener('click',e=>{if(G)show(near(e))});
+  cap.addEventListener('click',e=>{if(e.target.closest('[data-load]')&&pick){e.preventDefault();hooks.run.load(pick);goTo(slides.findIndex(s=>s.id==='run'))}});
+  return{mark,start(){on=true;if(!raf)raf=requestAnimationFrame(work)},stop(){on=false;cancelAnimationFrame(raf);raf=0},strip:()=>hooks.run.strip()}
+})();
+
+/* ================= chapter 2: waiting ================= */
+hooks.delay=(()=>{
+  const node=plotOf('ill-delay'),F=D.fig23;let played=false,clip=null,G=null;
+  sized(node,(W,H)=>{const L=36,R=W-8,T=12,Bt=Math.round(H*.7),X=lin(2015,2250,L,R),Y=lin(.8,3,Bt,T),s=fresh(node,W,H),g=el('g',{},s);
+    [1,1.5,2,2.5,3].forEach(v=>{el('line',{class:'gl',x1:L,x2:R,y1:Y(v),y2:Y(v)},g);el('text',{x:L-6,y:Y(v)+4,'text-anchor':'end'},g,v.toFixed(1))});
+    for(let y=2050;y<=2250;y+=50)el('text',{x:X(y)-(y===2250?12:0),y:Bt+17,'text-anchor':'middle'},g,y);
+    const defs=el('defs',{},s),cp=el('clipPath',{id:'delay-clip'},defs);clip=el('rect',{x:0,y:0,width:played||reduce?W:0,height:H},cp);const d=el('g',{'clip-path':'url(#delay-clip)'},g);
+    const rib=(lo,hi,st)=>el('path',{d:line(F.map(r=>X(r[0])),F.map(r=>Y(r[hi])))+line(F.map(r=>X(r[0])).reverse(),F.map(r=>Y(r[lo])).reverse()).replace('M','L')+'Z',style:st},d);
+    rib(1,2,'fill:var(--hot);opacity:.42');rib(3,4,'fill:var(--hi);opacity:.38');
+    el('path',{d:line(F.map(r=>X(r[0])),F.map(r=>Y(r[2]))),style:'fill:none;stroke:var(--hot);stroke-width:2.2'},d);el('path',{d:line(F.map(r=>X(r[0])),F.map(r=>Y(r[4]))),style:'fill:none;stroke:var(--hi);stroke-width:2.2'},d);
+    el('line',{x1:L,x2:R,y1:Y(1.5),y2:Y(1.5),style:'stroke:var(--fg);stroke-width:1.4;stroke-dasharray:4 4'},g);
+    el('text',{class:'b halo',x:X(2098),y:Y(2.86),'text-anchor':'start'},d,'Cuts from 2040');el('text',{class:'b halo',x:X(2049),y:Y(2.1),'text-anchor':'middle'},d,W<480?'From 2020':'Cuts from 2020');
+    /* how long the top of each range stays above 1.5 */
+    const span=c=>{let a=0,b=0;for(const r of F){if(r[c]>1.5&&!a)a=r[0];if(a&&!b&&r[0]>2060&&r[c]<=1.5)b=r[0]}return[a-3,b]},y0=Bt+42,bh=15,row=(i,c,col,t)=>{const[a,b]=span(c),y=y0+i*(bh+21);el('rect',{x:X(a),y,width:X(b)-X(a),height:bh,rx:2,style:`fill:var(--${col})`},d);el('text',{class:'f halo',x:X(a),y:y-4},d,t)};
+    row(0,4,'hi',W<480?'Shade if cuts start in 2020: up to about 80 years':'Shade needed if cuts start in 2020: up to about 80 years');row(1,2,'hot',W<480?'If they start in 2040: up to 170 years':'If they start in 2040: up to 170 years');G={W}});
+  return{start(){if(played)return;played=true;animate(1500,k=>{if(clip)clip.setAttribute('width',G.W*ease(k))})},strip:()=>oneWorld(2.8,1.3,['2.8 °C at the peak','cuts from 2040, sensitive climate'])}
+})();
+
+/* ================= chapter 3: every simulation ================= */
+const half=n=>LAT.map(l=>(n?l>1:l<-1)?2*EVEN:0),STRIPES=[[-85,-62.5],[-60,-37.5],[-35,-12.5],[-10,12.5],[15,37.5],[40,62.5],[65,87.5]];
+const inStripe=(l,i)=>l>=STRIPES[i][0]-.1&&l<=STRIPES[i][1]+.1;
+hooks.runs=(()=>{
+  const list=$('#runlist'),note=$('#run-note'),node=plotOf('ill-pat');let sel=2,G=null,cyc=0,timer=0,on=false,cur=flat(EVEN),stop=()=>{};
+  const haze=(k,i=0)=>k==='none'?flat(0):k==='even'?flat(EVEN):k==='topt'?mixHaze(MIX.temp):k==='popt'?mixHaze(MIX.rain):k==='nh'?half(1):k==='sh'?half(0):k==='stripes'?LAT.map(l=>inStripe(l,i)?EVEN:0):INJ.includes(k)?UA[INJ.indexOf(k)]:D.aod[k].map(v=>v/1e4);
+  const same='Four stratosphere models were given the same instructions: five million tonnes of sulphur dioxide a year, released daily at the equator. They put the haze in four different places <span class="ref">(p. 75)</span>, which alone is enough to change who gets the rain <span class="ref">(p. 102)</span>.';
+  const NOTE={even:'An optical depth of 0.39 in every band: enough to offset four times the CO₂ <span class="ref">(p. 72)</span>.',topt:'The optimiser’s mix for temperature, from chapter 4.',popt:'The optimiser’s mix for rainfall, from chapter 4. It uses much less haze.',nh:'Twice as thick over the north and none over the south <span class="ref">(p. 74)</span>.',sh:'Twice as thick over the south and none over the north <span class="ref">(p. 74)</span>.',stripes:'Ten bands at a time, to test whether the effects add up <span class="ref">(p. 76)</span>.',beta:'An idealised haze that thickens towards the poles <span class="ref">(p. 76)</span>.',pin:'Based on the haze observed after Pinatubo <span class="ref">(p. 75)</span>.',geos:same,hadgem:same,miroc:same,ulaq:same};
+  const say=r=>r[2]==='none'?(/Four/.test(r[0])?'CO₂ quadrupled overnight and left alone: a jolt big enough to see through the noise of the weather <span class="ref">(p. 68)</span>.':'The climate that everything else is measured against.'):INJ.includes(r[2])?`Where the haze ends up when sulphur dioxide is released every day at ${r[2].replace(/(\d+)/,'$1°')}, in a model of the stratosphere <span class="ref">(p. 120)</span>.`:NOTE[r[2]];
+  list.innerHTML=D.runs.map((r,i)=>`<button type="button" data-i="${i}" aria-pressed="false"><span class="rn">${r[0]}</span><span class="dots" style="--n:${r[1]}"></span><span class="rc">${r[1]}</span></button>`).join('');
+  const draw=()=>{if(!G)return;const{W,H,p}=G,X=lin(-90,90,30,W-4),Y=lin(0,1.4,H-18,8);p.setAttribute('d',line(LAT.map(X),cur.map(Y))+`L${X(90)},${Y(0)}L${X(-90)},${Y(0)}Z`)};
+  sized(node,(W,H)=>{const s=fresh(node,W,H),X=lin(-90,90,30,W-4),Y=lin(0,1.4,H-18,8);[0,.5,1].forEach(v=>{el('line',{class:'gl',x1:30,x2:W-4,y1:Y(v),y2:Y(v)},s);el('text',{x:25,y:Y(v)+4,'text-anchor':'end'},s,v||0)});[['South Pole',-90,'start'],['Equator',0,'middle'],['North Pole',90,'end']].forEach(([t,l,a])=>el('text',{x:X(l),y:H-3,'text-anchor':a},s,t));el('text',{class:'f',x:X(-90)+6,y:12},s,'Haze, by latitude');G={W,H,p:el('path',{class:'haze'},s)};draw()});
+  const to=(a,ms=500)=>{const f=cur.slice();stop();stop=animate(ms,k=>{const e=ease(k);cur=a.map((v,i)=>lerp(f[i],v,e));draw()});if(on)bands({v:null,a,unit:'H',cap:['Haze by latitude',D.runs[sel][0]]},ms)};
+  const tick=()=>{clearInterval(timer);if(D.runs[sel][2]==='stripes'&&on&&!reduce)timer=setInterval(()=>{cyc=(cyc+1)%7;to(haze('stripes',cyc),260)},900)};
+  const pick=i=>{sel=i;cyc=0;list.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));note.innerHTML=say(D.runs[i]);if(innerWidth<=820)list.insertBefore(note,list.querySelectorAll('button')[i].nextSibling);to(haze(D.runs[i][2]));tick()};
+  list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});
+  pick(2);
+  return{strip:()=>({v:null,a:haze(D.runs[sel][2],cyc),unit:'H',cap:['Haze by latitude',D.runs[sel][0]]}),start(){on=true;tick()},stop(){on=false;clearInterval(timer)}}
+})();
+
+/* ================= chapter 3: one even layer, on a globe ================= */
+hooks.even=(()=>{
+  const cap=$('#even-cap');let m='T_uni';
+  const g=globe(plotOf('ill-even'),{haze:()=>m==='P_4x'?0:EVEN,say:(v,a,o)=>`${place(a,o)}: ${m[0]==='T'?signed(v)+' °C':signed(v)+' mm of rain a day'}`});
+  const T={T_uni:'<b>Four times the CO₂, with an even haze.</b> Warmth survives at the poles and over land, above all the Amazon and Congo basins; much of the tropical ocean is too cool <span class="ref">(p. 118)</span>. Drag to turn the globe, and point at it for values. From Figure 4.1.',
+    P_uni:'<b>Four times the CO₂, with an even haze.</b> Most of the world is drier than before, the tropical oceans especially, but the changes are smaller than with no shade <span class="ref">(p. 119)</span>. From Figure 4.14, bottom.',
+    P_4x:'<b>Four times the CO₂, no haze.</b> The tropical rain belt shifts north, high latitudes get wetter, and the Amazon, the Congo and the Mediterranean dry out <span class="ref">(p. 141)</span>. From Figure 4.14, top.'};
+  const pick=choices($('#ill-even .seg'),'v',v=>{m=v;const t=v[0]==='T';g.show(v,t?C.T2:C.P,t?1.6:2.1);cap.innerHTML=T[v];t?key('#even-key','1.6 °C too cool',C.T2,-1.6,1.6,'1.6 °C too warm'):key('#even-key','2 mm a day drier',C.P,-2.1,2.1,'2 mm a day wetter');refresh('even',500)});pick('T_uni');
+  return{start(){g.start()},stop(){g.stop();hideTip()},strip:()=>m==='T_uni'?{v:Z.tu,f:'T2',a:flat(EVEN),unit:'T',cap:['Temperature left over, by latitude','under an even haze']}:m==='P_uni'?{v:Z.pu,f:'PZ',a:flat(EVEN),unit:'P',cap:['Rain left over, by latitude','under an even haze']}:{v:Z.p4,f:'PZ',a:flat(0),unit:'P',cap:['Change in rain, by latitude','four times the CO₂, no haze']}}
+})();
+
+/* ================= chapter 3: shade one half ================= */
+hooks.halves=(()=>{
+  const cap=$('#halves-cap'),BELT={2:-3.66,1:1,3:4.66},INFO={2:['the north',Z.pn,half(1)],1:['all of it',Z.pu,flat(EVEN)],3:['the south',Z.ps,half(0)]};let st=2,lat=BELT[1],stop=()=>{};
+  const pct=v=>v===0?'no change':`${Math.round(Math.abs(v))}% ${v<0?'drier':'wetter'}`;
+  const say=r=>`${r.n}: ${pct(r.r[st])}`;
+  const belt=p=>{const{extra:g,X,Y,W}=p;if(!g.firstChild){el('line',{style:'stroke:var(--fg);stroke-width:1.2;stroke-dasharray:4 4',x1:X(-180),x2:X(180),y1:Y(1.08),y2:Y(1.08)},g);el('line',{style:'stroke:#3FA79B;stroke-width:9;opacity:.8;stroke-linecap:round;pointer-events:none',x1:X(-180)+5,x2:X(180)-5},g);el('text',{class:'b halo',x:X(-176)},g)}
+    set(g.childNodes[1],{y1:Y(lat),y2:Y(lat)});const t=g.childNodes[2];t.textContent='Rain belt';t.setAttribute('y',lat<1?Y(lat)+22:Y(lat)-11)};
+  const map=regionMap(plotOf('ill-halves'),{fill:r=>css(C.PC(r.r[st])),label:r=>signed(r.r[st],0)+'%',say,extra:belt,pick:id=>{map.select(id);const r=RBY[id];cap.innerHTML=`<b>${r.n}.</b> With the north shaded, ${pct(r.r[2])}. With an even shade, ${pct(r.r[1])}. With the south shaded, ${pct(r.r[3])}. With no shade at all, ${pct(r.r[0])}.`}});
+  const T={2:'<b>Haze over the north.</b> The rain belt moves to 3.7° south of the equator. The Indian monsoon is suppressed <span class="ref">(p. 98)</span>, the Sahel and West Africa dry out, and Australia gets wetter.',1:'<b>Haze over everything.</b> The belt sits at 1.0° north, about where it was before (1.1°), and most regions change much less.',3:'<b>Haze over the south.</b> The belt moves to 4.7° north. South Asia and the Sahel get about twice their usual rain, while southern Africa and central North America dry out.'};
+  choices($('#ill-halves .seg'),'v',v=>{st=+v;map.on=null;map.paint();const from=lat,to=BELT[st];stop();stop=animate(900,k=>{lat=lerp(from,to,ease(k));map.paint&&map.paint()});cap.innerHTML=T[st]+' Dashed: the belt before. Choose a region to compare. Read from Figure 3.18 and Table 3.2.';refresh('halves',800)})(2);
+  key('#halves-key','70% drier',C.PC,-70,90,'90% wetter');
+  return{strip:()=>({v:INFO[st][1],f:'PZ',a:INFO[st][2],unit:'P',cap:['Change in rain, by latitude','haze over '+INFO[st][0]]})}
+})();
+
+/* ================= chapter 3: do the pieces add up? ================= */
+hooks.pieces=(()=>{
+  const node=plotOf('ill-pieces'),cap=$('#pieces-cap'),S=D.st,LS=S.tu.map((_,i)=>D.ls0+2.5*i),w=S.t.map(()=>1);let onn=S.t.map(()=>true),G=null,stop=()=>{},played=false;
+  const NAMES=['Antarctic','southern mid-latitudes','southern subtropics','equator','northern subtropics','northern mid-latitudes','Arctic'];
+  const sum=(q,u=w)=>LS.map((_,i)=>q.reduce((s,c,j)=>s+u[j]*c[i],0));
+  function draw(){if(!G)return;const{X,Yt,Yp,lt,lp,bk}=G;lt.setAttribute('d',line(LS.map(X),sum(S.t).map(Yt)));lp.setAttribute('d',line(LS.map(X),sum(S.p).map(Yp)));bk.forEach((b,i)=>{b.firstChild.style.fillOpacity=.08+.92*w[i];b.setAttribute('aria-pressed',String(onn[i]))})}
+  sized(node,(W,H)=>{const s=fresh(node,W,H),L=42,R=W-6,y0=34,gap=40,h=(H-y0-gap-22)/2,X=lin(-90,90,L,R),Yt=lin(-7,.6,y0+h,y0+8),Yp=lin(-1.05,1.05,y0+2*h+gap,y0+h+gap+4),g=el('g',{},s),bk=[];
+    STRIPES.forEach(([a,b],i)=>{const e=el('g',{class:'move',role:'button',tabindex:0,'aria-label':`Haze over the ${NAMES[i]}`,style:'cursor:pointer'},g);el('rect',{class:'haze',x:X(a-1.25)+1.5,y:4,width:X(b+1.25)-X(a-1.25)-3,height:22,rx:3},e);const f=ev=>{ev.preventDefault();ev.stopPropagation();flip(i)};e.addEventListener('click',f);e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' ')f(ev)});bk.push(e)});
+    el('text',{class:'b',x:L+4,y:Yt(.6)+8,style:'display:none'},g);
+    [-6,-4,-2,0].forEach(v=>{el('line',{class:v?'gl':'ax',x1:L,x2:R,y1:Yt(v),y2:Yt(v)},g);el('text',{x:L-6,y:Yt(v)+4,'text-anchor':'end'},g,num(v,0))});
+    [-1,-.5,0,.5,1].forEach(v=>{el('line',{class:v?'gl':'ax',x1:L,x2:R,y1:Yp(v),y2:Yp(v)},g);el('text',{x:L-6,y:Yp(v)+4,'text-anchor':'end'},g,num(v,1))});
+    el('text',{class:'b halo',x:L+6,y:Yt(-6)-6},g,'Cooling, °C');el('text',{class:'b halo',x:L+6,y:Yp(1)+13},g,'Change in rain, mm a day');
+    [['90°S',-90,'start'],['60',-60],['30',-30],['Equator',0],['30',30],['60',60],['90°N',90,'end']].forEach(([t,l,a])=>el('text',{x:X(l),y:H-5,'text-anchor':a||'middle'},g,t));
+    const dash='fill:none;stroke:var(--fg);stroke-width:1.8;stroke-dasharray:5 4',sol='fill:none;stroke:var(--hi);stroke-width:2.6;stroke-linejoin:round';
+    el('path',{d:line(LS.map(X),S.tu.map(Yt)),style:dash},g);el('path',{d:line(LS.map(X),S.pu.map(Yp)),style:dash},g);
+    G={X,Yt,Yp,bk,lt:el('path',{style:sol},g),lp:el('path',{style:sol},g)};draw()});
+  function say(){const n=onn.filter(Boolean).length;if(n===7){const all=[1,1,1,1,1,1,1],d=rms(sum(S.t,all).map((v,i)=>v-S.tu[i])),mid=LS.map((l,i)=>i).filter(i=>Math.abs(LS[i])<=20),a=rms(mid.map(i=>sum(S.p,all)[i])),b=rms(mid.map(i=>S.pu[i]));cap.innerHTML=`<b>All seven together.</b> Cooling matches one even layer to within ${num(d,2)} °C in a typical band. Rain in the tropics changes about ${num(a/b,1)} times as much as it should. Effects are measured against four times the CO₂ with no haze. Read from Figures 3.22 and 3.23.`}
+    else cap.innerHTML=n?`<b>${n} of 7 stripes.</b> Each cools most where it sits, but the cooling leaks well beyond its edges. Add the rest to compare with one even layer.`:'<b>No haze yet.</b> Choose a stripe above the chart to add it.'}
+  const to=(t,ms=450)=>{const f=w.slice();stop();stop=animate(ms,k=>{const e=ease(k);for(let i=0;i<7;i++)w[i]=lerp(f[i],t[i]?1:0,e);draw()})};
+  function flip(i){onn[i]=!onn[i];to(onn);say();refresh('pieces',450)}
+  say();
+  return{start(){if(played||reduce)return;played=true;onn=onn.map(()=>false);for(let i=0;i<7;i++)w[i]=0;draw();say();[3,4,2,5,1,6,0].forEach((j,k)=>setTimeout(()=>{if(!hooks.pieces.on){onn=onn.map(()=>true);for(let i=0;i<7;i++)w[i]=1;draw();say();return}onn[j]=true;to(onn,380);say();refresh('pieces',380)},700+k*420))},
+    strip(){const q=onn.map(v=>v?1:0),t=LAT.map((l,b)=>{const i=clamp(Math.round((l-D.ls0)/2.5),0,LS.length-1);return Z.t4[b]+q.reduce((s,v,j)=>s+v*S.t[j][i],0)});return{v:t,f:'T8',a:LAT.map(l=>{for(let i=0;i<7;i++)if(q[i]&&inStripe(l,i))return EVEN;return 0}),unit:'T',cap:['Warming left, by latitude','under the stripes you have chosen']}}}
+})();
+
+/* ================= chapter 4: the mixing desk ================= */
+hooks.desk=(()=>{
+  const node=plotOf('ill-desk'),res=$('#desk-res'),cap=$('#desk-cap'),box=$('#faders'),c=[0,0,0,0,0,0];let G=null,stop=()=>{},busy=false,mode='';
+  box.innerHTML=INJL.map((l,i)=>`<label class="fader"><output id="fo${i}">0.00</output><input type="range" min="0" max="120" value="0" step="1" data-i="${i}" aria-label="Haze injected at ${l}" orient="vertical"><span>${l}</span></label>`).join('');
+  const ins=[...box.querySelectorAll('input')],outs=ins.map((_,i)=>$('#fo'+i));
+  const score=q=>rms(mixTemp(q)),EV=rms(Z.tu);
+  function draw(){if(!G)return;const h=mixHaze(c),t=mixTemp(c),{X,Yh,Yt,H0}=G;G.hz.setAttribute('d',line(LAT.map(X),h.map(v=>Yh(Math.min(v,1.62))))+`L${X(90)},${H0}L${X(-90)},${H0}Z`);
+    const z=Yt(0),a=t.map(v=>Yt(Math.max(v,0))),b=t.map(v=>Yt(Math.min(v,0))),px=LAT.map(X),cl=`L${X(90)},${z}L${X(-90)},${z}Z`;G.up.setAttribute('d',line(px,a)+cl);G.dn.setAttribute('d',line(px,b)+cl);G.ln.setAttribute('d',line(px,t.map(v=>Yt(clamp(v,-3.4,8.6)))));
+    ins.forEach((e,i)=>{if(document.activeElement!==e||busy)e.value=Math.round(c[i]*100);outs[i].textContent=c[i].toFixed(2)});
+    const s=score(c);res.innerHTML=`Typical miss: <b>${num(s,2)} °C</b> per band. An even shade misses by ${num(EV,2)}.`+(s<EV-.005?' You are ahead.':'')}
+  const say=t=>{cap.innerHTML=t};
+  const INTRO='The bottom chart shows warming left over against the pre-industrial climate, assuming the six effects simply add up <span class="ref">(p. 122)</span>. Haze from 30°S is not in the thesis’s figures, so its effect here is estimated from its neighbours.';
+  sized(node,(W,H)=>{const s=fresh(node,W,H),L=36,R=W-6,h1=Math.round(H*.3),X=lin(-90,90,L,R),Yh=lin(0,1.62,h1,8),Yt=lin(-3.4,8.6,H-24,h1+34),g=el('g',{},s);
+    [0,.5,1,1.5].forEach(v=>{el('line',{class:v?'gl':'ax',x1:L,x2:R,y1:Yh(v),y2:Yh(v)},g);el('text',{x:L-6,y:Yh(v)+4,'text-anchor':'end'},g,v||0)});
+    const hz=el('path',{class:'haze'},g);el('line',{x1:L,x2:R,y1:Yh(EVEN),y2:Yh(EVEN),style:'stroke:var(--fg);stroke-width:1.2;stroke-dasharray:4 4'},g);el('text',{class:'b halo',x:L+6,y:18},g,'Haze from your mix');el('text',{class:'halo',x:R-2,y:Yh(EVEN)-5,'text-anchor':'end'},g,'even shade');
+    [-2,0,2,4,6,8].forEach(v=>{el('line',{class:v?'gl':'ax',x1:L,x2:R,y1:Yt(v),y2:Yt(v)},g);el('text',{x:L-6,y:Yt(v)+4,'text-anchor':'end'},g,num(v,0))});
+    const up=el('path',{style:'fill:var(--hot);opacity:.24'},g),dn=el('path',{style:'fill:#2F62B5;opacity:.3'},g);
+    el('path',{d:line(LAT.map(X),Z.tu.map(Yt)),style:'fill:none;stroke:var(--fg);stroke-width:1.3;stroke-dasharray:4 4'},g);
+    const ln=el('path',{style:'fill:none;stroke:var(--hot);stroke-width:2.8;stroke-linejoin:round'},g);el('text',{class:'b halo',x:L+6,y:h1+30},g,W<520?'What it leaves, °C (dashed: even shade)':'What it leaves, °C warmer or cooler than before (dashed: an even shade)');
+    [['90°S',-90,'start'],['50',-50],['30',-30],['15',-15],['15',15],['30',30],['50',50],['90°N',90,'end']].forEach(([t,l,a])=>{el('text',{x:X(l),y:H-6,'text-anchor':a||'middle'},g,t)});
+    INJ.forEach((k,i)=>{const l=[-50,-30,-15,15,30,50][i];el('path',{d:`M${X(l)},${h1}l-4,7h8z`,style:'fill:var(--fg)'},g)});
+    G={X,Yh,Yt,H0:h1,hz,up,dn,ln};draw()});
+  const glide=(to,ms,done)=>{const f=c.slice();stop();busy=true;stop=animate(ms,k=>{const e=ease(k);for(let i=0;i<6;i++)c[i]=lerp(f[i],to[i],e);draw();refresh('desk')},()=>{busy=false;draw();refresh('desk');done&&done()})};
+  box.addEventListener('input',e=>{const i=+e.target.dataset.i;stop();busy=false;c[i]=e.target.value/100;mode='';draw();say(INTRO);refresh('desk')});
+  /* least squares with no negative haze, one fader at a time. 30S is left at zero, as in Table 4.2 */
+  const USE=[0,2,3,4,5],NM=USE.map(a=>USE.map(b=>UT[a].reduce((s,v,n)=>s+v*UT[b][n],0))),NB=USE.map(a=>-UT[a].reduce((s,v,n)=>s+v*Z.t4[n],0));
+  function solve(q){const x=USE.map(i=>q[i]),out=()=>{const r=[0,0,0,0,0,0];USE.forEach((i,k)=>r[i]=x[k]);return r},path=[out()];for(let it=0;it<60000;it++){let mv=0;for(let j=0;j<5;j++){let g=NB[j];for(let k=0;k<5;k++)if(k!==j)g-=NM[j][k]*x[k];const v=Math.max(0,g/NM[j][j]);mv=Math.max(mv,Math.abs(v-x[j]));x[j]=v}if(it<12)path.push(out());if(mv<1e-9)break}path.push(out());return path}
+  $('#desk-opt').addEventListener('click',()=>{stop();mode='opt';const rnd=rng(Date.now()&0xffff|1),end=solve([.3,0,.3,.3,.3,.3]).pop();let tries=0;const hop=()=>{if(tries<3&&!reduce){tries++;const s=[0,0,0,0,0,0].map((_,i)=>i===1?0:rnd()*.9);say(`<b>Try ${tries}.</b> Start from random settings, then nudge every fader towards a smaller miss. The thesis did this from 100 random starts and kept the best <span class="ref">(p. 123)</span>.`);glide(s,420,()=>{const p=solve(s);glide(p[Math.min(6,p.length-1)],620,hop)})}else glide(end,900,()=>{const s=score(c);say(`<b>The best this desk can do: ${num(s,2)} °C.</b> The thesis’s optimiser settled on ${INJL.map((l,i)=>MIX.temp[i]?`${MIX.temp[i].toFixed(2)} at ${l}`:'').filter(Boolean).join(', ')} <span class="ref">(Table 4.2)</span>. More haze at high latitudes makes up for the poles, which an even shade leaves too warm.`)})};hop()});
+  $('#desk-zero').addEventListener('click',()=>{mode='';glide([0,0,0,0,0,0],500);say(INTRO)});
+  $$('[data-mix]').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.mix;mode=m;glide(MIX[m],800);say(m==='land'?'<b>The mix that is best for land.</b> Land is harder to cool than sea, so this recipe turns everything up and leaves the planet about 0.3 °C too cool on average <span class="ref">(pp. 130, 172)</span>.':'<b>The mix that is best for rain.</b> Haze suppresses rain, so this recipe uses far less of it, leans north to pull the rain belt back, and leaves much of the warming in place <span class="ref">(pp. 137–138)</span>.')}));
+  say(INTRO);
+  return{strip:()=>({v:mixTemp(c),f:'T8',a:mixHaze(c),unit:'T',cap:['Warming left, by latitude','under your mix']})}
+})();
+
+/* ================= chapter 4: did it work? ================= */
+hooks.result=(()=>{
+  const cap=$('#result-cap'),bars=plotOf('ill-bars'),map=flatMap(plotOf('ill-result'),{say:(v,a,o)=>`${place(a,o)}: ${signed(v)} °C`});
+  const K=['T_uni','T_opt','T_land'],landT=mixTemp(MIX.land);let m=0,G=null;
+  /* typical (root mean square) miss: bands from Figure 4.8, places from the maps, weighted by area */
+  const M=[['By band of latitude',[rms(Z.tu),rms(Z.to),rms(landT)]],['Place by place, on land',[.80,.58,.47]],['Place by place, at sea',[.45,.48,.52]]];
+  const T=['<b>An even shade.</b> Too warm at the poles and over most land, a little too cool over much of the tropical ocean. From Figure 4.1.','<b>The mix that evens out latitude.</b> The Arctic comes right. The Amazon, the Congo and eastern Asia stay warm, and the oceans pay for it. From Figure 4.9, top.','<b>The mix that is best for land.</b> The whole planet is cooled further, and the same warm patches remain. A forecast from adding the parts up, not a run <span class="ref">(p. 130)</span>. From Figure 4.9, bottom.'];
+  const draw=()=>{if(!G)return;const{W,H}=G,s=fresh(bars,W,H),cw=(W-10)/3,mx=.82;M.forEach(([t,v],j)=>{const x0=j*(cw+5);el('text',{class:'f',x:x0,y:12,style:'font-size:12px;font-weight:600'},s,W<470?['By band','On land','At sea'][j]:t);const bw=Math.min(38,(cw-16)/3-5),B=H-3,top=36;v.forEach((q,i)=>{const x=x0+i*(bw+6);const h=(B-top)*q/mx;el('rect',{x,y:B-h,width:bw,height:h,rx:2,style:`fill:${i===m?'var(--hi)':'var(--soft)'};opacity:${i===m?1:.6}`},s);el('text',{class:i===m?'b':'f',x:x+bw/2,y:B-h-5,'text-anchor':'middle'},s,num(q,2))});el('line',{class:'ax',x1:x0,x2:x0+3*bw+12,y1:B,y2:B},s)})};
+  sized(bars,(W,H)=>{G={W,H};draw()});
+  choices($('#ill-result .seg'),'v',v=>{m=K.indexOf(v);map.show(v,C.T2,1.6);cap.innerHTML=T[m]+' Point at the map for values.';draw();refresh('result',500)})('T_uni');
+  key('#result-key','1.6 °C too cool',C.T2,-1.6,1.6,'1.6 °C too warm');
+  return{strip:()=>({v:[Z.tu,Z.to,landT][m],f:'T2',a:[flat(EVEN),mixHaze(MIX.temp),mixHaze(MIX.land)][m],unit:'T',cap:['Temperature left over, by latitude',['under an even shade','under the best mix by latitude','under the best mix for land'][m]]}),stop:hideTip}
+})();
+
+/* ================= chapter 4: rain ================= */
+hooks.rain=(()=>{
+  const fig=$('#ill-rain'),node=plotOf('ill-rain'),cap=fig.querySelector('figcaption'),wm=$('#rain-map'),map=flatMap(wm,{say:(v,a,o)=>`${place(a,o)}: ${signed(v)} mm of rain a day`});let st='a',k=0,G=null,stop=()=>{};
+  const draw=()=>{if(!G)return;const y=Z.pp.map((v,i)=>lerp(v,Z.po[i],k));G.l.setAttribute('d',line(G.px,y.map(G.Y)));G.g.setAttribute('d',line(G.px,Z.pp.map(G.Y)));G.g.style.opacity=k*.9;G.l.style.strokeDasharray=k<.5?'6 4':'none'};
+  sized(node,(W,H)=>{const s=fresh(node,W,H),L=40,R=W-6,mx=Math.max(...Z.p4.map(Math.abs),...Z.pu.map(Math.abs),...Z.po.map(Math.abs),...Z.pp.map(Math.abs))*1.06,X=lin(-90,90,L,R),Y=lin(-mx,mx,H-24,8),px=LAT.map(X),g=el('g',{},s);
+    [-.8,-.4,0,.4,.8].filter(v=>Math.abs(v)<mx).forEach(v=>{el('line',{class:v?'gl':'ax',x1:L,x2:R,y1:Y(v),y2:Y(v)},g);el('text',{x:L-6,y:Y(v)+4,'text-anchor':'end'},g,num(v,1))});
+    [['90°S',-90,'start'],['60',-60],['30',-30],['Equator',0],['30',30],['60',60],['90°N',90,'end']].forEach(([t,l,a])=>el('text',{x:X(l),y:H-6,'text-anchor':a||'middle'},g,t));
+    el('text',{class:'f',x:R,y:Y(.8)+17,'text-anchor':'end'},g,'Wetter');el('text',{class:'f',x:R,y:Y(-.8)-9,'text-anchor':'end'},g,'Drier');
+    el('path',{d:line(px,Z.p4.map(Y)),style:'fill:none;stroke:var(--hot);stroke-width:2'},g);el('path',{d:line(px,Z.pu.map(Y)),style:'fill:none;stroke:var(--soft);stroke-width:2.4'},g);
+    G={Y,px,g:el('path',{style:'fill:none;stroke:var(--hi);stroke-width:1.4;stroke-dasharray:4 4'},g),l:el('path',{style:'fill:none;stroke:var(--hi);stroke-width:3;stroke-linejoin:round'},g)};draw()});
+  const T={a:'<b>The forecast.</b> Add up the effects of the six injections, and the big swing between wet and dry in the tropics should shrink by more than half. From Figure 4.13.',b:'<b>The result.</b> The model was run with the new mix. The swing did shrink, but most of the tropics came out drier than forecast. From Figure 4.13.',c:'<b>On the map.</b> The same run, place by place. Wetter and drier seas in the same band cancel out, which flatters the average. By this page’s reading of the maps, only about half of the world’s land ends up closer to normal than under an even shade. From Figure 4.15.'};
+  key('#rain-key','2 mm a day drier',C.P,-2.1,2.1,'2 mm a day wetter');map.show('P_opt',C.P,2.1);
+  choices(fig.querySelector('.seg'),'state',v=>{st=v;const w=v==='c';node.hidden=fig.querySelector('.legend').hidden=w;wm.hidden=$('#rain-key').hidden=!w;$('#rain-t').textContent=w?'Change in rainfall with the mix that is best for rain':'Change in rainfall by latitude, millimetres a day';hideTip();cap.innerHTML=T[v];const f=k,to=v==='a'?0:1;stop();stop=animate(900,q=>{k=lerp(f,to,ease(q));draw()});refresh('rain',700)})('a');
+  return{strip:()=>({v:st==='a'?Z.pp:Z.po,f:'PZ',a:mixHaze(MIX.rain),unit:'P',cap:['Change in rain, by latitude',st==='a'?'as forecast':'as the model ran']}),stop:hideTip}
+})();
+
+/* ================= chapter 4: four moves ================= */
+hooks.moves=(()=>{
+  const map=flatMap(plotOf('ill-moves')),node=plotOf('ill-eof'),cap=$('#moves-cap'),ttl=$('#moves-t');let m=0,G=null;
+  const M=[['Everything together',75,'E1','The whole planet warms or cools at once, the Arctic most of all. Its strength follows the total amount of haze <span class="ref">(p. 147)</span>.'],['North against south',19,'E2','One hemisphere warms as the other cools. It follows how unevenly the haze is split between them <span class="ref">(p. 148)</span>.'],['Poles against equator',3.3,'E3','High latitudes one way, the tropics the other. It follows how much haze sits at the poles rather than the equator <span class="ref">(p. 148)</span>.'],['A wave between them',1.7,'E4','A smaller ripple from pole to pole, which may only be a by-product of the method <span class="ref">(p. 173)</span>.']];
+  const draw=()=>{if(!G)return;const{W,H}=G,s=fresh(node,W,H),rh=H/4,X=lin(0,75,0,Math.min(W-205,330));M.forEach((r,i)=>{const y=i*rh,e=el('g',{class:'move',role:'button',tabindex:0,'aria-pressed':String(i===m),'aria-label':`${r[0]}, ${r[1]}%`,style:'cursor:pointer'},s);el('rect',{x:-6,y:y+1,width:W+6,height:rh-2,rx:6,style:`fill:${i===m?'var(--glass)':'transparent'}`},e);el('text',{class:i===m?'b':'f',x:2,y:y+rh/2+4.5,style:'font-size:13.5px'},e,r[0]);el('rect',{x:152,y:y+rh/2-7,width:Math.max(2,X(r[1])),height:14,rx:2,style:`fill:${i===m?'var(--hi)':'var(--soft)'}`},e);el('text',{class:i===m?'b':'f',x:158+X(r[1]),y:y+rh/2+4.5},e,r[1]+'%');const f=ev=>{ev.preventDefault();ev.stopPropagation();pick(i);const q=node.querySelectorAll('.move')[i];q&&q.focus({preventScroll:true})};e.addEventListener('click',f);e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' ')f(ev)})})};
+  const pick=i=>{m=i;map.show(M[i][2],C.E,1);ttl.textContent=`${M[i][0]}: ${M[i][1]}% of the variation in temperature`;cap.innerHTML=`${M[i][3]} The colours can run either way: the haze decides the sign and the size. From Figures 4.17 and 4.18.`;draw();refresh('moves',500)};
+  sized(node,(W,H)=>{G={W,H};draw()});pick(0);$('#moves-ramp').style.background=gradient(C.E,-1,1);
+  return{strip:()=>({v:zonal(MAPS[M[m][2]]),f:'E',a:flat(0),unit:null,cap:['The same pattern, by latitude',M[m][0]]})}
+})();
+
+/* ================= chapter 4: the thermostat ================= */
+hooks.thermostat=(()=>{
+  const inp=$('#th-t'),out=$('#th-out'),res=$('#th-res'),cap=$('#th-cap'),pins=$('#th-pins');let x=EVEN,sel=null,G=null;
+  /* each region's error is a parabola in the haze (p. 164), so its best setting and lowest error fix the whole curve */
+  const err=(r,v)=>Math.sqrt(r.o[1]**2+(1-r.o[1]**2)*(1-v/r.o[0])**2);
+  const word=(r,v)=>{const e=err(r,v);return e<.995?`${Math.round((1-e)*100)}% closer to normal than with no shade`:e<1.005?'about as far from normal as with no shade':e<2?`${Math.round((e-1)*100)}% further from normal than with no shade`:`${num(e,1)} times as far from normal as with no shade`};
+  const map=regionMap(plotOf('ill-th'),{fill:r=>css(C.R(err(r,x))),say:r=>`${r.n}: ${word(r,x)}`,pick:id=>{sel=sel===id?null:id;map.on=sel;map.paint();pin();tell()}});
+  const best=REG.slice().sort((a,b)=>a.o[0]-b.o[0]);
+  function pin(){if(!G)return;const{W,H}=G,s=fresh(pins,W,H),X=lin(0,.8,8,W-8);el('line',{class:'ax',x1:8,x2:W-8,y1:H-18,y2:H-18},s);[0,.2,.4,.6,.8].forEach(v=>Math.abs(v-x)<.03||el('text',{x:X(v),y:H-3,'text-anchor':v===0?'start':v===.8?'end':'middle'},s,v||'No shade'));
+    best.forEach(r=>{const on=r.id===sel;el('line',{x1:X(r.o[0]),x2:X(r.o[0]),y1:on?16:26,y2:H-18,style:`stroke:${on?'var(--fg)':'var(--hi)'};stroke-width:${on?3.5:2};opacity:${on?1:.75}`},s)});
+    const r=sel&&RBY[sel];if(r){const a=X(r.o[0]);el('text',{class:'b',x:clamp(a,60,W-60),y:11,'text-anchor':'middle'},s,`${r.n}: ${r.o[0].toFixed(2)}`)}else el('text',{x:W/2,y:14,'text-anchor':'middle'},s,'Best setting for each region’s rain');
+    el('path',{d:`M${X(x)},${H-18}l-6,9h12z`,style:'fill:var(--fg)'},s)}
+  sized(pins,(W,H)=>{G={W,H};pin()});
+  function tell(){const ok=REG.filter(r=>err(r,x)<.99).length,bad=REG.filter(r=>err(r,x)>1.01).length,same=22-ok-bad;out.textContent=x?x.toFixed(2):'none';
+    res.innerHTML=x?`At ${x.toFixed(2)}, rainfall is closer to normal than with no shade in <b>${ok}</b> of 22 regions, about the same in ${same}, and further away in <b>${bad}</b>.`:'With no shade at all, every one of the 22 regions could do better.';
+    const r=sel&&RBY[sel];cap.innerHTML=(r?`<b>${r.n}</b> does best at ${r.o[0].toFixed(2)}${2*r.o[0]<.8?`, and past ${(2*r.o[0]).toFixed(2)} it is worse off than with no shade at all`:''}. At this setting it is ${word(r,x)}. `:'Blue regions are closer to normal than with no shade, red ones further away. Choose a region to follow it. ')+'Curves rebuilt by this page from Figure 4.30, which counts errors at every point in a region, so the tally differs from the 17 of 22 for regional averages in chapter 3.'}
+  inp.addEventListener('input',()=>{x=inp.value/100;map.paint();pin();tell();refresh('thermostat')});
+  key('#th-key','Close to normal',C.R,.3,2,'twice as far off');tell();
+  return{strip:()=>({v:evenTemp(x),f:'T8',a:flat(x),unit:'T',cap:['Warming left, by latitude',`under an even haze of ${x.toFixed(2)}`]}),stop:hideTip}
+})();
+
+/* ================= chapter 4: every region for itself ================= */
+hooks.selfish=(()=>{
+  const sel=$('#sf-pick'),bars=plotOf('ill-sfb'),mix=$('#sf-mix'),note=$('#sf-note'),ttl=$('#sf-t');let id='AMZ',G=null,Q=null,cur=mixHaze(RBY.AMZ.cw),stop=()=>{};
+  const world=mixHaze(D.world.c),pc=v=>(v*100).toFixed(0)+'%',the=r=>(/^(Amaz|Medi|Sahara)/.test(r.n)?'the ':'')+r.n,cap1=s=>s[0].toUpperCase()+s.slice(1);
+  sel.innerHTML=REG.slice().sort((a,b)=>a.n.localeCompare(b.n)).map(r=>`<option value="${r.id}">${r.n}</option>`).join('');
+  const map=regionMap(plotOf('ill-sf'),{fill:r=>r.id===id?'var(--hi)':'var(--soft)',say:r=>r.n,pick:v=>pick(v)});
+  function drawBars(){if(!G)return;const{W,H}=G,s=fresh(bars,W,H),r=RBY[id],L=0,bw=Math.min(W-52,360),X=lin(0,.22,0,bw);[[r.n,r.t2[1],r.tw[1]],['The rest of the world',r.t2[0],r.tw[0]]].forEach(([t,a,b],j)=>{const y=j*(H/2);el('text',{class:'b',x:L,y:y+13,style:'font-size:13.5px'},s,t);[[a,'var(--soft)','before'],[b,'var(--hi)','after']].forEach(([v,c,w],i)=>{const yy=y+20+i*21;el('rect',{x:L,y:yy,width:Math.max(2,X(v)),height:16,rx:2,style:`fill:${c}`},s);el('text',{class:i?'b':'f',x:L+X(v)+7,y:yy+12.5},s,`${pc(v)} ${w}`)})})}
+  function drawMix(){if(!Q)return;Q.p.setAttribute('d',line(Q.px,cur.map(v=>Q.Y(Math.min(v,1.7))))+`L${Q.px[N-1]},${Q.Y(0)}L${Q.px[0]},${Q.Y(0)}Z`)}
+  sized(bars,(W,H)=>{G={W,H};drawBars()});
+  sized(mix,(W,H)=>{const s=fresh(mix,W,H),X=lin(-90,90,34,W-6),Y=lin(0,1.7,H-20,6),px=LAT.map(X);[0,.5,1,1.5].forEach(v=>{el('line',{class:v?'gl':'ax',x1:34,x2:W-6,y1:Y(v),y2:Y(v)},s);el('text',{x:29,y:Y(v)+4,'text-anchor':'end'},s,v||0)});[['South Pole',-90,'start'],['Equator',0,'middle'],['North Pole',90,'end']].forEach(([t,l,a])=>el('text',{x:X(l),y:H-4,'text-anchor':a},s,t));const p=el('path',{class:'haze'},s);el('path',{d:line(px,world.map(Y)),style:'fill:none;stroke:var(--fg);stroke-width:1.8'},s);Q={W,H,Y,px,p};drawMix()});
+  function pick(v){id=v;sel.value=v;const r=RBY[v];map.select(v);drawBars();ttl.textContent=`Haze by latitude if it were up to ${the(r)}`;
+    const a=(r.t2[1]-r.tw[1])*100,b=(r.tw[0]-r.t2[0])*100;note.innerHTML=`Error in land temperature, as a share of the error with no shade. ${cap1(the(r))} gains ${num(a,1)} percentage points and the rest of the world loses ${num(b,1)}. ‘Before’ is a mix that counts the region only double.`;
+    const f=cur.slice(),to=mixHaze(r.cw);stop();stop=animate(600,k=>{const e=ease(k);cur=to.map((q,i)=>lerp(f[i],q,e));drawMix()});refresh('selfish',600)}
+  sel.addEventListener('change',()=>pick(sel.value));pick('AMZ');
+  return{strip:()=>({v:mixTemp(RBY[id].cw),f:'T8',a:mixHaze(RBY[id].cw),unit:'T',cap:['Warming left, by latitude','if '+the(RBY[id])+' chose']}),stop:hideTip}
+})();
+
+/* ================= chapter 5: extremes ================= */
+hooks.extremes=(()=>{
+  /* location, scale and shape before and under shade: Tables 5.1 to 5.3. A larger shape means a shorter tail (p. 190) */
+  const E={hot:{b:[3.64,1.839,-.003],s:[5.24,1.952,.05],n:'hot spell',u:'°C',ax:'°C above the summer average, over three days',sx:'°C above the summer average',d:1,yr:'1,079 years of the pre-industrial climate and 614 under an even shade <span class="ref">(p. 192)</span>',x:'This cell was left 1.3 °C too warm in summer.'},
+    wet:{b:[17.804,3.793,.022],s:[16.784,3.59,.02],n:'downpour',u:'mm',ax:'Rain in the wettest day of the year, mm above usual',sx:'mm of rain above usual',d:0,yr:'1,080 years of the pre-industrial climate and 840 under an even shade <span class="ref">(p. 198)</span>',x:'With less water in circulation, the wettest days are a little less wet.'},
+    dry:{b:[1.243,.401,.27],s:[1.446,.393,.301],n:'dry month',u:'mm a day',ax:'Rain in the driest month of the year, mm a day below usual',sx:'mm of rain a day below usual',d:1,yr:'2,075 years of the pre-industrial climate and 854 under an even shade <span class="ref">(p. 203)</span>',x:'HadCM3 drizzles too often, so it is a poor judge of drought <span class="ref">(p. 185)</span>.'}};
+  const lev=(n,[m,s,c])=>m+s/c*(1-Math.pow(-Math.log(1-1/n),c)),per=(x,[m,s,c])=>{const q=1-c*(x-m)/s;return q<=0?Infinity:1/(1-Math.exp(-Math.pow(q,1/c)))};
+  const node=plotOf('ill-ext'),inp=$('#ext-t'),out=$('#ext-out'),res=$('#ext-res'),cap=$('#ext-cap');let k='hot',G=null;
+  const nOf=()=>{const v=2*Math.pow(50,inp.value/100);return v<10?Math.round(v):v<30?Math.round(v/1):Math.round(v/5)*5};
+  function draw(){if(!G)return;const{W,H,g}=G,e=E[k],n=nOf(),L=44,R=W-10,T=14,Bt=H-40,X=v=>L+(R-L)*Math.log(v/1.5)/Math.log(200/1.5),lo=lev(1.5,e.b[0]<e.s[0]?e.b:e.s),hi=Math.max(lev(200,e.b),lev(200,e.s)),pd=(hi-lo)*.06,Y=lin(lo-pd,hi+pd,Bt,T);g.textContent='';
+    const span=hi-lo,st=[.25,.5,1,2,5,10].find(s=>span/s<=6);for(let v=Math.ceil((lo-pd)/st)*st;v<=hi+pd;v+=st){el('line',{class:'gl',x1:L,x2:R,y1:Y(v),y2:Y(v)},g);el('text',{x:L-6,y:Y(v)+4,'text-anchor':'end'},g,num(v,st<1?(st===.25?2:1):0))}
+    [2,5,10,20,50,100,200].forEach(v=>{el('text',{x:X(v)-(v===200?8:0),y:Bt+17,'text-anchor':'middle'},g,v)});el('text',{class:'f',x:R,y:Bt+34,'text-anchor':'end'},g,'Comes round once in this many years');el('text',{class:'f',x:4,y:T-3},g,W<480?e.sx:e.ax);
+    const ns=[];for(let i=0;i<=80;i++)ns.push(1.5*Math.pow(200/1.5,i/80));const cv=(q,s)=>el('path',{d:line(ns.map(X),ns.map(v=>Y(lev(v,q)))),style:s},g);cv(e.b,'fill:none;stroke:var(--fg);stroke-width:2.4');cv(e.s,'fill:none;stroke:var(--hi);stroke-width:2.8');
+    const lb=(q,t,c,up)=>{const v=3.4;el('text',{class:'b halo',x:X(v)+(up?-8:12),y:Y(lev(v,q))+(up?-8:18),'text-anchor':up?'end':'start',style:`fill:var(--${c})`},g,t)};const up=e.s[0]>e.b[0];lb(e.b,'Before','fg',!up);lb(e.s,'Even shade','hi',up);
+    const x=lev(n,e.b),m=per(x,e.s),mm=Math.min(m,200);el('path',{d:`M${X(n)},${Bt}V${Y(x)}H${X(mm)}${m<=200?`V${Bt}`:''}`,style:'fill:none;stroke:var(--fg);stroke-width:1.2;stroke-dasharray:3 3'},g);el('circle',{cx:X(n),cy:Y(x),r:6,style:'fill:var(--fg);stroke:var(--bg);stroke-width:2'},g);if(m<=200)el('circle',{cx:X(mm),cy:Y(x),r:6,style:'fill:var(--hi);stroke:var(--bg);stroke-width:2'},g)}
+  function say(){const e=E[k],n=nOf(),x=lev(n,e.b),m=per(x,e.s),r=m<10?num(m,1):m<30?Math.round(m):Math.round(m/5)*5;out.textContent=`once in ${n} years`;inp.setAttribute('aria-valuetext',out.textContent);
+    const a=Math.abs(m/n-1)<.04?'still comes about as often':`now comes once in <b>${r===Infinity?'hundreds':r}</b>`;res.innerHTML=`A UK ${e.n} seen once in <b>${n} years</b> ${a}.`;
+    cap.innerHTML=`${e.x} One grid cell over the UK, from ${e.yr}. Curves from Tables 5.1 to 5.3; the frequencies are worked out by this page.`}
+  sized(node,(W,H)=>{const s=fresh(node,W,H);G={W,H,g:el('g',{},s)};draw()});
+  inp.addEventListener('input',()=>{draw();say()});choices($('#ill-ext .seg'),'v',v=>{k=v;draw();say()})('hot');inp.value=82;draw();say();
+  return{strip:()=>({v:Z.tu,f:'T2',a:flat(EVEN),unit:'T',cap:['Temperature left over, by latitude','under an even haze']})}
+})();
+
+/* ================= begin ================= */
+if(matchMedia('(hover:none)').matches){
+  const say=n=>{if(/oint at/.test(n.data))n.data=n.data.replace(/, and point at it for values/g,', and tap it for values').replace(/Point at/g,'Tap').replace(/point at/g,'tap')};
+  const walk=x=>{const w=document.createTreeWalker(x,NodeFilter.SHOW_TEXT);while(w.nextNode())say(w.currentNode)};walk(document.body);
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>n.nodeType===3?say(n):n.nodeType===1&&walk(n)))).observe($('#deck'),{childList:true,subtree:true});
+}
+const startAt=Math.max(0,slides.findIndex(s=>'#'+s.id===location.hash));
+B.k=slides[startAt].classList.contains('s-globe')?0:1;
+if(startAt>0){document.documentElement.style.scrollSnapType='none';slides[startAt].scrollIntoView({behavior:'auto'});requestAnimationFrame(()=>{document.documentElement.style.scrollSnapType=''})}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)activate(slides.indexOf(e.target))}),{rootMargin:'-50% 0px -50% 0px'});
+slides.forEach(s=>io.observe(s));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&slides[active]&&slides[active].classList.contains('s-globe'))startSpin()});
+let rt,lw=innerWidth;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(phone&&innerWidth===lw&&(innerWidth<=820||innerHeight<640))return;lw=innerWidth;measure();const s=slides[active];if(s&&s.classList.contains('s-globe')&&!slotMode)slotGeo(s);if(s)placeStrip();drawMotif()},140)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>drawMotif());
+})();
+</script>
+</body>
+</html>

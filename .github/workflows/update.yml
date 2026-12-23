@@ -103,6 +103,13 @@ jobs:
         continue-on-error: true
         run: python impact_build.py --out site/science-and-tech-impact
 
+      # An interactive guide to Thomas Hornigold's doctoral thesis, at /thesis/ (words in
+      # thesis_template.html, numbers in thesis/; fonts from the recommendations step).
+      # A personal page: no page links to it, and it is not indexed.
+      - name: Build the thesis visualiser
+        continue-on-error: true
+        run: python thesis_build.py --out site/thesis
+
       # The career page as a PDF: the runner's Chrome prints the page's print
       # edition (/thomas-hornigold/print/, served locally so its fonts load).
       # If this fails, the page keeps the copy committed as cv/v2.pdf.
