@@ -1,5 +1,5 @@
 {
- "_about": "What the second and current version of Thomas Hornigold's unlisted career page (/thomas-hornigold/) changes. cv2_build.py starts from cv/thomas-hornigold.json, so the two versions share their letters, sessions, quotes and through-lines, and applies this file on top. The words of the page are in cv2_template.html. 'followed' dates are things that happened after the committee asked; the page gives the sequence and does not claim the committee caused them. Quotes are verbatim and short: check any new one against its source before adding it. 'thread_quotes' are lines from the podcast, listed under the through-line they belong to; each must be word for word in its transcript (cv/transcripts/), which gives it its date and its link.",
+ "_about": "What the second and current version of Thomas Hornigold's unlisted career page (/thomas-hornigold/) changes. cv2_build.py starts from cv/thomas-hornigold.json, so the two versions share their letters, sessions, quotes and through-lines, and applies this file on top. The words of the page are in cv2_template.html. 'followed' dates are things that happened after the committee asked; the page gives the sequence and does not claim the committee caused them. Quotes are verbatim and short: check any new one against its source before adding it. 'thread_quotes' are lines from the podcast, listed under the through-line they belong to; each must be word for word in its transcript (cv/transcripts/), which gives it its date and its link. 'thread_buttons' puts a small button after the date of a through-line's item, as [words, address].",
  "emails": ["thomasa2z@hotmail.com", "hornigoldt@parliament.uk"],
  "cv_files": ["cv-1.webp", "cv-2.webp", "cv-3-v2.webp"],
  "_cv_files": "Page 3 has one line brought up to date, on the 2019 workshop paper (https://www.climatechange.ai/papers/icml2019/33).",
@@ -29,7 +29,7 @@
   },
   "dphil": {
    "body": "<p>Climate modelling of stratospheric aerosol geoengineering with Professor Myles Allen, Dr William Ingram of the Met Office and the climateprediction.net team, completed part-time alongside the policy analyst role. A paper I wrote with Christian Schroeder de Witt proposed deep reinforcement learning for the problem, as far as we knew its first use in the climate sciences, and received an honourable mention at a workshop of the International Conference on Machine Learning in 2019. The research taught me the limits of models: the really tricky things, as I put it in my mission statement, can’t be modelled on a computer.</p>",
-   "links": [["The thesis", "https://ora.ox.ac.uk/objects/uuid:b35ade36-3aa3-4b48-9d02-6f37eb7e43fa"], ["The paper", "https://arxiv.org/abs/1905.07366"], ["Climate, then and now", "#threads"]]
+   "links": [["The thesis", "https://ora.ox.ac.uk/objects/uuid:b35ade36-3aa3-4b48-9d02-6f37eb7e43fa"], ["Visualise my thesis", "../thesis/"], ["The paper", "https://arxiv.org/abs/1905.07366"], ["Climate, then and now", "#threads"]]
   }
  },
  "cases": [
@@ -94,6 +94,9 @@
   }
  ],
  "fellows_url": "https://www.linkedin.com/in/thomas-hornigold-876057107/details/recommendations",
+ "thread_buttons": {
+  "Can geoengineering be optimised?": ["Visualise my thesis", "../thesis/"]
+ },
  "thread_quotes": {
   "Artificial intelligence and the future of work": {
    "label": "From the podcast in 2018, more than four years before ChatGPT",

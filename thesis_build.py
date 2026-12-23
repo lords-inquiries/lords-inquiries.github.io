@@ -5,8 +5,8 @@ Thomas Hornigold's doctoral thesis (University of Oxford, 2023), chapter by chap
     python thesis_build.py --out site/thesis
     python thesis_build.py --check          # validate only, write nothing
 
-It is a personal page, not one of the committee's, so it is UNLISTED: no page on the site links to it and
-it asks search engines not to index it, but its address is public and so is this repository.
+It is a personal page, not one of the committee's, so it is UNLISTED: only the career page, itself unlisted,
+links to it, and it asks search engines not to index it. Its address is public and so is this repository.
 
   thesis_template.html   the words, the design and the script. Page numbers are those printed in the thesis
   thesis/data.json       the numbers behind the pictures (below)

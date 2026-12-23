@@ -475,9 +475,10 @@ def threads_html(cv, page=""):
 
     def items(xs):
         out = []
-        for title, when, url in xs:
+        for title, when, url, *more in xs:  # more: a small button after the date, as [words, address]
             name = f'<a href="{e(url)}">{e(title)}</a>' if url else f"<b>{e(title)}</b>"
-            out.append(f'<li>{name}<span>{e(when)}</span></li>')
+            button = "".join(f'&ensp;<a class="mini" href="{e(to)}">{e(words)}</a>' for words, to in more)
+            out.append(f'<li>{name}<span>{e(when)}{button}</span></li>')
         return "".join(out)
 
     def said(qs):  # quotes from the podcast, each with its date and its place in the transcript (cv2_build.py)

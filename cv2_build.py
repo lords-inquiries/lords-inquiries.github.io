@@ -18,8 +18,8 @@ the register of the eight reports are gone. Some facts are brought up to date.
   cv2_summary.html             its one-slide summary ("Start here"), also the PDF's first page
   cv2_print_template.html      its A4 edition, which the workflow prints to the PDF
   cv/v2.json                   what changes from the first version's data: notes on the CV, the case
-                               studies, the fellows' recommendations, quotes from the podcast and
-                               the email addresses
+                               studies, the fellows' recommendations, quotes from the podcast, the
+                               button to the thesis in the through-lines and the email addresses
   cv/transcripts/<name>.json   scripts of the podcast episodes quoted, each published on a page of its
                                own at transcripts/<name>/ below this one, with the quotes marked
   cv2_transcript_template.html the design of those pages
@@ -74,6 +74,12 @@ def load_cv():
             rows[k]["quotes"] = quotes
         else:
             errs.append(f"no through-line called {k!r} for the podcast quotes")
+    items = {i[0]: i for r in cv["threads"]["rows"] for i in r["then"] + r["now"]}
+    for k, button in new["thread_buttons"].items():
+        if k in items:
+            items[k].append(button)
+        else:
+            errs.append(f"nothing called {k!r} in the through-lines for a button")
     return cv, errs
 
 

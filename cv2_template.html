@@ -52,6 +52,10 @@ q{quotes:"“" "”" "‘" "’"}
 .btn.ghost:hover{background:var(--ink);color:#fff}
 .pill{display:inline-flex;align-items:center;min-height:40px;padding:9px 17px;border-radius:999px;font:600 14.5px/1.2 var(--sans);text-decoration:none;background:var(--red);color:#fff}
 .pill:hover{background:#86101F;color:#fff}
+/* a quiet button that sits on a line of small text */
+.mini{position:relative;display:inline-flex;align-items:center;min-height:28px;padding:5px 12px;border-radius:999px;font:600 13px/1.2 var(--sans);letter-spacing:0;text-decoration:none;white-space:nowrap;vertical-align:middle;margin-block:-3px;color:var(--ink2);box-shadow:inset 0 0 0 1.25px color-mix(in oklab,var(--ink) 32%,transparent)}
+.mini:hover{background:var(--ink);color:#fff;box-shadow:none}
+.mini::after{content:"";position:absolute;inset:-6px -4px}  /* easier to tap than it looks */
 
 /* top bar */
 .bar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
@@ -532,7 +536,7 @@ footer p{margin:0 0 6px;max-width:92ch}
 <div class="hero" id="top"><div class="wrap">
 <h1>Thomas Hornigold</h1>
 <span class="rule" aria-hidden="true"></span>
-<p class="role">Policy Analyst, House of Lords Science and Technology Committee, since June 2021. <span>DPhil in climate physics, University of Oxford.</span></p>
+<p class="role">Policy Analyst, House of Lords Science and Technology Committee, since June 2021. <span>DPhil in climate physics, University of Oxford.&ensp;<a class="mini" href="__ROOT__thesis/">Visualise my thesis</a></span></p>
 <p class="contact"><!--EMAILS--></p>
 <div class="grid">
 <p class="creed">Science and technology policy is the question for governments this century.</p>
