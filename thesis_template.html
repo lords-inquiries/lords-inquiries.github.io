@@ -921,10 +921,10 @@ function regionMap(node,o){
 hooks.start=(()=>{
   const inp=$('#dim'),out=$('#dim-out'),note=$('#dim-note');let x=0,played=false;
   const put=(v,ms)=>{x=v;const t=evenTemp(v),m=worldMean(t);out.textContent=`${signed(m)} °C`;
-    note.textContent=v<.02?'World average, with four times the pre-industrial CO₂ and no shade. The Arctic warms most.':v<.375?`World average. The haze has an optical depth of ${v.toFixed(2)}.`:'Close to normal on average, but not evenly: the poles stay too warm. Haze of 0.39, everywhere.';
+    note.textContent=v<.02?'World average over ten years with four times the pre-industrial CO₂ and no shade. The Arctic warms most.':v<.375?`World average. The haze has an optical depth of ${v.toFixed(2)}.`:'Close to normal on average, but not evenly: the poles stay too warm. Haze of 0.39, everywhere.';
     if(hooks.start.on)bands({v:t,f:'T8',a:flat(v),unit:'T',cap:['Warming by latitude','with an even shade']},ms||0)};
   inp.addEventListener('input',()=>{played=true;put(inp.value/100)});
-  note.textContent='World average, with four times the pre-industrial CO₂ and no shade. The Arctic warms most.';
+  note.textContent='World average over ten years with four times the pre-industrial CO₂ and no shade. The Arctic warms most.';
   return{strip(){const t=evenTemp(x);return{v:t,f:'T8',a:flat(x),unit:'T',cap:['Warming by latitude','with an even shade']}},
     start(){if(played)return;played=true;if(reduce||slides[0]!==slides[active]){x=EVEN;put(EVEN);inp.value=39;return}
       put(0);inp.value=0;B.rev=0;animate(1100,k=>{B.rev=ease(k);drawMotif()},()=>{B.rev=1;let moved=false;inp.addEventListener('pointerdown',()=>{moved=true},{once:true});setTimeout(()=>animate(2600,k=>{if(moved)return;const v=EVEN*ease(k);inp.value=Math.round(v*100);put(v)}),900)})}}
